@@ -1,0 +1,44 @@
+<h1>보트 프로펠러 계산기: 피치, 슬립, rpm</h1>
+<p class="lead">내 보트에 맞는 프로펠러일까요? 엔진 rpm, 기어비, 피치, GPS 속력을 넣으면 프로펠러 슬립을 계산하고, 최대 스로틀 rpm이 제조사 범위에 드는지 확인해 다음에 써 볼 피치를 알려 드려요.</p>
+<div class="tool split">
+<div class="card" id="form" data-live="calc">
+<div class="chips" style="margin:0 0 14px"><span class="hint">예시:</span>
+<button type="button" data-preset="5500,2.07,19,40,mph,5000,6000">소형 보트 115마력</button>
+<button type="button" data-preset="5800,1.75,24,68,mph,5000,6000">배스 보트</button>
+<button type="button" data-preset="5200,2.33,15,25,mph,5000,6000">폰툰 90마력</button>
+<button type="button" data-preset="6200,1.85,19,52,mph,5000,6000">센터콘솔, 과회전</button>
+</div>
+<div class="step"><i>1</i><span>엔진과 프로펠러</span></div>
+<div class="grid">
+<div><label for="rpm">엔진 rpm<span class="tip" tabindex="0" data-tip="최대 스로틀 점검에는 평소 적재 상태에서 트림을 맞춘 뒤 스로틀을 끝까지 열었을 때의 rpm을 넣으세요.">?</span></label><input id="rpm" type="number" min="0" value="5500"></div>
+<div><label for="gear">기어비<span class="tip" tabindex="0" data-tip="하부 기어비. 예: 2.07:1 → 2.07. 엔진 설명서에 있고 보통 1.75~2.33이에요.">?</span></label><input id="gear" type="number" step="0.01" min="0" value="2.07" list="gears"><datalist id="gears"><option value="1.75"><option value="1.85"><option value="2.00"><option value="2.07"><option value="2.15"><option value="2.33"><option value="2.38"></datalist></div>
+<div><label for="pitch">프로펠러 피치 (인치)<span class="tip" tabindex="0" data-tip="프로펠러에 새겨진 두 번째 숫자. 14 × 19면 지름 14인치, 피치 19인치예요.">?</span></label><input id="pitch" type="number" step="0.5" min="0" value="19"></div>
+</div>
+<div class="step"><i>2</i><span>속력 <span class="hint">(슬립 계산용)</span></span></div>
+<div class="grid">
+<div><label for="speed">GPS 속력</label><input id="speed" type="number" step="0.1" min="0" value="40"></div>
+<div><label for="unit">단위</label><select id="unit"><option value="mph">mph</option><option value="kn">노트</option><option value="kmh">km/h</option></select></div>
+</div>
+<div class="step"><i>3</i><span>제조사 최대 rpm 범위 <span class="hint">(선택)</span></span></div>
+<div class="grid">
+<div><label for="lo">최대 rpm 하한</label><input id="lo" type="number" min="0" value="5000"></div>
+<div><label for="hi">상한</label><input id="hi" type="number" min="0" value="6000"></div>
+</div>
+<div class="actions"><button id="calc" hidden>계산</button><button class="ghost" id="share" type="button">링크 복사</button></div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>결과</h2><span class="live">입력하면 바로 반영</span></div><div id="out"></div></div>
+</div>
+<div class="ad-slot"></div>
+<h2>프로펠러 피치란?</h2>
+<p>피치는 프로펠러가 단단한 물체 속의 나사처럼 한 바퀴 돌 때 앞으로 나가는 거리예요. 피치 19인치면 한 바퀴에 19인치 나가요. 피치가 크면 한 바퀴에 더 멀리 가지만 돌리는 데 힘이 더 들어 엔진 회전이 낮아지고, 피치가 작으면 엔진이 더 높이 돌고 가속이 빨라져요.</p>
+<h2>프로펠러 슬립이란?</h2>
+<p>물은 단단하지 않아서 보트는 항상 피치만큼보다 조금 덜 나가요. 그 차이를 백분율로 나타낸 것이 슬립이에요.</p>
+<p><span class="f">이론 속력(mph) = 엔진 rpm ÷ 기어비 × 피치(인치) ÷ 1056</span><br><span class="f">슬립 = 1 − GPS 속력 ÷ 이론 속력</span></p>
+<p>슬립이 있어야 추력이 생기기 때문에 0%가 될 수는 없어요. 가볍고 빠른 보트는 5~10%, 일반 소형 보트는 10~15%, 무거운 보트나 폰툰은 15~25%가 보통이에요. 훨씬 높다면 과적, 손상되었거나 맞지 않는 프로펠러, 공기 흡입(벤틸레이션), 너무 높게 단 엔진을 의심해 보세요.</p>
+<h2>최대 스로틀 rpm이 중요한 이유</h2>
+<p>모든 선외기와 선내외기 설명서에는 최대 스로틀 권장 rpm 범위가 있어요. 그 범위에 못 미치면 피치가 너무 큰 것이라 엔진에 무리가 가고 연료를 더 쓰며 고장날 수 있어요. 범위를 넘으면 피치가 너무 작아 회전 제한 장치가 작동해요. 피치 1인치마다 최대 rpm이 약 150~200 달라져요. 사람 둘이나 연료 가득이면 rpm이 몇백 떨어지니 평소 적재 상태로 시험하세요.</p>
+<h2>자주 묻는 질문</h2>
+<p><b>알루미늄과 스테인리스 중 무엇이 좋나요?</b><br>스테인리스 프로펠러는 날개가 얇고 단단해 하중에 덜 휘어서 슬립이 적고 속력이 조금 더 나오며, 작은 충격에도 잘 견뎌요. 알루미늄은 싸고, 부딪히면 기어박스보다 먼저 부서져 기어를 보호해요.</p>
+<p><b>3날과 4날 중에는요?</b><br>4날은 거친 물에서 잘 잡아 주고, 무거운 보트를 활주에 빨리 올리고, 선회 때 덜 미끄러져요. 대신 rpm이 100~200 낮아지고 최고 속력이 조금 줄 수 있어요.</p>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/prop-calc.js"></script>

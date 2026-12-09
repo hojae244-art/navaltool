@@ -1,0 +1,53 @@
+<h1>보트 정원 계산기: 내 보트에 몇 명까지 탈 수 있을까?</h1>
+<p class="lead">보트에 몇 명까지 안전하게 탈 수 있는지, 사람·엔진·연료·짐이 정원표의 최대 적재량 안에 드는지 확인해요. 미국 해안경비대의 경험식과 정원 계산식을 사용해요.</p>
+<div class="tool split">
+<div class="card" id="form" data-live="calc">
+<div class="chips" style="margin:0 0 14px"><span class="hint">예시:</span>
+<button type="button" data-preset="14,5,,850,120,6">14피트 소형 보트</button>
+<button type="button" data-preset="16,6.5,,1300,250,12">16피트 낚시 보트</button>
+<button type="button" data-preset="18,7.5,8,1950,420,30">18피트 보우라이더</button>
+<button type="button" data-preset="22,8.5,11,2400,400,30">22피트 폰툰</button>
+</div>
+<div class="step"><i>1</i><span>내 보트</span></div>
+<div class="grid">
+<div><label for="units">단위</label><select id="units"><option value="us">미국 (ft, lb, gal)</option><option value="m">미터법 (m, kg, L)</option></select></div>
+<div><label for="len">길이 (<span class="u-len">ft</span>)</label><input id="len" type="number" step="0.1" min="0" value="16"></div>
+<div><label for="beam">폭, 가장 넓은 곳 (<span class="u-len">ft</span>)</label><input id="beam" type="number" step="0.1" min="0" value="6.5"></div>
+</div>
+<div class="step"><i>2</i><span>정원표 <span class="hint">(조종석이나 선미 근처, 있는 경우)</span></span></div>
+<div class="grid">
+<div><label for="platep">최대 인원<span class="tip" tabindex="0" data-tip="정원표의 최대 탑승 인원. 정원표가 없으면 비워 두세요.">?</span></label><input id="platep" type="number" min="0" placeholder="예: 6"></div>
+<div><label for="platew">최대 적재량 (<span class="u-wt">lb</span>)<span class="tip" tabindex="0" data-tip="사람, 엔진, 짐을 모두 합친 최대 무게예요.">?</span></label><input id="platew" type="number" min="0" value="1300"></div>
+</div>
+<div class="step"><i>3</i><span>실을 것</span></div>
+<div class="grid">
+<div><label for="adults">어른</label><input id="adults" type="number" min="0" value="4"></div>
+<div><label for="aw">어른 평균 체중 (<span class="u-wt">lb</span>)</label><input id="aw" type="number" min="0" value="185"></div>
+<div><label for="kids">어린이</label><input id="kids" type="number" min="0" value="0"></div>
+<div><label for="kw">어린이 평균 체중 (<span class="u-wt">lb</span>)</label><input id="kw" type="number" min="0" value="75"></div>
+<div><label for="motor">엔진·조종 장치 (<span class="u-wt">lb</span>)</label><input id="motor" type="number" min="0" value="250"></div>
+<div><label for="fuel">연료 (<span class="u-vol">US gal</span>)</label><input id="fuel" type="number" min="0" value="12"></div>
+<div><label for="batt">배터리 (<span class="u-wt">lb</span>)</label><input id="batt" type="number" min="0" value="50"></div>
+<div><label for="gear">짐·아이스박스·앵커 (<span class="u-wt">lb</span>)</label><input id="gear" type="number" min="0" value="100"></div>
+</div>
+<div class="actions"><button id="calc" hidden>계산</button><button class="ghost" id="share" type="button">링크 복사</button></div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>결과</h2><span class="live">입력하면 바로 반영</span></div><div id="out"></div></div>
+</div>
+<div class="ad-slot"></div>
+<h2>정원표가 가장 우선이에요</h2>
+<p>미국에서는 1972년 이후 만든 20피트(약 6 m) 미만 단동 보트(범선, 카누, 카약, 고무보트 제외)에 정원표를 붙여야 해요. 최대 인원, 사람·엔진·짐을 합친 최대 무게, 최대 마력이 적혀 있어요. 제조사가 복원성과 부력 시험으로 정한 값이라 어떤 경험식보다 정확해요. 유럽은 레저 선박 지침(RCD)에 따라 제조사 명판에 최대 인원과 최대 적재량을 표시해요. 우리나라 레저 보트는 안전검사증서의 승선 정원을 따르세요.</p>
+<h2>정원표가 없을 때 경험식</h2>
+<p><span class="f">인원 = 길이(ft) × 폭(ft) ÷ 15</span>, 소수점은 버림.</p>
+<p>길이 16피트, 폭 6.5피트면 16 × 6.5 ÷ 15 = 6.9로, 잔잔한 물에서 6명이에요. 무게가 아니라 머릿수를 세는 식이고 평균 체격 어른을 가정해요. 체격이 크거나 파도가 있거나 짐이 많으면 인원을 줄이세요.</p>
+<h2>정원표 인원은 어떻게 정할까</h2>
+<p>미국 규정(33 CFR 183.41)은 최대 적재량에서 엔진, 배터리, 가득 찬 연료 탱크 무게를 빼고 32 lb를 더한 뒤 141로 나누어 반올림해요. 정원표 무게만 알 때 이 식으로 인원을 추정해요.</p>
+<h2>과적이 위험한 이유</h2>
+<ul>
+<li>배가 깊이 잠겨 파도와 다른 배의 항적이 옆과 선미로 쉽게 넘어 들어와요.</li>
+<li>복원성이 떨어져 사람들이 한쪽으로 몰리면 작은 보트는 물이 차거나 뒤집힐 수 있어요.</li>
+<li>조종, 활주, 정지가 나빠지고 엔진에 무리가 가요.</li>
+</ul>
+<p>탑승자 모두 몸에 맞는 구명조끼를 입고, 짐과 사람은 좌우·앞뒤로 고르게 나누어 태우세요.</p>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/boat-capacity.js"></script>

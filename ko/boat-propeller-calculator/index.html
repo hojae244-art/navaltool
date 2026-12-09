@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보트 프로펠러 계산기 - 슬립, 피치, rpm (무료)</title>
+<meta name="description" content="무료 보트 프로펠러 계산기: rpm, 기어비, 피치, GPS 속력으로 슬립을 계산하고 최대 스로틀 rpm을 점검하며, 피치를 바꾸면 rpm과 최고 속력이 어떻게 변하는지 보여 줍니다.">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://navaltool.com/ko/boat-propeller-calculator/">
+<link rel="alternate" hreflang="en" href="https://navaltool.com/boat-propeller-calculator/">
+<link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/boat-propeller-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://navaltool.com/boat-propeller-calculator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="보트 프로펠러 계산기 - 슬립, 피치, rpm (무료)">
+<meta property="og:description" content="무료 보트 프로펠러 계산기: rpm, 기어비, 피치, GPS 속력으로 슬립을 계산하고 최대 스로틀 rpm을 점검하며, 피치를 바꾸면 rpm과 최고 속력이 어떻게 변하는지 보여 줍니다.">
+<meta property="og:url" content="https://navaltool.com/ko/boat-propeller-calculator/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c,ad_storage:c,ad_user_data:c,ad_personalization:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-J9FYN22C56');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5115778350829365" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../../ko/index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>Naval<b>Tool</b></span></a>
+<button class="menu-btn" aria-label="메뉴" aria-expanded="false">&#9776;</button>
+<nav><a href="../../ko/ship-on-map/">우리 동네에 배 올려보기</a><a href="../../ko/sea-distance/">해상 거리</a><a href="../../ko/container-load/">컨테이너 적재</a><a href="../../ko/warship-builder/">나만의 함정 만들기</a><a href="../../ko/tools/" class="on">전체 도구</a><a href="../../ko/guides/">가이드</a><a class="lang" href="../../boat-propeller-calculator/" hreflang="en">English</a></nav>
+</div></header>
+<main>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../../ko/index.html">NavalTool</a> / 선원·보트</div><h1>보트 프로펠러 계산기: 피치, 슬립, rpm</h1><p class="lead">내 보트에 맞는 프로펠러일까요? 엔진 rpm, 기어비, 피치, GPS 속력을 넣으면 프로펠러 슬립을 계산하고, 최대 스로틀 rpm이 제조사 범위에 드는지 확인해 다음에 써 볼 피치를 알려 드려요.</p><div class="badges"><span class="badge cat">선원·보트</span><span class="badge">무료, 가입 없음</span><span class="badge">브라우저에서 계산</span><span class="badge">공식 공개</span></div></div></section>
+<div class="wrap">
+
+<div class="tool split">
+<div class="card" id="form" data-live="calc">
+<div class="chips" style="margin:0 0 14px"><span class="hint">예시:</span>
+<button type="button" data-preset="5500,2.07,19,40,mph,5000,6000">소형 보트 115마력</button>
+<button type="button" data-preset="5800,1.75,24,68,mph,5000,6000">배스 보트</button>
+<button type="button" data-preset="5200,2.33,15,25,mph,5000,6000">폰툰 90마력</button>
+<button type="button" data-preset="6200,1.85,19,52,mph,5000,6000">센터콘솔, 과회전</button>
+</div>
+<div class="step"><i>1</i><span>엔진과 프로펠러</span></div>
+<div class="grid">
+<div><label for="rpm">엔진 rpm<span class="tip" tabindex="0" data-tip="최대 스로틀 점검에는 평소 적재 상태에서 트림을 맞춘 뒤 스로틀을 끝까지 열었을 때의 rpm을 넣으세요.">?</span></label><input id="rpm" type="number" min="0" value="5500"></div>
+<div><label for="gear">기어비<span class="tip" tabindex="0" data-tip="하부 기어비. 예: 2.07:1 → 2.07. 엔진 설명서에 있고 보통 1.75~2.33이에요.">?</span></label><input id="gear" type="number" step="0.01" min="0" value="2.07" list="gears"><datalist id="gears"><option value="1.75"><option value="1.85"><option value="2.00"><option value="2.07"><option value="2.15"><option value="2.33"><option value="2.38"></datalist></div>
+<div><label for="pitch">프로펠러 피치 (인치)<span class="tip" tabindex="0" data-tip="프로펠러에 새겨진 두 번째 숫자. 14 × 19면 지름 14인치, 피치 19인치예요.">?</span></label><input id="pitch" type="number" step="0.5" min="0" value="19"></div>
+</div>
+<div class="step"><i>2</i><span>속력 <span class="hint">(슬립 계산용)</span></span></div>
+<div class="grid">
+<div><label for="speed">GPS 속력</label><input id="speed" type="number" step="0.1" min="0" value="40"></div>
+<div><label for="unit">단위</label><select id="unit"><option value="mph">mph</option><option value="kn">노트</option><option value="kmh">km/h</option></select></div>
+</div>
+<div class="step"><i>3</i><span>제조사 최대 rpm 범위 <span class="hint">(선택)</span></span></div>
+<div class="grid">
+<div><label for="lo">최대 rpm 하한</label><input id="lo" type="number" min="0" value="5000"></div>
+<div><label for="hi">상한</label><input id="hi" type="number" min="0" value="6000"></div>
+</div>
+<div class="actions"><button id="calc" hidden>계산</button><button class="ghost" id="share" type="button">링크 복사</button></div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>결과</h2><span class="live">입력하면 바로 반영</span></div><div id="out"></div></div>
+</div>
+<div class="ad-slot"></div>
+<h2>프로펠러 피치란?</h2>
+<p>피치는 프로펠러가 단단한 물체 속의 나사처럼 한 바퀴 돌 때 앞으로 나가는 거리예요. 피치 19인치면 한 바퀴에 19인치 나가요. 피치가 크면 한 바퀴에 더 멀리 가지만 돌리는 데 힘이 더 들어 엔진 회전이 낮아지고, 피치가 작으면 엔진이 더 높이 돌고 가속이 빨라져요.</p>
+<h2>프로펠러 슬립이란?</h2>
+<p>물은 단단하지 않아서 보트는 항상 피치만큼보다 조금 덜 나가요. 그 차이를 백분율로 나타낸 것이 슬립이에요.</p>
+<p><span class="f">이론 속력(mph) = 엔진 rpm ÷ 기어비 × 피치(인치) ÷ 1056</span><br><span class="f">슬립 = 1 − GPS 속력 ÷ 이론 속력</span></p>
+<p>슬립이 있어야 추력이 생기기 때문에 0%가 될 수는 없어요. 가볍고 빠른 보트는 5~10%, 일반 소형 보트는 10~15%, 무거운 보트나 폰툰은 15~25%가 보통이에요. 훨씬 높다면 과적, 손상되었거나 맞지 않는 프로펠러, 공기 흡입(벤틸레이션), 너무 높게 단 엔진을 의심해 보세요.</p>
+<h2>최대 스로틀 rpm이 중요한 이유</h2>
+<p>모든 선외기와 선내외기 설명서에는 최대 스로틀 권장 rpm 범위가 있어요. 그 범위에 못 미치면 피치가 너무 큰 것이라 엔진에 무리가 가고 연료를 더 쓰며 고장날 수 있어요. 범위를 넘으면 피치가 너무 작아 회전 제한 장치가 작동해요. 피치 1인치마다 최대 rpm이 약 150~200 달라져요. 사람 둘이나 연료 가득이면 rpm이 몇백 떨어지니 평소 적재 상태로 시험하세요.</p>
+<h2>자주 묻는 질문</h2>
+<p><b>알루미늄과 스테인리스 중 무엇이 좋나요?</b><br>스테인리스 프로펠러는 날개가 얇고 단단해 하중에 덜 휘어서 슬립이 적고 속력이 조금 더 나오며, 작은 충격에도 잘 견뎌요. 알루미늄은 싸고, 부딪히면 기어박스보다 먼저 부서져 기어를 보호해요.</p>
+<p><b>3날과 4날 중에는요?</b><br>4날은 거친 물에서 잘 잡아 주고, 무거운 보트를 활주에 빨리 올리고, 선회 때 덜 미끄러져요. 대신 rpm이 100~200 낮아지고 최고 속력이 조금 줄 수 있어요.</p>
+<script src="../../assets/js/toolkit.js"></script>
+<script src="../../assets/js/prop-calc.js"></script>
+<div class="callout"><b>해설 글 읽기:</b> <a href="../../ko/guides/choose-propeller-pitch/">보트 프로펠러 피치 고르는 법 (단계별)</a></div><section class="related"><h2>관련 도구</h2><div class="tools"><a href="../../ko/seasickness/" data-cat="crew" data-k="seasickness risk 뱃멀미 예측기 seasick motion sickness nausea cruise ferry cabin waves rough sea which cabin best month 멀미 뱃멀미 크루즈 여객선 객실 파도 울릉도 제주 배멀미"><span class="tag new">New<span class="tc"> · 선원·보트</span></span><span class="ticon n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14l-2 4H7z"/><path d="M9 12V9h5v3"/><path d="M2 20c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/><path d="M19 4c-1 1-1 2 0 3M21 3c-1.6 1.6-1.6 3.4 0 5"/></svg></span><b>뱃멀미 예측기</b><span class="d">뱃멀미를 할까? 바다, 달, 배, 객실을 고르면 멀미 위험, 가장 편한 객실, 덜 흔들리는 달을 알려 줘요.</span><span class="go">도구 열기 →</span></a><a href="../../ko/boat-fuel/" data-cat="crew" data-k="boat fuel & range 보트 연료·항속 yacht motorboat gallons litres range hull speed trip fuel cost planing 요트 보트 연료 리터 항속 비용"><span class="tag new">New<span class="tc"> · 선원·보트</span></span><span class="ticon s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h18l-3 5H6z"/><path d="M12 3v11M12 4l6 8h-6"/><path d="M2 22c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/></svg></span><b>보트 연료·항속</b><span class="d">연료 한 탱크로 갈 수 있는 거리, 항해 연료와 비용, 선체 속도, 가장 경제적인 rpm.</span><span class="go">도구 열기 →</span></a><a href="../../ko/boat-capacity/" data-cat="crew" data-k="boat capacity 보트 정원 boat capacity plate persons weight uscg how many people overload pontoon jon boat 정원 인원 몇 명 적재 과적 보트"><span class="tag new">New<span class="tc"> · 선원·보트</span></span><span class="ticon s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="2.3"/><circle cx="16" cy="7" r="2.3"/><path d="M4 13a4 3 0 0 1 8 0M12 13a4 3 0 0 1 8 0"/><path d="M2 16h20l-2.5 4h-15z"/></svg></span><b>보트 정원</b><span class="d">보트에 몇 명까지 탈 수 있는지, 사람·엔진·연료·짐이 정원표 적재량 안에 드는지.</span><span class="go">도구 열기 →</span></a></div></section>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="../../ko/index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>NavalTool</span></a><p>해운, 화물, 선박 설계를 위한 무료 도구. 조선공학 전공자가 만들고 검토합니다.</p><p class="small">모든 계산은 브라우저 안에서만 이루어지며 입력값은 서버로 전송되지 않습니다. 결과는 초기 설계와 계획용 추정치입니다. 승인된 복원성 자료, 시운전 결과, 선급 규칙으로 반드시 확인하세요.</p></div>
+<div><h4>도구</h4><a href="../../ko/ship-globe/">세계 일주 항해 3D</a><a href="../../ko/ship-personality/">나는 어떤 배일까?</a><a href="../../ko/ship-on-map/">우리 동네에 배 올려보기</a><a href="../../ko/seasickness/">뱃멀미 예측기</a><a href="../../ko/warship-builder/">나만의 함정 만들기</a><a href="../../ko/sea-distance/">해상 거리</a><a href="../../ko/container-load/">컨테이너 적재</a><a href="../../ko/boat-fuel/">보트 연료·항속</a><a href="../../ko/boat-propeller-calculator/">프로펠러 계산기</a><a href="../../ko/boat-capacity/">보트 정원</a><a href="../../ko/cii-calculator/">CII 등급</a><a href="../../ko/laytime-calculator/">정박 기간·체선료</a><a href="../../ko/rest-hours/">선원 휴식시간</a><a href="../../ko/ship-size-comparison/">선박 크기 비교</a><a href="../../ko/eca-route-planner/">ECA 항로 계획</a><a href="../../ko/eca-fuel-planner/">ECA 연료 계획</a><a href="../../ko/swept-path/">회전 궤적</a><a href="../../ko/hull-coefficients/">선형 계수</a><a href="../../ko/admiralty-coefficient/">속력·마력</a><a href="../../ko/marine-unit-converter/">단위 변환</a></div>
+<div><h4>사이트</h4><a href="../../ko/about.html">소개</a><a href="../../ko/privacy.html">개인정보처리방침</a><a href="../../ko/contact.html">문의</a><a href="#" class="cookie-link">쿠키 설정</a></div>
+</div>
+<div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>규정·가격 데이터 기준 2026-12</span></div>
+</div></footer>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>
