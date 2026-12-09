@@ -1,0 +1,37 @@
+<h1>Sea Distance Calculator</h1>
+<p class="lead">Distance between ports in nautical miles, sailing time at any speed and your estimated arrival. Compare Suez, Panama and Cape of Good Hope routes, add stops and share the result.</p>
+<div class="card" id="sdForm">
+<datalist id="portlist"></datalist>
+<div class="od">
+<div><label for="from">From</label><input id="from" list="portlist" autocomplete="off" placeholder="Port name or lat, lon"></div>
+<button type="button" class="ghost swap" id="swap" aria-label="Swap ports" title="Swap">⇄</button>
+<div><label for="to">To</label><input id="to" list="portlist" autocomplete="off" placeholder="Port name or lat, lon"></div>
+</div>
+<div id="vias"></div>
+<button type="button" class="ghost small-btn" id="addvia">+ Add a stop</button>
+<div class="grid" style="margin-top:6px">
+<div><label for="speed">Speed (knots)</label><input id="speed" type="number" step="0.5" min="1" value="14"><div class="chips"><button type="button" data-kn="10">10</button><button type="button" data-kn="12">12</button><button type="button" data-kn="14">14</button><button type="button" data-kn="16">16</button><button type="button" data-kn="20">20</button></div></div>
+<div><label for="dep">Departure</label><input id="dep" type="datetime-local"></div>
+<div><label for="pass">Route</label><select id="pass"><option value="auto">Auto (shortest)</option><option value="suez">Via Suez, avoid Panama</option><option value="panama">Via Panama, avoid Suez</option><option value="cape">Via Cape of Good Hope</option></select></div>
+</div>
+<details class="adv"><summary>More options <span class="hint">· weather margin, units</span></summary><div class="body"><div class="grid">
+<div><label for="margin">Weather margin (%)<span class="tip" tabindex="0" data-tip="Extra time for weather and currents. 5-10% is common for ocean passages.">?</span></label><input id="margin" type="number" step="1" min="0" value="0"></div>
+<div><label for="unit">Show distance in</label><select id="unit"><option value="nm">Nautical miles</option><option value="km">Kilometres</option><option value="mi">Statute miles</option></select></div>
+</div></div></details>
+<div class="actions"><button id="calc">Calculate</button><button class="ghost" id="share">Copy link</button></div>
+<div class="popular"><span class="hint">Popular:</span>
+<button type="button" data-route="SHA-RTM">Shanghai → Rotterdam</button><button type="button" data-route="SIN-RTM">Singapore → Rotterdam</button><button type="button" data-route="PUS-LAX">Busan → Los Angeles</button><button type="button" data-route="SHA-LAX">Shanghai → Los Angeles</button><button type="button" data-route="HOU-RTM">Houston → Rotterdam</button><button type="button" data-route="SIN-JED">Singapore → Jeddah</button><button type="button" data-route="NYNJ-HAM">New York → Hamburg</button><button type="button" data-route="SYD-SIN">Sydney → Singapore</button>
+</div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>Result</h2><span class="live">Updates as you type</span></div><div id="out"></div></div>
+<div class="ad-slot"></div>
+<h2>How the distance is calculated</h2>
+<p>Ships cannot sail in a straight line on a map. The calculator finds the shortest path through a network of about 150 ports and 60 ocean waypoints at straits, canals and capes (Singapore Strait, Suez, Gibraltar, Dover, Panama, the Cape of Good Hope and others). Each leg is a great circle, the shortest line on the globe. Sailing time is <span class="f">distance ÷ (speed × 24)</span> days, plus the weather margin and any port time you add for stops.</p>
+<h2>Nautical miles and knots</h2>
+<p>One nautical mile is exactly 1,852 m, roughly one minute of latitude. A knot is one nautical mile per hour, so a ship at 14 knots covers 336 nm a day. Container ships typically sail at 14-20 knots, bulk carriers and tankers at 11-14 knots, and many ships slow steam below their design speed to save fuel.</p>
+<h2>FAQ</h2>
+<p><b>How accurate is it?</b><br>Usually within a few percent of commercial distance tables. Real passages follow traffic separation schemes, pilot stations and weather routing, so treat the result as a planning estimate, not a navigational route.</p>
+<p><b>Can I use my own position?</b><br>Yes. Type coordinates like <code>35.1, 129.0</code> (latitude, longitude) in any port box.</p>
+<p><b>What about fuel and emissions?</b><br>Use the <a href="../eca-route-planner/">ECA Route Planner</a> for fuel, MGO in Emission Control Areas, EU ETS and voyage cost on the same route.</p>
+<script src="{{P}}assets/js/eca-route-data.js"></script>
+<script src="{{P}}assets/js/sea-distance.js"></script>

@@ -246,3 +246,31 @@ footer.site .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:22px;padd
 .sec-head>a{font-weight:700;text-decoration:none;color:var(--sea-2);white-space:nowrap}
 @media (max-width:600px){.glist{grid-template-columns:1fr}}
 html[lang=ko] body{word-break:keep-all;overflow-wrap:anywhere}
+/* sea distance + shared tool widgets */
+.od{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+.swap{margin:0 0 2px;padding:9px 12px;font-size:1.1rem}
+.via-row{display:grid;grid-template-columns:1fr 80px auto auto;gap:8px;align-items:center;margin-top:10px}
+.via-row button{margin:0;padding:8px 12px}
+.small-btn{margin-top:10px;padding:7px 12px;font-size:.9rem}
+.chips,.popular{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.chips button,.popular button{margin:0;padding:4px 10px;font-size:.82rem;font-weight:600;background:#eef3f8;color:var(--navy-3);border:1px solid #d6e0ea;border-radius:999px}
+.chips button:hover,.popular button:hover{background:var(--sea-soft);border-color:var(--sea);color:var(--sea-2)}
+.popular{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+tr.best td{background:#eaf7f8;font-weight:600}
+.kpis .stat b{font-size:1.35rem}
+.related{margin-top:36px}
+.related .tools a{padding:16px}
+@media (max-width:600px){.od{grid-template-columns:1fr}.swap{justify-self:center;transform:rotate(90deg)}.via-row{grid-template-columns:1fr 64px auto auto}}
+/* container load */
+table.items input{padding:7px 8px;min-width:58px}
+table.items input.nm{min-width:120px}
+table.items td{padding:5px;vertical-align:middle}
+table.items td:first-child{display:flex;align-items:center;gap:6px}
+table.items .c{text-align:center}
+table.items .x{margin:0;padding:6px 10px}
+.sw{width:12px;height:12px;border-radius:3px;flex:none}
+.addsel{width:auto;margin-top:10px;font-weight:600;color:var(--navy-3)}
+.vizbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.vizbar button{margin:0 0 0 6px;padding:5px 11px}
+#viz{background:linear-gradient(#f7f9fc,#eef3f8);border-radius:12px;padding:8px;margin-bottom:12px}
+@media (max-width:600px){.tablewrap table{font-size:.86rem}.tablewrap td,.tablewrap th{padding:7px 6px}#viz{padding:2px}}

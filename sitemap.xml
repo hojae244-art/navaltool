@@ -1,16 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://navaltool.com/</loc></url>
-<url><loc>https://navaltool.com/eca-fuel-planner/</loc></url>
+<url><loc>https://navaltool.com/sea-distance/</loc></url>
+<url><loc>https://navaltool.com/ko/sea-distance/</loc></url>
+<url><loc>https://navaltool.com/container-load/</loc></url>
+<url><loc>https://navaltool.com/ko/container-load/</loc></url>
 <url><loc>https://navaltool.com/eca-route-planner/</loc></url>
+<url><loc>https://navaltool.com/ko/eca-route-planner/</loc></url>
+<url><loc>https://navaltool.com/eca-fuel-planner/</loc></url>
+<url><loc>https://navaltool.com/ko/eca-fuel-planner/</loc></url>
 <url><loc>https://navaltool.com/swept-path/</loc></url>
+<url><loc>https://navaltool.com/ko/swept-path/</loc></url>
 <url><loc>https://navaltool.com/hull-coefficients/</loc></url>
+<url><loc>https://navaltool.com/ko/hull-coefficients/</loc></url>
 <url><loc>https://navaltool.com/admiralty-coefficient/</loc></url>
+<url><loc>https://navaltool.com/ko/admiralty-coefficient/</loc></url>
 <url><loc>https://navaltool.com/marine-unit-converter/</loc></url>
+<url><loc>https://navaltool.com/ko/marine-unit-converter/</loc></url>
+<url><loc>https://navaltool.com/tools/</loc></url>
+<url><loc>https://navaltool.com/ko/tools/</loc></url>
 <url><loc>https://navaltool.com/about.html</loc></url>
 <url><loc>https://navaltool.com/privacy.html</loc></url>
 <url><loc>https://navaltool.com/contact.html</loc></url>
 <url><loc>https://navaltool.com/guides/</loc></url>
+<url><loc>https://navaltool.com/guides/sea-distance-sailing-time/</loc></url>
+<url><loc>https://navaltool.com/guides/container-cbm/</loc></url>
 <url><loc>https://navaltool.com/guides/eca-2027/</loc></url>
 <url><loc>https://navaltool.com/guides/mgo-vlsfo-scrubber/</loc></url>
 <url><loc>https://navaltool.com/guides/suez-vs-cape/</loc></url>
@@ -20,6 +34,8 @@
 <url><loc>https://navaltool.com/guides/admiralty-slow-steaming/</loc></url>
 <url><loc>https://navaltool.com/guides/swept-path-basics/</loc></url>
 <url><loc>https://navaltool.com/ko/guides/</loc></url>
+<url><loc>https://navaltool.com/ko/guides/sea-distance-sailing-time/</loc></url>
+<url><loc>https://navaltool.com/ko/guides/container-cbm/</loc></url>
 <url><loc>https://navaltool.com/ko/guides/eca-2027/</loc></url>
 <url><loc>https://navaltool.com/ko/guides/mgo-vlsfo-scrubber/</loc></url>
 <url><loc>https://navaltool.com/ko/guides/suez-vs-cape/</loc></url>
@@ -29,12 +45,6 @@
 <url><loc>https://navaltool.com/ko/guides/admiralty-slow-steaming/</loc></url>
 <url><loc>https://navaltool.com/ko/guides/swept-path-basics/</loc></url>
 <url><loc>https://navaltool.com/ko/</loc></url>
-<url><loc>https://navaltool.com/ko/eca-fuel-planner/</loc></url>
-<url><loc>https://navaltool.com/ko/eca-route-planner/</loc></url>
-<url><loc>https://navaltool.com/ko/swept-path/</loc></url>
-<url><loc>https://navaltool.com/ko/hull-coefficients/</loc></url>
-<url><loc>https://navaltool.com/ko/admiralty-coefficient/</loc></url>
-<url><loc>https://navaltool.com/ko/marine-unit-converter/</loc></url>
 <url><loc>https://navaltool.com/ko/about.html</loc></url>
 <url><loc>https://navaltool.com/ko/privacy.html</loc></url>
 <url><loc>https://navaltool.com/ko/contact.html</loc></url>

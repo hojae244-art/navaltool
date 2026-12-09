@@ -4,10 +4,84 @@ import os, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "navaltool.com"
 GA_ID = "G-J9FYN22C56"  # Google Analytics 4 measurement ID
-NAV = {"en": [("eca-route-planner/", "ECA Route Planner"), ("hull-coefficients/", "Hull Coefficients"),
-              ("swept-path/", "Swept Path"), ("admiralty-coefficient/", "Speed & Power"), ("marine-unit-converter/", "Units"), ("guides/", "Guides")],
-       "ko": [("eca-route-planner/", "ECA 항로 계획"), ("hull-coefficients/", "선형 계수"),
-              ("swept-path/", "회전 궤적"), ("admiralty-coefficient/", "속력·마력"), ("marine-unit-converter/", "단위 변환"), ("guides/", "가이드")]}
+ICONS = {
+ 'distance': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M7 7.5c6 1 1 7 10 9.2" stroke-dasharray="2.5 2.5"/></svg>',
+ 'container': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-4 9 4v8l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v8M7.5 10v8M16.5 10v8"/></svg>',
+ 'route': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M7 17c5-1 3-7 8-9.5"/><path d="M3 9h5M3 6h3" opacity=".6"/></svg>',
+ 'fuel': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13M7 8h5"/><path d="M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg>',
+ 'hull': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h20l-2.5 5a2 2 0 0 1-1.8 1.1H6.3A2 2 0 0 1 4.5 18z"/><path d="M7 13V8h6v5M13 10h4v3"/><path d="M2 22c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/></svg>',
+ 'power': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15a9 9 0 0 1 18 0"/><path d="M12 15l4.5-5"/><circle cx="12" cy="15" r="1.4"/><path d="M3 19h18"/></svg>',
+ 'units': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>',
+ 'truck': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="6" width="12" height="9" rx="1"/><path d="M13.5 9h4l3 3v3h-7"/><circle cx="5.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>',
+}
+# path, content file, category, icon, tint, new?, en=(menu name, card desc, <title>, meta description), ko=(...)
+TOOLS = [
+ ("sea-distance/", "sea-distance.html", "reg", "distance", "", True,
+  ("Sea Distance", "Distance between ports in nautical miles, sailing days at any speed and ETA. Compare Suez, Panama and the Cape.",
+   "Sea Distance Calculator - Port to Port Distance, Sailing Time & ETA", "Free sea distance calculator: nautical miles between ports, sailing time at any speed, ETA, Suez vs Panama vs Cape of Good Hope, multi-stop voyages and route map."),
+  ("해상 거리", "항구 사이 거리(해리), 속력별 항해 일수와 도착 예정 시각. 수에즈·파나마·희망봉 비교.",
+   "해상 거리 계산기 - 항구 간 거리, 항해 시간, 도착 예정(ETA)", "무료 해상 거리 계산기: 항구 간 해리 거리, 속력별 항해 시간, ETA, 수에즈·파나마·희망봉 비교, 경유지, 항로 지도.")),
+ ("container-load/", "container-load.html", "roro", "container", "s", True,
+  ("Container Load", "CBM, weight and how many 20', 40' or high cube containers you need, with a 3D loading plan.",
+   "Container Load Calculator - CBM, 20ft/40ft/HC & 3D Loading Plan", "Free container load calculator: total CBM and weight, number of 20ft, 40ft and 40ft high cube containers, pallets, stacking rules and a 3D loading plan."),
+  ("컨테이너 적재", "CBM, 무게, 20피트·40피트·하이큐브가 몇 개 필요한지와 3D 적재도.",
+   "컨테이너 적재 계산기 - CBM, 20피트·40피트·하이큐브, 3D 적재도", "무료 컨테이너 적재 계산기: 총 CBM과 무게, 20피트·40피트·40피트 하이큐브 수량, 팔레트, 적층 조건, 3D 적재도.")),
+ ("eca-route-planner/", "eca-route.html", "reg", "route", "", False,
+  ("ECA Route Planner", "Route map, distance inside Emission Control Areas, MGO vs VLSFO, EU ETS, Suez vs Cape and scrubber payback.",
+   "ECA Route Planner - Emission Control Area Distance, MGO & Scrubber Cost Calculator", "Pick two ports and see the sea route, distance inside SOx and NOx Emission Control Areas, MGO and VLSFO consumption, fuel cost, CO2, scrubber payback and canal fit."),
+  ("ECA 항로 계획", "항로 지도, 배출규제해역 거리, MGO·VLSFO, EU ETS, 수에즈·희망봉 비교, 스크러버 회수 기간.",
+   "ECA 항로 계획 - 배출규제해역 거리, MGO·스크러버 비용 계산", "두 항구를 고르면 항로, SOx·NOx 배출규제해역 통과 거리, MGO·VLSFO 소모량, 연료비, CO2, 스크러버 회수 기간, 운하 통과 여부를 보여 줍니다.")),
+ ("eca-fuel-planner/", "eca.html", "reg", "fuel", "", False,
+  ("ECA Fuel Planner", "Type in your own legs inside and outside ECAs and estimate MGO, HFO/VLSFO, bunker cost and CO2.",
+   "ECA Fuel Planner - MGO vs HFO Voyage Fuel & Cost Calculator", "Plan voyage fuel by leg inside and outside Emission Control Areas. Estimates MGO and HFO/VLSFO consumption, bunker cost and CO2 with the cubic speed law."),
+  ("ECA 연료 계획", "ECA 안팎 구간을 직접 입력해 MGO, HFO/VLSFO, 벙커 비용, CO2를 추정.",
+   "ECA 연료 계획 - MGO·HFO 항해 구간별 연료량과 비용 계산", "배출규제해역(ECA) 안팎의 항해 구간별로 MGO와 HFO/VLSFO 소모량, 벙커 비용, CO2를 추정합니다.")),
+ ("swept-path/", "swept.html", "roro", "truck", "s", False,
+  ("Swept Path", "Drive a tractor-trailer through a deck DXF (or the sample deck) and check clearances to walls and pillars.",
+   "Tractor-Trailer Swept Path Simulator - Turning Radius & Off-tracking for Ro-Ro Decks", "Simulate a tractor-semitrailer turn: turning radius, off-tracking, swept path width, articulation angle and ramp grade check for Ro-Ro deck and terminal layout."),
+  ("회전 궤적", "데크 DXF(또는 샘플 데크)에서 트랙터-트레일러를 주행시키고 벽·기둥과의 여유거리를 검토.",
+   "트레일러 회전 궤적 시뮬레이터 - 로로선 데크 회전 반경·오프트래킹", "트랙터-세미트레일러 회전을 시뮬레이션해 회전 반경, 오프트래킹, 스웹트 패스 폭, 굴절각, 램프 구배를 검토합니다.")),
+ ("hull-coefficients/", "hull.html", "design", "hull", "n", False,
+  ("Hull Coefficients", "Cb, Cp, Cm, Cwp, Cvp, displacement and TPC from main dimensions.",
+   "Hull Form Coefficients Calculator - Cb, Cp, Cm, Cwp & Displacement", "Calculate block coefficient, prismatic coefficient, midship coefficient, waterplane coefficient, displacement and TPC from main dimensions."),
+  ("선형 계수", "주요 치수로 Cb, Cp, Cm, Cwp, Cvp, 배수량, TPC 계산.",
+   "선형 계수 계산기 - 방형계수 Cb, 주형계수 Cp, 중앙단면계수 Cm, 배수량", "주요 치수로 방형계수, 주형계수, 중앙단면계수, 수선면계수, 배수량, TPC를 계산합니다.")),
+ ("admiralty-coefficient/", "admiralty.html", "design", "power", "n", False,
+  ("Speed & Power", "Power and daily fuel at a new speed or draught with the Admiralty coefficient, plus a slow-steaming table.",
+   "Admiralty Coefficient Calculator - Ship Speed, Power & Fuel", "Estimate required engine power and fuel consumption at a new speed or displacement with the Admiralty coefficient. Slow steaming fuel savings table."),
+  ("속력·마력", "어드미럴티 계수로 새 속력·흘수의 마력과 일일 연료량, 감속 운항 표.",
+   "어드미럴티 계수 계산기 - 선박 속력, 마력, 연료 소모량", "어드미럴티 계수로 새 속력이나 배수량에서 필요한 마력과 연료 소모량을 추정하고 감속 운항 절감 효과를 봅니다.")),
+ ("marine-unit-converter/", "units.html", "util", "units", "n", False,
+  ("Units", "Knots, nautical miles, long tons, kW to hp, barrels to m³ and more.",
+   "Marine Unit Converter - Knots, Nautical Miles, Long Tons, kW to HP", "Convert maritime units: knots, km/h, m/s, nautical miles, long tons, metric tonnes, kW, metric and imperial horsepower, barrels and cubic metres."),
+  ("단위 변환", "노트, 해리, 롱톤, kW↔마력, 배럴↔m³ 등 변환.",
+   "해양 단위 변환기 - 노트, 해리, 롱톤, kW·마력 변환", "노트, km/h, 해리, 롱톤, 톤, kW, 마력, 배럴, 세제곱미터 등 해양 단위를 변환합니다.")),
+]
+TOOL_BY = {t[0]: t for t in TOOLS}
+CATS = {t[0]: t[2] for t in TOOLS}
+TOPNAV = ["sea-distance/", "container-load/", "eca-route-planner/"]
+NAV = {lang: [(h, TOOL_BY[h][6 if lang == "en" else 7][0]) for h in TOPNAV] + [("tools/", "All tools" if lang == "en" else "전체 도구"), ("guides/", "Guides" if lang == "en" else "가이드")] for lang in ("en", "ko")}
+
+def tool_cards(lang, paths=None, feature=None):
+    pre = "{{P}}" + ("" if lang == "en" else "ko/")
+    out = '<div class="tools">'
+    for tl in TOOLS:
+        if paths is not None and tl[0] not in paths: continue
+        name, d = tl[6 if lang == "en" else 7][:2]
+        catl = T[lang]["cats"][tl[2]]
+        feat = tl[0] == feature
+        tag = ("New · " if lang == "en" else "New · ") + catl if tl[5] else catl
+        out += (f'<a href="{pre}{tl[0]}"{" class=\"feature\"" if feat else ""}><span class="tag{" new" if tl[5] else ""}">{tag}</span>'
+                f'<span class="ticon {tl[4]}">{ICONS[tl[3]]}</span><b>{name}</b><span class="d">{d}</span><span class="go">{"Open tool →" if lang == "en" else "도구 열기 →"}</span></a>')
+    return out + '</div>'
+
+def related(path, lang):
+    me = TOOL_BY[path]
+    same = [t[0] for t in TOOLS if t[0] != path and t[2] == me[2]]
+    other = [t[0] for t in TOOLS if t[0] != path and t[2] != me[2]]
+    pick = (same + other)[:3]
+    return f'<section class="related"><h2>{"Related tools" if lang == "en" else "관련 도구"}</h2>' + tool_cards(lang, pick) + '</section>'
+
 FOOT = {"en": ("About", "Privacy Policy", "Contact",
                "All calculations run in your browser; nothing you enter is sent to a server. Results are estimates for preliminary design and planning only. Always verify against approved stability booklets, sea trial data and class rules."),
         "ko": ("소개", "개인정보처리방침", "문의",
@@ -20,17 +94,27 @@ LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32
         '<path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>'
         '<path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg>')
 
+T = {"en": ("About", "Privacy Policy", "Contact",
+               "All calculations run in your browser; nothing you enter is sent to a server. Results are estimates for preliminary design and planning only. Always verify against approved stability booklets, sea trial data and class rules."),
+        "ko": ("소개", "개인정보처리방침", "문의",
+               "모든 계산은 브라우저 안에서만 이루어지며 입력값은 서버로 전송되지 않습니다. 결과는 초기 설계와 계획용 추정치입니다. 승인된 복원성 자료, 시운전 결과, 선급 규칙으로 반드시 확인하세요.")}
+PAGES = {}
+AS_OF = re.search(r"asOf:\s*'([^']+)'", (ROOT / "assets/js/navaltool-data.js").read_text()).group(1)
+
+LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/>'
+        '<path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/>'
+        '<path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>'
+        '<path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg>')
+
 # category label and breadcrumb section for each tool page (English path -> key)
-CATS = {"eca-route-planner/": "reg", "eca-fuel-planner/": "reg", "hull-coefficients/": "design",
-        "admiralty-coefficient/": "design", "swept-path/": "roro", "marine-unit-converter/": "util"}
 T = {"en": {"menu": "Menu", "cookies": "Cookie settings", "tools": "Tools", "home": "Home", "site": "Site",
-            "cats": {"guide": "Guide", "reg": "Voyage & regulations", "design": "Ship design", "roro": "Ro-Ro & cargo", "util": "Utilities"},
+            "cats": {"guide": "Guide", "reg": "Voyage & shipping", "design": "Ship design", "roro": "Cargo & Ro-Ro", "util": "Utilities"},
             "badges": ["Free, no sign-up", "Runs in your browser", "Formulas shown"], "gbadges": ["Updated December 2026", "Sources cited"],
-            "data": "Regulation & price data as of", "blurb": "Free calculators for naval architects, marine engineers and ship operators. Built and checked by a naval architect."},
+            "data": "Regulation & price data as of", "blurb": "Free tools for shipping, cargo and ship design. Built and checked by a naval architect."},
      "ko": {"menu": "메뉴", "cookies": "쿠키 설정", "tools": "도구", "home": "홈", "site": "사이트",
-            "cats": {"guide": "가이드", "reg": "항해·규정", "design": "선박 설계", "roro": "로로·화물", "util": "유틸리티"},
+            "cats": {"guide": "가이드", "reg": "항해·해운", "design": "선박 설계", "roro": "화물·로로", "util": "유틸리티"},
             "badges": ["무료, 가입 없음", "브라우저에서 계산", "공식 공개"], "gbadges": ["2026년 12월 갱신", "출처 표기"],
-            "data": "규정·가격 데이터 기준", "blurb": "조선 설계자, 기관사, 선박 운항자를 위한 무료 계산기. 조선공학 전공자가 만들고 검토합니다."}}
+            "data": "규정·가격 데이터 기준", "blurb": "해운, 화물, 선박 설계를 위한 무료 도구. 조선공학 전공자가 만들고 검토합니다."}}
 HEAD_RE = re.compile(r'^\s*<h1>(.*?)</h1>\s*(?:<p class="lead">(.*?)</p>)?', re.S)
 
 def url_of(path):
@@ -45,9 +129,13 @@ def page(path, title, desc, body, lang="en"):
     other = ("ko/" + path) if lang == "en" else path
     t = T[lang]
     sect = path.replace("index.html", "")
-    nav = "".join(f'<a href="{home}{h}"{" class=\"on\"" if h == sect or (h == "guides/" and sect.startswith("guides/")) else ""}>{n}</a>' for h, n in NAV[lang])
+    nav = "".join(f'<a href="{home}{h}"{" class=\"on\"" if h == sect or (h == "guides/" and sect.startswith("guides/")) or (h == "tools/" and sect in TOOL_BY and sect not in TOPNAV) else ""}>{n}</a>' for h, n in NAV[lang])
     toggle = f'<a class="lang" href="{p}{other.replace("index.html", "")}" hreflang="{"ko" if lang == "en" else "en"}">{"한국어" if lang == "en" else "English"}</a>'
     a, pr, c, note = FOOT[lang]
+    if '{{TOOLCARDS}}' in body:
+        body = body.replace('{{TOOLCARDS}}', tool_cards(lang, feature="sea-distance/"))
+    if sect in TOOL_BY and '<!--norelated-->' not in body:
+        body = body + related(sect, lang)
     if '{{GUIDES}}' in body:
         body = body.replace('{{GUIDES}}', guide_list(lang, 3))
     body = body.replace('{{P}}', p).replace('{{ASOF}}', AS_OF)
@@ -67,7 +155,7 @@ def page(path, title, desc, body, lang="en"):
                     + (f'<p class="lead">{m.group(2)}</p>' if m.group(2) else "")
                     + (f'<div class="badges">{badges}</div>' if badges else "") + '</div></section>\n')
         main = head + f'<div class="wrap">\n{body}\n</div>'
-    toollinks = "".join(f'<a href="{home}{h}">{n}</a>' for h, n in NAV[lang])
+    toollinks = "".join(f'<a href="{home}{tl[0]}">{tl[6 if lang == "en" else 7][0]}</a>' for tl in TOOLS)
     PAGES[out] = f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -122,6 +210,10 @@ def load(name):
     return (ROOT / "_build" / "content" / name).read_text()
 
 GUIDES = [  # slug, tool path, (en title, en desc), (ko title, ko desc)
+ ("sea-distance-sailing-time", "sea-distance/", ("How to Calculate Sea Distance, Sailing Time and ETA", "Nautical miles, knots and great circles: how to turn port-to-port distance into days at sea and an ETA, with examples for major trade routes."),
+  ("해상 거리, 항해 시간, ETA 계산하는 법", "해리, 노트, 대권 항로: 항구 간 거리를 항해 일수와 ETA로 바꾸는 법과 주요 항로 예시.")),
+ ("container-cbm", "container-load/", ("How Many Boxes Fit in a Container? A Practical CBM Guide", "Calculate CBM, realistic fill for 20ft, 40ft and high cube containers, pallet counts and when weight is the limit."),
+  ("컨테이너에 상자가 몇 개 들어갈까? 실전 CBM 가이드", "CBM 계산, 20피트·40피트·하이큐브의 현실적 적재량, 팔레트 수량, 무게가 한계가 되는 경우.")),
  ("eca-2027", "eca-route-planner/", ("New Emission Control Areas 2026-2028: Norwegian Sea, Canadian Arctic, North-East Atlantic", "Dates for the 0.10% sulphur limit and NOx Tier III in the new Norwegian Sea, Canadian Arctic and North-East Atlantic ECAs, and what they mean for voyages."),
   ("2026~2028 신규 배출규제해역: 노르웨이해, 캐나다 북극, 북동대서양", "노르웨이해, 캐나다 북극, 북동대서양 ECA의 황 0.10% 기준과 NOx Tier III 적용일, 항해에 미치는 영향.")),
  ("mgo-vlsfo-scrubber", "eca-route-planner/", ("MGO vs VLSFO vs Scrubber: Comparing Fuel Strategies in ECAs", "How to compare MGO in ECAs with a scrubber burning HSFO: calorific value factors, fuel spreads, OPEX, NPV and payback with a worked example."),
@@ -152,27 +244,21 @@ def guide_list(lang, n=None):
         out += f'<a href="{{{{P}}}}{pre}guides/{slug}/"><b>{ti}</b><span>{de}</span><span class="go">{GL[lang][4]}</span></a>'
     return out + '</div>'
 
-page("index.html", "NavalTool - Free Naval Architecture & Marine Engineering Calculators",
-     "Free online calculators for naval architects, marine engineers and ship operators: ECA fuel planning (MGO/HFO), hull form coefficients, Admiralty coefficient speed-power and marine unit conversion.",
+page("index.html", "NavalTool - Free Maritime Calculators: Sea Distance, Container Load & Ship Design",
+     "Free maritime calculators: sea distance between ports, container load and CBM with 3D plan, ECA fuel and EU ETS planning, swept path, hull coefficients and ship speed-power.",
      load("index.html"))
-page("eca-fuel-planner/index.html", "ECA Fuel Planner - MGO vs HFO Voyage Fuel & Cost Calculator",
-     "Plan voyage fuel by leg inside and outside Emission Control Areas. Estimates MGO and HFO/VLSFO consumption, bunker cost and CO2 with the cubic speed law.",
-     load("eca.html"))
-page("eca-route-planner/index.html", "ECA Route Planner - Emission Control Area Distance, MGO & Scrubber Cost Calculator",
-     "Pick two ports and see the sea route, distance inside SOx and NOx Emission Control Areas, MGO and VLSFO consumption, fuel cost, CO2, scrubber payback and canal fit.",
-     load("eca-route.html"))
-page("swept-path/index.html", "Tractor-Trailer Swept Path Simulator - Turning Radius & Off-tracking for Ro-Ro Decks",
-     "Simulate a tractor-semitrailer turn: turning radius, off-tracking, swept path width, articulation angle and ramp grade check for Ro-Ro deck and terminal layout.",
-     load("swept.html"))
-page("hull-coefficients/index.html", "Hull Form Coefficients Calculator - Cb, Cp, Cm, Cwp & Displacement",
-     "Calculate block coefficient, prismatic coefficient, midship coefficient, waterplane coefficient, displacement and TPC from main dimensions.",
-     load("hull.html"))
-page("admiralty-coefficient/index.html", "Admiralty Coefficient Calculator - Ship Speed, Power & Fuel",
-     "Estimate required engine power and fuel consumption at a new speed or displacement with the Admiralty coefficient. Slow steaming fuel savings table.",
-     load("admiralty.html"))
-page("marine-unit-converter/index.html", "Marine Unit Converter - Knots, Nautical Miles, Long Tons, kW to HP",
-     "Convert maritime units: knots, km/h, m/s, nautical miles, long tons, metric tonnes, kW, metric and imperial horsepower, barrels and cubic metres.",
-     load("units.html"))
+for tl in TOOLS:
+    for lang in ("en", "ko"):
+        name, d, title, desc = tl[6 if lang == "en" else 7]
+        page(tl[0] + "index.html", title, desc, load(("" if lang == "en" else "ko/") + tl[1]), lang)
+TL = {"en": ("All tools", "All Free Maritime Calculators - Shipping, Cargo & Ship Design | NavalTool", "Every NavalTool calculator in one place: sea distance, container load, ECA and fuel planning, swept path, hull coefficients, speed and power, unit conversion.", "Free calculators for shipping, cargo and ship design. Every tool runs in your browser and shows its formulas."),
+      "ko": ("전체 도구", "전체 무료 해양 계산기 - 해운, 화물, 선박 설계 | NavalTool", "해상 거리, 컨테이너 적재, ECA·연료 계획, 회전 궤적, 선형 계수, 속력·마력, 단위 변환까지 NavalTool의 모든 계산기.", "해운, 화물, 선박 설계를 위한 무료 계산기입니다. 모두 브라우저에서 계산하고 공식을 공개합니다.")}
+for lang in ("en", "ko"):
+    h, title, desc, lead = TL[lang]
+    body = f'<h1>{h}</h1>\n<p class="lead">{lead}</p>\n'
+    for cat in ("reg", "roro", "design", "util"):
+        body += f'<h2>{T[lang]["cats"][cat]}</h2>' + tool_cards(lang, [t[0] for t in TOOLS if t[2] == cat])
+    page("tools/index.html", title, desc, body, lang)
 page("about.html", "About - NavalTool", "About NavalTool", load("about.html"))
 page("privacy.html", "Privacy Policy - NavalTool", "NavalTool privacy policy", load("privacy.html"))
 page("contact.html", "Contact - NavalTool", "Contact NavalTool", load("contact.html"))
@@ -187,13 +273,7 @@ for lang in ("en", "ko"):
 
 
 KO = [
- ("index.html", "NavalTool - 무료 조선·해양 공학 계산기", "조선 설계자, 기관사, 선박 운항자를 위한 무료 온라인 계산기. ECA 연료 계획(MGO/HFO), 선형 계수, 어드미럴티 계수 속력·마력, 해양 단위 변환.", "ko/index.html"),
- ("eca-fuel-planner/index.html", "ECA 연료 계획 - MGO·HFO 항해 구간별 연료량과 비용 계산", "배출규제해역(ECA) 안팎의 항해 구간별로 MGO와 HFO/VLSFO 소모량, 벙커 비용, CO2를 추정합니다.", "ko/eca.html"),
- ("eca-route-planner/index.html", "ECA 항로 계획 - 배출규제해역 거리, MGO·스크러버 비용 계산", "두 항구를 고르면 항로, SOx·NOx 배출규제해역 통과 거리, MGO·VLSFO 소모량, 연료비, CO2, 스크러버 회수 기간, 운하 통과 여부를 보여 줍니다.", "ko/eca-route.html"),
- ("swept-path/index.html", "트레일러 회전 궤적 시뮬레이터 - 로로선 데크 회전 반경·오프트래킹", "트랙터-세미트레일러 회전을 시뮬레이션해 회전 반경, 오프트래킹, 스웹트 패스 폭, 굴절각, 램프 구배를 검토합니다.", "ko/swept.html"),
- ("hull-coefficients/index.html", "선형 계수 계산기 - 방형계수 Cb, 주형계수 Cp, 중앙단면계수 Cm, 배수량", "주요 치수로 방형계수, 주형계수, 중앙단면계수, 수선면계수, 배수량, TPC를 계산합니다.", "ko/hull.html"),
- ("admiralty-coefficient/index.html", "어드미럴티 계수 계산기 - 선박 속력, 마력, 연료 소모량", "어드미럴티 계수로 새 속력이나 배수량에서 필요한 마력과 연료 소모량을 추정하고 감속 운항 절감 효과를 봅니다.", "ko/admiralty.html"),
- ("marine-unit-converter/index.html", "해양 단위 변환기 - 노트, 해리, 롱톤, kW·마력 변환", "노트, km/h, 해리, 롱톤, 톤, kW, 마력, 배럴, 세제곱미터 등 해양 단위를 변환합니다.", "ko/units.html"),
+ ("index.html", "NavalTool - 무료 해양 계산기: 해상 거리, 컨테이너 적재, 선박 설계", "무료 해양 계산기: 항구 간 해상 거리, 컨테이너 적재·CBM 3D, ECA 연료·EU ETS, 회전 궤적, 선형 계수, 속력·마력.", "ko/index.html"),
  ("about.html", "소개 - NavalTool", "NavalTool 소개", "ko/about.html"),
  ("privacy.html", "개인정보처리방침 - NavalTool", "NavalTool 개인정보처리방침", "ko/privacy.html"),
  ("contact.html", "문의 - NavalTool", "NavalTool 문의", "ko/contact.html"),

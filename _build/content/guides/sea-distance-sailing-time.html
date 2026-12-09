@@ -1,0 +1,35 @@
+<h1>How to Calculate Sea Distance, Sailing Time and ETA</h1>
+<p class="lead">Why ships do not sail in straight lines, how to turn nautical miles into days at sea, and what to add for weather, canals and port calls. With worked examples for common trade routes.</p>
+<p class="meta">Updated December 2026</p>
+<h2>Nautical miles, knots and the 24-hour rule</h2>
+<p>At sea, distance is measured in <b>nautical miles</b> (nm). One nautical mile is exactly 1,852 metres, close to one minute of latitude, which is why charts and navigators use it. Speed is measured in <b>knots</b>: one knot is one nautical mile per hour.</p>
+<p>That makes the basic arithmetic simple:</p>
+<p><span class="f">days at sea = distance (nm) ÷ (speed (kn) × 24)</span></p>
+<p>A ship at 14 knots covers 14 × 24 = <b>336 nm per day</b>. At 20 knots it covers 480 nm.</p>
+<h2>Why not a straight line?</h2>
+<p>The shortest line between two points on a globe is a <b>great circle</b>. On a flat Mercator chart it looks curved, which is why flights and ships from Asia to North America seem to bend north towards the Aleutians. But ships also have to go around continents and through a small number of chokepoints: the Singapore and Malacca Straits, Bab-el-Mandeb, the Suez Canal, Gibraltar, the English Channel, the Panama Canal, the Cape of Good Hope. A realistic sea distance is the shortest chain of great-circle legs through those points.</p>
+<h2>Worked examples</h2>
+<div class="tablewrap"><table>
+<tr><th>Route</th><th class="num">Approx. distance</th><th class="num">Days at 14 kn</th><th class="num">Days at 18 kn</th></tr>
+<tr><td>Shanghai → Rotterdam via Suez</td><td class="num">10,600 nm</td><td class="num">31.5</td><td class="num">24.5</td></tr>
+<tr><td>Shanghai → Rotterdam via the Cape</td><td class="num">14,500 nm</td><td class="num">43.2</td><td class="num">33.6</td></tr>
+<tr><td>Busan → Los Angeles</td><td class="num">5,200 nm</td><td class="num">15.5</td><td class="num">12.0</td></tr>
+<tr><td>Rotterdam → New York</td><td class="num">3,400 nm</td><td class="num">10.1</td><td class="num">7.9</td></tr>
+</table></div>
+<p class="hint">Figures are rounded planning values from our route network. Commercial distance tables can differ by a few percent.</p>
+<h2>From sea time to ETA</h2>
+<ol>
+<li><b>Add a weather margin.</b> Ocean passages rarely go to plan. A margin of 5-10% is common; more in winter in the North Atlantic or North Pacific.</li>
+<li><b>Add canal and strait time.</b> A Suez transit takes around 12-16 hours including waiting in the convoy system; Panama often more when there are queues or draught restrictions.</li>
+<li><b>Add port time for each call.</b> Pilotage, berthing and cargo operations can take from half a day to several days.</li>
+<li><b>Mind time zones.</b> Ships keep track of time in UTC for planning; local ETAs at the destination may be many hours different from the departure time zone.</li>
+</ol>
+<h2>Speed choice changes everything</h2>
+<p>Slowing from 18 to 14 knots on the Shanghai-Rotterdam route adds about a week, but daily fuel consumption falls by roughly half because power rises with about the cube of speed. That trade-off between time and fuel is why most ships slow steam today. See <a href="../admiralty-slow-steaming/">our guide to slow steaming</a> for the numbers.</p>
+<div class="callout"><b>Calculate your own route.</b> The <a href="{{P}}sea-distance/">Sea Distance Calculator</a> finds the distance between about 150 ports, adds stops, compares Suez, Panama and the Cape, and gives your ETA at any speed.</div>
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://www.bipm.org/en/publications/si-brochure" rel="nofollow">BIPM: The International System of Units (nautical mile and knot as non-SI units)</a></li>
+<li><a href="https://www.suezcanal.gov.eg/English/Navigation/Pages/NavigationStatistics.aspx" rel="nofollow">Suez Canal Authority: navigation</a></li>
+<li>Bowditch, N., <i>The American Practical Navigator</i>, NGA Pub. 9, 2019 edition.</li>
+</ul>

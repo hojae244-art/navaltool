@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>컨테이너 적재 계산기 - CBM, 20피트·40피트·하이큐브, 3D 적재도</title>
+<meta name="description" content="무료 컨테이너 적재 계산기: 총 CBM과 무게, 20피트·40피트·40피트 하이큐브 수량, 팔레트, 적층 조건, 3D 적재도.">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://navaltool.com/ko/container-load/">
+<link rel="alternate" hreflang="en" href="https://navaltool.com/container-load/">
+<link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/container-load/">
+<link rel="alternate" hreflang="x-default" href="https://navaltool.com/container-load/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="컨테이너 적재 계산기 - CBM, 20피트·40피트·하이큐브, 3D 적재도">
+<meta property="og:description" content="무료 컨테이너 적재 계산기: 총 CBM과 무게, 20피트·40피트·40피트 하이큐브 수량, 팔레트, 적층 조건, 3D 적재도.">
+<meta property="og:url" content="https://navaltool.com/ko/container-load/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-J9FYN22C56');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
+<!-- AdSense: paste the AdSense <script> here after approval -->
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../../ko/index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>Naval<b>Tool</b></span></a>
+<button class="menu-btn" aria-label="메뉴" aria-expanded="false">&#9776;</button>
+<nav><a href="../../ko/sea-distance/">해상 거리</a><a href="../../ko/container-load/" class="on">컨테이너 적재</a><a href="../../ko/eca-route-planner/">ECA 항로 계획</a><a href="../../ko/tools/">전체 도구</a><a href="../../ko/guides/">가이드</a><a class="lang" href="../../container-load/" hreflang="en">English</a></nav>
+</div></header>
+<main>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../../ko/index.html">NavalTool</a> / 화물·로로</div><h1>컨테이너 적재 계산기 (CBM·3D 적재도)</h1><p class="lead">상자나 팔레트를 입력하면 총 CBM과 무게, 20피트·40피트·40피트 하이큐브가 몇 개 필요한지, 3D 적재도를 보여 줍니다. 무료, 가입 없음, 휴대폰에서도 됩니다.</p><div class="badges"><span class="badge cat">화물·로로</span><span class="badge">무료, 가입 없음</span><span class="badge">브라우저에서 계산</span><span class="badge">공식 공개</span></div></div></section>
+<div class="wrap">
+
+<div class="card" id="form">
+<div class="step"><i>1</i><span>컨테이너</span></div>
+<div class="grid">
+<div><label for="ctype">컨테이너 종류</label><select id="ctype"></select></div>
+<div><label for="units">단위</label><select id="units"><option value="cm">미터법 (cm, kg)</option><option value="in">야드파운드법 (in, lb)</option></select></div>
+<div style="align-self:end"><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="multi" checked> 필요하면 컨테이너 추가</label></div>
+</div>
+<div class="grid" id="customBox" hidden style="margin-top:8px">
+<div><label for="cl">내부 길이 (<span class="u-len">cm</span>)</label><input id="cl" type="number" value="1203"></div>
+<div><label for="cw">내부 폭 (<span class="u-len">cm</span>)</label><input id="cw" type="number" value="235"></div>
+<div><label for="ch">내부 높이 (<span class="u-len">cm</span>)</label><input id="ch" type="number" value="239"></div>
+<div><label for="cpay">최대 적재중량 (<span class="u-wt">kg</span>)</label><input id="cpay" type="number" value="26700"></div>
+</div>
+<div class="step"><i>2</i><span>화물</span></div>
+<div class="tablewrap"><table class="items"><thead><tr><th>품목</th><th>길이 (<span class="u-len">cm</span>)</th><th>폭 (<span class="u-len">cm</span>)</th><th>높이 (<span class="u-len">cm</span>)</th><th>무게 (<span class="u-wt">kg</span>)</th><th>수량</th><th class="c">적층<span class="tip" tabindex="0" data-tip="위에 아무것도 올리면 안 되는 품목은 체크를 해제하세요.">?</span></th><th class="c">세움<span class="tip" tabindex="0" data-tip="'이쪽이 위' 화물과 팔레트는 체크하세요. 돌릴 수는 있지만 눕히지 않습니다.">?</span></th><th></th></tr></thead><tbody id="items"></tbody></table></div>
+<select id="preset" class="addsel"></select>
+<div class="actions"><button id="calc">계산하기</button><button class="ghost" id="share">링크 복사</button><button class="ghost" id="print">인쇄 / PDF</button></div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>적재도</h2><span class="live">입력하면 바로 갱신</span></div>
+<div class="vizbar"><span id="vizLabel" class="hint"></span><span><button class="ghost" id="prevC" type="button">‹</button><button class="ghost" id="nextC" type="button">›</button><button class="ghost" id="rotL" type="button" title="회전">⟲</button><button class="ghost" id="rotR" type="button" title="회전">⟳</button></span></div>
+<div id="viz"></div>
+<div id="out"></div></div>
+<div class="ad-slot"></div>
+<h2>사용 방법</h2>
+<ol>
+<li>컨테이너 종류를 고르세요. "필요하면 컨테이너 추가"를 켜면 화물이 필요한 만큼 여러 컨테이너에 나뉩니다.</li>
+<li>상자나 팔레트 종류마다 외부 치수, 무게, 수량을 한 줄씩 입력하세요. 표준 팔레트는 "품목 추가" 목록에서 고르세요.</li>
+<li>깨지기 쉬운 품목은 <b>적층</b>을 해제하고, "이쪽이 위" 화물은 <b>세움</b>을 체크하세요.</li>
+<li>CBM, 무게, 필요한 컨테이너 수를 확인하고 3D 화면을 돌려 적재도를 보세요. 링크를 복사해 공유할 수 있습니다.</li>
+</ol>
+<h2>CBM이란?</h2>
+<p>CBM은 세제곱미터(m³)입니다. 상자는 <span class="f">길이 × 폭 × 높이</span>(m)로 계산합니다. 60 × 40 × 40 cm 상자는 0.6 × 0.4 × 0.4 = 0.096 m³입니다. 소량 화물(LCL) 운임은 보통 CBM당 또는 1,000 kg당 중 큰 쪽으로 매깁니다.</p>
+<h2>컨테이너 규격</h2>
+<div class="tablewrap"><table>
+<tr><th>종류</th><th>내부 L × W × H (m)</th><th class="num">용적</th><th class="num">대표 최대 적재중량</th><th class="num">실제 적재량</th></tr>
+<tr><td>20' 일반</td><td>5.90 × 2.35 × 2.39</td><td class="num">33.2 m³</td><td class="num">28,200 kg</td><td class="num">25-28 m³</td></tr>
+<tr><td>40' 일반</td><td>12.03 × 2.35 × 2.39</td><td class="num">67.7 m³</td><td class="num">26,700 kg</td><td class="num">55-58 m³</td></tr>
+<tr><td>40' 하이큐브</td><td>12.03 × 2.35 × 2.70</td><td class="num">76.3 m³</td><td class="num">26,500 kg</td><td class="num">65-68 m³</td></tr>
+<tr><td>45' 하이큐브</td><td>13.56 × 2.35 × 2.70</td><td class="num">86.0 m³</td><td class="num">27,700 kg</td><td class="num">72-76 m³</td></tr>
+</table></div>
+<p class="hint">대표값입니다. 도착 국가의 도로 중량 제한이 컨테이너 적재중량보다 낮은 경우가 많으며, 특히 무거운 화물을 실은 20피트 컨테이너가 그렇습니다.</p>
+<h2>계산기의 한계</h2>
+<p>적재도는 화물 종류별로 가장 많이 들어가는 방향을 골라 컨테이너 앞쪽부터 문 쪽으로 벽처럼 쌓습니다. 사람과 지게차로 컨테이너를 채우는 일반적인 방식이라 현실적이고 약간 보수적인 수량이 나옵니다. 비정형 화물, 상자의 하중 한계, 고임재는 반영하지 않습니다. 무겁거나 고가인 화물은 CTU 코드와 선사의 적입 규정을 따르세요.</p>
+<script src="../../assets/js/container-load.js"></script>
+<section class="related"><h2>관련 도구</h2><div class="tools"><a href="../../ko/sea-distance/"><span class="tag new">New · 항해·해운</span><span class="ticon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M7 7.5c6 1 1 7 10 9.2" stroke-dasharray="2.5 2.5"/></svg></span><b>해상 거리</b><span class="d">항구 사이 거리(해리), 속력별 항해 일수와 도착 예정 시각. 수에즈·파나마·희망봉 비교.</span><span class="go">도구 열기 →</span></a><a href="../../ko/eca-route-planner/"><span class="tag">항해·해운</span><span class="ticon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M7 17c5-1 3-7 8-9.5"/><path d="M3 9h5M3 6h3" opacity=".6"/></svg></span><b>ECA 항로 계획</b><span class="d">항로 지도, 배출규제해역 거리, MGO·VLSFO, EU ETS, 수에즈·희망봉 비교, 스크러버 회수 기간.</span><span class="go">도구 열기 →</span></a><a href="../../ko/swept-path/"><span class="tag">화물·로로</span><span class="ticon s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="6" width="12" height="9" rx="1"/><path d="M13.5 9h4l3 3v3h-7"/><circle cx="5.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><b>회전 궤적</b><span class="d">데크 DXF(또는 샘플 데크)에서 트랙터-트레일러를 주행시키고 벽·기둥과의 여유거리를 검토.</span><span class="go">도구 열기 →</span></a></div></section>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="../../ko/index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>NavalTool</span></a><p>해운, 화물, 선박 설계를 위한 무료 도구. 조선공학 전공자가 만들고 검토합니다.</p><p class="small">모든 계산은 브라우저 안에서만 이루어지며 입력값은 서버로 전송되지 않습니다. 결과는 초기 설계와 계획용 추정치입니다. 승인된 복원성 자료, 시운전 결과, 선급 규칙으로 반드시 확인하세요.</p></div>
+<div><h4>도구</h4><a href="../../ko/sea-distance/">해상 거리</a><a href="../../ko/container-load/">컨테이너 적재</a><a href="../../ko/eca-route-planner/">ECA 항로 계획</a><a href="../../ko/eca-fuel-planner/">ECA 연료 계획</a><a href="../../ko/swept-path/">회전 궤적</a><a href="../../ko/hull-coefficients/">선형 계수</a><a href="../../ko/admiralty-coefficient/">속력·마력</a><a href="../../ko/marine-unit-converter/">단위 변환</a></div>
+<div><h4>사이트</h4><a href="../../ko/about.html">소개</a><a href="../../ko/privacy.html">개인정보처리방침</a><a href="../../ko/contact.html">문의</a><a href="#" class="cookie-link">쿠키 설정</a></div>
+</div>
+<div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>규정·가격 데이터 기준 2026-12</span></div>
+</div></footer>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>

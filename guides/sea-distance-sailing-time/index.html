@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Calculate Sea Distance, Sailing Time and ETA | NavalTool</title>
+<meta name="description" content="Nautical miles, knots and great circles: how to turn port-to-port distance into days at sea and an ETA, with examples for major trade routes.">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://navaltool.com/guides/sea-distance-sailing-time/">
+<link rel="alternate" hreflang="en" href="https://navaltool.com/guides/sea-distance-sailing-time/">
+<link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/guides/sea-distance-sailing-time/">
+<link rel="alternate" hreflang="x-default" href="https://navaltool.com/guides/sea-distance-sailing-time/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="How to Calculate Sea Distance, Sailing Time and ETA | NavalTool">
+<meta property="og:description" content="Nautical miles, knots and great circles: how to turn port-to-port distance into days at sea and an ETA, with examples for major trade routes.">
+<meta property="og:url" content="https://navaltool.com/guides/sea-distance-sailing-time/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-J9FYN22C56');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
+<!-- AdSense: paste the AdSense <script> here after approval -->
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>Naval<b>Tool</b></span></a>
+<button class="menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav><a href="../../sea-distance/">Sea Distance</a><a href="../../container-load/">Container Load</a><a href="../../eca-route-planner/">ECA Route Planner</a><a href="../../tools/">All tools</a><a href="../../guides/" class="on">Guides</a><a class="lang" href="../../ko/guides/sea-distance-sailing-time/" hreflang="ko">한국어</a></nav>
+</div></header>
+<main>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../../index.html">NavalTool</a> / <a href="../../guides/">Guide</a></div><h1>How to Calculate Sea Distance, Sailing Time and ETA</h1><p class="lead">Why ships do not sail in straight lines, how to turn nautical miles into days at sea, and what to add for weather, canals and port calls. With worked examples for common trade routes.</p><div class="badges"><span class="badge cat">Guide</span><span class="badge">Updated December 2026</span><span class="badge">Sources cited</span></div></div></section>
+<div class="wrap">
+<article class="prose">
+<p class="meta">Updated December 2026</p>
+<h2>Nautical miles, knots and the 24-hour rule</h2>
+<p>At sea, distance is measured in <b>nautical miles</b> (nm). One nautical mile is exactly 1,852 metres, close to one minute of latitude, which is why charts and navigators use it. Speed is measured in <b>knots</b>: one knot is one nautical mile per hour.</p>
+<p>That makes the basic arithmetic simple:</p>
+<p><span class="f">days at sea = distance (nm) ÷ (speed (kn) × 24)</span></p>
+<p>A ship at 14 knots covers 14 × 24 = <b>336 nm per day</b>. At 20 knots it covers 480 nm.</p>
+<h2>Why not a straight line?</h2>
+<p>The shortest line between two points on a globe is a <b>great circle</b>. On a flat Mercator chart it looks curved, which is why flights and ships from Asia to North America seem to bend north towards the Aleutians. But ships also have to go around continents and through a small number of chokepoints: the Singapore and Malacca Straits, Bab-el-Mandeb, the Suez Canal, Gibraltar, the English Channel, the Panama Canal, the Cape of Good Hope. A realistic sea distance is the shortest chain of great-circle legs through those points.</p>
+<h2>Worked examples</h2>
+<div class="tablewrap"><table>
+<tr><th>Route</th><th class="num">Approx. distance</th><th class="num">Days at 14 kn</th><th class="num">Days at 18 kn</th></tr>
+<tr><td>Shanghai → Rotterdam via Suez</td><td class="num">10,600 nm</td><td class="num">31.5</td><td class="num">24.5</td></tr>
+<tr><td>Shanghai → Rotterdam via the Cape</td><td class="num">14,500 nm</td><td class="num">43.2</td><td class="num">33.6</td></tr>
+<tr><td>Busan → Los Angeles</td><td class="num">5,200 nm</td><td class="num">15.5</td><td class="num">12.0</td></tr>
+<tr><td>Rotterdam → New York</td><td class="num">3,400 nm</td><td class="num">10.1</td><td class="num">7.9</td></tr>
+</table></div>
+<p class="hint">Figures are rounded planning values from our route network. Commercial distance tables can differ by a few percent.</p>
+<h2>From sea time to ETA</h2>
+<ol>
+<li><b>Add a weather margin.</b> Ocean passages rarely go to plan. A margin of 5-10% is common; more in winter in the North Atlantic or North Pacific.</li>
+<li><b>Add canal and strait time.</b> A Suez transit takes around 12-16 hours including waiting in the convoy system; Panama often more when there are queues or draught restrictions.</li>
+<li><b>Add port time for each call.</b> Pilotage, berthing and cargo operations can take from half a day to several days.</li>
+<li><b>Mind time zones.</b> Ships keep track of time in UTC for planning; local ETAs at the destination may be many hours different from the departure time zone.</li>
+</ol>
+<h2>Speed choice changes everything</h2>
+<p>Slowing from 18 to 14 knots on the Shanghai-Rotterdam route adds about a week, but daily fuel consumption falls by roughly half because power rises with about the cube of speed. That trade-off between time and fuel is why most ships slow steam today. See <a href="../admiralty-slow-steaming/">our guide to slow steaming</a> for the numbers.</p>
+<div class="callout"><b>Calculate your own route.</b> The <a href="../../sea-distance/">Sea Distance Calculator</a> finds the distance between about 150 ports, adds stops, compares Suez, Panama and the Cape, and gives your ETA at any speed.</div>
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://www.bipm.org/en/publications/si-brochure" rel="nofollow">BIPM: The International System of Units (nautical mile and knot as non-SI units)</a></li>
+<li><a href="https://www.suezcanal.gov.eg/English/Navigation/Pages/NavigationStatistics.aspx" rel="nofollow">Suez Canal Authority: navigation</a></li>
+<li>Bowditch, N., <i>The American Practical Navigator</i>, NGA Pub. 9, 2019 edition.</li>
+</ul>
+</article>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="../../index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>NavalTool</span></a><p>Free tools for shipping, cargo and ship design. Built and checked by a naval architect.</p><p class="small">All calculations run in your browser; nothing you enter is sent to a server. Results are estimates for preliminary design and planning only. Always verify against approved stability booklets, sea trial data and class rules.</p></div>
+<div><h4>Tools</h4><a href="../../sea-distance/">Sea Distance</a><a href="../../container-load/">Container Load</a><a href="../../eca-route-planner/">ECA Route Planner</a><a href="../../eca-fuel-planner/">ECA Fuel Planner</a><a href="../../swept-path/">Swept Path</a><a href="../../hull-coefficients/">Hull Coefficients</a><a href="../../admiralty-coefficient/">Speed & Power</a><a href="../../marine-unit-converter/">Units</a></div>
+<div><h4>Site</h4><a href="../../about.html">About</a><a href="../../privacy.html">Privacy Policy</a><a href="../../contact.html">Contact</a><a href="#" class="cookie-link">Cookie settings</a></div>
+</div>
+<div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>Regulation & price data as of 2026-12</span></div>
+</div></footer>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>
