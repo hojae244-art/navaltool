@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swept Path Basics for Ro-Ro Decks and Terminals | NavalTool</title>
+<meta name="description" content="Off-tracking, turning radius and swept path width of tractor-semitrailers, with design guidance for Ro-Ro lanes, pillars and ramps.">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://navaltool.com/guides/swept-path-basics/">
+<link rel="alternate" hreflang="en" href="https://navaltool.com/guides/swept-path-basics/">
+<link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/guides/swept-path-basics/">
+<link rel="alternate" hreflang="x-default" href="https://navaltool.com/guides/swept-path-basics/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Swept Path Basics for Ro-Ro Decks and Terminals | NavalTool">
+<meta property="og:description" content="Off-tracking, turning radius and swept path width of tractor-semitrailers, with design guidance for Ro-Ro lanes, pillars and ramps.">
+<meta property="og:url" content="https://navaltool.com/guides/swept-path-basics/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-J9FYN22C56');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
+<!-- AdSense: paste the AdSense <script> here after approval -->
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>Naval<b>Tool</b></span></a>
+<button class="menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav><a href="../../eca-route-planner/">ECA Route Planner</a><a href="../../hull-coefficients/">Hull Coefficients</a><a href="../../swept-path/">Swept Path</a><a href="../../admiralty-coefficient/">Speed & Power</a><a href="../../marine-unit-converter/">Units</a><a href="../../guides/" class="on">Guides</a><a class="lang" href="../../ko/guides/swept-path-basics/" hreflang="ko">한국어</a></nav>
+</div></header>
+<main>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../../index.html">NavalTool</a> / <a href="../../guides/">Guide</a></div><h1>Swept Path Basics for Ro-Ro Decks and Terminals</h1><p class="lead">Why a trailer cuts inside the tractor's track, how to calculate turning radius and off-tracking, and what that means for lane widths, pillars and ramps on Ro-Ro ships.</p><div class="badges"><span class="badge cat">Guide</span><span class="badge">Updated December 2026</span><span class="badge">Sources cited</span></div></div></section>
+<div class="wrap">
+<article class="prose">
+<p class="meta">Updated December 2026</p>
+<h2>Off-tracking in one picture</h2>
+<p>When a tractor-semitrailer turns, the trailer wheels do not follow the tractor wheels. They cut inside the curve, a behaviour called <b>off-tracking</b>. At the same time the tractor's front corner swings outside. The area between the outermost and innermost points traced by the vehicle is the <b>swept path</b>, and it is always wider than the vehicle itself.</p>
+<p>On an open road that is a nuisance. On a Ro-Ro deck with pillars, casings, lashing points and ramps it decides whether a deck layout works at all.</p>
+<h2>The key dimensions</h2>
+<ul>
+<li><b>Tractor wheelbase L1</b>: front axle to rear axle (or centre of the rear tandem), typically 3.6-4.0 m for a road tractor.</li>
+<li><b>Kingpin lead c</b>: how far the fifth-wheel kingpin sits ahead of the tractor's rear axle, typically 0.3-0.6 m.</li>
+<li><b>Trailer wheelbase L2</b>: kingpin to the centre of the trailer axle group, about 7.5-8.2 m for a European 13.6 m semitrailer. This is the dimension that drives off-tracking.</li>
+<li><b>Maximum steering angle δ</b>: about 30-35° for road tractors, up to 40-45° for terminal tractors.</li>
+</ul>
+<h2>The formulas</h2>
+<p>In a steady turn at low speed, with no tyre slip, the tractor's rear axle follows a circle of radius</p>
+<p><span class="f">R = L1 / tan δ</span></p>
+<p>Once the turn is long enough, the trailer axle settles on a smaller circle:</p>
+<p><span class="f">R<sub>t</sub> = √(R² + c² − L2²)</span></p>
+<p>The off-tracking is <span class="f">R − R<sub>t</sub></span>. The outer edge of the swept path is traced by the tractor's outer front corner, <span class="f">R<sub>o</sub> = √((R + w/2)² + f²)</span>, where w is the tractor width and f the front overhang measured from the rear axle. The inner edge is the trailer's inner side, <span class="f">R<sub>i</sub> = R<sub>t</sub> − w<sub>t</sub>/2</span>.</p>
+<p>Example: L1 = 3.8 m, δ = 33°, c = 0.5 m, L2 = 7.7 m. Then R = 3.8 / tan 33° = 5.85 m and R<sub>t</sub> = √(5.85² + 0.5² − 7.7²) is the square root of a negative number. The trailer cannot reach a steady circle at all: it keeps turning tighter until the articulation limit. That is a real effect, and it is why a short, sharp turn on deck must be simulated rather than taken from a steady-state formula.</p>
+<h2>Why simulation beats formulas</h2>
+<p>Real deck movements are short: a 90° turn out of a lane, an S-bend round a pillar, a reverse into a corner. The trailer rarely reaches steady state. A kinematic simulation integrates the trailer heading step by step along the actual path,</p>
+<p><span class="f">dθ<sub>2</sub>/ds = [sin(θ<sub>1</sub> − θ<sub>2</sub>) − (c/L1)·tan δ·cos(θ<sub>1</sub> − θ<sub>2</sub>)] / L2</span>,</p>
+<p>and checks the vehicle outline against every wall and pillar. That gives the real minimum clearance, not a conservative envelope.</p>
+<h2>Design guidance for Ro-Ro decks</h2>
+<ul>
+<li><b>Turning circle.</b> EU rules require that a road vehicle can turn within a ring of 12.5 m outer and 5.3 m inner radius. Deck turning areas sized below this need to be checked with the actual vehicle.</li>
+<li><b>Lane width.</b> Trailer lanes are commonly about 2.9-3.1 m wide, which leaves only a few centimetres to each side of a 2.55 m trailer. Plan turning areas at lane ends.</li>
+<li><b>Pillars and casings.</b> Round pillars are kinder than square ones in tight turns. Check clearance at the trailer's inner rear corner, which is where most contacts happen.</li>
+<li><b>Ramp grades.</b> Internal ramps on Ro-Ro ships are commonly limited to about 1:8 to 1:10 (10-12.5%) for loaded trailers. Check the cargo securing manual and the vehicles' limits, and remember the transitions at the ramp ends for low-ground-clearance trailers.</li>
+<li><b>Clearance margin.</b> A margin of 0.3-0.5 m to fixed structure is a common working target, larger where drivers cannot see the obstacle.</li>
+</ul>
+<div class="callout"><b>Try it on a real layout.</b> The <a href="../../swept-path/">Swept Path Simulator</a> loads a deck DXF (or our sample Ro-Ro deck), drives a tractor-trailer along your route and reports the minimum clearance, turning radii and articulation.</div>
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01996L0053-20190814" rel="nofollow">Council Directive 96/53/EC on maximum dimensions of road vehicles (consolidated)</a></li>
+<li>Jazar, R. N., <i>Vehicle Dynamics: Theory and Application</i>, 3rd ed., Springer, 2017.</li>
+<li>Fancher, P. and Winkler, C., "Directional performance issues in evaluation and design of articulated heavy vehicles", <i>Vehicle System Dynamics</i>, 45(7-8), 2007.</li>
+</ul>
+</article>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="../../index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>NavalTool</span></a><p>Free calculators for naval architects, marine engineers and ship operators. Built and checked by a naval architect.</p><p class="small">All calculations run in your browser; nothing you enter is sent to a server. Results are estimates for preliminary design and planning only. Always verify against approved stability booklets, sea trial data and class rules.</p></div>
+<div><h4>Tools</h4><a href="../../eca-route-planner/">ECA Route Planner</a><a href="../../hull-coefficients/">Hull Coefficients</a><a href="../../swept-path/">Swept Path</a><a href="../../admiralty-coefficient/">Speed & Power</a><a href="../../marine-unit-converter/">Units</a><a href="../../guides/">Guides</a></div>
+<div><h4>Site</h4><a href="../../about.html">About</a><a href="../../privacy.html">Privacy Policy</a><a href="../../contact.html">Contact</a><a href="#" class="cookie-link">Cookie settings</a></div>
+</div>
+<div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>Regulation & price data as of 2026-12</span></div>
+</div></footer>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>

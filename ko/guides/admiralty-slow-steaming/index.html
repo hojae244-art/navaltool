@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>어드미럴티 계수와 감속 운항: 연료는 얼마나 줄까? | NavalTool</title>
+<meta name="description" content="어드미럴티 계수로 감속 시 마력과 연료를 추정하는 방법, 해리당 연료가 V²에 비례하는 이유, 방법의 한계.">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://navaltool.com/ko/guides/admiralty-slow-steaming/">
+<link rel="alternate" hreflang="en" href="https://navaltool.com/guides/admiralty-slow-steaming/">
+<link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/guides/admiralty-slow-steaming/">
+<link rel="alternate" hreflang="x-default" href="https://navaltool.com/guides/admiralty-slow-steaming/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="어드미럴티 계수와 감속 운항: 연료는 얼마나 줄까? | NavalTool">
+<meta property="og:description" content="어드미럴티 계수로 감속 시 마력과 연료를 추정하는 방법, 해리당 연료가 V²에 비례하는 이유, 방법의 한계.">
+<meta property="og:url" content="https://navaltool.com/ko/guides/admiralty-slow-steaming/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-J9FYN22C56');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
+<!-- AdSense: paste the AdSense <script> here after approval -->
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../../../ko/index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>Naval<b>Tool</b></span></a>
+<button class="menu-btn" aria-label="메뉴" aria-expanded="false">&#9776;</button>
+<nav><a href="../../../ko/eca-route-planner/">ECA 항로 계획</a><a href="../../../ko/hull-coefficients/">선형 계수</a><a href="../../../ko/swept-path/">회전 궤적</a><a href="../../../ko/admiralty-coefficient/">속력·마력</a><a href="../../../ko/marine-unit-converter/">단위 변환</a><a href="../../../ko/guides/" class="on">가이드</a><a class="lang" href="../../../guides/admiralty-slow-steaming/" hreflang="en">English</a></nav>
+</div></header>
+<main>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../../../ko/index.html">NavalTool</a> / <a href="../../../ko/guides/">가이드</a></div><h1>어드미럴티 계수와 감속 운항: 연료는 실제로 얼마나 줄까?</h1><p class="lead">속력을 줄이는 것은 연료와 배출을 줄이는 가장 빠른 방법입니다. 어드미럴티 계수를 쓰면 알고 있는 운항 조건 하나로 그 효과를 추정할 수 있습니다. 원리와 한계를 정리했습니다.</p><div class="badges"><span class="badge cat">가이드</span><span class="badge">2026년 12월 갱신</span><span class="badge">출처 표기</span></div></div></section>
+<div class="wrap">
+<article class="prose">
+<p class="meta">2026년 12월 갱신</p>
+<h2>공식</h2>
+<p>어드미럴티 계수는 한 척의 배, 또는 기하학적으로 닮은 배의 배수량, 속력, 마력 관계를 나타냅니다.</p>
+<p><span class="f">C<sub>adm</sub> = Δ<sup>2/3</sup> · V<sup>3</sup> / P</span></p>
+<p>Δ는 배수량(t), V는 속력(kn), P는 축마력(kW)입니다. Δ<sup>2/3</sup>는 침수 표면적을 대신하고, V<sup>3</sup>은 저항이 대략 V<sup>2</sup>에 비례하므로 마력(저항 × 속력)이 V<sup>3</sup>에 비례한다는 뜻입니다. C<sub>adm</sub>이 일정하면 새 조건의 마력은 다음과 같습니다.</p>
+<p><span class="f">P<sub>2</sub> = P<sub>1</sub> · (Δ<sub>2</sub>/Δ<sub>1</sub>)<sup>2/3</sup> · (V<sub>2</sub>/V<sub>1</sub>)<sup>3</sup></span></p>
+<h2>일일 연료량과 항차 연료량</h2>
+<p>일일 연료량은 마력을 따릅니다: <span class="f">연료(t/일) = P × SFOC × 24 / 10<sup>6</sup></span> (SFOC는 g/kWh). 그런데 느린 배는 같은 거리를 가는 데 더 오래 걸립니다. 해리당 연료는 일일 연료량을 하루 항해 거리(24·V)로 나눈 값이므로 V<sup>3</sup>이 아니라 약 <b>V<sup>2</sup></b>에 비례합니다.</p>
+<h2>계산 예시</h2>
+<p>배수량 60,000톤 선박이 9,000 kW로 14.5노트를 내고 SFOC는 175 g/kWh입니다. 12노트로 줄이면 어떻게 될까요?</p>
+<div class="tablewrap"><table>
+<tr><th></th><th class="num">14.5 kn</th><th class="num">12 kn</th></tr>
+<tr><td>축마력</td><td class="num">9,000 kW</td><td class="num">5,101 kW</td></tr>
+<tr><td>일일 연료량</td><td class="num">37.8 t</td><td class="num">21.4 t</td></tr>
+<tr><td>1,000해리당 연료</td><td class="num">108.6 t</td><td class="num">74.4 t</td></tr>
+<tr><td>1,000해리 소요일</td><td class="num">2.87</td><td class="num">3.47</td></tr>
+</table></div>
+<p>2.5노트를 줄이면 일일 연료량은 43%, 해리당 연료는 약 <b>32%</b> 줄고, 대신 1,000해리마다 0.6일이 더 걸립니다. 이득인지는 용선료에 달려 있습니다. 하루 25,000달러면 추가 시간 비용은 1,000해리당 약 15,000달러이고, 아낀 연료 34톤은 톤당 580달러로 약 20,000달러에 CO2와 EU ETS 비용 절감이 더해집니다.</p>
+<h2>이 방법이 맞지 않는 경우</h2>
+<ul>
+<li><b>큰 속력 변화.</b> 3제곱 법칙은 기준 속력의 약 ±10~15% 안에서 쓸 만합니다. 프루드 수가 크면 조파 저항 때문에 지수가 3보다 커져, 속력을 올릴 때 마력을 과소평가합니다.</li>
+<li><b>아주 낮은 기관 부하.</b> SFOC는 일정하지 않습니다. 저부하 튜닝을 하지 않았다면 대략 40% MCR 아래에서 올라가므로 실제 절감은 표보다 작습니다.</li>
+<li><b>흘수와 트림.</b> Δ<sup>2/3</sup>는 침수 표면적의 대략적인 모델일 뿐입니다. 밸러스트 상태, 트림, 구상선수 잠김이 결과를 바꿉니다.</li>
+<li><b>오손과 날씨.</b> 선체 오손이나 맞바람은 C<sub>adm</sub>을 낮춥니다. 시운전 값보다 최근 정오 보고서로 보정하세요.</li>
+</ul>
+<h2>감속 운항과 CII</h2>
+<p>2023년부터 5,000 GT 이상 선박은 매년 A~E의 탄소집약도지표(CII) 등급을 받습니다. 해리당 CO2가 속력과 함께 줄기 때문에 감속 운항은 등급을 올리는 가장 간단한 방법 중 하나입니다. 어드미럴티 계수로 다음 등급까지 몇 노트를 줄여야 하는지 빠르게 볼 수 있습니다.</p>
+<div class="callout"><b>직접 해 보세요.</b> <a href="../../../ko/admiralty-coefficient/">속력·마력 계산기</a>는 알고 있는 조건 하나로 마력, 일일 연료량, 속력별 표를 보여 줍니다.</div>
+<h2>출처</h2>
+<ul class="sources">
+<li>Molland, A. F., Turnock, S. R. and Hudson, D. A., <i>Ship Resistance and Propulsion</i>, 2nd ed., Cambridge University Press, 2017.</li>
+<li><a href="https://www.imo.org/en/MediaCentre/HotTopics/Pages/EEXI-CII-FAQ.aspx" rel="nofollow">IMO: EEXI와 CII</a></li>
+</ul>
+</article>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="../../../ko/index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>NavalTool</span></a><p>조선 설계자, 기관사, 선박 운항자를 위한 무료 계산기. 조선공학 전공자가 만들고 검토합니다.</p><p class="small">모든 계산은 브라우저 안에서만 이루어지며 입력값은 서버로 전송되지 않습니다. 결과는 초기 설계와 계획용 추정치입니다. 승인된 복원성 자료, 시운전 결과, 선급 규칙으로 반드시 확인하세요.</p></div>
+<div><h4>도구</h4><a href="../../../ko/eca-route-planner/">ECA 항로 계획</a><a href="../../../ko/hull-coefficients/">선형 계수</a><a href="../../../ko/swept-path/">회전 궤적</a><a href="../../../ko/admiralty-coefficient/">속력·마력</a><a href="../../../ko/marine-unit-converter/">단위 변환</a><a href="../../../ko/guides/">가이드</a></div>
+<div><h4>사이트</h4><a href="../../../ko/about.html">소개</a><a href="../../../ko/privacy.html">개인정보처리방침</a><a href="../../../ko/contact.html">문의</a><a href="#" class="cookie-link">쿠키 설정</a></div>
+</div>
+<div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>규정·가격 데이터 기준 2026-12</span></div>
+</div></footer>
+<script src="../../../assets/js/ui.js"></script>
+</body>
+</html>

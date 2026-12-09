@@ -1,0 +1,55 @@
+<h1>방형계수·주형계수·중앙단면계수 쉽게 이해하기 (Cb, Cp, Cm, Cwp)</h1>
+<p class="lead">선형 계수는 조선 설계자가 선체를 설명할 때 가장 먼저 보는 숫자입니다. 각 계수의 의미, 계산법, 선종별 대표값, 흔한 실수를 정리했습니다.</p>
+<p class="meta">2026년 12월 갱신</p>
+<h2>선형 계수가 중요한 이유</h2>
+<p>길이, 폭, 흘수가 같은 두 배도 수면 아래 모양은 전혀 다를 수 있습니다. 유조선은 거의 상자 모양이고 프리깃은 날씬합니다. 선형 계수는 실제 선체를 단순한 기준 형상과 비교해 그 차이를 0과 1 사이의 숫자 하나로 나타냅니다. 배수량, 저항, 마력, 복원성의 초기 추정에 바로 쓰입니다.</p>
+<h2>다섯 가지 계수</h2>
+<div class="tablewrap"><table>
+<tr><th>계수</th><th>공식</th><th>비교 대상</th></tr>
+<tr><td>방형계수 C<sub>B</sub></td><td><span class="f">∇ / (L·B·T)</span></td><td>L × B × T 직육면체</td></tr>
+<tr><td>중앙단면계수 C<sub>M</sub></td><td><span class="f">A<sub>M</sub> / (B·T)</span></td><td>중앙부 B × T 직사각형</td></tr>
+<tr><td>주형계수 C<sub>P</sub></td><td><span class="f">∇ / (A<sub>M</sub>·L) = C<sub>B</sub>/C<sub>M</sub></span></td><td>중앙단면을 전체 길이로 늘린 기둥</td></tr>
+<tr><td>수선면계수 C<sub>WP</sub></td><td><span class="f">A<sub>WP</sub> / (L·B)</span></td><td>수선면의 L × B 직사각형</td></tr>
+<tr><td>연직주형계수 C<sub>VP</sub></td><td><span class="f">∇ / (A<sub>WP</sub>·T) = C<sub>B</sub>/C<sub>WP</sub></span></td><td>수선면을 수직으로 늘린 기둥</td></tr>
+</table></div>
+<p>∇는 배수 용적, L은 길이(LBP 또는 LWL), B는 형폭, T는 흘수, A<sub>M</sub>은 중앙 횡단면의 침수 면적, A<sub>WP</sub>는 수선면 면적입니다.</p>
+<h2>계산 예시</h2>
+<p>L = 180 m, B = 32 m, T = 11 m, 배수 용적 50,000 m³인 벌크선이 있고, 중앙단면 면적은 345 m², 수선면 면적은 4,900 m²입니다.</p>
+<ul>
+<li>C<sub>B</sub> = 50,000 / (180 × 32 × 11) = 50,000 / 63,360 = <b>0.789</b></li>
+<li>C<sub>M</sub> = 345 / (32 × 11) = <b>0.980</b></li>
+<li>C<sub>P</sub> = 0.789 / 0.980 = <b>0.805</b></li>
+<li>C<sub>WP</sub> = 4,900 / (180 × 32) = <b>0.851</b></li>
+<li>배수량 Δ = 1.025 × 50,000 = <b>51,250 t</b>, TPC = 1.025 × 4,900 / 100 = <b>50.2 t/cm</b></li>
+</ul>
+<p>C<sub>B</sub> 약 0.79, C<sub>M</sub> 0.98 근처는 비대한 벌크선의 전형적인 값입니다.</p>
+<h2>대표값</h2>
+<div class="tablewrap"><table>
+<tr><th>선종</th><th>C<sub>B</sub></th><th>C<sub>M</sub></th><th>프루드 수</th></tr>
+<tr><td>VLCC / 대형 유조선</td><td>0.80-0.85</td><td>0.99 이상</td><td>0.12-0.15</td></tr>
+<tr><td>벌크선</td><td>0.78-0.86</td><td>0.98-0.99</td><td>0.13-0.16</td></tr>
+<tr><td>컨테이너선</td><td>0.60-0.70</td><td>0.96-0.98</td><td>0.20-0.27</td></tr>
+<tr><td>로로선 / 자동차 운반선</td><td>0.55-0.65</td><td>0.95-0.98</td><td>0.22-0.28</td></tr>
+<tr><td>프리깃 / 구축함</td><td>0.45-0.52</td><td>0.75-0.85</td><td>0.35-0.45</td></tr>
+</table></div>
+<p>빠른 배(프루드 수가 큰 배)일수록 선형이 날씬합니다. 조파 저항은 속력에 따라 빠르게 커지고, 주형계수가 낮으면 용적이 선수미에서 멀어져 선수·선미 파가 작아집니다.</p>
+<h2>어떤 계수를 어디에 쓰나요?</h2>
+<ul>
+<li><b>C<sub>B</sub></b>는 개념 설계에서 주요 치수로 배수량을 구할 때 씁니다: <span class="f">Δ = ρ·C<sub>B</sub>·L·B·T</span>.</li>
+<li><b>C<sub>P</sub></b>는 길이 방향 용적 분포를 나타내므로 저항 추정법에서 중요합니다.</li>
+<li><b>C<sub>WP</sub></b>는 수선면 2차 모멘트, 즉 횡메타센터 반경 BM과 TPC를 좌우합니다.</li>
+<li><b>C<sub>M</sub></b>은 주로 빌지가 얼마나 각졌는지를 나타냅니다.</li>
+</ul>
+<h2>흔한 실수</h2>
+<ol>
+<li><b>LBP와 LWL 혼용.</b> 어느 쪽이든 괜찮지만 끝까지 같은 길이를 쓰세요. LWL 기준 계수가 조금 낮게 나옵니다.</li>
+<li><b>용적과 계수에 다른 흘수 사용.</b> 모든 값은 같은 적재 상태 기준이어야 합니다.</li>
+<li><b>부가물과 외판 누락.</b> 형 용적에는 빠지고, 정수력표의 배수량에는 보통 포함됩니다.</li>
+</ol>
+<div class="callout"><b>직접 해 보세요.</b> <a href="{{P}}ko/hull-coefficients/">선형 계수 계산기</a>는 입력하는 즉시 다섯 계수와 배수량, TPC를 보여 줍니다.</div>
+<h2>출처</h2>
+<ul class="sources">
+<li>Molland, A. F. (ed.), <i>The Maritime Engineering Reference Book</i>, Butterworth-Heinemann, 2008.</li>
+<li>Lewis, E. V. (ed.), <i>Principles of Naval Architecture</i>, Vol. I, SNAME, 1988.</li>
+<li>Barrass, C. B. and Derrett, D. R., <i>Ship Stability for Masters and Mates</i>, 7th ed., Butterworth-Heinemann, 2012.</li>
+</ul>

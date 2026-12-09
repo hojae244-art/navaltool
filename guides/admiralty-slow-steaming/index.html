@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Admiralty Coefficient and Slow Steaming: How Much Fuel Do You Save? | NavalTool</title>
+<meta name="description" content="Use the Admiralty coefficient to estimate power and fuel at a lower speed, why fuel per mile scales with V squared, and where the method breaks down.">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://navaltool.com/guides/admiralty-slow-steaming/">
+<link rel="alternate" hreflang="en" href="https://navaltool.com/guides/admiralty-slow-steaming/">
+<link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/guides/admiralty-slow-steaming/">
+<link rel="alternate" hreflang="x-default" href="https://navaltool.com/guides/admiralty-slow-steaming/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="The Admiralty Coefficient and Slow Steaming: How Much Fuel Do You Save? | NavalTool">
+<meta property="og:description" content="Use the Admiralty coefficient to estimate power and fuel at a lower speed, why fuel per mile scales with V squared, and where the method breaks down.">
+<meta property="og:url" content="https://navaltool.com/guides/admiralty-slow-steaming/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-J9FYN22C56');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
+<!-- AdSense: paste the AdSense <script> here after approval -->
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>Naval<b>Tool</b></span></a>
+<button class="menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav><a href="../../eca-route-planner/">ECA Route Planner</a><a href="../../hull-coefficients/">Hull Coefficients</a><a href="../../swept-path/">Swept Path</a><a href="../../admiralty-coefficient/">Speed & Power</a><a href="../../marine-unit-converter/">Units</a><a href="../../guides/" class="on">Guides</a><a class="lang" href="../../ko/guides/admiralty-slow-steaming/" hreflang="ko">한국어</a></nav>
+</div></header>
+<main>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../../index.html">NavalTool</a> / <a href="../../guides/">Guide</a></div><h1>The Admiralty Coefficient and Slow Steaming: How Much Fuel Do You Really Save?</h1><p class="lead">Slowing down is the fastest way to cut fuel and emissions. The Admiralty coefficient lets you estimate the effect from a single known operating point. Here is how it works and where it breaks down.</p><div class="badges"><span class="badge cat">Guide</span><span class="badge">Updated December 2026</span><span class="badge">Sources cited</span></div></div></section>
+<div class="wrap">
+<article class="prose">
+<p class="meta">Updated December 2026</p>
+<h2>The formula</h2>
+<p>The Admiralty coefficient relates displacement, speed and power for one ship, or for geometrically similar ships:</p>
+<p><span class="f">C<sub>adm</sub> = Δ<sup>2/3</sup> · V<sup>3</sup> / P</span></p>
+<p>Δ is displacement in tonnes, V speed in knots and P shaft power in kW. The Δ<sup>2/3</sup> term stands in for wetted surface area, and V<sup>3</sup> reflects the fact that resistance rises roughly with V<sup>2</sup>, so power (resistance × speed) rises with V<sup>3</sup>. If C<sub>adm</sub> stays constant, the power at a new condition is</p>
+<p><span class="f">P<sub>2</sub> = P<sub>1</sub> · (Δ<sub>2</sub>/Δ<sub>1</sub>)<sup>2/3</sup> · (V<sub>2</sub>/V<sub>1</sub>)<sup>3</sup></span></p>
+<h2>Fuel per day versus fuel per voyage</h2>
+<p>Daily fuel follows power: <span class="f">fuel (t/day) = P × SFOC × 24 / 10<sup>6</sup></span>, with SFOC in g/kWh. But a slower ship takes longer to sail the same distance. Fuel per nautical mile is daily fuel divided by miles per day (24·V), so it scales with about <b>V<sup>2</sup></b>, not V<sup>3</sup>.</p>
+<h2>Worked example</h2>
+<p>A ship of 60,000 t displacement makes 14.5 knots on 9,000 kW, with an SFOC of 175 g/kWh. What happens at 12 knots?</p>
+<div class="tablewrap"><table>
+<tr><th></th><th class="num">14.5 kn</th><th class="num">12 kn</th></tr>
+<tr><td>Shaft power</td><td class="num">9,000 kW</td><td class="num">5,101 kW</td></tr>
+<tr><td>Fuel per day</td><td class="num">37.8 t</td><td class="num">21.4 t</td></tr>
+<tr><td>Fuel per 1,000 nm</td><td class="num">108.6 t</td><td class="num">74.4 t</td></tr>
+<tr><td>Days per 1,000 nm</td><td class="num">2.87</td><td class="num">3.47</td></tr>
+</table></div>
+<p>Dropping 2.5 knots cuts daily fuel by 43% and fuel per mile by about <b>32%</b>, at the cost of 0.6 extra days per 1,000 nm. Whether that pays depends on the charter rate: at $25,000 per day, the extra time costs about $15,000 per 1,000 nm, while 34 t of saved fuel at $580/t is worth about $20,000, plus lower CO2 and EU ETS costs.</p>
+<h2>Where the method breaks down</h2>
+<ul>
+<li><b>Large speed changes.</b> The cubic law is reasonable within about ±10-15% of the known speed. At high Froude numbers, wave resistance makes the exponent higher than 3, so the method underestimates power when speeding up.</li>
+<li><b>Very low engine load.</b> SFOC is not constant. Below roughly 40% MCR it rises unless the engine is tuned for low load, so real savings are smaller than the table suggests.</li>
+<li><b>Draught and trim.</b> Δ<sup>2/3</sup> is only a rough model of wetted surface. Ballast condition, trim and bulbous bow immersion change the picture.</li>
+<li><b>Fouling and weather.</b> A dirty hull or head seas lower C<sub>adm</sub>. Calibrate it from recent noon reports rather than sea trial data.</li>
+</ul>
+<h2>Slow steaming and CII</h2>
+<p>Since 2023 ships of 5,000 GT and above receive an annual Carbon Intensity Indicator (CII) rating from A to E. Because CO2 per mile falls with speed, slow steaming is one of the simplest ways to improve a rating. The Admiralty coefficient is a quick way to see how many knots it takes to move from one rating band to the next.</p>
+<div class="callout"><b>Try it.</b> The <a href="../../admiralty-coefficient/">Speed &amp; Power calculator</a> gives power, daily fuel and a full speed table from one known condition.</div>
+<h2>Sources</h2>
+<ul class="sources">
+<li>Molland, A. F., Turnock, S. R. and Hudson, D. A., <i>Ship Resistance and Propulsion</i>, 2nd ed., Cambridge University Press, 2017.</li>
+<li><a href="https://www.imo.org/en/MediaCentre/HotTopics/Pages/EEXI-CII-FAQ.aspx" rel="nofollow">IMO: EEXI and CII, ship carbon intensity and rating system</a></li>
+</ul>
+</article>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="../../index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>NavalTool</span></a><p>Free calculators for naval architects, marine engineers and ship operators. Built and checked by a naval architect.</p><p class="small">All calculations run in your browser; nothing you enter is sent to a server. Results are estimates for preliminary design and planning only. Always verify against approved stability booklets, sea trial data and class rules.</p></div>
+<div><h4>Tools</h4><a href="../../eca-route-planner/">ECA Route Planner</a><a href="../../hull-coefficients/">Hull Coefficients</a><a href="../../swept-path/">Swept Path</a><a href="../../admiralty-coefficient/">Speed & Power</a><a href="../../marine-unit-converter/">Units</a><a href="../../guides/">Guides</a></div>
+<div><h4>Site</h4><a href="../../about.html">About</a><a href="../../privacy.html">Privacy Policy</a><a href="../../contact.html">Contact</a><a href="#" class="cookie-link">Cookie settings</a></div>
+</div>
+<div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>Regulation & price data as of 2026-12</span></div>
+</div></footer>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>

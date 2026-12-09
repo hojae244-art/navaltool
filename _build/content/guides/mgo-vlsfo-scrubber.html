@@ -1,0 +1,36 @@
+<h1>MGO vs VLSFO vs Scrubber: How to Compare Fuel Strategies in ECAs</h1>
+<p class="lead">Should a ship burn MGO inside Emission Control Areas and VLSFO outside, or install a scrubber and burn cheap HSFO everywhere? A step-by-step way to compare the two, with a worked example.</p>
+<p class="meta">Updated December 2026</p>
+<h2>The three fuels</h2>
+<ul>
+<li><b>VLSFO</b> (very low sulphur fuel oil, max 0.50% S) is the default fuel outside ECAs since the IMO 2020 sulphur cap.</li>
+<li><b>MGO</b> (marine gas oil, max 0.10% S) is what most ships without a scrubber burn inside ECAs. It is a distillate, cleaner and more expensive.</li>
+<li><b>HSFO</b> (high sulphur fuel oil, typically up to 3.5% S) is the cheapest fuel, but it may only be burned with an approved exhaust gas cleaning system (EGCS), better known as a scrubber.</li>
+</ul>
+<h2>Option A: MGO in ECAs, VLSFO outside</h2>
+<p>No capital cost, but you pay the MGO premium for every ECA mile. One detail is often forgotten: MGO has a higher calorific value (about 42.7 MJ/kg) than VLSFO (about 41 MJ/kg), so the engine needs roughly 4% fewer tonnes for the same energy. That is why our tools use an <b>MGO factor of 0.96</b> on the VLSFO-equivalent consumption.</p>
+<h2>Option B: scrubber with HSFO everywhere</h2>
+<p>You pay a few million dollars up front and some operating cost (power for pumps, maintenance, caustic soda for closed-loop systems), and then buy the cheapest fuel on the market. HSFO has a slightly lower calorific value, and the scrubber draws electrical power, so the ship burns a few percent more tonnes. We use an <b>HSFO factor of about 1.03</b>.</p>
+<h2>Worked example</h2>
+<p>Assume a ship that would burn 10,000 t of VLSFO-equivalent fuel per year, 15% of it inside ECAs. Prices: VLSFO $580/t, MGO $780/t, HSFO $470/t.</p>
+<div class="tablewrap"><table>
+<tr><th></th><th class="num">Outside ECA (8,500 t)</th><th class="num">Inside ECA (1,500 t)</th><th class="num">Annual fuel cost</th></tr>
+<tr><td>A: VLSFO + MGO</td><td class="num">8,500 t × $580 = $4.93M</td><td class="num">1,440 t × $780 = $1.12M</td><td class="num">$6.05M</td></tr>
+<tr><td>B: HSFO + scrubber</td><td class="num">8,755 t × $470 = $4.11M</td><td class="num">1,545 t × $470 = $0.73M</td><td class="num">$4.84M</td></tr>
+</table></div>
+<p>The fuel saving is about <b>$1.21M per year</b>. Subtract scrubber operating cost of, say, $150k and the net saving is about $1.06M. With a scrubber CAPEX of $3.5M the simple payback is about <b>3.3 years</b>. Over 10 years at an 8% discount rate the net present value is roughly $3.6M.</p>
+<h2>What moves the answer</h2>
+<ul>
+<li><b>The HSFO-VLSFO spread</b> (the "Hi-5 spread") matters most. It was over $250/t in 2020 and has often been $80-150/t since. Every $10/t on 8,500 t is $85k per year.</li>
+<li><b>ECA share.</b> More ECA miles favour the scrubber. The new Norwegian Sea, Canadian Arctic and North-East Atlantic ECAs increase the share on many routes.</li>
+<li><b>Remaining ship life.</b> A scrubber on a 15-year-old ship has little time to pay back.</li>
+<li><b>Open-loop restrictions.</b> A growing number of ports and coastal states ban open-loop scrubber washwater discharge. In those waters you may need closed-loop mode or compliant fuel.</li>
+<li><b>Carbon costs.</b> Burning more tonnes means slightly more CO2 and higher EU ETS costs, which narrows the gap a little.</li>
+</ul>
+<div class="callout"><b>Run your own numbers.</b> The <a href="{{P}}eca-route-planner/">ECA Route Planner</a> computes both options for a real route, including EU ETS, and shows NPV and payback. Open "Advanced options → Scrubber option" to enter your CAPEX and OPEX.</div>
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://www.imo.org/en/MediaCentre/HotTopics/Pages/Sulphur-2020.aspx" rel="nofollow">IMO: Sulphur 2020, cutting sulphur oxide emissions</a></li>
+<li><a href="https://www.imo.org/en/OurWork/Environment/Pages/Sulphur-oxides-(SOx)-%E2%80%93-Regulation-14.aspx" rel="nofollow">IMO: Sulphur oxides, MARPOL Annex VI Regulation 14</a></li>
+<li><a href="https://shipandbunker.com/prices" rel="nofollow">Ship &amp; Bunker: bunker prices</a></li>
+</ul>
