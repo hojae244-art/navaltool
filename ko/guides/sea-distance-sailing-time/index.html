@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해상 거리, 항해 시간, ETA 계산하는 법 | NavalTool</title>
+<meta name="description" content="해리, 노트, 대권 항로: 항구 간 거리를 항해 일수와 ETA로 바꾸는 법과 주요 항로 예시.">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://navaltool.com/ko/guides/sea-distance-sailing-time/">
+<link rel="alternate" hreflang="en" href="https://navaltool.com/guides/sea-distance-sailing-time/">
+<link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/guides/sea-distance-sailing-time/">
+<link rel="alternate" hreflang="x-default" href="https://navaltool.com/guides/sea-distance-sailing-time/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="해상 거리, 항해 시간, ETA 계산하는 법 | NavalTool">
+<meta property="og:description" content="해리, 노트, 대권 항로: 항구 간 거리를 항해 일수와 ETA로 바꾸는 법과 주요 항로 예시.">
+<meta property="og:url" content="https://navaltool.com/ko/guides/sea-distance-sailing-time/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-J9FYN22C56');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
+<!-- AdSense: paste the AdSense <script> here after approval -->
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../../../ko/index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>Naval<b>Tool</b></span></a>
+<button class="menu-btn" aria-label="메뉴" aria-expanded="false">&#9776;</button>
+<nav><a href="../../../ko/sea-distance/">해상 거리</a><a href="../../../ko/container-load/">컨테이너 적재</a><a href="../../../ko/eca-route-planner/">ECA 항로 계획</a><a href="../../../ko/tools/">전체 도구</a><a href="../../../ko/guides/" class="on">가이드</a><a class="lang" href="../../../guides/sea-distance-sailing-time/" hreflang="en">English</a></nav>
+</div></header>
+<main>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../../../ko/index.html">NavalTool</a> / <a href="../../../ko/guides/">가이드</a></div><h1>해상 거리, 항해 시간, 도착 예정(ETA) 계산하는 법</h1><p class="lead">배가 직선으로 가지 않는 이유, 해리를 항해 일수로 바꾸는 법, 날씨·운하·기항지에 더해야 할 시간을 주요 항로 예시와 함께 정리했습니다.</p><div class="badges"><span class="badge cat">가이드</span><span class="badge">2026년 12월 갱신</span><span class="badge">출처 표기</span></div></div></section>
+<div class="wrap">
+<article class="prose">
+<p class="meta">2026년 12월 갱신</p>
+<h2>해리, 노트, 24시간 규칙</h2>
+<p>바다에서 거리는 <b>해리</b>(nm)로 잽니다. 1해리는 정확히 1,852 m로 위도 1분과 거의 같아서 해도와 항해사가 이 단위를 씁니다. 속력은 <b>노트</b>로 재며, 1노트는 시간당 1해리입니다.</p>
+<p>그래서 기본 계산은 간단합니다.</p>
+<p><span class="f">항해 일수 = 거리(해리) ÷ (속력(노트) × 24)</span></p>
+<p>14노트 선박은 하루 14 × 24 = <b>336해리</b>, 20노트면 480해리를 갑니다.</p>
+<h2>왜 직선이 아닌가요?</h2>
+<p>지구 위 두 점 사이 최단선은 <b>대권</b>입니다. 평평한 메르카토르 해도에서는 휘어 보이기 때문에 아시아에서 북미로 가는 비행기와 배가 알류샨 열도 쪽으로 휘어 가는 것처럼 보입니다. 또 배는 대륙을 돌아가야 하고 몇 안 되는 요충지를 지나야 합니다. 싱가포르·말라카 해협, 바브엘만데브, 수에즈 운하, 지브롤터, 영국해협, 파나마 운하, 희망봉 등입니다. 현실적인 해상 거리는 이런 지점을 잇는 대권 구간들의 최단 조합입니다.</p>
+<h2>계산 예시</h2>
+<div class="tablewrap"><table>
+<tr><th>항로</th><th class="num">대략 거리</th><th class="num">14노트 일수</th><th class="num">18노트 일수</th></tr>
+<tr><td>상하이 → 로테르담 (수에즈)</td><td class="num">10,600해리</td><td class="num">31.5</td><td class="num">24.5</td></tr>
+<tr><td>상하이 → 로테르담 (희망봉)</td><td class="num">14,500해리</td><td class="num">43.2</td><td class="num">33.6</td></tr>
+<tr><td>부산 → 로스앤젤레스</td><td class="num">5,200해리</td><td class="num">15.5</td><td class="num">12.0</td></tr>
+<tr><td>로테르담 → 뉴욕</td><td class="num">3,400해리</td><td class="num">10.1</td><td class="num">7.9</td></tr>
+</table></div>
+<p class="hint">저희 항로망 기준 반올림한 계획용 값입니다. 상용 거리표와 몇 % 차이가 날 수 있습니다.</p>
+<h2>항해 시간에서 ETA로</h2>
+<ol>
+<li><b>기상 여유를 더합니다.</b> 대양 항해는 계획대로 되는 일이 드뭅니다. 보통 5~10%, 겨울 북대서양·북태평양은 더 잡습니다.</li>
+<li><b>운하와 해협 시간을 더합니다.</b> 수에즈 통과는 선단 대기를 포함해 약 12~16시간, 파나마는 대기열이나 흘수 제한이 있으면 더 걸립니다.</li>
+<li><b>기항지마다 정박 시간을 더합니다.</b> 도선, 접안, 하역에 반나절에서 며칠이 걸립니다.</li>
+<li><b>시간대를 주의합니다.</b> 선박은 계획에 UTC를 쓰며, 도착지 현지 ETA는 출발지 시간대와 몇 시간씩 다를 수 있습니다.</li>
+</ol>
+<h2>속력 선택이 모든 것을 바꿉니다</h2>
+<p>상하이-로테르담에서 18노트를 14노트로 줄이면 약 일주일이 더 걸리지만, 마력이 속력의 약 3제곱에 비례하므로 일일 연료 소모는 대략 절반으로 줄어듭니다. 이 시간과 연료의 교환 때문에 요즘 대부분의 선박이 감속 운항을 합니다. 숫자는 <a href="../admiralty-slow-steaming/">감속 운항 가이드</a>를 보세요.</p>
+<div class="callout"><b>내 항로를 계산해 보세요.</b> <a href="../../../ko/sea-distance/">해상 거리 계산기</a>는 약 150개 항구 사이 거리를 찾고, 경유지를 더하고, 수에즈·파나마·희망봉을 비교하고, 원하는 속력의 ETA를 보여 줍니다.</div>
+<h2>출처</h2>
+<ul class="sources">
+<li><a href="https://www.bipm.org/en/publications/si-brochure" rel="nofollow">BIPM: 국제단위계 (해리와 노트)</a></li>
+<li><a href="https://www.suezcanal.gov.eg/English/Navigation/Pages/NavigationStatistics.aspx" rel="nofollow">수에즈 운하청: 통항</a></li>
+<li>Bowditch, N., <i>The American Practical Navigator</i>, NGA Pub. 9, 2019 edition.</li>
+</ul>
+</article>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="../../../ko/index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>NavalTool</span></a><p>해운, 화물, 선박 설계를 위한 무료 도구. 조선공학 전공자가 만들고 검토합니다.</p><p class="small">모든 계산은 브라우저 안에서만 이루어지며 입력값은 서버로 전송되지 않습니다. 결과는 초기 설계와 계획용 추정치입니다. 승인된 복원성 자료, 시운전 결과, 선급 규칙으로 반드시 확인하세요.</p></div>
+<div><h4>도구</h4><a href="../../../ko/sea-distance/">해상 거리</a><a href="../../../ko/container-load/">컨테이너 적재</a><a href="../../../ko/boat-fuel/">보트 연료·항속</a><a href="../../../ko/cii-calculator/">CII 등급</a><a href="../../../ko/laytime-calculator/">정박 기간·체선료</a><a href="../../../ko/rest-hours/">선원 휴식시간</a><a href="../../../ko/ship-size-comparison/">선박 크기 비교</a><a href="../../../ko/eca-route-planner/">ECA 항로 계획</a><a href="../../../ko/eca-fuel-planner/">ECA 연료 계획</a><a href="../../../ko/swept-path/">회전 궤적</a><a href="../../../ko/hull-coefficients/">선형 계수</a><a href="../../../ko/admiralty-coefficient/">속력·마력</a><a href="../../../ko/marine-unit-converter/">단위 변환</a></div>
+<div><h4>사이트</h4><a href="../../../ko/about.html">소개</a><a href="../../../ko/privacy.html">개인정보처리방침</a><a href="../../../ko/contact.html">문의</a><a href="#" class="cookie-link">쿠키 설정</a></div>
+</div>
+<div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>규정·가격 데이터 기준 2026-12</span></div>
+</div></footer>
+<script src="../../../assets/js/ui.js"></script>
+</body>
+</html>

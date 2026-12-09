@@ -1,0 +1,46 @@
+<h1>Container Load Calculator (CBM &amp; 3D Loading Plan)</h1>
+<p class="lead">Enter your boxes or pallets and see the total CBM and weight, how many 20', 40' or 40' high cube containers you need, and a 3D loading plan. Free, no sign-up, works on your phone.</p>
+<div class="card" id="form">
+<div class="step"><i>1</i><span>Container</span></div>
+<div class="grid">
+<div><label for="ctype">Container type</label><select id="ctype"></select></div>
+<div><label for="units">Units</label><select id="units"><option value="cm">Metric (cm, kg)</option><option value="in">Imperial (in, lb)</option></select></div>
+<div style="align-self:end"><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="multi" checked> Use more containers if needed</label></div>
+</div>
+<div class="grid" id="customBox" hidden style="margin-top:8px">
+<div><label for="cl">Inside length (<span class="u-len">cm</span>)</label><input id="cl" type="number" value="1203"></div>
+<div><label for="cw">Inside width (<span class="u-len">cm</span>)</label><input id="cw" type="number" value="235"></div>
+<div><label for="ch">Inside height (<span class="u-len">cm</span>)</label><input id="ch" type="number" value="239"></div>
+<div><label for="cpay">Max payload (<span class="u-wt">kg</span>)</label><input id="cpay" type="number" value="26700"></div>
+</div>
+<div class="step"><i>2</i><span>Cargo</span></div>
+<div class="tablewrap"><table class="items"><thead><tr><th>Item</th><th>L (<span class="u-len">cm</span>)</th><th>W (<span class="u-len">cm</span>)</th><th>H (<span class="u-len">cm</span>)</th><th>Weight (<span class="u-wt">kg</span>)</th><th>Qty</th><th class="c">Stack<span class="tip" tabindex="0" data-tip="Untick if nothing may be placed on top of this item.">?</span></th><th class="c">Upright<span class="tip" tabindex="0" data-tip="Tick for 'this side up' cargo and pallets: the item may turn but not tip over.">?</span></th><th></th></tr></thead><tbody id="items"></tbody></table></div>
+<select id="preset" class="addsel"></select>
+<div class="actions"><button id="calc">Calculate</button><button class="ghost" id="share">Copy link</button><button class="ghost" id="print">Print / PDF</button></div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>Loading plan</h2><span class="live">Updates as you type</span></div>
+<div class="vizbar"><span id="vizLabel" class="hint"></span><span><button class="ghost" id="prevC" type="button">‹</button><button class="ghost" id="nextC" type="button">›</button><button class="ghost" id="rotL" type="button" title="Rotate">⟲</button><button class="ghost" id="rotR" type="button" title="Rotate">⟳</button></span></div>
+<div id="viz"></div>
+<div id="out"></div></div>
+<div class="ad-slot"></div>
+<h2>How to use it</h2>
+<ol>
+<li>Pick a container type. "Use more containers if needed" spreads the cargo over as many containers as it takes.</li>
+<li>Enter each kind of box or pallet once with its outside dimensions, weight and quantity. Use the "Add item" list for standard pallets.</li>
+<li>Untick <b>Stack</b> for fragile items, and tick <b>Upright</b> for "this side up" cargo.</li>
+<li>Read the CBM, weight and number of containers, and turn the 3D view to check the plan. Copy the link to share it.</li>
+</ol>
+<h2>What is CBM?</h2>
+<p>CBM means cubic metres. For a box it is <span class="f">length × width × height</span> in metres: a 60 × 40 × 40 cm carton is 0.6 × 0.4 × 0.4 = 0.096 m³. Freight for less-than-container loads (LCL) is usually charged per CBM or per 1,000 kg, whichever is greater.</p>
+<h2>Container sizes</h2>
+<div class="tablewrap"><table>
+<tr><th>Type</th><th>Inside L × W × H (m)</th><th class="num">Volume</th><th class="num">Typical max payload</th><th class="num">Practical load</th></tr>
+<tr><td>20' standard</td><td>5.90 × 2.35 × 2.39</td><td class="num">33.2 m³</td><td class="num">28,200 kg</td><td class="num">25-28 m³</td></tr>
+<tr><td>40' standard</td><td>12.03 × 2.35 × 2.39</td><td class="num">67.7 m³</td><td class="num">26,700 kg</td><td class="num">55-58 m³</td></tr>
+<tr><td>40' high cube</td><td>12.03 × 2.35 × 2.70</td><td class="num">76.3 m³</td><td class="num">26,500 kg</td><td class="num">65-68 m³</td></tr>
+<tr><td>45' high cube</td><td>13.56 × 2.35 × 2.70</td><td class="num">86.0 m³</td><td class="num">27,700 kg</td><td class="num">72-76 m³</td></tr>
+</table></div>
+<p class="hint">Values are typical. Road weight limits in the country of delivery are often lower than the container's payload, especially for 20' containers loaded with heavy cargo.</p>
+<h2>Limits of the calculator</h2>
+<p>The plan loads each cargo type as walls from the front of the container to the door, using the orientation that fits the most units. That is how most containers are stuffed by hand and forklift, and it gives a realistic, slightly conservative count. It does not model irregular shapes, load-bearing limits of cartons or dunnage. For heavy or high-value cargo, follow the CTU Code and your carrier's packing rules.</p>
+<script src="{{P}}assets/js/container-load.js"></script>

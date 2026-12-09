@@ -1,0 +1,46 @@
+<h1>컨테이너 적재 계산기 (CBM·3D 적재도)</h1>
+<p class="lead">상자나 팔레트를 입력하면 총 CBM과 무게, 20피트·40피트·40피트 하이큐브가 몇 개 필요한지, 3D 적재도를 보여 줍니다. 무료, 가입 없음, 휴대폰에서도 됩니다.</p>
+<div class="card" id="form">
+<div class="step"><i>1</i><span>컨테이너</span></div>
+<div class="grid">
+<div><label for="ctype">컨테이너 종류</label><select id="ctype"></select></div>
+<div><label for="units">단위</label><select id="units"><option value="cm">미터법 (cm, kg)</option><option value="in">야드파운드법 (in, lb)</option></select></div>
+<div style="align-self:end"><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="multi" checked> 필요하면 컨테이너 추가</label></div>
+</div>
+<div class="grid" id="customBox" hidden style="margin-top:8px">
+<div><label for="cl">내부 길이 (<span class="u-len">cm</span>)</label><input id="cl" type="number" value="1203"></div>
+<div><label for="cw">내부 폭 (<span class="u-len">cm</span>)</label><input id="cw" type="number" value="235"></div>
+<div><label for="ch">내부 높이 (<span class="u-len">cm</span>)</label><input id="ch" type="number" value="239"></div>
+<div><label for="cpay">최대 적재중량 (<span class="u-wt">kg</span>)</label><input id="cpay" type="number" value="26700"></div>
+</div>
+<div class="step"><i>2</i><span>화물</span></div>
+<div class="tablewrap"><table class="items"><thead><tr><th>품목</th><th>길이 (<span class="u-len">cm</span>)</th><th>폭 (<span class="u-len">cm</span>)</th><th>높이 (<span class="u-len">cm</span>)</th><th>무게 (<span class="u-wt">kg</span>)</th><th>수량</th><th class="c">적층<span class="tip" tabindex="0" data-tip="위에 아무것도 올리면 안 되는 품목은 체크를 해제하세요.">?</span></th><th class="c">세움<span class="tip" tabindex="0" data-tip="'이쪽이 위' 화물과 팔레트는 체크하세요. 돌릴 수는 있지만 눕히지 않습니다.">?</span></th><th></th></tr></thead><tbody id="items"></tbody></table></div>
+<select id="preset" class="addsel"></select>
+<div class="actions"><button id="calc">계산하기</button><button class="ghost" id="share">링크 복사</button><button class="ghost" id="print">인쇄 / PDF</button></div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>적재도</h2><span class="live">입력하면 바로 갱신</span></div>
+<div class="vizbar"><span id="vizLabel" class="hint"></span><span><button class="ghost" id="prevC" type="button">‹</button><button class="ghost" id="nextC" type="button">›</button><button class="ghost" id="rotL" type="button" title="회전">⟲</button><button class="ghost" id="rotR" type="button" title="회전">⟳</button></span></div>
+<div id="viz"></div>
+<div id="out"></div></div>
+<div class="ad-slot"></div>
+<h2>사용 방법</h2>
+<ol>
+<li>컨테이너 종류를 고르세요. "필요하면 컨테이너 추가"를 켜면 화물이 필요한 만큼 여러 컨테이너에 나뉩니다.</li>
+<li>상자나 팔레트 종류마다 외부 치수, 무게, 수량을 한 줄씩 입력하세요. 표준 팔레트는 "품목 추가" 목록에서 고르세요.</li>
+<li>깨지기 쉬운 품목은 <b>적층</b>을 해제하고, "이쪽이 위" 화물은 <b>세움</b>을 체크하세요.</li>
+<li>CBM, 무게, 필요한 컨테이너 수를 확인하고 3D 화면을 돌려 적재도를 보세요. 링크를 복사해 공유할 수 있습니다.</li>
+</ol>
+<h2>CBM이란?</h2>
+<p>CBM은 세제곱미터(m³)입니다. 상자는 <span class="f">길이 × 폭 × 높이</span>(m)로 계산합니다. 60 × 40 × 40 cm 상자는 0.6 × 0.4 × 0.4 = 0.096 m³입니다. 소량 화물(LCL) 운임은 보통 CBM당 또는 1,000 kg당 중 큰 쪽으로 매깁니다.</p>
+<h2>컨테이너 규격</h2>
+<div class="tablewrap"><table>
+<tr><th>종류</th><th>내부 L × W × H (m)</th><th class="num">용적</th><th class="num">대표 최대 적재중량</th><th class="num">실제 적재량</th></tr>
+<tr><td>20' 일반</td><td>5.90 × 2.35 × 2.39</td><td class="num">33.2 m³</td><td class="num">28,200 kg</td><td class="num">25-28 m³</td></tr>
+<tr><td>40' 일반</td><td>12.03 × 2.35 × 2.39</td><td class="num">67.7 m³</td><td class="num">26,700 kg</td><td class="num">55-58 m³</td></tr>
+<tr><td>40' 하이큐브</td><td>12.03 × 2.35 × 2.70</td><td class="num">76.3 m³</td><td class="num">26,500 kg</td><td class="num">65-68 m³</td></tr>
+<tr><td>45' 하이큐브</td><td>13.56 × 2.35 × 2.70</td><td class="num">86.0 m³</td><td class="num">27,700 kg</td><td class="num">72-76 m³</td></tr>
+</table></div>
+<p class="hint">대표값입니다. 도착 국가의 도로 중량 제한이 컨테이너 적재중량보다 낮은 경우가 많으며, 특히 무거운 화물을 실은 20피트 컨테이너가 그렇습니다.</p>
+<h2>계산기의 한계</h2>
+<p>적재도는 화물 종류별로 가장 많이 들어가는 방향을 골라 컨테이너 앞쪽부터 문 쪽으로 벽처럼 쌓습니다. 사람과 지게차로 컨테이너를 채우는 일반적인 방식이라 현실적이고 약간 보수적인 수량이 나옵니다. 비정형 화물, 상자의 하중 한계, 고임재는 반영하지 않습니다. 무겁거나 고가인 화물은 CTU 코드와 선사의 적입 규정을 따르세요.</p>
+<script src="{{P}}assets/js/container-load.js"></script>

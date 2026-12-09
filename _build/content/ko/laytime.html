@@ -1,0 +1,50 @@
+<h1>정박 기간(레이타임)·체선료 계산기</h1>
+<p class="lead">항구에서 사용한 정박 기간과 체선료 또는 조출료를 계산합니다. SHINC, SHEX, SATPM, 금요일 제외 조건, 턴 타임, 공휴일, 작업 중단을 반영하고 일별 계산서를 보여 줍니다.</p>
+<div class="card" id="form">
+<div class="step"><i>1</i><span>허용 정박 기간</span></div>
+<div class="grid">
+<div><label for="qty">화물량 (톤)</label><input id="qty" type="number" value="50000"></div>
+<div><label for="rate">하역 속도 (톤/일)</label><input id="rate" type="number" value="15000"></div>
+<div><label for="allowh">또는 허용 정박 시간 (시간)<span class="tip" tabindex="0" data-tip="용선계약에 정해진 시간이 있으면 입력하세요. 화물량 ÷ 하역 속도 대신 씁니다.">?</span></label><input id="allowh" type="number" placeholder="선택"><div class="hint" id="allowHint"></div></div>
+<div><label for="terms">정박 기간 조건</label><select id="terms">
+<option value="shinc">SHINC: 모든 날 계산</option>
+<option value="shex">SHEX: 일요일·공휴일 제외</option>
+<option value="satpm" selected>SATPM SHEX: 토 12:00 ~ 월 08:00 제외</option>
+<option value="sshex">SSHEX: 토·일·공휴일 제외</option>
+<option value="fhex">FHEX: 금요일·공휴일 제외</option>
+<option value="tfhex">목 12:00 ~ 토 00:00, 공휴일 제외</option>
+</select></div>
+</div>
+<div class="step"><i>2</i><span>입항 후 시각</span></div>
+<div class="grid">
+<div><label for="nor">하역 준비 완료 통지(NOR) 시각</label><input id="nor" type="datetime-local"></div>
+<div><label for="turn">턴 타임 (시간)<span class="tip" tabindex="0" data-tip="NOR 후 정박 기간이 시작되기 전까지의 유예 시간. 보통 6시간 또는 12시간.">?</span></label><input id="turn" type="number" value="6"></div>
+<div><label for="done">하역 완료 시각</label><input id="done" type="datetime-local"></div>
+<div><label for="hol">공휴일 (YYYY-MM-DD, 쉼표로 구분)</label><input id="hol" placeholder="예: 2027-01-01"></div>
+</div>
+<div class="step"><i>3</i><span>작업 중단·공제 시간</span></div>
+<div class="tablewrap"><table class="items"><thead><tr><th>부터</th><th>까지</th><th>사유</th><th>계산 비율 %<span class="tip" tabindex="0" data-tip="0 = 계산하지 않음(비, 선주 부담 이동 등). 50 = 절반만 계산.">?</span></th><th class="c">체선 중에도<span class="tip" tabindex="0" data-tip="본선 고장처럼 선박 쪽 사유는 정박 기간이 끝난 뒤에도 공제됩니다.">?</span></th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<button type="button" class="ghost small-btn" id="addrow">+ 공제 시간 추가</button>
+<div class="step"><i>4</i><span>요율</span></div>
+<div class="grid">
+<div><label for="demr">체선료 (USD/일)</label><input id="demr" type="number" value="22000"></div>
+<div><label for="desr">조출료 (USD/일)<span class="tip" tabindex="0" data-tip="비워 두면 관례대로 체선료의 절반으로 계산합니다.">?</span></label><input id="desr" type="number" placeholder="체선료의 절반"></div>
+</div>
+<div class="actions"><button id="calc">계산</button><button class="ghost" id="share" type="button">링크 복사</button></div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>결과</h2></div><div id="out"></div></div>
+<div class="ad-slot"></div>
+<h2>정박 기간을 쉽게 말하면</h2>
+<p>항해용선 계약은 용선자에게 짐을 싣거나 내리는 데 쓸 시간, 곧 <b>정박 기간(laytime)</b>을 정해 줍니다. 그보다 오래 걸리면 넘친 하루마다 선주에게 <b>체선료(demurrage)</b>를 내고, 일찍 끝내면 선주가 보통 체선료의 절반인 <b>조출료(despatch)</b>를 줄 수 있습니다.</p>
+<ul>
+<li><b>하역 준비 완료 통지(NOR):</b> 선장이 용선자에게 배가 도착해 하역 준비가 됐다고 알리는 것. 보통 6시간이나 12시간의 턴 타임 뒤에 정박 기간이 시작됩니다.</li>
+<li><b>SHINC / SHEX:</b> 일요일·공휴일 포함 또는 제외. SATPM SHEX는 토요일 오후부터 보통 월요일 08:00까지 제외합니다. 중동 항구는 금요일을 빼는 경우가 많습니다(FHEX).</li>
+<li><b>한번 체선이면 계속 체선:</b> 정박 기간이 끝나면 제외 조건과 대부분의 중단은 더 이상 시계를 멈추지 못합니다. 크레인 고장처럼 본선 사유만 보통 공제됩니다.</li>
+</ul>
+<h2>예시</h2>
+<p>50,000톤을 하루 15,000톤으로 실으면 정박 기간은 3일 8시간입니다. 월요일 09:00에 NOR을 내고 턴 타임이 6시간이면 15:00부터 계산합니다. 비로 멈춘 시간과 SATPM SHEX 조건의 주말은 빠지므로 달력보다 늦게 끝납니다.</p>
+<h2>한계</h2>
+<p>결과는 용선계약 문구가 정합니다. 가역 정박 기간(reversible), 기상 작업일(WWD), 이동 시간, 선석 대기 조항에 따라 달라질 수 있으니 정박 기간 계산서 검토용으로 쓰고 계약서를 대신하지는 마세요.</p>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/laytime.js"></script>
+<script>document.getElementById('form').addEventListener('change',()=>document.getElementById('calc').click());document.getElementById('form').addEventListener('input',e=>{if(e.target.type!=='datetime-local')clearTimeout(window._lt),window._lt=setTimeout(()=>document.getElementById('calc').click(),350)});</script>

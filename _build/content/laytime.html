@@ -1,0 +1,50 @@
+<h1>Laytime & Demurrage Calculator</h1>
+<p class="lead">Calculate laytime used, demurrage or despatch for a port call. Handles SHINC, SHEX, SATPM and Friday exclusions, turn time, holidays and stoppages, with a day-by-day statement.</p>
+<div class="card" id="form">
+<div class="step"><i>1</i><span>Laytime allowed</span></div>
+<div class="grid">
+<div><label for="qty">Cargo quantity (t)</label><input id="qty" type="number" value="50000"></div>
+<div><label for="rate">Load / discharge rate (t per day)</label><input id="rate" type="number" value="15000"></div>
+<div><label for="allowh">or allowed laytime (hours)<span class="tip" tabindex="0" data-tip="Fill this in if your charter party gives a fixed number of hours. It overrides quantity ÷ rate.">?</span></label><input id="allowh" type="number" placeholder="optional"><div class="hint" id="allowHint"></div></div>
+<div><label for="terms">Laytime terms</label><select id="terms">
+<option value="shinc">SHINC: all days count</option>
+<option value="shex">SHEX: Sundays and holidays excluded</option>
+<option value="satpm" selected>SATPM SHEX: Sat 12:00 to Mon 08:00 excluded</option>
+<option value="sshex">SSHEX: Saturdays, Sundays and holidays excluded</option>
+<option value="fhex">FHEX: Fridays and holidays excluded</option>
+<option value="tfhex">Thu 12:00 to Sat 00:00 and holidays excluded</option>
+</select></div>
+</div>
+<div class="step"><i>2</i><span>Times in port</span></div>
+<div class="grid">
+<div><label for="nor">Notice of readiness tendered</label><input id="nor" type="datetime-local"></div>
+<div><label for="turn">Turn time (hours)<span class="tip" tabindex="0" data-tip="Free time after NOR before laytime starts, often 6 or 12 hours.">?</span></label><input id="turn" type="number" value="6"></div>
+<div><label for="done">Loading / discharge completed</label><input id="done" type="datetime-local"></div>
+<div><label for="hol">Holidays (YYYY-MM-DD, comma separated)</label><input id="hol" placeholder="e.g. 2027-01-01"></div>
+</div>
+<div class="step"><i>3</i><span>Stoppages and deductions</span></div>
+<div class="tablewrap"><table class="items"><thead><tr><th>From</th><th>To</th><th>Reason</th><th>Counts %<span class="tip" tabindex="0" data-tip="0 = time does not count (e.g. rain, shifting at owner's expense). 50 = half counts.">?</span></th><th class="c">Also on demurrage<span class="tip" tabindex="0" data-tip="Tick for interruptions caused by the ship (breakdown), which do not count even after laytime expires.">?</span></th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<button type="button" class="ghost small-btn" id="addrow">+ Add a deduction</button>
+<div class="step"><i>4</i><span>Rates</span></div>
+<div class="grid">
+<div><label for="demr">Demurrage rate (USD per day)</label><input id="demr" type="number" value="22000"></div>
+<div><label for="desr">Despatch rate (USD per day)<span class="tip" tabindex="0" data-tip="Leave empty for half the demurrage rate, the usual term.">?</span></label><input id="desr" type="number" placeholder="half demurrage"></div>
+</div>
+<div class="actions"><button id="calc">Calculate</button><button class="ghost" id="share" type="button">Copy link</button></div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>Result</h2></div><div id="out"></div></div>
+<div class="ad-slot"></div>
+<h2>Laytime in plain words</h2>
+<p>A voyage charter gives the charterer a set amount of time, the <b>laytime</b>, to load or discharge. If they take longer, they pay the shipowner <b>demurrage</b> for every extra day. If they finish early, the owner may pay <b>despatch</b>, usually at half the demurrage rate.</p>
+<ul>
+<li><b>Notice of readiness (NOR):</b> the master tells the charterer that the ship has arrived and is ready. Laytime starts after a turn time, often 6 or 12 hours.</li>
+<li><b>SHINC / SHEX:</b> "Sundays and holidays included" or "excluded". SATPM SHEX also excludes Saturday afternoon, usually until 08:00 Monday. In many Middle East ports Friday is excluded instead (FHEX).</li>
+<li><b>Once on demurrage, always on demurrage:</b> after laytime expires, exclusions and most interruptions no longer stop the clock. Only stoppages caused by the ship (for example a crane breakdown) are normally deducted.</li>
+</ul>
+<h2>Example</h2>
+<p>50,000 t at 15,000 t per day gives 3 days 8 hours of laytime. NOR on Monday 09:00 with 6 hours turn time starts the clock at 15:00. A rain stoppage and the weekend under SATPM SHEX do not count, so laytime runs out later than the calendar suggests.</p>
+<h2>Limits</h2>
+<p>Charter party wording decides everything: reversible laytime, "weather working day", shifting time and "time lost waiting for berth" clauses can change the result. Use this as a check on a laytime statement, not as a replacement for the charter party.</p>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/laytime.js"></script>
+<script>document.getElementById('form').addEventListener('change',()=>document.getElementById('calc').click());document.getElementById('form').addEventListener('input',e=>{if(e.target.type!=='datetime-local')clearTimeout(window._lt),window._lt=setTimeout(()=>document.getElementById('calc').click(),350)});</script>

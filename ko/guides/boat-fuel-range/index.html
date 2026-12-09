@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보트 연료 소모량과 항속 거리: 출항 전에 계산하는 법 | NavalTool</title>
+<meta name="description" content="시간당 연료, 연비, 선체 속도, 활주형 경제 속력, 3분의 1 규칙과 경험식.">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://navaltool.com/ko/guides/boat-fuel-range/">
+<link rel="alternate" hreflang="en" href="https://navaltool.com/guides/boat-fuel-range/">
+<link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/guides/boat-fuel-range/">
+<link rel="alternate" hreflang="x-default" href="https://navaltool.com/guides/boat-fuel-range/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="보트 연료 소모량과 항속 거리: 출항 전에 계산하는 법 | NavalTool">
+<meta property="og:description" content="시간당 연료, 연비, 선체 속도, 활주형 경제 속력, 3분의 1 규칙과 경험식.">
+<meta property="og:url" content="https://navaltool.com/ko/guides/boat-fuel-range/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-J9FYN22C56');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
+<!-- AdSense: paste the AdSense <script> here after approval -->
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../../../ko/index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>Naval<b>Tool</b></span></a>
+<button class="menu-btn" aria-label="메뉴" aria-expanded="false">&#9776;</button>
+<nav><a href="../../../ko/sea-distance/">해상 거리</a><a href="../../../ko/container-load/">컨테이너 적재</a><a href="../../../ko/eca-route-planner/">ECA 항로 계획</a><a href="../../../ko/tools/">전체 도구</a><a href="../../../ko/guides/" class="on">가이드</a><a class="lang" href="../../../guides/boat-fuel-range/" hreflang="en">English</a></nav>
+</div></header>
+<main>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../../../ko/index.html">NavalTool</a> / <a href="../../../ko/guides/">가이드</a></div><h1>보트 연료 소모량과 항속 거리: 출항 전에 계산하는 법</h1><p class="lead">보트는 시간당 연료를 얼마나 쓰고, 한 탱크로 얼마나 갈 수 있을까요? 속력을 조금 줄였을 뿐인데 연료가 절반으로 주는 이유는 무엇일까요? 물 위에서 바로 확인할 수 있는 경험식과 함께 정리합니다.</p><div class="badges"><span class="badge cat">가이드</span><span class="badge">2026년 12월 갱신</span><span class="badge">출처 표기</span></div></div></section>
+<div class="wrap">
+<article class="prose">
+<p class="meta">2026년 12월 업데이트</p>
+<h2>연료는 속력이 아니라 출력에서 시작합니다</h2>
+<p>엔진은 거의 일정한 비율로 연료를 출력으로 바꿉니다. 최신 가솔린 4행정은 kW·h당 약 300 g, 디젤은 약 245 g을 씁니다. 가솔린 밀도 약 0.73 kg/L, 디젤 약 0.85 kg/L로 바꾸면 쓸 만한 경험식이 나옵니다.</p>
+<ul>
+<li><b>가솔린:</b> 실제로 쓰는 출력 1 kW당 시간당 약 0.41 L (1마력당 약 0.3 L).</li>
+<li><b>디젤:</b> 실제로 쓰는 출력 1 kW당 시간당 약 0.29 L (1마력당 약 0.21 L).</li>
+</ul>
+<p>핵심은 "실제로 쓰는 출력"입니다. 150마력 선외기는 전속에서 시간당 45~50 L를 쓰지만 순항에서는 훨씬 적게 씁니다. 프로펠러 출력은 rpm의 <b>세제곱</b>에 비례해서, 최대 rpm의 75%에서는 출력이 약 42%, 60%에서는 약 22%에 불과합니다.</p>
+<h2>항속 거리 = 연료 × 속력 ÷ 시간당 소모량</h2>
+<p>시간당 연료와 속력을 알면 연비와 항속 거리를 구할 수 있습니다.</p>
+<p><span class="f">연비 (해리/L) = 속력 (노트) ÷ 시간당 연료 (L/h)</span></p>
+<p><span class="f">항속 거리 = 쓸 수 있는 연료 × 연비</span></p>
+<p>예: 6 m 런어바웃이 19노트로 달리며 시간당 22.7 L를 쓰면 연비는 약 0.83해리/L입니다. 190 L 탱크에서 10%를 예비로 남기면 약 143해리를 갈 수 있습니다.</p>
+<h2>배수량형 보트: 선체 속도는 벽</h2>
+<p>기주 중인 요트, 트롤러, 많은 작업선은 배수량형 선체입니다. 속력이 오를수록 선체가 만드는 파도가 길어지다가, 약 <span class="f">2.43 × √(수선 길이 m)</span> 노트에서 배가 자기 파도의 골에 들어앉습니다. 이것이 <b>선체 속도</b>로, 수선 길이 9 m면 약 7.3노트입니다. 그 이상은 출력을 크게 늘려도 속력이 거의 오르지 않아 해리당 연료가 급격히 늘어납니다.</p>
+<p>배수량형 트롤러는 8노트에서 7노트로만 줄여도 해리당 연료가 1/3쯤 줄 수 있습니다. 장거리 크루저가 선체 속도보다 꽤 느리게 다니는 이유입니다.</p>
+<h2>활주형 보트: 경제 속력이 두 군데</h2>
+<p>활주형 선체는 수면 위로 올라타기 때문에 길이보다 무게 대비 출력이 속력을 정합니다. 활주 직전에는 선수가 들리고 물을 밀어서 효율이 나쁘고, 활주에 막 오른 뒤가 더 좋습니다. 전속은 거의 경제적이지 않고, 반쯤 뜬 상태로 달리는 것이 가장 나쁜 경우가 많습니다.</p>
+<h2>3분의 1 규칙</h2>
+<p>오래된 안전 규칙입니다. 연료의 1/3은 갈 때, 1/3은 돌아올 때 쓰고 1/3은 예비로 남깁니다. 맞바람, 강한 조류, 오염된 선체, 늘어난 승객만으로도 연료가 20~30% 더 들 수 있으니 지나친 걱정이 아닙니다.</p>
+<h2>한 번은 직접 재 보세요</h2>
+<p>추정은 출발점일 뿐입니다. 가장 정확한 값은 직접 잰 값입니다. 연료를 가득 채우고 평소 순항 rpm으로 정해진 거리를 달린 뒤 다시 채워서 나누면 됩니다. 요즘 선외기는 계기판에 실시간 연료 유량을 보여 주기도 합니다. 잰 값을 계산기에 넣으면 항속 거리가 훨씬 정확해집니다.</p>
+<div class="callout"><b>직접 계산해 보세요.</b> <a href="../../../ko/boat-fuel/">보트 연료·항속 거리 계산기</a>는 내 보트의 시간당 연료, 속력, 항속 거리, 항해 연료, 경제 rpm을 미터법이나 미국 단위로 추정합니다.</div>
+<h2>출처</h2>
+<ul class="sources">
+<li>Dave Gerr, <i>The Propeller Handbook</i> (International Marine): 배수량형 속력·출력 공식.</li>
+<li>George F. Crouch의 활주 속력 공식(소형선 설계 교재 수록).</li>
+<li><a href="https://www.uscgboating.org/" rel="nofollow">미국 해안경비대 보트 안전</a>: 연료 계획과 3분의 1 규칙.</li>
+</ul>
+</article>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="../../../ko/index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>NavalTool</span></a><p>해운, 화물, 선박 설계를 위한 무료 도구. 조선공학 전공자가 만들고 검토합니다.</p><p class="small">모든 계산은 브라우저 안에서만 이루어지며 입력값은 서버로 전송되지 않습니다. 결과는 초기 설계와 계획용 추정치입니다. 승인된 복원성 자료, 시운전 결과, 선급 규칙으로 반드시 확인하세요.</p></div>
+<div><h4>도구</h4><a href="../../../ko/sea-distance/">해상 거리</a><a href="../../../ko/container-load/">컨테이너 적재</a><a href="../../../ko/boat-fuel/">보트 연료·항속</a><a href="../../../ko/cii-calculator/">CII 등급</a><a href="../../../ko/laytime-calculator/">정박 기간·체선료</a><a href="../../../ko/rest-hours/">선원 휴식시간</a><a href="../../../ko/ship-size-comparison/">선박 크기 비교</a><a href="../../../ko/eca-route-planner/">ECA 항로 계획</a><a href="../../../ko/eca-fuel-planner/">ECA 연료 계획</a><a href="../../../ko/swept-path/">회전 궤적</a><a href="../../../ko/hull-coefficients/">선형 계수</a><a href="../../../ko/admiralty-coefficient/">속력·마력</a><a href="../../../ko/marine-unit-converter/">단위 변환</a></div>
+<div><h4>사이트</h4><a href="../../../ko/about.html">소개</a><a href="../../../ko/privacy.html">개인정보처리방침</a><a href="../../../ko/contact.html">문의</a><a href="#" class="cookie-link">쿠키 설정</a></div>
+</div>
+<div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>규정·가격 데이터 기준 2026-12</span></div>
+</div></footer>
+<script src="../../../assets/js/ui.js"></script>
+</body>
+</html>

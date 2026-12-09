@@ -1,0 +1,33 @@
+<h1>Seafarer Rest Hours Checker (MLC & STCW)</h1>
+<p class="lead">Tap or drag on the grid to mark your working hours for a week. The checker tests the MLC 2006 and STCW minimum rest rules for every 24-hour and 7-day period and shows exactly where a schedule fails.</p>
+<div class="card" id="form">
+<div class="chips" style="margin:0 0 12px"><span class="hint">Start from:</span>
+<button type="button" data-pre="w4">4-on 8-off (00-04 / 12-16)</button>
+<button type="button" data-pre="w4b">4-on 8-off (04-08 / 16-20)</button>
+<button type="button" data-pre="w6">6-on 6-off</button>
+<button type="button" data-pre="day">Day worker 08-17</button>
+<button type="button" data-pre="port">Watch + 2 port days</button>
+<button type="button" data-pre="clear">Clear</button>
+</div>
+<div class="rh-wrap"><div id="grid"></div></div>
+<div class="rh-key"><span>Rest</span><span class="w">Work</span><span>Each square is 30 minutes. Drag to paint, tap again to clear.</span></div>
+<div class="actions"><button class="ghost" id="share" type="button">Copy link</button></div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>Check</h2><span class="live">Updates as you draw</span></div><div id="out"></div></div>
+<div class="ad-slot"></div>
+<h2>The rest hour rules</h2>
+<p>Both the Maritime Labour Convention (MLC 2006, Standard A2.3) and STCW (Regulation VIII/1 and Section A-VIII/1) set minimum hours of rest for seafarers:</p>
+<ul>
+<li>At least <b>10 hours of rest in any 24-hour period</b>.</li>
+<li>At least <b>77 hours of rest in any 7-day period</b>.</li>
+<li>Rest may be split into <b>no more than two periods</b>, one of them at least <b>6 hours</b> long.</li>
+<li>The interval between consecutive rest periods must not exceed <b>14 hours</b>.</li>
+</ul>
+<p>"Any 24-hour period" means a rolling window, not just midnight to midnight. A schedule can look fine day by day and still fail between, say, 18:00 one day and 18:00 the next. This checker tests every half-hour starting point.</p>
+<h2>Hours of work alternative</h2>
+<p>MLC lets a flag state set maximum hours of work instead: no more than 14 hours in any 24 hours and 72 hours in any 7 days. The checker shows a note if your schedule would exceed those limits.</p>
+<h2>Drills, emergencies and exceptions</h2>
+<p>Musters and drills should be done in a way that disturbs rest as little as possible, and missed rest must be compensated. In an emergency the master may suspend the schedule. STCW also allows flag-approved exceptions (for example 70 hours in 7 days for no more than two consecutive weeks), which this tool does not model.</p>
+<p class="hint">For your official record use the ship's approved rest-hours form or software. This tool is for planning watch schedules and checking a week at a glance.</p>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/rest-hours.js"></script>

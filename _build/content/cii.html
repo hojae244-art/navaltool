@@ -1,0 +1,37 @@
+<h1>CII Calculator: Carbon Intensity Rating A to E</h1>
+<p class="lead">Work out your ship's attained CII, the required CII for 2023 to 2030 and the A-E rating from a year of fuel and distance data. Shows how much CO2 or speed you need to cut to stay at C.</p>
+<div class="tool">
+<div class="card" id="form" data-live="calc">
+<div class="step"><i>1</i><span>Ship</span></div>
+<div class="grid">
+<div><label for="type">Ship type</label><select id="type"></select></div>
+<div><label for="cap" id="capLab">Deadweight (DWT)</label><input id="cap" type="number" value="58000"></div>
+<div><label for="year">Reporting year</label><select id="year"><option>2023</option><option>2024</option><option>2025</option><option selected>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option></select></div>
+</div>
+<div class="step"><i>2</i><span>One year of operation</span></div>
+<div class="grid">
+<div><label for="dist">Distance sailed (nm)<span class="tip" tabindex="0" data-tip="Total distance travelled in the calendar year, as reported to the IMO DCS.">?</span></label><input id="dist" type="number" value="60000"></div>
+</div>
+<p class="hint" style="margin:10px 0 4px">Fuel burned in the year (tonnes), any engines and boilers:</p>
+<div class="grid" id="fuels"></div>
+<div class="actions"><button id="calc" hidden>Calculate</button><button class="ghost" id="share" type="button">Copy link</button></div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>Result</h2><span class="live">Updates as you type</span></div><div id="out"></div></div>
+</div>
+<div class="ad-slot"></div>
+<h2>What is CII?</h2>
+<p>The Carbon Intensity Indicator is an IMO rule (MARPOL Annex VI, Regulation 28) for cargo, ro-ro and cruise ships of 5,000 GT and above. Every year the ship's operational carbon intensity is compared with a required value that gets stricter each year, and the ship gets a rating from A (best) to E.</p>
+<p><span class="f">Attained CII = CO2 emitted ÷ (capacity × distance sailed)</span>, in grams of CO2 per tonne-mile (or per GT-mile for passenger and vehicle carriers). CO2 is fuel burned × the fuel's carbon factor Cf, for example 3.114 for HFO and 3.206 for MGO.</p>
+<h2>Required CII and reduction factors</h2>
+<p>The required CII is the 2019 reference line for the ship type, <span class="f">a × capacity<sup>−c</sup></span>, lowered by a reduction factor Z each year: 5% (2023), 7% (2024), 9% (2025), 11% (2026), then 13.625% (2027), 16.25% (2028), 18.875% (2029) and 21.5% (2030) under the 2025 amendment.</p>
+<h2>Rating boundaries</h2>
+<p>A, B, C, D and E bands are set by multiplying the required CII by four ship-type factors. For a bulk carrier these are 0.86, 0.94, 1.06 and 1.18: within 6% above the required value is still C. A ship rated D three years in a row, or E once, must add a corrective action plan to its SEEMP.</p>
+<h2>Limits</h2>
+<ul>
+<li>This calculator gives the basic attained CII. It does not apply the correction factors and voyage adjustments allowed by the G1 guidelines (for example ice class, shuttle tankers, refrigerated containers, electrical consumption, or time waiting at anchor).</li>
+<li>For official reporting use the verified IMO DCS data and your flag or class society's tools.</li>
+</ul>
+<p class="hint">Sources: IMO resolutions MEPC.352(78) and MEPC.353(78) (G1, G2), MEPC.338(76) as amended by MEPC.400(83) (G3), MEPC.354(78) (G4).</p>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/cii.js"></script>
+<script>(function(){const s=document.getElementById('f_lfo');if(s&&!location.hash){s.value=5000;document.getElementById('f_mgo').value=300;document.getElementById('calc').click();}})();</script>
