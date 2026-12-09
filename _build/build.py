@@ -51,6 +51,7 @@ def page(path, title, desc, body, lang="en"):
 <footer class="site"><div class="wrap">
 <a href="{home}about.html">{a}</a><a href="{home}privacy.html">{pr}</a><a href="{home}contact.html">{c}</a>
 <p>{note}</p>
+<p>&copy; 2026 NavalTool. All rights reserved.</p>
 </div></footer>
 </body>
 </html>
