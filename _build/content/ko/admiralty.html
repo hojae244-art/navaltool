@@ -1,20 +1,23 @@
 <h1>어드미럴티 계수 계산기</h1>
 <p class="lead">알고 있는 운항 조건 하나로 새 속력이나 배수량에서 필요한 마력과 연료량을 추정하고, 감속 운항으로 얼마나 절약되는지 확인합니다.</p>
-<div class="card">
-<h2 style="margin-top:0">기준 조건</h2>
+<div class="tool">
+<div class="card" data-live="calc">
+<div class="step"><i>1</i><span>기준 조건</span></div>
 <div class="grid">
 <div><label for="d1">배수량 Δ₁ (t)</label><input id="d1" type="number" value="60000"></div>
 <div><label for="v1">속력 V₁ (kn)</label><input id="v1" type="number" step="0.1" value="14.5"></div>
 <div><label for="p1">축마력 P₁ (kW)</label><input id="p1" type="number" value="9000"></div>
-<div><label for="sfoc">연료소비율 SFOC (g/kWh)</label><input id="sfoc" type="number" value="175"></div>
+<div><label for="sfoc">연료소비율 SFOC (g/kWh)<span class="tip" tabindex="0" data-tip="해당 부하에서 주기관 연료 소비율(g/kWh). 2행정 기관은 보통 165~185.">?</span></label><input id="sfoc" type="number" value="175"></div>
 </div>
-<h2>새 조건</h2>
+<div class="step"><i>2</i><span>새 조건</span></div>
 <div class="grid">
 <div><label for="d2">배수량 Δ₂ (t)</label><input id="d2" type="number" value="60000"></div>
 <div><label for="v2">속력 V₂ (kn)</label><input id="v2" type="number" step="0.1" value="12"></div>
 </div>
-<button id="calc">계산하기</button>
-<div id="out" style="margin-top:14px"></div>
+<button id="calc" hidden>계산하기</button>
+</div>
+<div class="card out-card sticky"><div class="out-title"><h2>결과</h2><span class="live">입력하면 바로 갱신</span></div><div id="out"></div>
+</div>
 </div>
 <div class="ad-slot"></div>
 <div id="tbl"></div>

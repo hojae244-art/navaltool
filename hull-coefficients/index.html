@@ -5,44 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hull Form Coefficients Calculator - Cb, Cp, Cm, Cwp & Displacement</title>
 <meta name="description" content="Calculate block coefficient, prismatic coefficient, midship coefficient, waterplane coefficient, displacement and TPC from main dimensions.">
+<meta name="theme-color" content="#0b2545">
 <link rel="canonical" href="https://navaltool.com/hull-coefficients/">
 <link rel="alternate" hreflang="en" href="https://navaltool.com/hull-coefficients/">
 <link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/hull-coefficients/">
 <link rel="alternate" hreflang="x-default" href="https://navaltool.com/hull-coefficients/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Hull Form Coefficients Calculator - Cb, Cp, Cm, Cwp & Displacement">
+<meta property="og:description" content="Calculate block coefficient, prismatic coefficient, midship coefficient, waterplane coefficient, displacement and TPC from main dimensions.">
+<meta property="og:url" content="https://navaltool.com/hull-coefficients/">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <!-- AdSense: paste the AdSense <script> here after approval -->
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="logo" href="../index.html">NavalTool</a>
-<nav><a href="../eca-route-planner/">ECA Route Planner</a><a href="../hull-coefficients/">Hull Coefficients</a><a href="../swept-path/">Swept Path</a><a href="../admiralty-coefficient/">Speed & Power</a><a href="../marine-unit-converter/">Units</a><a class="lang" href="../ko/hull-coefficients/" hreflang="ko">한국어</a></nav>
+<a class="logo" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>Naval<b>Tool</b></span></a>
+<button class="menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav><a href="../eca-route-planner/">ECA Route Planner</a><a href="../hull-coefficients/" class="on">Hull Coefficients</a><a href="../swept-path/">Swept Path</a><a href="../admiralty-coefficient/">Speed & Power</a><a href="../marine-unit-converter/">Units</a><a class="lang" href="../ko/hull-coefficients/" hreflang="ko">한국어</a></nav>
 </div></header>
-<main class="wrap">
-<h1>Hull Form Coefficients Calculator</h1>
-<p class="lead">Calculate the block, midship, prismatic, waterplane and vertical prismatic coefficients, or estimate displacement from main dimensions and C<sub>B</sub>.</p>
-<div class="card">
-<h2 style="margin-top:0">Main dimensions</h2>
+<main>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../index.html">NavalTool</a> / Ship design</div><h1>Hull Form Coefficients Calculator</h1><p class="lead">Calculate the block, midship, prismatic, waterplane and vertical prismatic coefficients, or estimate displacement from main dimensions and C<sub>B</sub>.</p><div class="badges"><span class="badge cat">Ship design</span><span class="badge">Free, no sign-up</span><span class="badge">Runs in your browser</span><span class="badge">Formulas shown</span></div></div></section>
+<div class="wrap">
+
+<div class="tool">
+<div class="card" data-live="calcA calcB">
+<div class="step"><i>1</i><span>Main dimensions</span></div>
 <div class="grid">
 <div><label for="L">Length L (m) <span class="hint">LBP or LWL</span></label><input id="L" type="number" step="0.01" value="180"></div>
 <div><label for="B">Breadth B (m)</label><input id="B" type="number" step="0.01" value="32"></div>
 <div><label for="T">Draught T (m)</label><input id="T" type="number" step="0.01" value="11"></div>
 <div><label for="rho">Water density (t/m³)</label><input id="rho" type="number" step="0.001" value="1.025"></div>
 </div>
-<h2>Option A: from volume and areas</h2>
+<div class="step"><i>2</i><span>Option A: from volume and areas</span></div>
 <div class="grid">
 <div><label for="vol">Displacement volume ∇ (m³)</label><input id="vol" type="number" value="50000"></div>
 <div><label for="am">Midship section area A<sub>M</sub> (m²)</label><input id="am" type="number" value="345"></div>
 <div><label for="awp">Waterplane area A<sub>WP</sub> (m²)</label><input id="awp" type="number" value="4900"></div>
 </div>
-<button id="calcA">Calculate coefficients</button>
-<div id="outA" style="margin-top:14px"></div>
-<h2>Option B: displacement from C<sub>B</sub></h2>
+<button id="calcA" hidden>Calculate coefficients</button>
+<div class="step"><i>3</i><span>Option B: displacement from C<sub>B</sub></span></div>
 <div class="grid">
 <div><label for="cb">Block coefficient C<sub>B</sub></label><input id="cb" type="number" step="0.001" value="0.78"></div>
-<div><label for="cwp">Waterplane coefficient C<sub>WP</sub> <span class="hint">(for TPC)</span></label><input id="cwp" type="number" step="0.001" value="0.86"></div>
+<div><label for="cwp">Waterplane coefficient C<sub>WP</sub> <span class="hint">(for TPC)</span><span class="tip" tabindex="0" data-tip="Waterplane coefficient, only needed for tons per centimetre (TPC).">?</span></label><input id="cwp" type="number" step="0.001" value="0.86"></div>
 </div>
-<button id="calcB">Calculate displacement</button>
-<div id="outB" style="margin-top:14px"></div>
+<button id="calcB" hidden>Calculate displacement</button>
+</div>
+<div class="card out-card sticky"><div class="out-title"><h2>Results</h2><span class="live">Updates as you type</span></div><h3 style="margin:6px 0 8px">Option A</h3><div id="outA"></div>
+<h3 style="margin:18px 0 8px">Option B</h3><div id="outB"></div>
+</div>
 </div>
 <div class="ad-slot"></div>
 <h2>Formulas</h2>
@@ -86,11 +97,16 @@ $('calcB').onclick=()=>{const L=v('L'),B=v('B'),T=v('T'),cb=v('cb'),cw=v('cwp'),
 $('calcA').click();$('calcB').click();
 </script>
 
+</div>
 </main>
 <footer class="site"><div class="wrap">
-<a href="../about.html">About</a><a href="../privacy.html">Privacy Policy</a><a href="../contact.html">Contact</a>
-<p>All calculations run in your browser; nothing you enter is sent to a server. Results are estimates for preliminary design and planning only. Always verify against approved stability booklets, sea trial data and class rules.</p>
-<p>&copy; 2026 NavalTool. All rights reserved.</p>
+<div class="fgrid">
+<div><a class="logo" href="../index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>NavalTool</span></a><p>Free calculators for naval architects, marine engineers and ship operators. Built and checked by a naval architect.</p><p class="small">All calculations run in your browser; nothing you enter is sent to a server. Results are estimates for preliminary design and planning only. Always verify against approved stability booklets, sea trial data and class rules.</p></div>
+<div><h4>Tools</h4><a href="../eca-route-planner/">ECA Route Planner</a><a href="../hull-coefficients/">Hull Coefficients</a><a href="../swept-path/">Swept Path</a><a href="../admiralty-coefficient/">Speed & Power</a><a href="../marine-unit-converter/">Units</a></div>
+<div><h4>Site</h4><a href="../about.html">About</a><a href="../privacy.html">Privacy Policy</a><a href="../contact.html">Contact</a></div>
+</div>
+<div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>Regulation & price data as of 2026-12</span></div>
 </div></footer>
+<script src="../assets/js/ui.js"></script>
 </body>
 </html>

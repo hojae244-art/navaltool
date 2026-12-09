@@ -263,5 +263,5 @@
     };
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(data);
   });
-  calc();
+  if (!location.hash) $('sample').click(); else calc();
 })();

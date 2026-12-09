@@ -1,14 +1,14 @@
 <h1>ECA 연료 계획 (MGO / HFO)</h1>
 <p class="lead">항해 구간별로 연료량을 추정합니다. 배출규제해역(ECA) 안에서는 황 함량 0.10% 이하 연료(MGO)를, 밖에서는 주 연료(스크러버 장착 시 HFO, 또는 VLSFO)를 쓴다고 봅니다. 주기관 소모량은 속력의 세제곱 법칙으로 환산합니다.</p>
-<div class="card">
-<h2 style="margin-top:0">선박 정보</h2>
+<div class="card" data-live="calc">
+<div class="step"><i>1</i><span>선박 정보</span></div>
 <div class="grid">
 <div><label for="vref">기준 속력 (kn)</label><input id="vref" type="number" step="0.1" value="14"></div>
 <div><label for="fref">기준 속력에서 주기관 소모량 (t/일)</label><input id="fref" type="number" step="0.1" value="30"></div>
 <div><label for="aux">항해 중 발전기 소모량 (t/일)</label><input id="aux" type="number" step="0.1" value="2"></div>
-<div><label for="exp">속력 지수 <span class="hint">(3 = 세제곱)</span></label><input id="exp" type="number" step="0.1" value="3"></div>
+<div><label for="exp">속력 지수 <span class="hint">(3 = 세제곱)</span><span class="tip" tabindex="0" data-tip="마력은 대략 속력의 세제곱에 비례합니다. 더 좋은 속력-마력 곡선이 없으면 3을 쓰세요.">?</span></label><input id="exp" type="number" step="0.1" value="3"></div>
 </div>
-<h2>연료 단가와 정박</h2>
+<div class="step"><i>2</i><span>연료 단가와 정박</span></div>
 <div class="grid">
 <div><label for="pm">주 연료 단가 (USD/t)</label><input id="pm" type="number" value="450"></div>
 <div><label for="pe">MGO 단가 (USD/t)</label><input id="pe" type="number" value="700"></div>
@@ -16,11 +16,12 @@
 <div><label for="pcons">정박 중 소모량 (t/일)</label><input id="pcons" type="number" step="0.1" value="3"></div>
 </div>
 <label><input id="peca" type="checkbox" checked style="width:auto"> 정박 중 MGO 사용 <span class="hint">(EU 항만은 접안 중 0.10% S 의무, 대부분의 ECA 항만도 동일)</span></label>
-<div class="grid"><div><label for="margin">여유율 (%)</label><input id="margin" type="number" value="5"></div></div>
-<h2>항해 구간</h2>
+<div class="grid"><div><label for="margin">여유율 (%)<span class="tip" tabindex="0" data-tip="차체와 벽·기둥 사이에 확보하고 싶은 최소 간격.">?</span></label><input id="margin" type="number" value="5"></div></div>
+<div class="step"><i>3</i><span>항해 구간</span></div>
 <div class="tablewrap"><table class="legs"><thead><tr><th>구간</th><th>거리 (nm)</th><th>속력 (kn)</th><th>ECA</th><th></th></tr></thead><tbody id="legs"></tbody></table></div>
-<button class="ghost" id="add">+ 구간 추가</button> <button id="calc">계산하기</button>
-<div id="out" style="margin-top:16px"></div>
+<button class="ghost" id="add">+ 구간 추가</button> <button id="calc" hidden>계산하기</button>
+</div>
+<div class="card out-card"><div class="out-title"><h2>결과</h2><span class="live">입력하면 바로 갱신</span></div><div id="out"></div>
 </div>
 <div class="ad-slot"></div>
 <h2>계산 방법</h2>

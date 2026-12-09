@@ -1,20 +1,23 @@
 <h1>Admiralty Coefficient Calculator</h1>
 <p class="lead">Estimate the engine power and fuel needed at a new speed or displacement from one known operating point, and see how much slow steaming saves.</p>
-<div class="card">
-<h2 style="margin-top:0">Known condition</h2>
+<div class="tool">
+<div class="card" data-live="calc">
+<div class="step"><i>1</i><span>Known condition</span></div>
 <div class="grid">
 <div><label for="d1">Displacement Δ₁ (t)</label><input id="d1" type="number" value="60000"></div>
 <div><label for="v1">Speed V₁ (kn)</label><input id="v1" type="number" step="0.1" value="14.5"></div>
 <div><label for="p1">Shaft power P₁ (kW)</label><input id="p1" type="number" value="9000"></div>
-<div><label for="sfoc">SFOC (g/kWh)</label><input id="sfoc" type="number" value="175"></div>
+<div><label for="sfoc">SFOC (g/kWh)<span class="tip" tabindex="0" data-tip="Specific fuel oil consumption of the main engine at that load, in g/kWh. 165 to 185 is typical for two-stroke engines.">?</span></label><input id="sfoc" type="number" value="175"></div>
 </div>
-<h2>New condition</h2>
+<div class="step"><i>2</i><span>New condition</span></div>
 <div class="grid">
 <div><label for="d2">Displacement Δ₂ (t)</label><input id="d2" type="number" value="60000"></div>
 <div><label for="v2">Speed V₂ (kn)</label><input id="v2" type="number" step="0.1" value="12"></div>
 </div>
-<button id="calc">Calculate</button>
-<div id="out" style="margin-top:14px"></div>
+<button id="calc" hidden>Calculate</button>
+</div>
+<div class="card out-card sticky"><div class="out-title"><h2>Results</h2><span class="live">Updates as you type</span></div><div id="out"></div>
+</div>
 </div>
 <div class="ad-slot"></div>
 <div id="tbl"></div>

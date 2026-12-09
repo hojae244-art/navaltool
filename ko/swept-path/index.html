@@ -5,62 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>트레일러 회전 궤적 시뮬레이터 - 로로선 데크 회전 반경·오프트래킹</title>
 <meta name="description" content="트랙터-세미트레일러 회전을 시뮬레이션해 회전 반경, 오프트래킹, 스웹트 패스 폭, 굴절각, 램프 구배를 검토합니다.">
+<meta name="theme-color" content="#0b2545">
 <link rel="canonical" href="https://navaltool.com/ko/swept-path/">
 <link rel="alternate" hreflang="en" href="https://navaltool.com/swept-path/">
 <link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/swept-path/">
 <link rel="alternate" hreflang="x-default" href="https://navaltool.com/swept-path/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="트레일러 회전 궤적 시뮬레이터 - 로로선 데크 회전 반경·오프트래킹">
+<meta property="og:description" content="트랙터-세미트레일러 회전을 시뮬레이션해 회전 반경, 오프트래킹, 스웹트 패스 폭, 굴절각, 램프 구배를 검토합니다.">
+<meta property="og:url" content="https://navaltool.com/ko/swept-path/">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../../assets/style.css">
 <!-- AdSense: paste the AdSense <script> here after approval -->
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="logo" href="../../ko/index.html">NavalTool</a>
-<nav><a href="../../ko/eca-route-planner/">ECA 항로 계획</a><a href="../../ko/hull-coefficients/">선형 계수</a><a href="../../ko/swept-path/">회전 궤적</a><a href="../../ko/admiralty-coefficient/">속력·마력</a><a href="../../ko/marine-unit-converter/">단위 변환</a><a class="lang" href="../../swept-path/" hreflang="en">English</a></nav>
+<a class="logo" href="../../ko/index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>Naval<b>Tool</b></span></a>
+<button class="menu-btn" aria-label="메뉴" aria-expanded="false">&#9776;</button>
+<nav><a href="../../ko/eca-route-planner/">ECA 항로 계획</a><a href="../../ko/hull-coefficients/">선형 계수</a><a href="../../ko/swept-path/" class="on">회전 궤적</a><a href="../../ko/admiralty-coefficient/">속력·마력</a><a href="../../ko/marine-unit-converter/">단위 변환</a><a class="lang" href="../../swept-path/" hreflang="en">English</a></nav>
 </div></header>
-<main class="wrap">
-<h1>트레일러 회전 궤적 시뮬레이터</h1>
-<p class="lead">트랙터와 세미트레일러가 로로선 데크, 램프 진입부, 터미널에서 경로를 지나갈 수 있는지 검토합니다. 데크 도면(DXF)이나 샘플 데크를 불러오고 경로를 입력하면 궤적, 벽·기둥과의 여유거리, 회전 반경, 굴절각을 보여 줍니다.</p>
+<main>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../../ko/index.html">NavalTool</a> / 로로·화물</div><h1>트레일러 회전 궤적 시뮬레이터</h1><p class="lead">트랙터와 세미트레일러가 로로선 데크, 램프 진입부, 터미널에서 경로를 지나갈 수 있는지 검토합니다. 데크 도면(DXF)이나 샘플 데크를 불러오고 경로를 입력하면 궤적, 벽·기둥과의 여유거리, 회전 반경, 굴절각을 보여 줍니다.</p><div class="badges"><span class="badge cat">로로·화물</span><span class="badge">무료, 가입 없음</span><span class="badge">브라우저에서 계산</span><span class="badge">공식 공개</span></div></div></section>
+<div class="wrap">
+
 <div class="card" id="spForm">
-<h2 style="margin-top:0">1. 도면</h2>
-<p><button class="ghost" id="sample" data-src="../../assets/samples/roro-deck-sample.dxf" style="margin-top:0">샘플 로로 데크 불러오기</button>
+<div class="quick"><div><b>1.</b> 샘플 로로 데크가 이미 불러와져 있습니다. 내 DXF를 올리면 바뀝니다.</div><div><b>2.</b> 차량 프리셋을 고르세요.</div><div><b>3.</b> 경로를 입력하거나(S = 직진, L/R = 회전) 도면을 클릭해 시작점을 옮기세요.</div></div><div class="step"><i>1</i><span>도면</span></div><p><button class="ghost" id="sample" data-src="../../assets/samples/roro-deck-sample.dxf" style="margin-top:0">샘플 로로 데크 불러오기</button>
 <label style="display:inline-block;margin:0 0 0 8px" for="dxf">또는 DXF 업로드</label> <input id="dxf" type="file" accept=".dxf" style="width:auto">
 <select id="units" style="width:auto"><option value="auto">단위: 자동</option><option value="0.001">mm</option><option value="1">m</option></select></p>
 <p class="hint">파일은 브라우저 안에서만 처리됩니다. 지원: LINE, POLYLINE/LWPOLYLINE(곡선 포함), CIRCLE, ARC, 블록(INSERT). <a href="../../assets/samples/roro-deck-sample.dxf" download>샘플 DXF 다운로드</a> (가상의 데크).</p>
 <div id="layers" class="small"></div>
-<h2>2. 차량</h2>
-<div class="grid">
-<div style="grid-column:1/-1"><label for="preset">프리셋</label><select id="preset"></select></div>
-<div><label for="L1">트랙터 축거 L1 (m)</label><input id="L1" type="number" step="0.01"></div>
-<div><label for="c">킹핀 전방 오프셋, 후축 기준 (m)</label><input id="c" type="number" step="0.01"></div>
-<div><label for="tf">트랙터 전방 길이, 후축 기준 (m)</label><input id="tf" type="number" step="0.01"></div>
-<div><label for="tb">트랙터 후방 길이, 후축 기준 (m)</label><input id="tb" type="number" step="0.01"></div>
-<div><label for="tw">트랙터 폭 (m)</label><input id="tw" type="number" step="0.01"></div>
-<div><label for="L2">트레일러 축거 L2 (m) <span class="hint">킹핀~축군 중심</span></label><input id="L2" type="number" step="0.01"></div>
-<div><label for="rf">트레일러 전방 길이, 킹핀 기준 (m)</label><input id="rf" type="number" step="0.01"></div>
-<div><label for="rb">트레일러 후방 길이, 킹핀 기준 (m)</label><input id="rb" type="number" step="0.01"></div>
-<div><label for="rw">트레일러 폭 (m)</label><input id="rw" type="number" step="0.01"></div>
-<div><label for="steer">최대 조향각 (°)</label><input id="steer" type="number" step="0.5"></div>
-<div><label for="hitchMax">최대 굴절각 (°)</label><input id="hitchMax" type="number" value="75"></div>
-<div><label for="margin">필요 여유거리 (m)</label><input id="margin" type="number" step="0.05" value="0.5"></div>
+<div class="step"><i>2</i><span>차량</span></div><div class="grid"><div><label for="preset">프리셋</label><select id="preset"></select></div><div><label for="margin">필요 여유거리 (m)<span class="tip" tabindex="0" data-tip="차체와 벽·기둥 사이에 확보하고 싶은 최소 간격.">?</span></label><input id="margin" type="number" step="0.05" value="0.5"></div></div><details class="adv"><summary>차량 치수 <span class="hint">· 실제 차량에 맞게 수정</span></summary><div class="body"><div class="grid"><div><label for="L1">트랙터 축거 L1 (m)</label><input id="L1" type="number" step="0.01"></div><div><label for="c">킹핀 전방 오프셋, 후축 기준 (m)<span class="tip" tabindex="0" data-tip="킹핀이 트랙터 뒤 차축보다 앞에 있는 거리. 보통 0.3~0.6 m.">?</span></label><input id="c" type="number" step="0.01"></div><div><label for="tf">트랙터 전방 길이, 후축 기준 (m)</label><input id="tf" type="number" step="0.01"></div><div><label for="tb">트랙터 후방 길이, 후축 기준 (m)</label><input id="tb" type="number" step="0.01"></div><div><label for="tw">트랙터 폭 (m)</label><input id="tw" type="number" step="0.01"></div><div><label for="L2">트레일러 축거 L2 (m) <span class="hint">킹핀~축군 중심</span><span class="tip" tabindex="0" data-tip="킹핀에서 트레일러 축군 중심까지 거리. 오프트래킹을 좌우하는 핵심 값.">?</span></label><input id="L2" type="number" step="0.01"></div><div><label for="rf">트레일러 전방 길이, 킹핀 기준 (m)</label><input id="rf" type="number" step="0.01"></div><div><label for="rb">트레일러 후방 길이, 킹핀 기준 (m)</label><input id="rb" type="number" step="0.01"></div><div><label for="rw">트레일러 폭 (m)</label><input id="rw" type="number" step="0.01"></div><div><label for="steer">최대 조향각 (°)</label><input id="steer" type="number" step="0.5"></div><div><label for="hitchMax">최대 굴절각 (°)<span class="tip" tabindex="0" data-tip="트랙터와 트레일러가 닿기 전 최대 꺾임 각도(잭나이프 한계).">?</span></label><input id="hitchMax" type="number" value="75"></div></div></div></details><div class="step"><i>3</i><span>경로</span></div><div class="grid"><div><label for="sx">시작 x (m)</label><input id="sx" type="number" step="0.1" value="0"></div><div><label for="sy">시작 y (m)</label><input id="sy" type="number" step="0.1" value="0"></div><div><label for="sh">시작 방향 (°) <span class="hint">0 = +x, 90 = +y</span></label><input id="sh" type="number" value="90"></div><div style="grid-column:1/-1"><label for="script">경로 명령</label><input id="script" value="S15 L90 S20" style="font-family:ui-monospace,Menlo,Consolas,monospace"></div></div><p class="hint">S12 = 12 m 전진 · B5 = 5 m 후진 · L90 / R45 = 트랙터가 그 각도만큼 돌 때까지 좌/우회전 · @25를 붙이면 더 작은 조향각 사용 (예: L90@25)</p><details class="adv"><summary>램프 구배 <span class="hint">· 선택</span></summary><div class="body"><div class="grid"><div><label for="rise">데크 높이 차 (m)</label><input id="rise" type="number" step="0.01" value="2.2"></div><div><label for="rlen">램프 길이 (m)</label><input id="rlen" type="number" step="0.1" value="20"></div><div><label for="gmax">허용 최대 구배 (%)</label><input id="gmax" type="number" step="0.5" value="12"></div></div></div></details>
+<div class="actions"><button id="calc">시뮬레이션</button><button class="ghost" id="png">PNG 저장</button><button class="ghost" id="share">링크 복사</button></div>
 </div>
-<h2>3. 경로</h2>
-<div class="grid">
-<div><label for="sx">시작 x (m)</label><input id="sx" type="number" step="0.1" value="0"></div>
-<div><label for="sy">시작 y (m)</label><input id="sy" type="number" step="0.1" value="0"></div>
-<div><label for="sh">시작 방향 (°) <span class="hint">0 = +x, 90 = +y</span></label><input id="sh" type="number" value="90"></div>
-<div style="grid-column:1/-1"><label for="script">경로 명령</label><input id="script" value="S15 L90 S20" style="font-family:ui-monospace,Menlo,Consolas,monospace"></div>
-</div>
-<p class="hint">S12 = 12 m 전진 · B5 = 5 m 후진 · L90 / R45 = 트랙터가 그 각도만큼 돌 때까지 좌/우회전 · @25를 붙이면 더 작은 조향각 사용 (예: L90@25)</p>
-<h2>램프 구배 <span class="hint">(선택)</span></h2>
-<div class="grid">
-<div><label for="rise">데크 높이 차 (m)</label><input id="rise" type="number" step="0.01" value="2.2"></div>
-<div><label for="rlen">램프 길이 (m)</label><input id="rlen" type="number" step="0.1" value="20"></div>
-<div><label for="gmax">허용 최대 구배 (%)</label><input id="gmax" type="number" step="0.5" value="12"></div>
-</div>
-<button id="calc">시뮬레이션</button> <button class="ghost" id="png">PNG 저장</button> <button class="ghost" id="share">링크 복사</button>
-</div>
-<div class="card">
-<div id="out"></div>
+<div class="card out-card"><div class="out-title"><h2>결과</h2><span class="live">입력하면 바로 갱신</span></div><div id="out"></div>
 <div id="svg" style="margin-top:12px"></div>
 <div style="display:flex;gap:10px;align-items:center;margin-top:8px"><button class="ghost" id="play" style="margin:0">▶ 재생</button><input id="slider" type="range" min="0" max="100" value="0" style="flex:1"></div>
 <p class="hint">주황: 트랙터, 파랑: 트레일러, 빨간 면: 충돌, 빨간 선: 트랙터 앞 모서리, 파란 선: 트레일러 뒤 모서리. 격자 5 m. 도면을 클릭하면 시작점이 옮겨집니다.</p>
@@ -80,11 +57,16 @@
 <script src="../../assets/js/dxf-lite.js"></script>
 <script src="../../assets/js/swept-path.js"></script>
 
+</div>
 </main>
 <footer class="site"><div class="wrap">
-<a href="../../ko/about.html">소개</a><a href="../../ko/privacy.html">개인정보처리방침</a><a href="../../ko/contact.html">문의</a>
-<p>모든 계산은 브라우저 안에서만 이루어지며 입력값은 서버로 전송되지 않습니다. 결과는 초기 설계와 계획용 추정치입니다. 승인된 복원성 자료, 시운전 결과, 선급 규칙으로 반드시 확인하세요.</p>
-<p>&copy; 2026 NavalTool. All rights reserved.</p>
+<div class="fgrid">
+<div><a class="logo" href="../../ko/index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>NavalTool</span></a><p>조선 설계자, 기관사, 선박 운항자를 위한 무료 계산기. 조선공학 전공자가 만들고 검토합니다.</p><p class="small">모든 계산은 브라우저 안에서만 이루어지며 입력값은 서버로 전송되지 않습니다. 결과는 초기 설계와 계획용 추정치입니다. 승인된 복원성 자료, 시운전 결과, 선급 규칙으로 반드시 확인하세요.</p></div>
+<div><h4>도구</h4><a href="../../ko/eca-route-planner/">ECA 항로 계획</a><a href="../../ko/hull-coefficients/">선형 계수</a><a href="../../ko/swept-path/">회전 궤적</a><a href="../../ko/admiralty-coefficient/">속력·마력</a><a href="../../ko/marine-unit-converter/">단위 변환</a></div>
+<div><h4>사이트</h4><a href="../../ko/about.html">소개</a><a href="../../ko/privacy.html">개인정보처리방침</a><a href="../../ko/contact.html">문의</a></div>
+</div>
+<div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>규정·가격 데이터 기준 2026-12</span></div>
 </div></footer>
+<script src="../../assets/js/ui.js"></script>
 </body>
 </html>

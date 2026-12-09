@@ -1,6 +1,6 @@
 """Generates the site's HTML pages. Run from repo root: python3 _build/build.py
 (Jekyll on GitHub Pages ignores folders starting with "_", so this is not published.)"""
-import os, pathlib
+import os, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "navaltool.com"
 NAV = {"en": [("eca-route-planner/", "ECA Route Planner"), ("hull-coefficients/", "Hull Coefficients"),
@@ -12,6 +12,25 @@ FOOT = {"en": ("About", "Privacy Policy", "Contact",
         "ko": ("소개", "개인정보처리방침", "문의",
                "모든 계산은 브라우저 안에서만 이루어지며 입력값은 서버로 전송되지 않습니다. 결과는 초기 설계와 계획용 추정치입니다. 승인된 복원성 자료, 시운전 결과, 선급 규칙으로 반드시 확인하세요.")}
 PAGES = {}
+AS_OF = re.search(r"asOf:\s*'([^']+)'", (ROOT / "assets/js/navaltool-data.js").read_text()).group(1)
+
+LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/>'
+        '<path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/>'
+        '<path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>'
+        '<path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg>')
+
+# category label and breadcrumb section for each tool page (English path -> key)
+CATS = {"eca-route-planner/": "reg", "eca-fuel-planner/": "reg", "hull-coefficients/": "design",
+        "admiralty-coefficient/": "design", "swept-path/": "roro", "marine-unit-converter/": "util"}
+T = {"en": {"menu": "Menu", "tools": "Tools", "home": "Home", "site": "Site",
+            "cats": {"reg": "Voyage & regulations", "design": "Ship design", "roro": "Ro-Ro & cargo", "util": "Utilities"},
+            "badges": ["Free, no sign-up", "Runs in your browser", "Formulas shown"],
+            "data": "Regulation & price data as of", "blurb": "Free calculators for naval architects, marine engineers and ship operators. Built and checked by a naval architect."},
+     "ko": {"menu": "메뉴", "tools": "도구", "home": "홈", "site": "사이트",
+            "cats": {"reg": "항해·규정", "design": "선박 설계", "roro": "로로·화물", "util": "유틸리티"},
+            "badges": ["무료, 가입 없음", "브라우저에서 계산", "공식 공개"],
+            "data": "규정·가격 데이터 기준", "blurb": "조선 설계자, 기관사, 선박 운항자를 위한 무료 계산기. 조선공학 전공자가 만들고 검토합니다."}}
+HEAD_RE = re.compile(r'^\s*<h1>(.*?)</h1>\s*(?:<p class="lead">(.*?)</p>)?', re.S)
 
 def url_of(path):
     return "https://" + SITE + "/" + (path[:-10] if path.endswith("index.html") else path)
@@ -23,9 +42,27 @@ def page(path, title, desc, body, lang="en"):
     p = "../" * depth
     home = p if lang == "en" else p + "ko/"
     other = ("ko/" + path) if lang == "en" else path
-    nav = "".join(f'<a href="{home}{h}">{t}</a>' for h, t in NAV[lang])
+    t = T[lang]
+    sect = path.replace("index.html", "")
+    nav = "".join(f'<a href="{home}{h}"{" class=\"on\"" if h == sect else ""}>{n}</a>' for h, n in NAV[lang])
     toggle = f'<a class="lang" href="{p}{other.replace("index.html", "")}" hreflang="{"ko" if lang == "en" else "en"}">{"한국어" if lang == "en" else "English"}</a>'
     a, pr, c, note = FOOT[lang]
+    body = body.replace('{{P}}', p).replace('{{ASOF}}', AS_OF)
+    if body.lstrip().startswith("<!--full-->"):
+        main = body
+    else:
+        head = ""
+        m = HEAD_RE.match(body)
+        if m:
+            body = body[m.end():]
+            cat = CATS.get(sect)
+            badges = (f'<span class="badge cat">{t["cats"][cat]}</span>' if cat else "") + "".join(f'<span class="badge">{b}</span>' for b in t["badges"]) if cat else ""
+            crumbs = f'<div class="crumbs"><a href="{home}index.html">NavalTool</a> / ' + (f'{t["cats"][cat]}' if cat else t["site"]) + '</div>'
+            head = (f'<section class="pagehead"><div class="wrap">{crumbs}<h1>{m.group(1)}</h1>'
+                    + (f'<p class="lead">{m.group(2)}</p>' if m.group(2) else "")
+                    + (f'<div class="badges">{badges}</div>' if badges else "") + '</div></section>\n')
+        main = head + f'<div class="wrap">\n{body}\n</div>'
+    toollinks = "".join(f'<a href="{home}{h}">{n}</a>' for h, n in NAV[lang])
     PAGES[out] = f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -33,26 +70,37 @@ def page(path, title, desc, body, lang="en"):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta name="theme-color" content="#0b2545">
 <link rel="canonical" href="{url_of(out)}">
 <link rel="alternate" hreflang="en" href="{url_of(path)}">
 <link rel="alternate" hreflang="ko" href="{url_of("ko/" + path)}">
 <link rel="alternate" hreflang="x-default" href="{url_of(path)}">
+<link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url_of(out)}">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="{p}assets/style.css">
 <!-- AdSense: paste the AdSense <script> here after approval -->
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="logo" href="{home}index.html">NavalTool</a>
+<a class="logo" href="{home}index.html">{LOGO}<span>Naval<b>Tool</b></span></a>
+<button class="menu-btn" aria-label="{t["menu"]}" aria-expanded="false">&#9776;</button>
 <nav>{nav}{toggle}</nav>
 </div></header>
-<main class="wrap">
-{body.replace('{{P}}', p)}
+<main>
+{main}
 </main>
 <footer class="site"><div class="wrap">
-<a href="{home}about.html">{a}</a><a href="{home}privacy.html">{pr}</a><a href="{home}contact.html">{c}</a>
-<p>{note}</p>
-<p>&copy; 2026 NavalTool. All rights reserved.</p>
+<div class="fgrid">
+<div><a class="logo" href="{home}index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem">{LOGO.replace('<svg ', '<svg width="26" height="26" ')}<span>NavalTool</span></a><p>{t["blurb"]}</p><p class="small">{note}</p></div>
+<div><h4>{t["tools"]}</h4>{toollinks}</div>
+<div><h4>{t["site"]}</h4><a href="{home}about.html">{a}</a><a href="{home}privacy.html">{pr}</a><a href="{home}contact.html">{c}</a></div>
+</div>
+<div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>{t["data"]} {AS_OF}</span></div>
 </div></footer>
+<script src="{p}assets/js/ui.js"></script>
 </body>
 </html>
 '''

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" font-family="Inter,Segoe UI,Arial,sans-serif">
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14365f"/><stop offset="1" stop-color="#0d2848"/></linearGradient>
+    <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8eef6"/><stop offset="1" stop-color="#b9c8da"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e9aa7" stop-opacity=".55"/><stop offset="1" stop-color="#0e9aa7" stop-opacity="0"/></linearGradient>
+    <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern>
+  </defs>
+  <!-- main drawing panel -->
+  <rect x="10" y="40" width="540" height="300" rx="18" fill="url(#panel)" stroke="#2a5486"/>
+  <rect x="10" y="40" width="540" height="300" rx="18" fill="url(#g)"/>
+  <text x="34" y="72" fill="#7fdbe3" font-size="12" font-weight="700" letter-spacing="1.5">GENERAL ARRANGEMENT · PROFILE</text>
+  <text x="34" y="90" fill="#9fb3cc" font-size="11">Container ship · concept · scale 1:1000</text>
+  <!-- waterline & sea -->
+  <rect x="30" y="252" width="500" height="70" fill="url(#sea)"/>
+  <path d="M30 252h500" stroke="#7fdbe3" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <text x="36" y="246" fill="#7fdbe3" font-size="10">DWL</text>
+  <!-- hull -->
+  <path d="M62 214 L486 214 L506 206 L498 240 Q490 272 456 276 L112 276 Q82 276 74 256 L62 228 Z" fill="url(#hull)" stroke="#fff" stroke-width="1.5"/>
+  <clipPath id="hc"><path d="M62 214 L486 214 L506 206 L498 240 Q490 272 456 276 L112 276 Q82 276 74 256 L62 228 Z"/></clipPath><rect x="50" y="252" width="470" height="30" fill="#b3302d" clip-path="url(#hc)"/><path d="M62 252H504" stroke="#fff" stroke-width="1.2"/>
+  <!-- containers -->
+  <g stroke="#0b2545" stroke-width=".8">
+    <g fill="#1d4e89"><rect x="140" y="186" width="34" height="28"/><rect x="176" y="186" width="34" height="28"/><rect x="212" y="186" width="34" height="28"/><rect x="292" y="186" width="34" height="28"/><rect x="328" y="186" width="34" height="28"/><rect x="364" y="186" width="34" height="28"/><rect x="400" y="186" width="34" height="28"/></g>
+    <g fill="#0e9aa7"><rect x="140" y="158" width="34" height="28"/><rect x="212" y="158" width="34" height="28"/><rect x="328" y="158" width="34" height="28"/><rect x="400" y="158" width="34" height="28"/><rect x="436" y="186" width="34" height="28"/></g>
+    <g fill="#f4b942"><rect x="176" y="158" width="34" height="28"/><rect x="292" y="158" width="34" height="28"/><rect x="364" y="158" width="34" height="28"/></g>
+  </g>
+  <!-- deckhouse & funnel -->
+  <rect x="86" y="132" width="44" height="82" fill="#e8eef6" stroke="#fff"/>
+  <rect x="82" y="124" width="52" height="10" fill="#fff"/>
+  <g fill="#0b2545"><rect x="92" y="142" width="32" height="4"/><rect x="92" y="156" width="32" height="4"/><rect x="92" y="170" width="32" height="4"/></g>
+  <path d="M252 214 V168 h30 V214" fill="#e8eef6" stroke="#fff"/>
+  <path d="M258 168 V150 h18 V168" fill="#0b2545" stroke="#fff"/>
+  <!-- dimension lines -->
+  <g stroke="#7fdbe3" stroke-width="1" fill="#7fdbe3">
+    <path d="M62 300 V292 M506 300 V292 M62 296 H506"/>
+    <path d="M62 296 l8 -3 v6z M506 296 l-8 -3 v6z" stroke="none"/>
+    <path d="M520 214 H528 M520 276 H528 M524 214 V276"/>
+  </g>
+  <rect x="246" y="288" width="76" height="16" rx="3" fill="#0d2848"/>
+  <text x="284" y="300" fill="#7fdbe3" font-size="11" text-anchor="middle" font-weight="700">LOA 229.0 m</text>
+  <text x="532" y="248" fill="#7fdbe3" font-size="10">T</text>
+  <!-- floating result card -->
+  <g transform="translate(330 8)">
+    <rect width="206" height="92" rx="12" fill="#fff"/>
+    <text x="16" y="24" fill="#5a6a80" font-size="11">Example · Busan → Rotterdam</text>
+    <text x="16" y="50" fill="#0b2545" font-size="22" font-weight="800">10,903 nm</text>
+    <rect x="16" y="62" width="174" height="8" rx="4" fill="#e3f5f6"/>
+    <rect x="16" y="62" width="26" height="8" rx="4" fill="#0e9aa7"/>
+    <text x="16" y="84" fill="#0b7f8a" font-size="11" font-weight="700">ECA share 14.9% · MGO 164 t</text>
+  </g>
+  <!-- floating coefficient card -->
+  <g transform="translate(24 300)">
+    <rect width="178" height="84" rx="12" fill="#fff"/>
+    <text x="16" y="24" fill="#5a6a80" font-size="11">Example · hull form</text>
+    <text x="16" y="52" fill="#0b2545" font-size="20" font-weight="800">C<tspan font-size="12" dy="4">B</tspan><tspan dy="-4"> 0.668</tspan></text>
+    <text x="16" y="72" fill="#5a6a80" font-size="11">Δ 51,250 t · TPC 50.2</text>
+  </g>
+</svg>

@@ -2,56 +2,11 @@
 <p class="lead">Pick a load and discharge port. NavalTool finds the sea route, measures how many nautical miles fall inside SOx and NOx Emission Control Areas on your voyage date, and turns that into MGO and VLSFO tonnes, fuel cost, CO2 and a scrubber payback.</p>
 <div class="card" id="ecaForm">
 <datalist id="portlist"></datalist>
-<h2 style="margin-top:0">Voyage</h2>
-<div class="grid">
-<div><label for="from">From</label><input id="from" list="portlist" autocomplete="off" placeholder="Port name or lat, lon"></div>
-<div><label for="to">To</label><input id="to" list="portlist" autocomplete="off" placeholder="Port name or lat, lon"></div>
-<div><label for="via1">Via port 1 <span class="hint">(optional)</span></label><input id="via1" list="portlist" autocomplete="off" placeholder="Port name or lat, lon"></div>
-<div><label for="via2">Via port 2 <span class="hint">(optional)</span></label><input id="via2" list="portlist" autocomplete="off" placeholder="Port name or lat, lon"></div>
-<div><label for="pass">Passage</label><select id="pass"><option value="auto">Auto (shortest)</option><option value="suez">Suez, avoid Panama</option><option value="panama">Panama, avoid Suez</option><option value="cape">Cape of Good Hope</option></select></div>
-<div><label for="date">Voyage date</label><input id="date" type="date"></div>
-<div><label for="keel">Ship keel-laying year <span class="hint">(NOx Tier III)</span></label><input id="keel" type="number" value="2022"></div>
+<div class="quick"><div><b>1.</b> Type a load and discharge port (or "lat, lon").</div><div><b>2.</b> Pick a ship type and speed.</div><div><b>3.</b> Read the cost, ECA miles and route comparison below. Fine-tune in Advanced options.</div></div>
+<div class="step"><i>1</i><span>Voyage</span></div><div class="grid"><div><label for="from">From</label><input id="from" list="portlist" autocomplete="off" placeholder="Port name or lat, lon"></div><div><label for="to">To</label><input id="to" list="portlist" autocomplete="off" placeholder="Port name or lat, lon"></div><div><label for="date">Voyage date</label><input id="date" type="date"></div><div><label for="pass">Passage</label><select id="pass"><option value="auto">Auto (shortest)</option><option value="suez">Suez, avoid Panama</option><option value="panama">Panama, avoid Suez</option><option value="cape">Cape of Good Hope</option></select></div></div><div class="step"><i>2</i><span>Ship</span></div><div class="grid"><div><label for="preset">Ship type preset <span class="hint">(indicative)</span></label><select id="preset"></select></div><div><label for="speed">Service speed (kn)</label><input id="speed" type="number" step="0.1" value="15"></div></div><details class="adv"><summary>Consumption &amp; hire <span class="hint">· consumption, MGO factor, hire, keel year</span></summary><div class="body"><div class="grid"><div><label for="vref">Reference speed (kn)</label><input id="vref" type="number" step="0.1" value="15"></div><div><label for="cref">ME fuel at ref. speed (t/day)<span class="tip" tabindex="0" data-tip="Main engine consumption at the reference speed, ideally from recent noon reports.">?</span></label><input id="cref" type="number" step="0.1" value="35"></div><div><label for="aux">Aux. engines at sea (t/day)</label><input id="aux" type="number" step="0.1" value="3"></div><div><label for="kmgo">MGO factor <span class="hint">(LCV ratio)</span><span class="tip" tabindex="0" data-tip="MGO has a higher calorific value than VLSFO, so fewer tonnes are needed for the same energy. 0.96 is typical.">?</span></label><input id="kmgo" type="number" step="0.01" value="0.96"></div><div><label for="voy">Voyages per year <span class="hint">(one-way)</span><span class="tip" tabindex="0" data-tip="One-way voyages per year. Used for the yearly scrubber saving and payback.">?</span></label><input id="voy" type="number" value="8"></div><div><label for="hire">Hire / daily cost (USD/day)<span class="tip" tabindex="0" data-tip="Daily charter hire or running cost, used to price extra days on longer routes.">?</span></label><input id="hire" type="number" value="25000"></div><div><label for="keel">Ship keel-laying year <span class="hint">(NOx Tier III)</span><span class="tip" tabindex="0" data-tip="Year the keel was laid. NOx Tier III only applies to ships built after each area's cut-off date.">?</span></label><input id="keel" type="number" value="2022"></div></div></div></details><details class="adv"><summary>Fuel prices &amp; EU ETS <span class="hint">· pre-filled with reference prices as of {{ASOF}}</span></summary><div class="body"><div class="grid"><div><label for="pv">VLSFO (USD/t)</label><input id="pv" type="number"></div><div><label for="pm">MGO (USD/t)</label><input id="pm" type="number"></div><div><label for="ph">HSFO (USD/t)</label><input id="ph" type="number"></div><div><label for="pu">Urea solution (USD/t)</label><input id="pu" type="number"></div><div><label for="ureapct">Urea use <span class="hint">(% of fuel in NOx ECA)</span></label><input id="ureapct" type="number" step="0.5" value="6"></div><div><label for="eua">EU ETS allowance (EUR/t CO2)</label><input id="eua" type="number" step="0.5"></div><div><label for="eurusd">EUR → USD</label><input id="eurusd" type="number" step="0.01"></div><div><label for="tsuez">Suez Canal toll (USD) <span class="hint">(your estimate)</span></label><input id="tsuez" type="number" value="0"></div><div><label for="tpan">Panama Canal toll (USD)</label><input id="tpan" type="number" value="0"></div></div></div></details><details class="adv"><summary>Scrubber option <span class="hint">· compare HSFO + scrubber against MGO</span></summary><div class="body"><div class="grid"><div><label for="capex">Scrubber CAPEX (kUSD)</label><input id="capex" type="number" value="3500"></div><div><label for="sopex">Scrubber OPEX (kUSD/yr)</label><input id="sopex" type="number" value="150"></div><div><label for="khs">HSFO factor <span class="hint">(LCV + power)</span></label><input id="khs" type="number" step="0.01" value="1.03"></div><div><label for="disc">Discount rate (%)</label><input id="disc" type="number" value="8"></div><div><label for="yrs">Evaluation period (years)</label><input id="yrs" type="number" value="10"></div></div></div></details><details class="adv"><summary>Canal check <span class="hint">· main dimensions for Panama/Suez limits</span></summary><div class="body"><div class="grid"><div><label for="loa">LOA (m)</label><input id="loa" type="number" step="0.1" value="229"></div><div><label for="beam">Beam (m)</label><input id="beam" type="number" step="0.1" value="32.26"></div><div><label for="draft">Draught (m)</label><input id="draft" type="number" step="0.1" value="12.2"></div></div></div></details><details class="adv"><summary>Via ports <span class="hint">· up to two intermediate calls</span></summary><div class="body"><div class="grid"><div><label for="via1">Via port 1 <span class="hint">(optional)</span></label><input id="via1" list="portlist" autocomplete="off" placeholder="Port name or lat, lon"></div><div><label for="via2">Via port 2 <span class="hint">(optional)</span></label><input id="via2" list="portlist" autocomplete="off" placeholder="Port name or lat, lon"></div></div></div></details>
+<div class="actions"><button id="calc">Calculate</button><button class="ghost" id="share">Copy link to this voyage</button><button class="ghost" id="csv">Download CSV</button><button class="ghost" id="print">Print / PDF</button></div>
 </div>
-<h2>Ship &amp; consumption</h2>
-<div class="grid">
-<div><label for="preset">Ship type preset <span class="hint">(indicative)</span></label><select id="preset"></select></div>
-<div><label for="speed">Service speed (kn)</label><input id="speed" type="number" step="0.1" value="15"></div>
-<div><label for="vref">Reference speed (kn)</label><input id="vref" type="number" step="0.1" value="15"></div>
-<div><label for="cref">ME fuel at ref. speed (t/day)</label><input id="cref" type="number" step="0.1" value="35"></div>
-<div><label for="aux">Aux. engines at sea (t/day)</label><input id="aux" type="number" step="0.1" value="3"></div>
-<div><label for="kmgo">MGO factor <span class="hint">(LCV ratio)</span></label><input id="kmgo" type="number" step="0.01" value="0.96"></div>
-<div><label for="voy">Voyages per year <span class="hint">(one-way)</span></label><input id="voy" type="number" value="8"></div>
-<div><label for="hire">Hire / daily cost (USD/day)</label><input id="hire" type="number" value="25000"></div>
-</div>
-<h2>Prices</h2>
-<div class="grid">
-<div><label for="pv">VLSFO (USD/t)</label><input id="pv" type="number"></div>
-<div><label for="pm">MGO (USD/t)</label><input id="pm" type="number"></div>
-<div><label for="ph">HSFO (USD/t)</label><input id="ph" type="number"></div>
-<div><label for="pu">Urea solution (USD/t)</label><input id="pu" type="number"></div>
-<div><label for="ureapct">Urea use <span class="hint">(% of fuel in NOx ECA)</span></label><input id="ureapct" type="number" step="0.5" value="6"></div>
-<div><label for="eua">EU ETS allowance (EUR/t CO2)</label><input id="eua" type="number" step="0.5"></div>
-<div><label for="eurusd">EUR → USD</label><input id="eurusd" type="number" step="0.01"></div>
-<div><label for="tsuez">Suez Canal toll (USD) <span class="hint">(your estimate)</span></label><input id="tsuez" type="number" value="0"></div>
-<div><label for="tpan">Panama Canal toll (USD)</label><input id="tpan" type="number" value="0"></div>
-</div>
-<h2>Scrubber option</h2>
-<div class="grid">
-<div><label for="capex">Scrubber CAPEX (kUSD)</label><input id="capex" type="number" value="3500"></div>
-<div><label for="sopex">Scrubber OPEX (kUSD/yr)</label><input id="sopex" type="number" value="150"></div>
-<div><label for="khs">HSFO factor <span class="hint">(LCV + power)</span></label><input id="khs" type="number" step="0.01" value="1.03"></div>
-<div><label for="disc">Discount rate (%)</label><input id="disc" type="number" value="8"></div>
-<div><label for="yrs">Evaluation period (years)</label><input id="yrs" type="number" value="10"></div>
-</div>
-<h2>Main dimensions <span class="hint">(canal check)</span></h2>
-<div class="grid">
-<div><label for="loa">LOA (m)</label><input id="loa" type="number" step="0.1" value="229"></div>
-<div><label for="beam">Beam (m)</label><input id="beam" type="number" step="0.1" value="32.26"></div>
-<div><label for="draft">Draught (m)</label><input id="draft" type="number" step="0.1" value="12.2"></div>
-</div>
-<button id="calc">Calculate</button> <button class="ghost" id="share">Copy link to this voyage</button> <button class="ghost" id="csv">Download CSV</button> <button class="ghost" id="print">Print / PDF</button>
-</div>
-<div class="card"><div id="out"></div></div>
+<div class="card out-card"><div class="out-title"><h2>Results</h2><span class="live">Updates as you type</span></div><div id="out"></div></div>
 <div class="ad-slot"></div>
 <h2>How it works</h2>
 <p>The route is the shortest path through a network of about 150 ports and 60 ocean waypoints (straits, canals, capes), with each leg drawn as a great circle. The track is sampled every 5 nautical miles and each point is tested against simplified outlines of the MARPOL Annex VI Emission Control Areas. Whether an area counts depends on your voyage date: the 0.10% sulphur limit only applies once it is in force, and NOx Tier III only applies if the area is in force <em>and</em> your ship's keel was laid after the area's cut-off date.</p>
