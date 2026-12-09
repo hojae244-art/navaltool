@@ -6,6 +6,8 @@ SITE = "navaltool.com"
 GA_ID = "G-J9FYN22C56"  # Google Analytics 4 measurement ID
 ADSENSE_ID = "ca-pub-5115778350829365"  # Google AdSense publisher ID (also in /ads.txt)
 ICONS = {
+ 'prop': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M12 10c-1-3-.5-6 1.5-7 1.5 2 .5 5-1.5 7zM13.7 13c3 .5 5.3 2.5 5 4.7-2.4.3-4.6-2-5-4.7zM10.3 13c-2.4 1.8-5.4 2.2-6.8.4 1.4-2 4.5-2 6.8-.4z"/></svg>',
+ 'people': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="2.3"/><circle cx="16" cy="7" r="2.3"/><path d="M4 13a4 3 0 0 1 8 0M12 13a4 3 0 0 1 8 0"/><path d="M2 16h20l-2.5 4h-15z"/></svg>',
  'wave': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14l-2 4H7z"/><path d="M9 12V9h5v3"/><path d="M2 20c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/><path d="M19 4c-1 1-1 2 0 3M21 3c-1.6 1.6-1.6 3.4 0 5"/></svg>',
  'globe': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg>',
  'quiz': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M10.3 7.6a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1"/><path d="M12 12.2v.1"/><path d="M3 18c2 1.6 4 1.6 6 0s4-1.6 6 0 4 1.6 6 0"/></svg>',
@@ -67,6 +69,16 @@ TOOLS = [
    "Boat Fuel & Range Calculator - Fuel Burn, MPG, Hull Speed", "Free boat fuel calculator: gallons or litres per hour, range on a tank, trip fuel and cost, hull speed, rule of thirds and the most economical rpm for planing and displacement boats."),
   ("보트 연료·항속", "연료 한 탱크로 갈 수 있는 거리, 항해 연료와 비용, 선체 속도, 가장 경제적인 rpm.",
    "보트 연료·항속 거리 계산기 - 시간당 연료, 연비, 선체 속도", "무료 보트 연료 계산기: 시간당 연료(L/h), 한 탱크 항속 거리, 항해 연료와 비용, 선체 속도, 3분의 1 규칙, 경제 rpm.")),
+ ("boat-propeller-calculator/", "prop-calc.html", "crew", "prop", "s", True,
+  ("Propeller Calculator", "Prop slip, theoretical speed and whether your pitch suits the engine's full-throttle rpm, with the pitch to try next.",
+   "Boat Propeller Calculator - Prop Slip, Pitch & RPM (Free)", "Free boat prop calculator: propeller slip from rpm, gear ratio, pitch and GPS speed, wide-open-throttle rpm check, and how a pitch change affects rpm and top speed."),
+  ("프로펠러 계산기", "프로펠러 슬립, 이론 속력, 피치가 엔진 최대 rpm에 맞는지와 다음에 써 볼 피치.",
+   "보트 프로펠러 계산기 - 슬립, 피치, rpm (무료)", "무료 보트 프로펠러 계산기: rpm, 기어비, 피치, GPS 속력으로 슬립을 계산하고 최대 스로틀 rpm을 점검하며, 피치를 바꾸면 rpm과 최고 속력이 어떻게 변하는지 보여 줍니다.")),
+ ("boat-capacity/", "boat-capacity.html", "crew", "people", "s", True,
+  ("Boat Capacity", "How many people your boat can carry and whether people, motor, fuel and gear fit the capacity plate.",
+   "Boat Capacity Calculator - How Many People Can My Boat Carry? (Free)", "Free boat capacity calculator: USCG rule of thumb length × beam ÷ 15, persons from the plate's weight capacity, and a load check for people, motor, fuel and gear."),
+  ("보트 정원", "보트에 몇 명까지 탈 수 있는지, 사람·엔진·연료·짐이 정원표 적재량 안에 드는지.",
+   "보트 정원 계산기 - 내 보트에 몇 명 탈 수 있을까? (무료)", "무료 보트 정원 계산기: 미국 해안경비대 경험식(길이 × 폭 ÷ 15), 최대 적재량으로 계산한 인원, 사람·엔진·연료·짐 적재 점검.")),
  ("cii-calculator/", "cii.html", "reg", "leaf", "", True,
   ("CII Rating", "Attained and required CII, A to E rating for 2023-2030 and the CO2 or speed cut needed to stay at C.",
    "CII Calculator - Carbon Intensity Indicator Rating A-E (2023-2030)", "Free IMO CII calculator: attained CII, required CII with 2027-2030 reduction factors, A-E rating boundaries for every ship type, and the CO2 cut needed to reach C."),
@@ -133,6 +145,8 @@ KEYS = {
  "laytime-calculator/": "charter party demurrage despatch nor shinc shex voyage charter 용선 체선료 조출료 정박",
  "rest-hours/": "seafarer crew watch work hours fatigue mlc stcw 선원 당직 근무 휴식 피로",
  "seasickness/": "seasick motion sickness nausea cruise ferry cabin waves rough sea which cabin best month 멀미 뱃멀미 크루즈 여객선 객실 파도 울릉도 제주 배멀미",
+ "boat-propeller-calculator/": "prop slip pitch rpm wot gear ratio outboard sterndrive stainless aluminum prop 프로펠러 피치 슬립 선외기 기어비 rpm",
+ "boat-capacity/": "boat capacity plate persons weight uscg how many people overload pontoon jon boat 정원 인원 몇 명 적재 과적 보트",
  "ship-globe/": "globe earth 3d world map shipping routes traffic voyage sail around the world game fun 지구본 세계 지도 항로 항해 3d 게임 재미 세계일주",
  "ship-personality/": "mbti personality test quiz type fun share which ship am i 16 types 성격 테스트 심리 유형 엠비티아이 재미 공유 나는 어떤 배",
  "ship-on-map/": "map city street overlay compare real size how big titanic carrier cruise container fun share 지도 동네 실제 크기 얼마나 큰지 타이타닉 항공모함 크루즈 재미 공유",
@@ -312,6 +326,8 @@ def load(name):
     return (ROOT / "_build" / "content" / name).read_text()
 
 GUIDES = [  # slug, tool path, (en title, en desc), (ko title, ko desc)
+ ("choose-propeller-pitch", "boat-propeller-calculator/", ("How to Choose the Right Boat Propeller Pitch (Step by Step)", "Read the numbers on your prop, test wide-open-throttle rpm, adjust pitch by the 150-200 rpm per inch rule and check slip."),
+  ("보트 프로펠러 피치 고르는 법 (단계별)", "프로펠러 숫자 읽기, 최대 스로틀 rpm 시험, 1인치당 150~200 rpm 규칙으로 피치 조정, 슬립 확인.")),
  ("seasickness-best-cabin", "seasickness/", ("How to Avoid Seasickness: The Best Cabin, Ship and Month for Your Cruise", "Why people get seasick, why a low midship cabin and a bigger ship help, which months and routes are calmest, and tips that work."),
   ("뱃멀미 피하는 법: 크루즈·여객선에서 가장 편한 객실, 배, 시기", "뱃멀미가 생기는 이유, 낮은 층 가운데 객실과 큰 배가 좋은 이유, 잔잔한 시기와 항로, 효과 있는 팁.")),
  ("how-big-is-a-ship", "ship-on-map/", ("How Big Is a Ship? The Largest Ships Compared With Things You Know", "The biggest container ships, cruise ships, tankers and carriers compared with football pitches, skyscrapers and city streets."),

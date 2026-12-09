@@ -1,0 +1,44 @@
+<h1>Boat Propeller Calculator: Pitch, Slip & RPM</h1>
+<p class="lead">Is your propeller right for your boat? Enter engine rpm, gear ratio, pitch and your GPS speed to see propeller slip, check wide-open-throttle rpm against the maker's range and find the pitch to try next.</p>
+<div class="tool split">
+<div class="card" id="form" data-live="calc">
+<div class="chips" style="margin:0 0 14px"><span class="hint">Examples:</span>
+<button type="button" data-preset="5500,2.07,19,40,mph,5000,6000">Runabout 115 hp</button>
+<button type="button" data-preset="5800,1.75,24,68,mph,5000,6000">Bass boat</button>
+<button type="button" data-preset="5200,2.33,15,25,mph,5000,6000">Pontoon 90 hp</button>
+<button type="button" data-preset="6200,1.85,19,52,mph,5000,6000">Center console, over-revving</button>
+</div>
+<div class="step"><i>1</i><span>Engine and propeller</span></div>
+<div class="grid">
+<div><label for="rpm">Engine rpm<span class="tip" tabindex="0" data-tip="For the WOT check, use the rpm at full throttle with a normal load and the engine trimmed for best speed.">?</span></label><input id="rpm" type="number" min="0" value="5500"></div>
+<div><label for="gear">Gear ratio<span class="tip" tabindex="0" data-tip="Lower unit ratio, e.g. 2.07:1 → 2.07. In the engine manual; common values 1.75-2.33.">?</span></label><input id="gear" type="number" step="0.01" min="0" value="2.07" list="gears"><datalist id="gears"><option value="1.75"><option value="1.85"><option value="2.00"><option value="2.07"><option value="2.15"><option value="2.33"><option value="2.38"></datalist></div>
+<div><label for="pitch">Propeller pitch (in)<span class="tip" tabindex="0" data-tip="The second number stamped on the prop: 14 × 19 means 14 in diameter, 19 in pitch.">?</span></label><input id="pitch" type="number" step="0.5" min="0" value="19"></div>
+</div>
+<div class="step"><i>2</i><span>Speed <span class="hint">(for slip)</span></span></div>
+<div class="grid">
+<div><label for="speed">GPS speed</label><input id="speed" type="number" step="0.1" min="0" value="40"></div>
+<div><label for="unit">Unit</label><select id="unit"><option value="mph">mph</option><option value="kn">knots</option><option value="kmh">km/h</option></select></div>
+</div>
+<div class="step"><i>3</i><span>Maker's full-throttle range <span class="hint">(optional)</span></span></div>
+<div class="grid">
+<div><label for="lo">WOT rpm from</label><input id="lo" type="number" min="0" value="5000"></div>
+<div><label for="hi">to</label><input id="hi" type="number" min="0" value="6000"></div>
+</div>
+<div class="actions"><button id="calc" hidden>Calculate</button><button class="ghost" id="share" type="button">Copy link</button></div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>Results</h2><span class="live">Updates as you type</span></div><div id="out"></div></div>
+</div>
+<div class="ad-slot"></div>
+<h2>What is propeller pitch?</h2>
+<p>Pitch is how far a propeller would move forward in one turn if it were a screw turning in something solid. A 19-inch pitch prop would move 19 inches per revolution. More pitch moves the boat further each turn but needs more power to turn, so the engine runs slower. Less pitch lets the engine rev higher and gives quicker acceleration.</p>
+<h2>What is propeller slip?</h2>
+<p>Water is not solid, so the boat always moves a little less than the pitch suggests. Slip is that difference as a percentage:</p>
+<p><span class="f">theoretical speed (mph) = engine rpm ÷ gear ratio × pitch (in) ÷ 1056</span><br><span class="f">slip = 1 − GPS speed ÷ theoretical speed</span></p>
+<p>Some slip is needed: it is what makes thrust. Light, fast boats with a good prop run at 5-10%, typical runabouts 10-15%, and heavy boats or pontoons 15-25%. Much higher slip points to a heavy load, a damaged or wrong prop, ventilation (the prop sucking in air) or an engine mounted too high.</p>
+<h2>Why wide-open-throttle rpm matters</h2>
+<p>Every outboard and sterndrive has a recommended full-throttle rpm range in its manual. If the engine can't reach it, the prop has too much pitch: the engine labours, uses more fuel and can be damaged. If it goes past the range, the prop has too little pitch and the rev limiter cuts in. As a rule of thumb, each inch of pitch changes WOT rpm by about 150 to 200. Test with your usual load, because two extra people or a full fuel tank can lower rpm by a few hundred.</p>
+<h2>FAQ</h2>
+<p><b>Aluminium or stainless steel?</b><br>Stainless props have thinner, stiffer blades that don't flex under load, so they usually show less slip and a bit more speed, and survive small knocks. Aluminium props are cheaper and break before your gearbox does.</p>
+<p><b>Three blades or four?</b><br>Four-blade props grip better in rough water, help heavy boats get on plane and hold better in turns, often at the cost of 100-200 rpm and a little top speed.</p>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/prop-calc.js"></script>

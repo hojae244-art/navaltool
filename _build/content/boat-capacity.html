@@ -1,0 +1,53 @@
+<h1>Boat Capacity Calculator: How Many People Can My Boat Carry?</h1>
+<p class="lead">Check how many people your boat can safely carry and whether your people, motor, fuel and gear fit within the weight on the capacity plate. Uses the US Coast Guard rule of thumb and capacity formula.</p>
+<div class="tool split">
+<div class="card" id="form" data-live="calc">
+<div class="chips" style="margin:0 0 14px"><span class="hint">Examples:</span>
+<button type="button" data-preset="14,5,,850,120,6">14 ft jon boat</button>
+<button type="button" data-preset="16,6.5,,1300,250,12">16 ft fishing boat</button>
+<button type="button" data-preset="18,7.5,8,1950,420,30">18 ft bowrider</button>
+<button type="button" data-preset="22,8.5,11,2400,400,30">22 ft pontoon</button>
+</div>
+<div class="step"><i>1</i><span>Your boat</span></div>
+<div class="grid">
+<div><label for="units">Units</label><select id="units"><option value="us">US (ft, lb, gal)</option><option value="m">Metric (m, kg, L)</option></select></div>
+<div><label for="len">Length (<span class="u-len">ft</span>)</label><input id="len" type="number" step="0.1" min="0" value="16"></div>
+<div><label for="beam">Beam, widest point (<span class="u-len">ft</span>)</label><input id="beam" type="number" step="0.1" min="0" value="6.5"></div>
+</div>
+<div class="step"><i>2</i><span>Capacity plate <span class="hint">(near the helm or transom, if fitted)</span></span></div>
+<div class="grid">
+<div><label for="platep">Maximum persons<span class="tip" tabindex="0" data-tip="'Maximum persons capacity' on the plate. Leave empty if your boat has no plate.">?</span></label><input id="platep" type="number" min="0" placeholder="e.g. 6"></div>
+<div><label for="platew">Maximum weight (<span class="u-wt">lb</span>)<span class="tip" tabindex="0" data-tip="'Maximum weight capacity: persons, motor, gear'. This includes everything you put in the boat.">?</span></label><input id="platew" type="number" min="0" value="1300"></div>
+</div>
+<div class="step"><i>3</i><span>What you'll carry</span></div>
+<div class="grid">
+<div><label for="adults">Adults</label><input id="adults" type="number" min="0" value="4"></div>
+<div><label for="aw">Average adult (<span class="u-wt">lb</span>)</label><input id="aw" type="number" min="0" value="185"></div>
+<div><label for="kids">Children</label><input id="kids" type="number" min="0" value="0"></div>
+<div><label for="kw">Average child (<span class="u-wt">lb</span>)</label><input id="kw" type="number" min="0" value="75"></div>
+<div><label for="motor">Motor and controls (<span class="u-wt">lb</span>)</label><input id="motor" type="number" min="0" value="250"></div>
+<div><label for="fuel">Fuel (<span class="u-vol">US gal</span>)</label><input id="fuel" type="number" min="0" value="12"></div>
+<div><label for="batt">Battery (<span class="u-wt">lb</span>)</label><input id="batt" type="number" min="0" value="50"></div>
+<div><label for="gear">Gear, cooler, anchor (<span class="u-wt">lb</span>)</label><input id="gear" type="number" min="0" value="100"></div>
+</div>
+<div class="actions"><button id="calc" hidden>Calculate</button><button class="ghost" id="share" type="button">Copy link</button></div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>Results</h2><span class="live">Updates as you type</span></div><div id="out"></div></div>
+</div>
+<div class="ad-slot"></div>
+<h2>The capacity plate comes first</h2>
+<p>In the United States, monohull boats under 20 ft built since 1972 (except sailboats, canoes, kayaks and inflatables) must carry a capacity plate with the maximum number of persons, the maximum weight of persons, motor and gear, and the maximum horsepower. The plate is based on stability and flotation tests by the builder, so it is always better than any rule of thumb. In Europe, the builder's plate shows the maximum number of persons and maximum load under the Recreational Craft Directive.</p>
+<h2>Rule of thumb when there is no plate</h2>
+<p><span class="f">persons = length (ft) × beam (ft) ÷ 15</span>, rounded down.</p>
+<p>A 16 ft boat 6.5 ft wide gives 16 × 6.5 ÷ 15 = 6.9, so 6 people in calm water. It counts heads, not weight, and assumes an average adult, so use fewer people when they are heavy, the water is rough or the boat is loaded with gear.</p>
+<h2>How the plate's person count is worked out</h2>
+<p>US rules (33 CFR 183.41) start from the maximum weight capacity, subtract the motor, battery and full fuel tank, add 32 lb and divide by 141, rounded to the nearest whole number. When you only know the plate weight, the calculator uses this formula to estimate the number of people.</p>
+<h2>Why overloading is dangerous</h2>
+<ul>
+<li>The boat sits lower, so waves and wakes come over the sides and the transom more easily.</li>
+<li>Stability falls: when people move to one side, an overloaded small boat can swamp or capsize.</li>
+<li>Steering, planing and stopping get worse, and the engine works harder.</li>
+</ul>
+<p>Everyone on board needs a life jacket that fits, and the load should be spread evenly from side to side and front to back.</p>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/boat-capacity.js"></script>
