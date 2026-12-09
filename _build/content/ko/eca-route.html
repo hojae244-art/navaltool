@@ -2,56 +2,11 @@
 <p class="lead">출발항과 도착항을 고르면 항로를 찾고, 항해일 기준으로 SOx·NOx 배출규제해역(ECA) 안에 들어가는 해리 수를 계산해 MGO·VLSFO 톤수, 연료비, CO2, 스크러버 회수 기간으로 보여 줍니다.</p>
 <div class="card" id="ecaForm">
 <datalist id="portlist"></datalist>
-<h2 style="margin-top:0">항해</h2>
-<div class="grid">
-<div><label for="from">출발항</label><input id="from" list="portlist" autocomplete="off" placeholder="항구명 또는 위도, 경도"></div>
-<div><label for="to">도착항</label><input id="to" list="portlist" autocomplete="off" placeholder="항구명 또는 위도, 경도"></div>
-<div><label for="via1">경유항 1 <span class="hint">(선택)</span></label><input id="via1" list="portlist" autocomplete="off" placeholder="항구명 또는 위도, 경도"></div>
-<div><label for="via2">경유항 2 <span class="hint">(선택)</span></label><input id="via2" list="portlist" autocomplete="off" placeholder="항구명 또는 위도, 경도"></div>
-<div><label for="pass">통항로</label><select id="pass"><option value="auto">자동 (최단)</option><option value="suez">수에즈 (파나마 회피)</option><option value="panama">파나마 (수에즈 회피)</option><option value="cape">희망봉</option></select></div>
-<div><label for="date">항해일</label><input id="date" type="date"></div>
-<div><label for="keel">용골 거치 연도 <span class="hint">(NOx Tier III)</span></label><input id="keel" type="number" value="2022"></div>
+<div class="quick"><div><b>1.</b> 출발항과 도착항을 입력하세요 (또는 "위도, 경도").</div><div><b>2.</b> 선종과 속력을 고르세요.</div><div><b>3.</b> 아래에서 비용, ECA 거리, 통항로 비교를 확인하세요. 세부 값은 고급 옵션에서.</div></div>
+<div class="step"><i>1</i><span>항해</span></div><div class="grid"><div><label for="from">출발항</label><input id="from" list="portlist" autocomplete="off" placeholder="항구명 또는 위도, 경도"></div><div><label for="to">도착항</label><input id="to" list="portlist" autocomplete="off" placeholder="항구명 또는 위도, 경도"></div><div><label for="date">항해일</label><input id="date" type="date"></div><div><label for="pass">통항로</label><select id="pass"><option value="auto">자동 (최단)</option><option value="suez">수에즈 (파나마 회피)</option><option value="panama">파나마 (수에즈 회피)</option><option value="cape">희망봉</option></select></div></div><div class="step"><i>2</i><span>선박</span></div><div class="grid"><div><label for="preset">선종 프리셋 <span class="hint">(대략값)</span></label><select id="preset"></select></div><div><label for="speed">운항 속력 (kn)</label><input id="speed" type="number" step="0.1" value="15"></div></div><details class="adv"><summary>연료 소모와 용선료 <span class="hint">· 소모량, MGO 계수, 용선료, 용골 거치 연도</span></summary><div class="body"><div class="grid"><div><label for="vref">기준 속력 (kn)</label><input id="vref" type="number" step="0.1" value="15"></div><div><label for="cref">기준 속력 주기관 소모량 (t/일)<span class="tip" tabindex="0" data-tip="기준 속력에서의 주기관 소모량. 최근 정오 보고서 값이 가장 좋습니다.">?</span></label><input id="cref" type="number" step="0.1" value="35"></div><div><label for="aux">항해 중 발전기 (t/일)</label><input id="aux" type="number" step="0.1" value="3"></div><div><label for="kmgo">MGO 계수 <span class="hint">(발열량 비)</span><span class="tip" tabindex="0" data-tip="MGO는 VLSFO보다 발열량이 높아 같은 에너지에 더 적은 톤이 필요합니다. 보통 0.96.">?</span></label><input id="kmgo" type="number" step="0.01" value="0.96"></div><div><label for="voy">연간 항차 <span class="hint">(편도)</span><span class="tip" tabindex="0" data-tip="연간 편도 항차 수. 스크러버 연간 절감액과 회수 기간 계산에 씁니다.">?</span></label><input id="voy" type="number" value="8"></div><div><label for="hire">용선료 (USD/일)<span class="tip" tabindex="0" data-tip="일일 용선료나 운항비. 긴 항로의 추가 일수 비용 계산에 씁니다.">?</span></label><input id="hire" type="number" value="25000"></div><div><label for="keel">용골 거치 연도 <span class="hint">(NOx Tier III)</span><span class="tip" tabindex="0" data-tip="용골 거치 연도. NOx Tier III는 해역별 기준일 이후 건조된 선박에만 적용됩니다.">?</span></label><input id="keel" type="number" value="2022"></div></div></div></details><details class="adv"><summary>연료 단가와 EU ETS <span class="hint">· {{ASOF}} 기준 참고 가격이 채워져 있음</span></summary><div class="body"><div class="grid"><div><label for="pv">VLSFO (USD/t)</label><input id="pv" type="number"></div><div><label for="pm">MGO (USD/t)</label><input id="pm" type="number"></div><div><label for="ph">HSFO (USD/t)</label><input id="ph" type="number"></div><div><label for="pu">요소수 (USD/t)</label><input id="pu" type="number"></div><div><label for="ureapct">요소수 사용량 <span class="hint">(NOx ECA 내 연료 대비 %)</span></label><input id="ureapct" type="number" step="0.5" value="6"></div><div><label for="eua">EU 배출권 가격 (EUR/t CO2)</label><input id="eua" type="number" step="0.5"></div><div><label for="eurusd">EUR→USD 환율</label><input id="eurusd" type="number" step="0.01"></div><div><label for="tsuez">수에즈 통행료 (USD) <span class="hint">(추정치 입력)</span></label><input id="tsuez" type="number" value="0"></div><div><label for="tpan">파나마 통행료 (USD)</label><input id="tpan" type="number" value="0"></div></div></div></details><details class="adv"><summary>스크러버 대안 <span class="hint">· HSFO + 스크러버와 MGO 비교</span></summary><div class="body"><div class="grid"><div><label for="capex">스크러버 설치비 (천 USD)</label><input id="capex" type="number" value="3500"></div><div><label for="sopex">스크러버 운영비 (천 USD/년)</label><input id="sopex" type="number" value="150"></div><div><label for="khs">HSFO 계수 <span class="hint">(발열량+전력)</span></label><input id="khs" type="number" step="0.01" value="1.03"></div><div><label for="disc">할인율 (%)</label><input id="disc" type="number" value="8"></div><div><label for="yrs">평가 기간 (년)</label><input id="yrs" type="number" value="10"></div></div></div></details><details class="adv"><summary>운하 통과 검토 <span class="hint">· 파나마·수에즈 제한용 주요 치수</span></summary><div class="body"><div class="grid"><div><label for="loa">LOA (m)</label><input id="loa" type="number" step="0.1" value="229"></div><div><label for="beam">폭 (m)</label><input id="beam" type="number" step="0.1" value="32.26"></div><div><label for="draft">흘수 (m)</label><input id="draft" type="number" step="0.1" value="12.2"></div></div></div></details><details class="adv"><summary>경유항 <span class="hint">· 중간 기항지 최대 2곳</span></summary><div class="body"><div class="grid"><div><label for="via1">경유항 1 <span class="hint">(선택)</span></label><input id="via1" list="portlist" autocomplete="off" placeholder="항구명 또는 위도, 경도"></div><div><label for="via2">경유항 2 <span class="hint">(선택)</span></label><input id="via2" list="portlist" autocomplete="off" placeholder="항구명 또는 위도, 경도"></div></div></div></details>
+<div class="actions"><button id="calc">계산하기</button><button class="ghost" id="share">이 항해 링크 복사</button><button class="ghost" id="csv">CSV 다운로드</button><button class="ghost" id="print">인쇄 / PDF</button></div>
 </div>
-<h2>선박과 연료 소모</h2>
-<div class="grid">
-<div><label for="preset">선종 프리셋 <span class="hint">(대략값)</span></label><select id="preset"></select></div>
-<div><label for="speed">운항 속력 (kn)</label><input id="speed" type="number" step="0.1" value="15"></div>
-<div><label for="vref">기준 속력 (kn)</label><input id="vref" type="number" step="0.1" value="15"></div>
-<div><label for="cref">기준 속력 주기관 소모량 (t/일)</label><input id="cref" type="number" step="0.1" value="35"></div>
-<div><label for="aux">항해 중 발전기 (t/일)</label><input id="aux" type="number" step="0.1" value="3"></div>
-<div><label for="kmgo">MGO 계수 <span class="hint">(발열량 비)</span></label><input id="kmgo" type="number" step="0.01" value="0.96"></div>
-<div><label for="voy">연간 항차 <span class="hint">(편도)</span></label><input id="voy" type="number" value="8"></div>
-<div><label for="hire">용선료 (USD/일)</label><input id="hire" type="number" value="25000"></div>
-</div>
-<h2>연료 단가</h2>
-<div class="grid">
-<div><label for="pv">VLSFO (USD/t)</label><input id="pv" type="number"></div>
-<div><label for="pm">MGO (USD/t)</label><input id="pm" type="number"></div>
-<div><label for="ph">HSFO (USD/t)</label><input id="ph" type="number"></div>
-<div><label for="pu">요소수 (USD/t)</label><input id="pu" type="number"></div>
-<div><label for="ureapct">요소수 사용량 <span class="hint">(NOx ECA 내 연료 대비 %)</span></label><input id="ureapct" type="number" step="0.5" value="6"></div>
-<div><label for="eua">EU 배출권 가격 (EUR/t CO2)</label><input id="eua" type="number" step="0.5"></div>
-<div><label for="eurusd">EUR→USD 환율</label><input id="eurusd" type="number" step="0.01"></div>
-<div><label for="tsuez">수에즈 통행료 (USD) <span class="hint">(추정치 입력)</span></label><input id="tsuez" type="number" value="0"></div>
-<div><label for="tpan">파나마 통행료 (USD)</label><input id="tpan" type="number" value="0"></div>
-</div>
-<h2>스크러버 대안</h2>
-<div class="grid">
-<div><label for="capex">스크러버 설치비 (천 USD)</label><input id="capex" type="number" value="3500"></div>
-<div><label for="sopex">스크러버 운영비 (천 USD/년)</label><input id="sopex" type="number" value="150"></div>
-<div><label for="khs">HSFO 계수 <span class="hint">(발열량+전력)</span></label><input id="khs" type="number" step="0.01" value="1.03"></div>
-<div><label for="disc">할인율 (%)</label><input id="disc" type="number" value="8"></div>
-<div><label for="yrs">평가 기간 (년)</label><input id="yrs" type="number" value="10"></div>
-</div>
-<h2>주요 치수 <span class="hint">(운하 통과 검토)</span></h2>
-<div class="grid">
-<div><label for="loa">LOA (m)</label><input id="loa" type="number" step="0.1" value="229"></div>
-<div><label for="beam">폭 (m)</label><input id="beam" type="number" step="0.1" value="32.26"></div>
-<div><label for="draft">흘수 (m)</label><input id="draft" type="number" step="0.1" value="12.2"></div>
-</div>
-<button id="calc">계산하기</button> <button class="ghost" id="share">이 항해 링크 복사</button> <button class="ghost" id="csv">CSV 다운로드</button> <button class="ghost" id="print">인쇄 / PDF</button>
-</div>
-<div class="card"><div id="out"></div></div>
+<div class="card out-card"><div class="out-title"><h2>결과</h2><span class="live">입력하면 바로 갱신</span></div><div id="out"></div></div>
 <div class="ad-slot"></div>
 <h2>계산 방법</h2>
 <p>항로는 약 150개 항구와 60개 해상 경유점(해협, 운하, 곶)으로 이루어진 네트워크에서 최단 경로를 찾고, 각 구간은 대권 항로로 그립니다. 항적을 5해리마다 샘플링해 MARPOL 부속서 VI 배출규제해역의 단순화된 경계와 비교합니다. 해역 적용 여부는 항해일에 따라 달라집니다. 0.10% 황 기준은 시행일 이후에만, NOx Tier III는 해역이 시행 중이면서 선박 용골 거치일이 기준일 이후일 때만 적용합니다.</p>

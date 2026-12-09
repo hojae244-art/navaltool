@@ -5,36 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admiralty Coefficient Calculator - Ship Speed, Power & Fuel</title>
 <meta name="description" content="Estimate required engine power and fuel consumption at a new speed or displacement with the Admiralty coefficient. Slow steaming fuel savings table.">
+<meta name="theme-color" content="#0b2545">
 <link rel="canonical" href="https://navaltool.com/admiralty-coefficient/">
 <link rel="alternate" hreflang="en" href="https://navaltool.com/admiralty-coefficient/">
 <link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/admiralty-coefficient/">
 <link rel="alternate" hreflang="x-default" href="https://navaltool.com/admiralty-coefficient/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Admiralty Coefficient Calculator - Ship Speed, Power & Fuel">
+<meta property="og:description" content="Estimate required engine power and fuel consumption at a new speed or displacement with the Admiralty coefficient. Slow steaming fuel savings table.">
+<meta property="og:url" content="https://navaltool.com/admiralty-coefficient/">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="../assets/style.css">
 <!-- AdSense: paste the AdSense <script> here after approval -->
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="logo" href="../index.html">NavalTool</a>
-<nav><a href="../eca-route-planner/">ECA Route Planner</a><a href="../hull-coefficients/">Hull Coefficients</a><a href="../swept-path/">Swept Path</a><a href="../admiralty-coefficient/">Speed & Power</a><a href="../marine-unit-converter/">Units</a><a class="lang" href="../ko/admiralty-coefficient/" hreflang="ko">한국어</a></nav>
+<a class="logo" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>Naval<b>Tool</b></span></a>
+<button class="menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav><a href="../eca-route-planner/">ECA Route Planner</a><a href="../hull-coefficients/">Hull Coefficients</a><a href="../swept-path/">Swept Path</a><a href="../admiralty-coefficient/" class="on">Speed & Power</a><a href="../marine-unit-converter/">Units</a><a class="lang" href="../ko/admiralty-coefficient/" hreflang="ko">한국어</a></nav>
 </div></header>
-<main class="wrap">
-<h1>Admiralty Coefficient Calculator</h1>
-<p class="lead">Estimate the engine power and fuel needed at a new speed or displacement from one known operating point, and see how much slow steaming saves.</p>
-<div class="card">
-<h2 style="margin-top:0">Known condition</h2>
+<main>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../index.html">NavalTool</a> / Ship design</div><h1>Admiralty Coefficient Calculator</h1><p class="lead">Estimate the engine power and fuel needed at a new speed or displacement from one known operating point, and see how much slow steaming saves.</p><div class="badges"><span class="badge cat">Ship design</span><span class="badge">Free, no sign-up</span><span class="badge">Runs in your browser</span><span class="badge">Formulas shown</span></div></div></section>
+<div class="wrap">
+
+<div class="tool">
+<div class="card" data-live="calc">
+<div class="step"><i>1</i><span>Known condition</span></div>
 <div class="grid">
 <div><label for="d1">Displacement Δ₁ (t)</label><input id="d1" type="number" value="60000"></div>
 <div><label for="v1">Speed V₁ (kn)</label><input id="v1" type="number" step="0.1" value="14.5"></div>
 <div><label for="p1">Shaft power P₁ (kW)</label><input id="p1" type="number" value="9000"></div>
-<div><label for="sfoc">SFOC (g/kWh)</label><input id="sfoc" type="number" value="175"></div>
+<div><label for="sfoc">SFOC (g/kWh)<span class="tip" tabindex="0" data-tip="Specific fuel oil consumption of the main engine at that load, in g/kWh. 165 to 185 is typical for two-stroke engines.">?</span></label><input id="sfoc" type="number" value="175"></div>
 </div>
-<h2>New condition</h2>
+<div class="step"><i>2</i><span>New condition</span></div>
 <div class="grid">
 <div><label for="d2">Displacement Δ₂ (t)</label><input id="d2" type="number" value="60000"></div>
 <div><label for="v2">Speed V₂ (kn)</label><input id="v2" type="number" step="0.1" value="12"></div>
 </div>
-<button id="calc">Calculate</button>
-<div id="out" style="margin-top:14px"></div>
+<button id="calc" hidden>Calculate</button>
+</div>
+<div class="card out-card sticky"><div class="out-title"><h2>Results</h2><span class="live">Updates as you type</span></div><div id="out"></div>
+</div>
 </div>
 <div class="ad-slot"></div>
 <div id="tbl"></div>
@@ -64,11 +75,16 @@ $('calc').onclick=()=>{const d1=v('d1'),v1=v('v1'),p1=v('p1'),d2=v('d2')||d1,v2=
 $('calc').click();
 </script>
 
+</div>
 </main>
 <footer class="site"><div class="wrap">
-<a href="../about.html">About</a><a href="../privacy.html">Privacy Policy</a><a href="../contact.html">Contact</a>
-<p>All calculations run in your browser; nothing you enter is sent to a server. Results are estimates for preliminary design and planning only. Always verify against approved stability booklets, sea trial data and class rules.</p>
-<p>&copy; 2026 NavalTool. All rights reserved.</p>
+<div class="fgrid">
+<div><a class="logo" href="../index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>NavalTool</span></a><p>Free calculators for naval architects, marine engineers and ship operators. Built and checked by a naval architect.</p><p class="small">All calculations run in your browser; nothing you enter is sent to a server. Results are estimates for preliminary design and planning only. Always verify against approved stability booklets, sea trial data and class rules.</p></div>
+<div><h4>Tools</h4><a href="../eca-route-planner/">ECA Route Planner</a><a href="../hull-coefficients/">Hull Coefficients</a><a href="../swept-path/">Swept Path</a><a href="../admiralty-coefficient/">Speed & Power</a><a href="../marine-unit-converter/">Units</a></div>
+<div><h4>Site</h4><a href="../about.html">About</a><a href="../privacy.html">Privacy Policy</a><a href="../contact.html">Contact</a></div>
+</div>
+<div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>Regulation & price data as of 2026-12</span></div>
 </div></footer>
+<script src="../assets/js/ui.js"></script>
 </body>
 </html>

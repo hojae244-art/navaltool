@@ -1,28 +1,31 @@
 <h1>선형 계수 계산기</h1>
 <p class="lead">방형계수, 중앙단면계수, 주형계수, 수선면계수, 연직주형계수를 계산하거나 주요 치수와 C<sub>B</sub>로 배수량을 추정합니다.</p>
-<div class="card">
-<h2 style="margin-top:0">주요 치수</h2>
+<div class="tool">
+<div class="card" data-live="calcA calcB">
+<div class="step"><i>1</i><span>주요 치수</span></div>
 <div class="grid">
 <div><label for="L">길이 L (m) <span class="hint">LBP 또는 LWL</span></label><input id="L" type="number" step="0.01" value="180"></div>
 <div><label for="B">폭 B (m)</label><input id="B" type="number" step="0.01" value="32"></div>
 <div><label for="T">흘수 T (m)</label><input id="T" type="number" step="0.01" value="11"></div>
 <div><label for="rho">해수 밀도 (t/m³)</label><input id="rho" type="number" step="0.001" value="1.025"></div>
 </div>
-<h2>방법 A: 배수 용적과 면적으로 계산</h2>
+<div class="step"><i>2</i><span>방법 A: 배수 용적과 면적으로 계산</span></div>
 <div class="grid">
 <div><label for="vol">배수 용적 ∇ (m³)</label><input id="vol" type="number" value="50000"></div>
 <div><label for="am">중앙횡단면적 A<sub>M</sub> (m²)</label><input id="am" type="number" value="345"></div>
 <div><label for="awp">수선면적 A<sub>WP</sub> (m²)</label><input id="awp" type="number" value="4900"></div>
 </div>
-<button id="calcA">계수 계산</button>
-<div id="outA" style="margin-top:14px"></div>
-<h2>방법 B: C<sub>B</sub>로 배수량 계산</h2>
+<button id="calcA" hidden>계수 계산</button>
+<div class="step"><i>3</i><span>방법 B: C<sub>B</sub>로 배수량 계산</span></div>
 <div class="grid">
 <div><label for="cb">방형계수 C<sub>B</sub></label><input id="cb" type="number" step="0.001" value="0.78"></div>
-<div><label for="cwp">수선면계수 C<sub>WP</sub> <span class="hint">(TPC 계산용)</span></label><input id="cwp" type="number" step="0.001" value="0.86"></div>
+<div><label for="cwp">수선면계수 C<sub>WP</sub> <span class="hint">(TPC 계산용)</span><span class="tip" tabindex="0" data-tip="수선면계수. TPC 계산에만 필요합니다.">?</span></label><input id="cwp" type="number" step="0.001" value="0.86"></div>
 </div>
-<button id="calcB">배수량 계산</button>
-<div id="outB" style="margin-top:14px"></div>
+<button id="calcB" hidden>배수량 계산</button>
+</div>
+<div class="card out-card sticky"><div class="out-title"><h2>결과</h2><span class="live">입력하면 바로 갱신</span></div><h3 style="margin:6px 0 8px">방법 A</h3><div id="outA"></div>
+<h3 style="margin:18px 0 8px">방법 B</h3><div id="outB"></div>
+</div>
 </div>
 <div class="ad-slot"></div>
 <h2>공식</h2>
