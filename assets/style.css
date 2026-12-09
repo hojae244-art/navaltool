@@ -223,3 +223,9 @@ footer.site .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:22px;padd
   .pagehead{background:none;color:#000}.pagehead::after{display:none}.pagehead .lead{color:#333}
   main .wrap{max-width:none}.card{border:0;padding:0;box-shadow:none}.tool{display:block}
 }
+/* consent banner */
+.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:100;max-width:720px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 40px rgba(11,37,69,.25);padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:.9rem}
+.consent p{margin:0;flex:1 1 320px}
+.consent div{display:flex;gap:8px}
+.consent button{margin:0;padding:8px 16px}
+@media print{.consent{display:none!important}}

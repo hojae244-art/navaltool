@@ -14,3 +14,54 @@
     box.addEventListener('change', function (e) { if (e.target.type !== 'file') run(); });
   });
 })();
+
+/* Analytics events (GA4) and cookie consent banner. Inputs are never sent, only which feature was used. */
+(function () {
+  var ko = document.documentElement.lang === 'ko';
+  var seg = location.pathname.replace(/^\/(ko\/)?/, '').split('/')[0].replace('.html', '') || 'home';
+  function track(name, extra) {
+    if (typeof gtag !== 'function') return;
+    var p = { tool: seg, lang: ko ? 'ko' : 'en' }; for (var k in extra || {}) p[k] = extra[k];
+    gtag('event', name, p);
+  }
+  window.ntTrack = track;
+  var NAMES = { calc: 'calculate', calcA: 'calculate', calcB: 'calculate', share: 'share_link', csv: 'export_csv',
+    print: 'print', png: 'export_png', sample: 'load_sample', play: 'play_animation', add: 'add_leg' };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button[id]');
+    if (b && e.isTrusted && NAMES[b.id]) track(NAMES[b.id]);
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (a && a.hostname && a.hostname !== location.hostname) track('outbound_click', { link_domain: a.hostname });
+  });
+  var used = false;
+  function firstUse(e) {
+    if (used || !e.isTrusted || !e.target.closest('main')) return;
+    if (!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+    used = true; track('tool_use');
+  }
+  document.addEventListener('input', firstUse); document.addEventListener('change', firstUse);
+  document.addEventListener('change', function (e) { if (e.isTrusted && e.target.type === 'file' && e.target.files.length) track('upload_file'); });
+
+  // Consent banner: shown to visitors in European time zones (where analytics is off by default) and from the footer link.
+  var KEY = 'nt_consent', saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  function setChoice(v) {
+    try { localStorage.setItem(KEY, v); } catch (e) {}
+    if (typeof gtag === 'function') gtag('consent', 'update', { analytics_storage: v });
+    var el = document.getElementById('nt-consent'); if (el) el.remove();
+  }
+  function show() {
+    if (document.getElementById('nt-consent')) return;
+    var d = document.createElement('div'); d.id = 'nt-consent'; d.className = 'consent';
+    var pp = document.querySelector('footer a[href$="privacy.html"]');
+    d.innerHTML = '<p>' + (ko ? '방문 통계(Google Analytics)를 위해 쿠키를 써도 될까요? 계산에 입력한 값은 수집하지 않습니다. '
+      : 'May we use cookies for visitor statistics (Google Analytics)? Values you enter in the calculators are never collected. ')
+      + (pp ? '<a href="' + pp.getAttribute('href') + '">' + (ko ? '개인정보처리방침' : 'Privacy policy') + '</a>' : '') + '</p>'
+      + '<div><button class="ghost" data-v="denied">' + (ko ? '거부' : 'Decline') + '</button><button data-v="granted">' + (ko ? '동의' : 'Accept') + '</button></div>';
+    d.addEventListener('click', function (e) { var v = e.target.getAttribute('data-v'); if (v) setChoice(v); });
+    document.body.appendChild(d);
+  }
+  if (!saved && /^(Europe|Atlantic\/(Reykjavik|Canary|Madeira|Azores))/.test(tz)) show();
+  document.querySelectorAll('.cookie-link').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); show(); }); });
+})();
