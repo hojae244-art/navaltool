@@ -14,7 +14,7 @@
     w14: (d, h) => `${d}: 어느 24시간 동안 근무가 ${h}시간입니다 (근무시간 기준 최대 14시간).`,
     w72: (h) => `7일 근무 ${h}시간: 근무시간 기준(최대 72시간)을 고른 기국이라면 초과입니다.`,
     cols: ['날짜', '휴식', '근무', '24시간 중 최소 휴식', '휴식 2회 합계(최소)', '가장 긴 휴식', '휴식 횟수', '누적 휴식', '판정'],
-    tot: '7일 합계', restW: '7일 휴식', workW: '7일 근무', minR: '24시간 최소 휴식', viol: '위반', h: '시간', pass: '✅', fail: '❌',
+    tot: '7일 합계', restW: '7일 휴식', workW: '7일 근무', minR: '24시간 최소 휴식', viol: '위반 건수', allok: '모든 기준 충족', h: '시간', pass: '✅', fail: '❌',
     c24: '24시간 구간별 휴식', c24y: '휴식 (시간)', c24x: '구간 끝', c24s: '직전 24시간 휴식', lim10: '최소 10시간 미만', worst: '최저', breach: '위반 구간',
     c24h: '각 점은 그 시각에 끝나는 24시간 동안의 휴식이에요. 차트를 누르면 해당 24시간이 격자에 주황색 밑줄로 표시돼요.',
     c7: '7일 누적 휴식', c7s: '누적 휴식', c7p: '77시간 페이스 (하루 11시간)', c7y: '누적 휴식 (시간)', c7x: '경과',
@@ -30,7 +30,7 @@
     w14: (d, h) => `${d}: ${h} h of work in a 24-hour period (hours-of-work limit 14 h).`,
     w72: (h) => `${h} h of work in 7 days: over the 72 h limit if your flag uses hours of work instead of hours of rest.`,
     cols: ['Day', 'Rest', 'Work', 'Min. rest in any 24 h', 'Best 2 rest periods (min.)', 'Longest rest', 'Rest periods', 'Rest so far', 'Status'],
-    tot: '7-day total', restW: 'Rest in 7 days', workW: 'Work in 7 days', minR: 'Least rest in any 24 h', viol: 'Issues', h: 'h', pass: '✅', fail: '❌',
+    tot: '7-day total', restW: 'Rest in 7 days', workW: 'Work in 7 days', minR: 'Least rest in any 24 h', viol: 'issues found', viol1: 'issue found', allok: 'All rules met', h: 'h', pass: '✅', fail: '❌',
     c24: 'Rest in each rolling 24 hours', c24y: 'Rest (h)', c24x: 'Window ending', c24s: 'Rest in the previous 24 h', lim10: 'Below the 10 h minimum', worst: 'Least', breach: 'Breach',
     c24h: 'Each point is the rest in the 24 hours ending at that time. Tap the chart to underline that 24-hour window in orange on the grid.',
     c7: 'Rest over the 7 days', c7s: 'Rest so far', c7p: '77 h pace (11 h a day)', c7y: 'Rest so far (h)', c7x: 'Elapsed',
@@ -65,7 +65,7 @@
       }
     }
     grid.innerHTML = h;
-    if (isN) grid.querySelectorAll('.rh-head b').forEach((x, i) => (x.textContent = i % 2 ? '' : '+' + i));
+    if (isN) grid.querySelectorAll('.rh-head b').forEach((x, i) => (x.textContent = i % 2 ? '' : String(i).padStart(2, '0') + '/' + (i + 12)));
   }
   window.addEventListener('resize', () => { if (narrow() !== isN) { build(); paint(); check(); } });
   function paint() {
@@ -97,7 +97,7 @@
         if (s0 + S > N && s0 !== d * S) break;
         const e0 = Math.min(s0 + S, N), len = e0 - s0;
         let r = 0; for (let k = s0; k < e0; k++) r += flat[k] ? 0 : 1;
-        const pcs = runs.filter((q) => !q.v && q.e > s0 && q.s < e0).map((q) => (q.e - q.s) / 2).sort((x, y) => y - x);
+        const pcs = runs.filter((q) => !q.v && q.e > s0 && q.s < e0).map((q) => (Math.min(q.e, e0) - Math.max(q.s, s0)) / 2).sort((x, y) => y - x); // only the part inside this 24 h window counts
         const top2 = (pcs[0] || 0) + (pcs[1] || 0);
         if (len === S) { minR = Math.min(minR, r / 2); maxW = Math.max(maxW, (S - r) / 2); }
         minTop2 = Math.min(minTop2, top2); minTop1 = Math.min(minTop1, pcs[0] || 0);
@@ -123,7 +123,7 @@
     const notes = [];
     if (max24w > 14) notes.push(T.w14('', f(max24w, 1)).replace(/^: /, ''));
     if (work7 > 72) notes.push(T.w72(f(work7, 1)));
-    let h = '<div class="grid kpis">' + NT.stat(issues.length ? T.fail + ' ' + issues.length : T.pass, T.viol, true) +
+    let h = '<div class="grid kpis">' + NT.stat(issues.length ? T.fail + ' ' + issues.length : T.pass, issues.length ? (issues.length === 1 && T.viol1 ? T.viol1 : T.viol) : T.allok, true) +
       NT.stat(f(rest7, 1) + ' ' + T.h, T.restW + ' (≥ 77)') + NT.stat(f(work7, 1) + ' ' + T.h, T.workW) + NT.stat(f(min24, 1) + ' ' + T.h, T.minR + ' (≥ 10)') + '</div>';
     h += issues.length ? `<div class="msg" style="margin-top:12px"><ul style="margin:0;padding-left:18px">${issues.map((x) => `<li>${x}</li>`).join('')}</ul></div>` : `<p style="margin-top:12px">✅ ${T.ok}</p>`;
     if (notes.length) h += `<p class="hint">${notes.join(' ')}</p>`;

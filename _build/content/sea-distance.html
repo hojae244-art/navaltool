@@ -15,11 +15,13 @@
 <div><label for="dep">Departure</label><input id="dep" type="datetime-local"></div>
 <div><label for="pass">Route</label><select id="pass"><option value="auto">Auto (shortest)</option><option value="suez">Via Suez, avoid Panama</option><option value="panama">Via Panama, avoid Suez</option><option value="cape">Via Cape of Good Hope</option></select></div>
 </div>
-<details class="adv"><summary>More options <span class="hint">· weather margin, units</span></summary><div class="body"><div class="grid">
+<details class="adv"><summary>More options <span class="hint">· weather margin, canal time, units</span></summary><div class="body"><div class="grid">
 <div><label for="margin">Weather margin (%)<span class="tip" tabindex="0" data-tip="Extra time for weather and currents. 5-10% is common for ocean passages.">?</span></label><input id="margin" type="number" step="1" min="0" value="0"></div>
+<div><label for="csuez">Suez transit + waiting (days)<span class="tip" tabindex="0" data-tip="Canal transit incl. convoy/queue. About 1 day is typical for Suez; longer if traffic is heavy.">?</span></label><input id="csuez" type="number" step="0.5" min="0" value="1"></div>
+<div><label for="cpan">Panama transit + waiting (days)<span class="tip" tabindex="0" data-tip="Transit takes about 10 hours; waiting without a booked slot often adds 1-3 days.">?</span></label><input id="cpan" type="number" step="0.5" min="0" value="1.5"></div>
 <div><label for="unit">Show distance in</label><select id="unit"><option value="nm">Nautical miles</option><option value="km">Kilometres</option><option value="mi">Statute miles</option></select></div>
 </div></div></details>
-<div class="actions"><button id="calc">Calculate</button><button class="ghost" id="share">Copy link</button></div>
+<div class="actions"><button id="calc" hidden>Calculate</button><button class="ghost" id="share">Copy link</button></div>
 <div class="popular"><span class="hint">Popular:</span>
 <button type="button" data-route="SHA-RTM">Shanghai → Rotterdam</button><button type="button" data-route="SIN-RTM">Singapore → Rotterdam</button><button type="button" data-route="PUS-LAX">Busan → Los Angeles</button><button type="button" data-route="SHA-LAX">Shanghai → Los Angeles</button><button type="button" data-route="HOU-RTM">Houston → Rotterdam</button><button type="button" data-route="SIN-JED">Singapore → Jeddah</button><button type="button" data-route="NYNJ-HAM">New York → Hamburg</button><button type="button" data-route="SYD-SIN">Sydney → Singapore</button>
 </div>
@@ -28,7 +30,7 @@
 </div>
 <div class="ad-slot"></div>
 <h2>How the distance is calculated</h2>
-<p>Ships cannot sail in a straight line on a map. The calculator finds the shortest path through a network of about 150 ports and 60 ocean waypoints at straits, canals and capes (Singapore Strait, Suez, Gibraltar, Dover, Panama, the Cape of Good Hope and others). Each leg is a great circle, the shortest line on the globe. Sailing time is <span class="f">distance ÷ (speed × 24)</span> days, plus the weather margin and any port time you add for stops.</p>
+<p>Ships cannot sail in a straight line on a map. The calculator finds the shortest path through a network of about 150 ports and 60 ocean waypoints at straits, canals and capes (Singapore Strait, Suez, Gibraltar, Dover, Panama, the Cape of Good Hope and others). Each leg is a great circle, the shortest line on the globe, bent around coastlines where needed (coastlines from Natural Earth). Sailing time is <span class="f">distance ÷ (speed × 24)</span> days, plus the weather margin, canal transit and waiting time (default 1 day for Suez, 1.5 days for Panama) and any port time you add for stops. The arrival estimate does not include time in the load or discharge port.</p>
 <h2>Nautical miles and knots</h2>
 <p>One nautical mile is exactly 1,852 m, roughly one minute of latitude. A knot is one nautical mile per hour, so a ship at 14 knots covers 336 nm a day. Container ships typically sail at 14-20 knots, bulk carriers and tankers at 11-14 knots, and many ships slow steam below their design speed to save fuel.</p>
 <h2>FAQ</h2>
@@ -36,6 +38,8 @@
 <p><b>Can I use my own position?</b><br>Yes. Type coordinates like <code>35.1, 129.0</code> (latitude, longitude) in any port box.</p>
 <p><b>What about fuel and emissions?</b><br>Use the <a href="../eca-route-planner/">ECA Route Planner</a> for fuel, MGO in Emission Control Areas, EU ETS and voyage cost on the same route.</p>
 <script src="{{P}}assets/js/eca-route-data.js"></script>
+<script src="{{P}}assets/js/sea-lanes.js"></script>
+<script src="{{P}}assets/js/world-land.js"></script>
 <script src="{{P}}assets/js/ntchart.js"></script>
 <style>.sd-sub{margin:-4px 0 2px}</style>
 <script src="{{P}}assets/js/sea-distance.js"></script>

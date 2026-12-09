@@ -5,21 +5,22 @@
   const { ko, $, num, f, stat } = NT;
   const T = ko ? {
     from: '부터', to: '까지', why: '사유', pct: '계산 비율 %', dem: '체선 중에도', del: '삭제', add: '+ 공제 시간 추가',
-    fill: '허용 정박 시간과 시작·종료 시각을 입력하세요.', allowed: '허용 정박 기간', used: '사용한 정박 기간', onDem: '체선 시간', saved: '절약 시간(조출)',
+    fill: '허용 정박 시간과 시작·종료 시각을 입력하세요.', allowed: '허용 정박 기간', used: '사용한 정박 기간', usedSub: '허용 범위 안', onDem: '체선 시간', saved: '절약 시간(조출)',
     demAmt: '체선료', desAmt: '조출료', expired: '정박 기간 만료', start: '정박 기간 시작', none: '만료 안 됨', day: '날짜', counted: '계산된 시간',
     excl: '조건상 제외', ded: '공제', cum: '누적', state: '일별 정박 시간 계산서', legend: ['계산', '조건상 제외', '공제', '체선'],
-    rain: '비로 작업 중단', tl: '정박 시간 타임라인', cumT: '누적 사용 시간 vs 허용 시간', lanes: ['턴 타임', '계산', '조건상 제외', '공제', '체선'], cumS: '사용한 시간(누적)', allowS: '허용 정박 기간', yL: '사용한 시간(일)', exp: '만료', nor: 'NOR', done: '완료', desBand: '조출(절약 시간)', cumHint: '선이 평평한 구간은 시간이 계산되지 않은 때예요. 회색 음영은 조건상 제외 시간이에요.', hintDem: ' 빨간 음영은 체선 시간이에요.', hintDes: ' 청록색 음영은 남은 정박 시간(조출)이에요.', d: '일', h: '시간', mi: '분', bad: '종료 시각이 시작 시각보다 빠릅니다.', badRow: '공제 시간의 시작·종료를 확인하세요.'
+    rain: '비로 작업 중단', tl: '정박 시간 타임라인', cumT: '누적 사용 시간 vs 허용 시간', lanes: ['턴 타임', '계산', '조건상 제외', '공제', '체선'], cumS: '사용한 시간(누적)', allowS: '허용 정박 기간', yL: '사용한 시간(일)', exp: '만료', nor: 'NOR', done: '완료', desBand: '조출(절약 시간)', cumHint: '선이 평평한 구간은 시간이 계산되지 않은 때예요. 회색 음영은 조건상 제외 시간이에요.', hintDem: ' 빨간 음영은 체선 시간이에요.', hintDes: ' 청록색 음영은 남은 정박 시간(조출)이에요.', d: '일', h: '시간', mi: '분', bad: '종료 시각이 시작 시각보다 빠릅니다.', badRow: '공제 시간의 시작·종료를 확인하세요.', wts: '작업 시간 절약(WTS) 기준', ats: '전체 시간 절약(ATS) 기준', gencon: 'GENCON 방식', projExp: '정박 기간이 만료됐을 시각', total: '전체 계산 시간'
   } : {
     from: 'From', to: 'To', why: 'Reason', pct: 'Counts %', dem: 'Also on demurrage', del: 'Remove', add: '+ Add a deduction',
-    fill: 'Enter allowed laytime and the start and end times.', allowed: 'Laytime allowed', used: 'Laytime used', onDem: 'Time on demurrage', saved: 'Time saved (despatch)',
+    fill: 'Enter allowed laytime and the start and end times.', allowed: 'Laytime allowed', used: 'Laytime used', usedSub: 'up to the allowance', onDem: 'Time on demurrage', saved: 'Time saved (despatch)',
     demAmt: 'Demurrage', desAmt: 'Despatch', expired: 'Laytime expired', start: 'Laytime commenced', none: 'not expired', day: 'Date', counted: 'Counted',
     excl: 'Excluded by terms', ded: 'Deducted', cum: 'Running total', state: 'Daily laytime statement', legend: ['Counting', 'Excluded by terms', 'Deduction', 'Demurrage'],
-    rain: 'Rain, loading stopped', tl: 'Laytime timeline', cumT: 'Laytime used vs allowed', lanes: ['Turn time', 'Counts', 'Excluded by terms', 'Deducted', 'Demurrage'], cumS: 'Time used (cumulative)', allowS: 'Laytime allowed', yL: 'Time used (days)', exp: 'Expires', nor: 'NOR', done: 'Done', desBand: 'Despatch (time saved)', cumHint: 'Flat stretches are time that did not count. Grey shading is time excluded by the terms.', hintDem: ' Red shading is time on demurrage.', hintDes: ' The teal band is laytime left unused (despatch).', d: 'd', h: 'h', mi: 'm', bad: 'Completion is before laytime starts.', badRow: 'Check the start and end of each deduction.'
+    rain: 'Rain, loading stopped', tl: 'Laytime timeline', cumT: 'Laytime used vs allowed', lanes: ['Turn time', 'Counts', 'Excluded by terms', 'Deducted', 'Demurrage'], cumS: 'Time used (cumulative)', allowS: 'Laytime allowed', yL: 'Time used (days)', exp: 'Expires', nor: 'NOR', done: 'Done', desBand: 'Despatch (time saved)', cumHint: 'Flat stretches are time that did not count. Grey shading is time excluded by the terms.', hintDem: ' Red shading is time on demurrage.', hintDes: ' The teal band is laytime left unused (despatch).', d: 'd', h: 'h', mi: 'm', bad: 'Completion is before laytime starts.', badRow: 'Check the start and end of each deduction.', wts: 'working time saved (WTS)', ats: 'all time saved (ATS)', gencon: 'GENCON style', projExp: 'Laytime would have expired', total: 'Total time counted'
   };
   const pad = (n) => String(n).padStart(2, '0');
   const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
   const show = (d) => d.toLocaleString(NT.loc, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
   const dhm = (min) => { const neg = min < 0; min = Math.round(Math.abs(min)); const d = Math.floor(min / 1440), h = Math.floor((min % 1440) / 60), m = min % 60; return (neg ? '−' : '') + (d ? d + T.d + ' ' : '') + h + T.h + ' ' + pad(m) + T.mi; };
+  const dhmC = (min) => { min = Math.round(Math.abs(min)); const d = Math.floor(min / 1440), h = Math.floor((min % 1440) / 60), m = min % 60; return (d ? d + (ko ? '일 ' : 'd ') : '') + pad(h) + ':' + pad(m); };
   const parse = (s) => (s ? new Date(s) : null);
 
   // ---------- deductions table ----------
@@ -105,7 +106,7 @@
         { name: T.cumS, points: o.cps, color: NTChart.C[0] },
         { name: T.allowS, points: [[0, o.allowed], [endH, o.allowed]], color: INK2, dash: true }
       ],
-      xMin: 0, xMax: endH, yMin: 0, xTicks: midnights(o.t0, o.end, 6).map(H), xFmt: xf, yFmt: yf, yLabel: T.yL,
+      xMin: 0, xMax: endH, yMin: 0, xTicks: midnights(o.t0, o.end, (el.clientWidth || 560) < 450 ? 3 : 6).map(H), xFmt: xf, yFmt: yf, yLabel: T.yL,
       xbands, bands,
       dots: [{ x: endH, y: o.total, label: yf(o.total) + T.d }],
       markers: o.exp ? [{ x: H(o.exp) }] : [], title: T.cumT
@@ -119,9 +120,17 @@
     $('allowHint').textContent = allowedMin ? '= ' + dhm(allowedMin) : '';
     const nor = parse($('nor').value), done = parse($('done').value);
     if (!allowedMin || !nor || !done) { out.innerHTML = `<div class="msg">${T.fill}</div>`; return; }
-    const start = new Date(nor.getTime() + (num('turn') || 0) * 3600e3);
-    if (done <= start) { out.innerHTML = `<div class="msg">${T.bad}</div>`; return; }
     const terms = $('terms').value, hol = new Set(($('hol').value || '').split(/[\s,;]+/).filter(Boolean));
+    const gencon = $('norrule').value === 'gencon';
+    $('turn').disabled = gencon;
+    let start;
+    if (gencon) {
+      // GENCON cl. 6(c) wording: NOR up to and including 12:00 -> 13:00 same day; after 12:00 -> 06:00 next working day
+      start = new Date(nor);
+      if (nor.getHours() * 60 + nor.getMinutes() <= 720) start.setHours(13, 0, 0, 0);
+      else { start.setHours(6, 0, 0, 0); let n = 0; do { start.setDate(start.getDate() + 1); n++; } while (n < 14 && terms !== 'shinc' && excluded(new Date(start.getTime() + 6 * 3600e3), terms, hol)); }
+    } else start = new Date(nor.getTime() + (num('turn') || 0) * 3600e3);
+    if (done <= start) { out.innerHTML = `<div class="msg">${T.bad}</div>`; return; }
     const ded = rowsData().map((r) => ({ ...r, F: parse(r.f), Tt: parse(r.t) })).filter((r) => r.F && r.Tt);
     if (ded.some((r) => r.Tt <= r.F)) { out.innerHTML = `<div class="msg">${T.badRow}</div>`; return; }
     const demRate = num('demr') || 0, desRate = $('desr').value === '' ? demRate / 2 : num('desr') || 0;
@@ -147,23 +156,33 @@
       if (last && last.kind === kind) last.to = t + m * 60e3; else segs.push({ kind, from: t, to: t + m * 60e3 });
     }
     cps.push([H(done.getTime()), (used + onDem) / 1440]);
-    const saved = allowedMin - used;
-    const isDem = onDem > 0.5;
+    const isDem = onDem > 0.5, ats = $('desb').value === 'ats';
+    let saved = allowedMin - used, projExp = null;
+    if (!isDem && saved > 0.5) {
+      // project when laytime would have expired had work continued (terms exclusions still apply)
+      let left = allowedMin - used, t = done.getTime(), n = 0;
+      while (left > 1e-9 && n++ < 60 * 24 * 12 * 2) { const m = Math.min(STEP, left); if (!excluded(new Date(t), terms, hol)) left -= m; t += m * 60e3; }
+      projExp = new Date(t);
+      if (ats) saved = (t - done.getTime()) / 60e3;
+    }
     const amount = isDem ? onDem / 1440 * demRate : saved / 1440 * desRate;
     let h = '<div class="grid kpis">' +
       stat((isDem ? '' : '') + '$' + f(amount, 0), isDem ? T.demAmt : T.desAmt, true) +
       stat(dhm(isDem ? onDem : saved), isDem ? T.onDem : T.saved) +
-      stat(dhm(allowedMin), T.allowed) + stat(dhm(used + onDem), T.used) + '</div>';
-    h += `<p style="margin-top:12px">${T.start}: <b>${show(start)}</b> · ${T.expired}: <b>${expiredAt && used >= allowedMin ? show(expiredAt) : T.none}</b></p>`;
+      stat(dhm(allowedMin), T.allowed) + stat(dhm(used), T.used + (isDem ? ' (' + T.usedSub + ')' : '')) + '</div>';
+    h += `<p style="margin-top:12px">${T.start}${gencon ? ' (' + T.gencon + ')' : ''}: <b>${show(start)}</b> · ${T.expired}: <b>${expiredAt && used >= allowedMin ? show(expiredAt) : T.none}</b>` +
+      (isDem ? ` · ${T.total}: <b>${dhm(used + onDem)}</b>` : projExp ? ` · ${T.projExp}: <b>${show(projExp)}</b> · ${ats ? T.ats : T.wts}` : '') + '</p>';
     h += `<h3>${T.tl}</h3><div class="lt-gantt" id="ltGantt"></div>`;
     h += `<h3>${T.cumT}</h3><div id="ltCum"></div><p class="hint">${T.cumHint}${isDem ? T.hintDem : T.hintDes}</p>`;
     let rows = '', cum = 0;
+    const DV = Object.values(days), hasX = DV.some((v) => v.x > 0.5), hasD = DV.some((v) => v.d > 0.5), hasM = DV.some((v) => v.dem > 0.5);
+    const cell = (show, v) => (show ? `<td class="num">${v > 0.5 ? dhmC(v) : ''}</td>` : '');
     Object.entries(days).forEach(([k, v]) => {
       cum += v.c + v.dem;
       const dt = new Date(k + 'T12:00');
-      rows += `<tr><td>${dt.toLocaleDateString(NT.loc, { weekday: 'short', day: 'numeric', month: 'short' })}</td><td class="num">${dhm(v.c)}</td><td class="num">${v.x ? dhm(v.x) : ''}</td><td class="num">${v.d ? dhm(v.d) : ''}</td><td class="num">${v.dem ? dhm(v.dem) : ''}</td><td class="num">${dhm(cum)}</td></tr>`;
+      rows += `<tr><td>${dt.toLocaleDateString(NT.loc, { weekday: 'short', day: 'numeric', month: 'numeric' })}</td><td class="num">${dhmC(v.c)}</td>${cell(hasX, v.x)}${cell(hasD, v.d)}${cell(hasM, v.dem)}<td class="num">${dhmC(cum)}</td></tr>`;
     });
-    h += `<h3>${T.state}</h3><div class="tablewrap"><table><tr><th>${T.day}</th><th class="num">${T.counted}</th><th class="num">${T.excl}</th><th class="num">${T.ded}</th><th class="num">${T.legend[3]}</th><th class="num">${T.cum}</th></tr>${rows}</table></div>`;
+    h += `<h3>${T.state}</h3><div class="tablewrap lt-tab"><table><tr><th>${T.day}</th><th class="num">${T.counted}</th>${hasX ? `<th class="num">${T.excl}</th>` : ''}${hasD ? `<th class="num">${T.ded}</th>` : ''}${hasM ? `<th class="num">${T.legend[3]}</th>` : ''}<th class="num">${T.cum}</th></tr>${rows}</table></div>`;
     out.innerHTML = h;
     const exOk = expiredAt && used >= allowedMin ? expiredAt.getTime() : null;
     gantt($('ltGantt'), { t0, start: start.getTime(), end: done.getTime(), segs, exp: exOk });
@@ -175,10 +194,10 @@
   const p = new URLSearchParams(location.hash.slice(1));
   if (st.load() && p.get('r')) { try { JSON.parse(p.get('r')).forEach(addRow); } catch (e) {} }
   else {
-    // example: Monday NOR 09:00 in the coming week
-    const d = new Date(); d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7)); d.setHours(9, 0, 0, 0);
+    // example: Wednesday NOR 09:00 in the coming week, so the SATPM weekend falls inside laytime
+    const d = new Date(); d.setDate(d.getDate() + ((10 - d.getDay()) % 7 || 7)); d.setHours(9, 0, 0, 0);
     $('nor').value = iso(d);
-    const done = new Date(d.getTime() + (4 * 24 + 20) * 3600e3); $('done').value = iso(done);
+    const done = new Date(d.getTime() + (6 * 24 + 4) * 3600e3); $('done').value = iso(done);
     const r1 = new Date(d.getTime() + 30 * 3600e3);
     addRow({ f: iso(r1), t: iso(new Date(r1.getTime() + 7 * 3600e3)), w: T.rain, p: 0, d: false });
   }

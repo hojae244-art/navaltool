@@ -33,7 +33,7 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <nav><a href="../../ko/ship-on-map/">우리 동네에 배 올려보기</a><a href="../../ko/sea-distance/">해상 거리</a><a href="../../ko/container-load/">컨테이너 적재</a><a href="../../ko/warship-builder/">나만의 함정 만들기</a><a href="../../ko/tools/" class="on">전체 도구</a><a href="../../ko/guides/">가이드</a><a class="lang" href="../../cii-calculator/" hreflang="en">English</a></nav>
 </div></header>
 <main>
-<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../../ko/index.html">NavalTool</a> / 항해·해운</div><h1>CII 계산기: 탄소집약도 등급 A~E</h1><p class="lead">1년 동안의 연료 소모량과 항해 거리로 선박의 달성 CII, 2023~2030년 요구 CII, A~E 등급을 계산합니다. C 등급을 지키려면 CO2나 속력을 얼마나 줄여야 하는지도 보여 줍니다.</p><div class="badges"><span class="badge cat">항해·해운</span><span class="badge">무료, 가입 없음</span><span class="badge">브라우저에서 계산</span><span class="badge">공식 공개</span></div></div></section>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../../ko/index.html">NavalTool</a> / 항해·해운</div><h1>CII 계산기: 탄소집약도 등급 A~E</h1><p class="lead">1년 동안의 연료 소모량과 항해 거리로 선박의 달성 CII, 2023~2030년 요구 CII, A~E 등급을 계산해요. C 등급을 지키려면 CO2나 속력을 얼마나 줄여야 하는지도 보여 줘요.</p><div class="badges"><span class="badge cat">항해·해운</span><span class="badge">무료, 가입 없음</span><span class="badge">브라우저에서 계산</span><span class="badge">공식 공개</span></div></div></section>
 <div class="wrap">
 
 <div class="tool split">
@@ -46,28 +46,42 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 </div>
 <div class="step"><i>2</i><span>1년간 운항</span></div>
 <div class="grid">
-<div><label for="dist">항해 거리 (해리)<span class="tip" tabindex="0" data-tip="해당 연도에 항해한 총거리. IMO DCS에 보고하는 값입니다.">?</span></label><input id="dist" type="number" value="60000"></div>
+<div><label for="dist">항해 거리 (해리)<span class="tip" tabindex="0" data-tip="해당 연도에 항해한 총거리. IMO DCS에 보고하는 값이에요.">?</span></label><input id="dist" type="number" value="60000"></div>
 </div>
 <p class="hint" style="margin:10px 0 4px">1년간 연료 소모량(톤), 주기·발전기·보일러 모두 포함:</p>
 <div class="grid" id="fuels"></div>
+<p class="hint" style="margin:6px 0 0">VLSFO는 LFO(Cf 3.151)로 계산해요. DCS 자료에 HFO로 보고한다면 HFO(Cf 3.114) 칸에 넣으세요.</p>
+<details class="adv"><summary>추가 옵션 <span class="hint">· G1 보정 계수와 항해 조정</span></summary><div class="body"><div class="grid">
+<div><label for="xfuel">보정 계수·항해 조정으로 제외하는 연료 (t)<span class="tip" tabindex="0" data-tip="MEPC.355(78)에 따라 기국·선급이 달성 CII에서 빼도록 인정한 연료예요. 예: 빙해 항해, 선박 간 화물 이송(STS), 화물 가열, 재액화 등. 입력한 연료 구성의 평균 탄소계수로 빼요.">?</span></label><input id="xfuel" type="number" min="0" step="1" value="0"></div>
+<div><label for="xdist">제외하는 거리 (해리) <span class="hint">(선택)</span><span class="tip" tabindex="0" data-tip="해당 기간의 항해 거리도 함께 빼는 항해 조정(예: 빙해 항해)일 때 넣으세요. 연료만 빼면 0으로 두세요.">?</span></label><input id="xdist" type="number" min="0" step="1" value="0"></div>
+</div></div></details>
 <div class="actions"><button id="calc" hidden>계산</button><button class="ghost" id="share" type="button">링크 복사</button></div>
 </div>
 <div class="card out-card"><div class="out-title"><h2>결과</h2><span class="live">입력하면 바로 계산</span></div><div id="out"></div></div>
 </div>
 <div class="ad-slot"></div>
 <h2>CII란?</h2>
-<p>탄소집약도 지표(CII)는 총톤수 5,000톤 이상 화물선, 로로선, 크루즈선에 적용되는 IMO 규정(MARPOL 부속서 VI 제28규칙)입니다. 매년 선박의 운항 탄소집약도를 해마다 강화되는 요구값과 비교해 A(가장 좋음)부터 E까지 등급을 매깁니다.</p>
-<p><span class="f">달성 CII = 배출 CO2 ÷ (용량 × 항해 거리)</span>이고, 단위는 톤·해리당(여객선과 자동차 운반선은 GT·해리당) CO2 그램입니다. CO2는 연료 소모량 × 연료별 탄소계수 Cf이며, 예를 들어 HFO 3.114, MGO 3.206입니다.</p>
+<p>탄소집약도 지표(CII)는 총톤수 5,000톤 이상 화물선, 로로선, 크루즈선에 적용되는 IMO 규정(MARPOL 부속서 VI 제28규칙)이에요. 매년 선박의 운항 탄소집약도를 해마다 강화되는 요구값과 비교해 A(가장 좋음)부터 E까지 등급을 매겨요.</p>
+<p><span class="f">달성 CII = 배출 CO2 ÷ (용량 × 항해 거리)</span>이고, 단위는 톤·해리당(여객선과 자동차 운반선은 GT·해리당) CO2 그램이에요. CO2는 연료 소모량 × 연료별 탄소계수 Cf이고, 예를 들어 HFO 3.114, MGO 3.206이에요.</p>
 <h2>요구 CII와 감축률</h2>
-<p>요구 CII는 선종별 2019년 기준선 <span class="f">a × 용량<sup>−c</sup></span>에서 매년 감축률 Z만큼 낮춘 값입니다. 2023년 5%, 2024년 7%, 2025년 9%, 2026년 11%, 2025년 개정으로 2027년 13.625%, 2028년 16.25%, 2029년 18.875%, 2030년 21.5%입니다.</p>
+<p>요구 CII는 선종별 2019년 기준선 <span class="f">a × 용량<sup>−c</sup></span>에서 매년 감축률 Z만큼 낮춘 값이에요. 2023년 5%, 2024년 7%, 2025년 9%, 2026년 11%, 2025년 개정으로 2027년 13.625%, 2028년 16.25%, 2029년 18.875%, 2030년 21.5%예요.</p>
 <h2>등급 경계</h2>
-<p>A~E 구간은 요구 CII에 선종별 계수 4개를 곱해 정합니다. 벌크선은 0.86, 0.94, 1.06, 1.18이라 요구값보다 6% 높아도 C 등급입니다. 3년 연속 D 또는 한 번이라도 E를 받으면 SEEMP에 시정 조치 계획을 넣어야 합니다.</p>
+<p>A~E 구간은 요구 CII에 선종별 계수 4개를 곱해 정해요. 벌크선은 0.86, 0.94, 1.06, 1.18이라 요구값보다 6% 높아도 C 등급이에요. 3년 연속 D 또는 한 번이라도 E를 받으면 SEEMP에 시정 조치 계획을 넣어야 해요.</p>
 <h2>한계</h2>
 <ul>
-<li>기본 달성 CII만 계산합니다. G1 지침이 허용하는 보정 계수와 항해 조정(내빙 등급, 셔틀 탱커, 냉동 컨테이너 전력, 묘박 대기 등)은 반영하지 않습니다.</li>
+<li>기본 달성 CII를 계산해요. 추가 옵션에서 MEPC.355(78)의 보정 계수·항해 조정으로 제외하는 연료(와 거리)를 뺄 수 있지만, 그 양(내빙 등급, 셔틀 탱커, 냉동 컨테이너 전력, 화물 가열, STS 등)을 대신 계산해 주지는 않아요.</li>
 <li>공식 보고에는 검증된 IMO DCS 데이터와 기국·선급의 도구를 쓰세요.</li>
 </ul>
 <p class="hint">출처: IMO 결의서 MEPC.352(78), MEPC.353(78) (G1, G2), MEPC.400(83)으로 개정된 MEPC.338(76) (G3), MEPC.354(78) (G4).</p>
+<style>
+.cii-hero{display:flex;gap:16px;align-items:center;background:var(--navy);color:#fff;border-radius:14px;padding:16px 18px;margin:0 0 12px}
+.cii-letter{flex:0 0 auto;width:76px;height:76px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:800;line-height:1;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.cii-hero p{margin:0 0 4px;font-size:1.06rem;line-height:1.4;color:#fff}
+.cii-hero small{color:#bcd0e6;font-size:.84rem}
+.cii-tbl td,.cii-tbl th{padding-left:6px;padding-right:6px}
+.cii-tbl td:first-child,.cii-tbl td.num{white-space:nowrap}.cii-tbl td .hint{font-size:.78rem}
+@media (max-width:480px){.cii-letter{width:64px;height:64px;font-size:44px}.cii-hero{padding:14px;gap:12px}.cii-hero p{font-size:.98rem}.cii-tbl{font-size:.84rem}}
+</style>
 <script src="../../assets/js/toolkit.js"></script>
 <script src="../../assets/js/ntchart.js"></script>
 <script src="../../assets/js/cii.js"></script>

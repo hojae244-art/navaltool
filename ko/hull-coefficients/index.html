@@ -109,7 +109,8 @@ const T=ko?{fillA:'L, B, T와 배수 용적을 입력하세요.',fillB:'L, B, T�
  sacCapB:'색칠한 넓이가 배수 용적 ∇예요. 점선 상자(L × B·T)의 <b>{b}%</b>를 채워요 (C<sub>B</sub>). A<sub>M</sub>을 넣으면 C<sub>P</sub>도 보여요.',
  ideal:'모양은 단순화한 그림이고, 넓이 비율만 입력값과 같아요.',notScale:'세로 방향은 보기 쉽게 늘렸어요.',
  cbH:'선종별 대표 C<sub>B</sub>와 비교',you:'내 선박',fromB:'방법 B 값',typ:'막대는 교재의 대표 범위예요. 설계마다 달라요.',
- bow:'선수',stern:'선미',wl:'수선',keel:'용골',bad:'계수가 0~1 범위를 벗어나요. 입력값을 확인하세요.',
+ bow:'선수',stern:'선미',wl:'수선',keel:'용골',bad:'계수가 0~1 범위를 벗어나요. 입력값을 확인하세요.',transom:'선미 (트랜섬)',
+ nm:{cb:'방형계수 – 선체가 상자에 얼마나 가까운지',cm:'중앙단면계수 – 중앙 단면이 얼마나 각졌는지',cp:'주형계수 – 부피가 길이 방향으로 얼마나 고르게 퍼졌는지',cwp:'수선면계수 – 위에서 본 모양이 얼마나 꽉 찼는지',cvp:'연직주형계수 – 부피가 깊이 방향으로 어떻게 퍼졌는지',tpc:'매 cm 배수톤수 – 1 cm 더 잠길 때 늘어나는 무게'},
  types:['VLCC / 대형 유조선','벌크선','일반 화물선','컨테이너선','로로선 / 자동차운반선','호위함 / 구축함']}
 :{fillA:'Enter L, B, T and volume.',fillB:'Enter L, B, T and C_B.',disp:'Displacement Δ',vol:'Volume ∇',
  viz:'Your hull, drawn',wp:'Waterplane (seen from above)',ms:'Midship section',sac:'Sectional area curve (volume along the length)',
@@ -118,7 +119,8 @@ const T=ko?{fillA:'L, B, T와 배수 용적을 입력하세요.',fillB:'L, B, T�
  sacCapB:'The shaded area is the volume ∇. It fills <b>{b}%</b> of the dashed L × B·T box (C<sub>B</sub>). Enter A<sub>M</sub> to see C<sub>P</sub> too.',
  ideal:'Shapes are idealised; only the area ratios match your numbers.',notScale:'Height stretched for readability.',
  cbH:'Your C<sub>B</sub> among typical ship types',you:'Your ship',fromB:'Option B',typ:'Bars show typical textbook ranges; real designs vary.',
- bow:'Bow',stern:'Stern',wl:'WL',keel:'Keel',bad:'A coefficient is outside 0-1. Check the inputs.',
+ bow:'Bow',stern:'Stern',wl:'WL',keel:'Keel',bad:'A coefficient is outside 0-1. Check the inputs.',transom:'Stern (transom)',
+ nm:{cb:'Block coefficient – how boxy the hull is',cm:'Midship coefficient – how square the middle section is',cp:'Prismatic coefficient – how evenly volume runs along the length',cwp:'Waterplane coefficient – how full the outline is from above',cvp:'Vertical prismatic – how volume spreads with depth',tpc:'Tonnes per cm – extra weight to sink 1 cm deeper'},
  types:['VLCC / large tanker','Bulk carrier','General cargo','Container ship','Ro-Ro / car carrier','Frigate / destroyer']};
 const RANGES=[[0.80,0.85],[0.78,0.86],[0.65,0.75],[0.60,0.70],[0.55,0.65],[0.45,0.52]];
 const $=id=>document.getElementById(id), v=id=>parseFloat($(id).value)||0;
@@ -129,20 +131,23 @@ const pct=c=>Math.round(c*100);
 let VW=560; // drawing width; narrower on phones so text stays legible
 // fullness curve 1-|t|^n has area fraction n/(n+1) on [0,1]
 const nOf=c=>Math.min(300,Math.max(0.05,c/(1-c)));
-function endsPath(c,x0,len,yMid,half){ // outline symmetric about the centreline; bow a little finer than stern
- const cf=Math.max(0.05,Math.min(0.995,c-0.03)),ca=Math.max(0.05,Math.min(0.995,c+0.03)),nf=nOf(cf),na=nOf(ca),N=120,top=[],bot=[];
- for(let k=0;k<=N;k++){const t=-1+2*k/N,n=t<0?na:nf,w=Math.max(0,1-Math.pow(Math.abs(t),n)),x=x0+(t+1)/2*len;
+// full forms (C_B > 0.75): bluff bow, finer stern run; fine forms: finer entrance. Skew keeps the mean area fraction.
+const skew=cb=>Math.max(-1,Math.min(1,((cb||0.7)-0.70)/0.10))*0.04;
+function endsPath(c,x0,len,yMid,half,cb,trans){ // outline symmetric about the centreline; stern (left) may end in a transom
+ const sk=skew(cb),cf=Math.max(0.05,Math.min(0.995,c+sk)),ca=Math.max(0.05,Math.min(0.995,c-sk));
+ const tr=trans?Math.max(0,Math.min(0.28,ca-0.12)):0,nf=nOf(cf),na=nOf(Math.max(0.05,Math.min(0.995,(ca-tr)/(1-tr)))),N=160,top=[],bot=[];
+ for(let k=0;k<=N;k++){const t=-1+2*k/N,w=t<0?tr+(1-tr)*Math.max(0,1-Math.pow(-t,na)):Math.max(0,1-Math.pow(t,nf)),x=x0+(t+1)/2*len;
   top.push([x,yMid-w*half]);bot.push([x,yMid+w*half]);}
- return {top,bot};
+ return {top,bot,tr};
 }
 const P=pts=>pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
-function waterplane(L,B,cw){
+function waterplane(L,B,cw,cb){
  const W=VW,len=W-50,x0=25;let sy=len/L*B,stretch=false;if(sy<56){sy=56;stretch=true}if(sy>170)sy=170;
- const H=sy+34,ym=14+sy/2,o=endsPath(cw,x0,len,ym,sy/2);
+ const H=sy+34,ym=14+sy/2,o=endsPath(cw,x0,len,ym,sy/2,cb,true);
  const d=P(o.top)+P(o.bot.slice().reverse()).replace('M','L')+'Z';
  return {svg:`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${T.wp}"><rect x="${x0}" y="14" width="${len}" height="${sy}" fill="none" stroke="${BOX}" stroke-dasharray="5 4"/>`+
   `<path d="${d}" fill="${BL}" fill-opacity=".18" stroke="${BL}" stroke-width="1.8"/><line x1="${x0}" x2="${x0+len}" y1="${ym}" y2="${ym}" stroke="${BOX}" stroke-width=".8" stroke-dasharray="2 4"/>`+
-  `<text x="${x0}" y="${H-4}" font-size="13" fill="${INK2}">${T.stern}</text><text x="${x0+len}" y="${H-4}" text-anchor="end" font-size="13" fill="${INK2}">${T.bow}</text>`+
+  `<text x="${x0}" y="${H-4}" font-size="13" fill="${INK2}">${o.tr>0?T.transom:T.stern}</text><text x="${x0+len}" y="${H-4}" text-anchor="end" font-size="13" fill="${INK2}">${T.bow}</text>`+
   `<text x="${x0+len/2}" y="${H-4}" text-anchor="middle" font-size="13" fill="${INK2}">L = ${f(L,1)} m · B = ${f(B,1)} m</text></svg>`,stretch};
 }
 function areaFrac(m){let s=0,N=400;for(let k=0;k<N;k++){const u=(k+.5)/N;s+=Math.pow(Math.max(0,1-Math.pow(u,m)),1/m)}return s/N}
@@ -160,7 +165,7 @@ function section(B,T_,cm){
 }
 function sac(L,cb,cm){ // box height = B·T, A_M line at cm
  const W=VW,len=W-50,x0=25,y0=22,hb=VW<500?110:130,H=y0+hb+24,am=cm?Math.min(1,cm):1,cp=cm?cb/am:cb,ha=hb*am,base=y0+hb;
- const cf=Math.max(0.05,Math.min(0.995,cp-0.03)),ca=Math.max(0.05,Math.min(0.995,cp+0.03)),N=140,pts=[];
+ const sk=skew(cb),cf=Math.max(0.05,Math.min(0.995,cp+sk)),ca=Math.max(0.05,Math.min(0.995,cp-sk)),N=140,pts=[];
  for(let k=0;k<=N;k++){const t=-1+2*k/N,n=nOf(t<0?ca:cf),w=Math.max(0,1-Math.pow(Math.abs(t),n));pts.push([x0+(t+1)/2*len,base-w*ha])}
  const d=P(pts)+`L${x0+len} ${base}L${x0} ${base}Z`;
  let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${T.sac}"><rect x="${x0}" y="${y0}" width="${len}" height="${hb}" fill="none" stroke="${BOX}" stroke-dasharray="5 4"/>`+
@@ -172,7 +177,7 @@ function sac(L,cb,cm){ // box height = B·T, A_M line at cm
  return {svg:g,cp};
 }
 function strip(cb,cbB){
- const two=cbB>0&&Math.abs(cbB-cb)>0.005,W=VW,lw=VW<500?150:170,x0=lw+8,x1=W-16,rh=26,y0=two?48:30,n=RANGES.length,H=y0+n*rh+26;
+ const two=cbB>0&&Math.abs(cbB-cb)>0.005,W=VW,lw=VW<500?150:170,x0=lw+8,x1=W-16,rh=26,y0=two?54:30,n=RANGES.length,H=y0+n*rh+26;
  let lo=0.40,hi=0.90;[cb,cbB].forEach(c=>{if(c>0){lo=Math.min(lo,Math.floor(c*20)/20);hi=Math.max(hi,Math.ceil(c*20)/20)}});
  const X=c=>x0+(c-lo)/(hi-lo)*(x1-x0);
  let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="C_B">`;
@@ -180,11 +185,15 @@ function strip(cb,cbB){
  RANGES.forEach((r,i)=>{const y=y0+i*rh,inR=cb>=r[0]&&cb<=r[1];
   g+=`<text x="${lw}" y="${y+rh/2+4}" text-anchor="end" font-size="13" fill="${inR?INK:'#334155'}"${inR?' font-weight="700"':''}>${T.types[i]}</text>`+
    `<rect x="${X(r[0])}" y="${y+6}" width="${X(r[1])-X(r[0])}" height="${rh-12}" rx="4" fill="${NTChart.C[2]}" opacity="${inR?.75:.35}"/>`});
- const mk=(c,lab,col,dash,ty)=>{if(!(c>0))return '';const x=X(c),right=x>x1-110;
+ const tw=t=>[...t].reduce((a,ch)=>a+(ch.charCodeAt(0)>0x2e80?13:7.4),0);
+ const mk=(c,lab,col,dash,ty,side)=>{if(!(c>0))return '';const x=X(c),txt=lab+' '+f(c,3),right=side?side==='l':x+6+tw(txt)>W-4;
   return `<line x1="${x}" x2="${x}" y1="${ty+4}" y2="${y0+n*rh}" stroke="${col}" stroke-width="2"${dash?' stroke-dasharray="4 3"':''}/>`+
-   `<text x="${x+(right?-6:6)}" y="${ty}" text-anchor="${right?'end':'start'}" font-size="13" font-weight="700" fill="${INK}">${lab} ${f(c,3)}</text>`};
- g+=mk(cb,T.you,INK,false,two?18:y0-12);
- if(two)g+=mk(cbB,T.fromB,INK2,true,y0-12);
+   `<text x="${x+(right?-6:6)}" y="${ty}" text-anchor="${right?'end':'start'}" font-size="13" font-weight="700" fill="${INK}">${txt}</text>`};
+ if(!two)g+=mk(cb,T.you,INK,false,y0-12);
+ else{const youHi=cb>cbB,hiC=youHi?cb:cbB,hiT=(youHi?T.you:T.fromB)+' '+f(hiC,3),fits=X(hiC)+6+tw(hiT)<=W-4;
+  const A=[cb,T.you,INK,false],Bm=[cbB,T.fromB,INK2,true],hi=youHi?A:Bm,lo=youHi?Bm:A;
+  if(fits)g+=mk(...lo,y0-12,'l')+mk(...hi,y0-12,'r');
+  else g+=mk(...hi,16,'l')+mk(...lo,y0-10,'l');}
  return g+'</svg>';
 }
 function draw(){
@@ -195,7 +204,7 @@ function draw(){
  const cbA=V?V/(L*B*T_):0,cb=cbA||cbIn,cm=Am?Am/(B*T_):0,cw=Aw?Aw/(L*B):cwIn;
  if([cb,cm,cw].some(c=>c>1.0001||c<0)){el.innerHTML=`<div class="msg">${T.bad}</div>`;return}
  let h='';
- if(cw>0){const w=waterplane(L,B,cw);h+=`<h3 class="hc-h">${T.wp}</h3><div class="hc-fig">${w.svg}</div><p class="hc-cap">${T.wpCap.replace('{p}',pct(cw)).replace('{c}',f(cw))}${w.stretch?' '+T.notScale:''}</p>`}
+ if(cw>0){const w=waterplane(L,B,cw,cb);h+=`<h3 class="hc-h">${T.wp}</h3><div class="hc-fig">${w.svg}</div><p class="hc-cap">${T.wpCap.replace('{p}',pct(cw)).replace('{c}',f(cw))}${w.stretch?' '+T.notScale:''}</p>`}
  if(cb>0){const s=sac(L,cb,cm);
   h+=`<h3 class="hc-h">${T.sac}</h3><div class="hc-fig">${s.svg}</div><p class="hc-cap">${(cm?T.sacCap:T.sacCapB).replace('{b}',pct(cb)).replace('{p}',pct(s.cp))}</p>`}
  if(cm>0)h+=`<div class="hc-row2"><div><h3 class="hc-h">${T.ms}</h3><div class="hc-fig">${section(B,T_,cm)}</div></div><p class="hc-cap">${T.msCap.replace('{p}',pct(cm)).replace('{c}',f(cm))}</p></div>`;
@@ -205,14 +214,14 @@ function draw(){
 }
 $('calcA').onclick=()=>{const L=v('L'),B=v('B'),T_=v('T'),V=v('vol'),Am=v('am'),Aw=v('awp'),r=v('rho');
  if(!L||!B||!T_||!V){$('outA').textContent=T.fillA;draw();return}
- const cb=V/(L*B*T_);let h=st(f(cb),'C<sub>B</sub>');
- if(Am){const cm=Am/(B*T_);h+=st(f(cm),'C<sub>M</sub>')+st(f(V/(Am*L)),'C<sub>P</sub>')}
- if(Aw){h+=st(f(Aw/(L*B)),'C<sub>WP</sub>')+st(f(V/(Aw*T_)),'C<sub>VP</sub>')+st(f(r*Aw/100,1),'TPC (t/cm)')}
+ const cb=V/(L*B*T_);let h=st(f(cb),'C<sub>B</sub> · '+T.nm.cb);
+ if(Am){const cm=Am/(B*T_);h+=st(f(cm),'C<sub>M</sub> · '+T.nm.cm)+st(f(V/(Am*L)),'C<sub>P</sub> · '+T.nm.cp)}
+ if(Aw){h+=st(f(Aw/(L*B)),'C<sub>WP</sub> · '+T.nm.cwp)+st(f(V/(Aw*T_)),'C<sub>VP</sub> · '+T.nm.cvp)+st(f(r*Aw/100,1)+' t/cm','TPC · '+T.nm.tpc)}
  h+=st(f(r*V,0)+' t',T.disp);$('outA').innerHTML='<div class="grid">'+h+'</div>';draw();};
 $('calcB').onclick=()=>{const L=v('L'),B=v('B'),T_=v('T'),cb=v('cb'),cw=v('cwp'),r=v('rho');
  if(!L||!B||!T_||!cb){$('outB').textContent=T.fillB;draw();return}
  const V=cb*L*B*T_;let h=st(f(V,0)+' m³',T.vol)+st(f(r*V,0)+' t',T.disp);
- if(cw)h+=st(f(r*cw*L*B/100,1),'TPC (t/cm)');$('outB').innerHTML='<div class="grid">'+h+'</div>';draw();};
+ if(cw)h+=st(f(r*cw*L*B/100,1)+' t/cm','TPC · '+T.nm.tpc);$('outB').innerHTML='<div class="grid">'+h+'</div>';draw();};
 $('calcA').click();$('calcB').click();
 })();
 </script>

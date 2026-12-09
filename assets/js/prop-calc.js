@@ -11,31 +11,39 @@
         : s < 25 ? [L('Fair: normal for heavy boats, pontoons and cruisers; high for a light boat.', '보통: 무거운 보트, 폰툰, 크루저라면 정상이고 가벼운 보트라면 높은 편이에요.'), '#d97706']
           : [L('High: a heavy load, a damaged or wrong prop, ventilation, or a displacement hull.', '높음: 과적, 손상되었거나 맞지 않는 프로펠러, 공기 흡입, 또는 배수량형 선체일 수 있어요.'), '#c62828'];
 
+  // drawings use the card's real width (narrower viewBox on phones) so the 12-13 px text stays readable
+  const drawW = () => Math.max(320, Math.min(520, $('out').clientWidth || 520));
+  const clampTxt = (x, w, lo, hi) => (x + w / 2 > hi ? [hi, 'end'] : x - w / 2 < lo ? [lo, 'start'] : [x, 'middle']);
+  const tw = (t, fs) => [...t].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2e80 ? fs : fs * 0.58), 0);
   function gauge(rpm, lo, hi) {
-    const max = Math.max(hi * 1.15, rpm * 1.05), W = 520, H = 92, x0 = 20, x1 = 500;
+    const W = drawW(), max = Math.max(hi * 1.15, rpm * 1.05), H = 92, x0 = 16, x1 = W - 16;
     const X = (r) => x0 + (x1 - x0) * Math.min(1, Math.max(0, r / max));
     const ok = rpm >= lo && rpm <= hi, col = ok ? '#15803d' : '#c62828';
+    const rt = `${L('recommended WOT range', '권장 최대 rpm 범위')} ${f(lo)}–${f(hi)}`, [rx, ra] = clampTxt((X(lo) + X(hi)) / 2, tw(rt, 12), x0, x1);
+    const nt = `${f(rpm)} rpm`, [nx, na] = clampTxt(X(rpm), tw(nt, 13), x0, x1);
     return `<svg viewBox="0 0 ${W} ${H}" class="pc-gauge" role="img" aria-label="RPM">
       <rect x="${x0}" y="34" width="${x1 - x0}" height="16" rx="8" fill="#e6ecf3"/>
       <rect x="${X(lo)}" y="34" width="${X(hi) - X(lo)}" height="16" fill="#86efac"/>
-      <text x="${(X(lo) + X(hi)) / 2}" y="68" text-anchor="middle" font-size="12" fill="#15803d">${L('recommended WOT range', '권장 최대 rpm 범위')} ${f(lo)}–${f(hi)}</text>
-      <path d="M${X(rpm)} 28 l-7 -12 h14 z" fill="${col}"/><line x1="${X(rpm)}" y1="30" x2="${X(rpm)}" y2="54" stroke="${col}" stroke-width="3"/>
-      <text x="${X(rpm)}" y="12" text-anchor="middle" font-size="13" font-weight="700" fill="${col}">${f(rpm)} rpm</text>
+      <text x="${rx}" y="68" text-anchor="${ra}" font-size="12" fill="#15803d">${rt}</text>
+      <path d="M${X(rpm)} 30 l-7 -12 h14 z" fill="${col}"/><line x1="${X(rpm)}" y1="30" x2="${X(rpm)}" y2="54" stroke="${col}" stroke-width="3"/>
+      <text x="${nx}" y="13" text-anchor="${na}" font-size="13" font-weight="700" fill="${col}">${nt}</text>
       <text x="${x0}" y="86" font-size="11" fill="#64748b">0</text><text x="${x1}" y="86" text-anchor="end" font-size="11" fill="#64748b">${f(max)}</text></svg>`;
   }
   // a propeller seen from the side, advancing one pitch per turn; the actual advance is shorter by the slip
   function advance(theo, act, unit, slip) {
-    const W = 520, H = 120, x0 = 30, len = 440, a = len * Math.min(1, Math.max(0, act / theo));
+    const W = drawW(), H = 122, x0 = 20, len = W - 40, a = len * Math.min(1, Math.max(0, act / theo));
     let coil = '';
-    for (let i = 0; i <= 40; i++) { const x = x0 + len * i / 40, y = 46 + 18 * Math.sin(i / 40 * Math.PI * 8); coil += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
+    for (let i = 0; i <= 40; i++) { const x = x0 + len * i / 40, y = 48 + 16 * Math.sin(i / 40 * Math.PI * 8); coil += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
+    const at = `${L('actual', '실제')} ${f(act, 1)} ${unit}`, ax = Math.max(x0 + a - 18, x0 + tw(at, 12));
+    const stt = `${L('slip', '슬립')} ${f(slip, 0)}%`, [sx, sa] = clampTxt(x0 + (a + len) / 2, tw(stt, 12), x0 + a + 16, x0 + len);
     return `<svg viewBox="0 0 ${W} ${H}" class="pc-adv" role="img" aria-label="${L('Slip', '슬립')}">
       <path d="${coil}" fill="none" stroke="#9fb3c8" stroke-width="2" stroke-dasharray="4 3"/>
-      <rect x="${x0}" y="78" width="${len}" height="12" rx="6" fill="#dbe4ee"/>
-      <rect x="${x0}" y="78" width="${a}" height="12" rx="6" fill="#0e9aa7"/>
-      <text x="${x0 + len}" y="106" text-anchor="end" font-size="12" fill="#475569">${L('in theory', '이론')} ${f(theo, 1)} ${unit}</text>
-      <text x="${x0 + Math.max(a, 90)}" y="72" text-anchor="end" font-size="12" font-weight="700" fill="#0b7f8a">${L('actual', '실제')} ${f(act, 1)} ${unit}</text>
-      <text x="${x0 + (a + len) / 2}" y="${a > len - 50 ? 106 : 72}" text-anchor="middle" font-size="12" fill="#c62828">${a > len - 50 ? '' : L('slip', '슬립') + ' ' + f(slip, 0) + '%'}</text>
-      <g transform="translate(${x0 + a} 84)"><ellipse rx="5" ry="16" fill="#0b2545"/><ellipse rx="12" ry="4" fill="#13315c" transform="rotate(35)"/></g></svg>`;
+      <text x="${x0 + len}" y="16" text-anchor="end" font-size="12" fill="#475569">${L('in theory', '이론')} ${f(theo, 1)} ${unit} →</text>
+      <rect x="${x0}" y="80" width="${len}" height="12" rx="6" fill="#dbe4ee"/>
+      <rect x="${x0}" y="80" width="${a}" height="12" rx="6" fill="#0e9aa7"/>
+      <text x="${ax}" y="${a > len - 4 ? 114 : 74}" text-anchor="end" font-size="12" font-weight="700" fill="#0b7f8a">${at}</text>
+      ${slip > 0.5 ? `<text x="${sx}" y="114" text-anchor="${sa}" font-size="12" fill="#c62828">${stt}</text>` : ''}
+      <g transform="translate(${x0 + a} 86)"><ellipse rx="5" ry="16" fill="#0b2545"/><ellipse rx="12" ry="4" fill="#13315c" transform="rotate(35)"/></g></svg>`;
   }
 
   $('calc').onclick = () => {
@@ -63,14 +71,19 @@
           : L('The prop suits this load: wide-open rpm is inside the maker\'s range. If you often carry more people or gear, aim for the upper half.', '이 적재 상태에 맞는 프로펠러예요. 최대 rpm이 제조사 범위 안에 있어요. 사람이나 짐을 자주 더 싣는다면 범위 위쪽 절반을 노리세요.');
       h += `<p class="${rpm > hi || rpm < lo ? 'msg' : 'hint'}">${msg}</p>`;
       // pitch table
-      let rows = '';
+      // Simple engine power curve: peaks at the top of the maker's range, falls off below it (lugging) and above it (over-rev / limiter).
+      // Top speed = rpm × pitch × (1 − slip) × (P(rpm) / P(your rpm))^(1/3), so a pitch that pulls rpm below the range loses power.
+      const pw = (r) => Math.max(0.05, r <= hi ? 1 - Math.pow((hi - r) / (hi * 0.45), 2) : 1 - Math.pow((r - hi) / (hi * 0.2), 2));
+      const sl = spd > 0 ? spd / theo : 0.88, list = [];
       for (let d = Math.min(-3, dp - 2); d <= Math.max(3, dp + 2); d++) {
         const p = pitch + d; if (p <= 0) continue;
-        const r = rpm - d * RPM_PER_INCH, s = r / gr * p / k * (spd > 0 ? spd / theo : 0.88), ok = r >= lo && r <= hi;
-        rows += `<tr${d === 0 ? ' class="best"' : ''}><td>${f(p)}"</td><td class="num" style="color:${ok ? '#15803d' : '#c62828'}">${f(r)}</td><td class="num">${f(s, 1)}</td><td>${ok ? '✓' : r > hi ? L('over-revs', '과회전') : L('lugs', '저회전')}</td></tr>`;
+        const r = rpm - d * RPM_PER_INCH, s = r / gr * p / k * sl * Math.cbrt(pw(r) / pw(rpm));
+        list.push({ d, p, r, s, ok: r >= lo && r <= hi });
       }
+      const inR = list.filter((x) => x.ok), best = (inR.length ? inR : list).reduce((a, b) => (b.s > a.s ? b : a));
+      const rows = list.map((x) => `<tr${x.d === 0 ? ' class="best"' : ''}><td>${f(x.p)}"${x.d === 0 ? ' ' + L('(now)', '(현재)') : ''}${x === best ? ' ★' : ''}</td><td class="num" style="color:${x.ok ? '#15803d' : '#c62828'}">${f(x.r)}</td><td class="num">${f(x.s, 1)}</td><td>${x.ok ? '✓' : x.r > hi ? L('over-revs', '과회전') : L('lugs', '저회전')}</td></tr>`).join('');
       h += `<h3>${L('If you change the pitch', '피치를 바꾸면')}</h3><div class="tablewrap"><table><tr><th>${L('Pitch', '피치')}</th><th class="num">${L('WOT rpm', '최대 rpm')}</th><th class="num">${L('Top speed', '최고 속력')} (${un})</th><th></th></tr>${rows}</table></div>`;
-      h += `<p class="hint">${L('Estimates using about 175 rpm per inch of pitch and the same slip. Aluminium and stainless props, cupping and blade count also change rpm by 100-300.', '피치 1인치당 약 175 rpm, 같은 슬립을 가정한 추정이에요. 알루미늄·스테인리스 재질, 커핑, 날개 수에 따라서도 rpm이 100~300 달라져요.')}</p>`;
+      h += `<p class="hint">★ ${L(`Estimated fastest pitch inside the maker's range: ${f(best.p)}".`, `제조사 범위 안에서 가장 빠를 것으로 추정되는 피치: ${f(best.p)}인치.`)} ${L('Estimates assume about 175 rpm per inch of pitch, the same slip, and an engine whose power peaks at the top of the rpm range and drops when the prop holds it below the range (speed scales with the cube root of power). Aluminium and stainless props, cupping and blade count also change rpm by 100-300.', '피치 1인치당 약 175 rpm, 같은 슬립, 그리고 엔진 출력이 rpm 범위 맨 위에서 가장 크고 그보다 낮게 눌리면 줄어든다고 가정한 추정이에요 (속력은 출력의 세제곱근에 비례). 알루미늄·스테인리스 재질, 커핑, 날개 수에 따라서도 rpm이 100~300 달라져요.')}</p>`;
     }
     out.innerHTML = h;
     st.save();
@@ -80,6 +93,8 @@
     Object.entries({ rpm, gear, pitch, speed, unit, lo, hi }).forEach(([id, v]) => ($(id).value = v));
     $('calc').click();
   }));
+  let lastW = window.innerWidth;
+  window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - lastW) < 40) return; lastW = window.innerWidth; clearTimeout(window.pcT); window.pcT = setTimeout(() => $('calc').click(), 150); });
   const st = NT.state($('form'));
   st.load();
   NT.share($('share'));

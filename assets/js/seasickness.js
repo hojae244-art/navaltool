@@ -12,7 +12,7 @@
     ['med_e', 'Greek islands & eastern Med', '그리스 섬·동지중해', 1.2, 0.9, 6, 5, 'N'],
     ['n_atl', 'North Atlantic crossing', '북대서양 횡단', 4.0, 2.0, 10, 8.5, 'N'],
     ['biscay', 'Bay of Biscay', '비스케이만', 3.5, 1.5, 10, 8, 'N'],
-    ['north_sea', 'North Sea & British Isles', '북해·영국 주변', 2.4, 1.2, 8, 6.5, 'N'],
+    ['north_sea', 'North Sea & British Isles', '북해·영국 주변', 2.9, 1.2, 8, 6.5, 'N'],
     ['norway', 'Norwegian coast (open sea)', '노르웨이 연안 (외해 구간)', 3.0, 1.4, 9, 7, 'N'],
     ['baltic', 'Baltic Sea', '발트해', 1.3, 0.6, 5.5, 4.5, 'N'],
     ['ny_bermuda', 'US East Coast & Bermuda', '미국 동부·버뮤다', 2.6, 1.4, 8.5, 7, 'N', [8, 10], 'hurricane season', '허리케인 시즌'],
@@ -62,8 +62,10 @@
 
   function waves(sea, m) {
     const s = SEAS.find((x) => x[0] === sea);
-    const peak = s[7] === 'S' ? 7 : 1; // month of roughest sea
-    const w = (1 + Math.cos(2 * Math.PI * (m - peak) / 12)) / 2;
+    // roughest around the turn of the year (N) or of mid-year (S). Climatology has a winter plateau, a summer plateau and
+    // quick spring/autumn transitions (e.g. northern North Sea ~2.5 m in October), so the cosine is flattened at its ends.
+    const peak = s[7] === 'S' ? 6.5 : 12.5, c = Math.cos(2 * Math.PI * (m - peak) / 12);
+    const w = (1 + Math.sign(c) * Math.pow(Math.abs(c), 0.6)) / 2;
     const storm = s[8] && m >= s[8][0] && m <= s[8][1];
     return { hs: s[4] + (s[3] - s[4]) * w, tp: s[6] + (s[5] - s[6]) * w, storm, stormName: s[8] ? (ko ? s[10] : s[9]) : '', s };
   }
@@ -89,12 +91,14 @@
   }
 
   // side view of a ship with 3×3 cabin zones coloured by risk; click a zone to choose that cabin
+  const drawW = () => Math.max(320, Math.min(560, $('out').clientWidth || 560));
   function cabinMap(i) {
-    const W = 560, H = 230, x0 = 64, x1 = 520, wl = 170;
+    const W = drawW(), H = 230, x0 = ko ? 62 : 52, x1 = W - 40, wl = 170, nar = W < 440;
     const cols = ['aft', 'mid', 'fwd'], rows = ['high', 'mid', 'low'];
-    const zw = (x1 - x0 - 60) / 3, zh = 34, top = wl - 3 * zh - 12;
+    const zw = (x1 - x0 - (nar ? 36 : 60)) / 3, zh = 34, top = wl - 3 * zh - 12;
     let g = `<svg viewBox="0 0 ${W} ${H}" class="ss-map" role="img" aria-label="${L('Cabin risk map', '객실 위치별 위험도')}">`;
-    g += `<path d="M0 ${wl + 6} Q 35 ${wl - 2} 70 ${wl + 6} T 140 ${wl + 6} T 210 ${wl + 6} T 280 ${wl + 6} T 350 ${wl + 6} T 420 ${wl + 6} T 490 ${wl + 6} T 560 ${wl + 6} V ${H} H 0 Z" fill="#cfeef1"/>`;
+    let wv = `M0 ${wl + 6} Q 35 ${wl - 2} 70 ${wl + 6}`; for (let x = 140; x < W + 70; x += 70) wv += ` T ${x} ${wl + 6}`;
+    g += `<path d="${wv} V ${H} H 0 Z" fill="#cfeef1"/>`;
     g += `<path d="M${x0} ${top - 6} H ${x1 - 40} L ${x1 + 20} ${top + 20} L ${x1 - 10} ${wl + 26} H ${x0 + 14} L ${x0} ${wl - 10} Z" fill="#fff" stroke="#0b2545" stroke-width="2"/>`;
     g += `<rect x="${x0 + 30}" y="${top - 30}" width="${zw * 1.6}" height="24" rx="4" fill="#fff" stroke="#0b2545" stroke-width="2"/><rect x="${x0 + 60}" y="${top - 52}" width="28" height="22" fill="#0e9aa7" stroke="#0b2545" stroke-width="2"/>`;
     g += `<line x1="0" y1="${wl}" x2="${W}" y2="${wl}" stroke="#0e9aa7" stroke-dasharray="5 4"/>`;
@@ -102,29 +106,32 @@
     rows.forEach((d, r) => cols.forEach((p, c) => {
       const k = risk(i.w.hs, i.w.tp, i.ship, d, p, i.head, i.sus, i.hours), lv = level(k.q);
       if (!best || k.q < best.q) best = { q: k.q, d, p };
-      const x = x0 + 24 + c * zw, y = top + r * zh, me = d === i.deck && p === i.pos;
+      const x = x0 + (nar ? 12 : 24) + c * zw, y = top + r * zh, me = d === i.deck && p === i.pos;
       g += `<g class="ss-zone" data-d="${d}" data-p="${p}" tabindex="0"><rect x="${x + 2}" y="${y + 2}" width="${zw - 4}" height="${zh - 4}" rx="5" fill="${lv[2]}" fill-opacity="${me ? 1 : 0.78}" stroke="${me ? '#0b2545' : '#fff'}" stroke-width="${me ? 3 : 1}"/>` +
-        `<text x="${x + zw / 2}" y="${y + zh / 2 + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${me ? '★ ' : ''}${f(k.q)}%</text></g>`;
+        `<text x="${x + zw / 2}" y="${y + zh / 2 + 5}" text-anchor="middle" font-size="${nar ? 15 : 14}" font-weight="700" fill="#fff">${me ? '★ ' : ''}${f(k.q)}%</text></g>`;
     }));
-    g += `<text x="${x0 + 24 + zw / 2}" y="${wl + 46}" text-anchor="middle" font-size="12" fill="#0b2545">${L('Aft', '선미')}</text>` +
-      `<text x="${x0 + 24 + zw * 1.5}" y="${wl + 46}" text-anchor="middle" font-size="12" fill="#0b2545">${L('Midship', '중앙')}</text>` +
-      `<text x="${x0 + 24 + zw * 2.5}" y="${wl + 46}" text-anchor="middle" font-size="12" fill="#0b2545">${L('Bow →', '선수 →')}</text>`;
-    rows.forEach((d, r) => (g += `<text x="${x0 - 6}" y="${top + r * zh + zh / 2 + 4}" text-anchor="end" font-size="12" fill="#475569">${{ high: L('High', '높은 층'), mid: L('Mid', '중간 층'), low: L('Low', '낮은 층') }[d]}</text>`));
+    const zx = x0 + (nar ? 12 : 24), fs = 13;
+    g += `<text x="${zx + zw / 2}" y="${wl + 46}" text-anchor="middle" font-size="${fs}" fill="#0b2545">${L('Aft', '선미')}</text>` +
+      `<text x="${zx + zw * 1.5}" y="${wl + 46}" text-anchor="middle" font-size="${fs}" fill="#0b2545">${L('Midship', '중앙')}</text>` +
+      `<text x="${zx + zw * 2.5}" y="${wl + 46}" text-anchor="middle" font-size="${fs}" fill="#0b2545">${L('Bow →', '선수 →')}</text>`;
+    rows.forEach((d, r) => (g += `<text x="${x0 - 6}" y="${top + r * zh + zh / 2 + 4}" text-anchor="end" font-size="${fs}" fill="#475569">${{ high: L('High', '높은 층'), mid: L('Mid', '중간 층'), low: L('Low', '낮은 층') }[d]}</text>`));
     return { svg: g + '</svg>', best };
   }
   function monthChart(i) {
-    const W = 560, H = 150, bw = 40, base = 128;
+    const W = drawW(), nar = W < 440, top = 34, H = 186, base = 158, step = (W - 8) / 12, bw = Math.min(40, step * 0.78);
     const all = [];
     for (let m = 1; m <= 12; m++) { const w = waves(i.sea, m); all.push([w, risk(w.hs, w.tp, i.ship, i.deck, i.pos, i.head, i.sus, i.hours)]); }
-    const sc = 100 / Math.max(30, ...all.map((a) => a[1].q));
+    const sc = (base - top) / Math.max(20, ...all.map((a) => a[1].q));
     let g = `<svg viewBox="0 0 ${W} ${H}" class="ss-months" role="img" aria-label="${L('Risk by month', '월별 위험도')}">`;
+    g += `<line x1="4" x2="${W - 4}" y1="${base}" y2="${base}" stroke="#c5d1df"/>`;
     for (let m = 1; m <= 12; m++) {
       const [w, k] = all[m - 1], lv = level(k.q);
-      const h = Math.max(4, k.q * sc * 1.0), x = 14 + (m - 1) * 45, me = m === i.m;
-      g += `<g class="ss-mon" data-m="${m}" tabindex="0"><rect x="${x - 2}" y="6" width="${bw + 4}" height="${base + 20}" fill="${me ? '#e3f5f6' : 'transparent'}" rx="6"/>` +
-        `<rect x="${x}" y="${base - h}" width="${bw}" height="${h}" rx="4" fill="${lv[2]}"/>` +
-        `<text x="${x + bw / 2}" y="${base - h - 6}" text-anchor="middle" font-size="11" fill="#475569">${w.storm ? '🌀' : ''}${f(k.q)}%</text>` +
-        `<text x="${x + bw / 2}" y="${base + 15}" text-anchor="middle" font-size="12" font-weight="${me ? 700 : 400}" fill="#0b2545">${MON[m - 1]}</text></g>`;
+      const h = Math.max(3, k.q * sc), cx = 4 + (m - 0.5) * step, x = cx - bw / 2, me = m === i.m;
+      g += `<g class="ss-mon" data-m="${m}" tabindex="0"><rect x="${cx - step / 2 + 1}" y="2" width="${step - 2}" height="${H - 4}" fill="${me ? '#e3f5f6' : 'transparent'}" rx="6"/>` +
+        `<rect x="${x}" y="${base - h}" width="${bw}" height="${h}" rx="3" fill="${lv[2]}"/>` +
+        (w.storm ? `<text x="${cx}" y="${base - h - 22}" text-anchor="middle" font-size="12">🌀</text>` : '') +
+        `<text x="${cx}" y="${base - h - 6}" text-anchor="middle" font-size="${nar ? 11 : 12}" font-weight="${me ? 700 : 600}" fill="#0b2545">${f(k.q)}${nar ? '' : '%'}</text>` +
+        `<text x="${cx}" y="${base + 18}" text-anchor="middle" font-size="${nar ? 12 : 13}" font-weight="${me ? 700 : 400}" fill="#0b2545">${nar ? (ko ? m : MON[m - 1].slice(0, 1)) : MON[m - 1]}</text></g>`;
     }
     return g + '</svg>';
   }
@@ -145,13 +152,14 @@
     h += `<p class="hint">★ ${L('Your cabin', '내 객실')}: ${pl(i.deck, i.pos)} ${f(k.q)}% · ${L('Best', '가장 편한 곳')}: ${pl(map.best.d, map.best.p)} ${f(map.best.q)}%</p>`;
     if (!i.own) {
       h += `<h3>${L('Best month to go', '언제 가면 덜 흔들릴까')} <span class="hint">· ${ko ? i.w.s[2] : i.w.s[1]}</span></h3>${monthChart(i)}`;
+      if (drawW() < 440) h += `<p class="hint ss-mnote">${L('% of people who feel queasy, by month (J = Jan … D = Dec).', '월별 울렁거리는 사람 비율(%)이에요. 숫자는 월이에요.')}</p>`;
       if (i.w.storm) h += `<div class="msg">🌀 ${MON[i.m - 1]}: ${i.w.stormName}. ${L('A passing storm can make the sea much rougher than this average, or change the itinerary. Check the forecast a few days before.', '지나가는 태풍·폭풍이 있으면 이 평균보다 훨씬 거칠어지거나 일정이 바뀔 수 있어요. 출발 며칠 전 예보를 꼭 확인하세요.')}</div>`;
     }
     // bigger ship comparison
-    const cmp = SHIPS.map((s) => [s, risk(i.w.hs, i.w.tp, s, i.deck, 'mid', i.head, i.sus, i.hours).q]);
-    h += `<h3>${L('Would a different ship help?', '다른 배라면 어떨까')}</h3><div class="ss-bars">` + cmp.map(([s, q]) => {
+    const cmp = SHIPS.map((s) => [s, risk(i.w.hs, i.w.tp, s, i.deck, 'mid', i.head, i.sus, i.hours).q]).sort((a, b) => a[1] - b[1]);
+    h += `<h3>${L('Would a different ship help?', '다른 배라면 어떨까')}</h3><p class="hint ss-mnote">${L('Midship cabin on the same deck, calmest first.', '같은 층 배 가운데 객실 기준, 덜 흔들리는 순서예요.')}</p><div class="ss-bars">` + cmp.map(([s, q]) => {
       const lv2 = level(q);
-      return `<div class="ss-bar${s === i.ship ? ' me' : ''}"><span>${ko ? s[2] : s[1]}</span><i style="width:${Math.max(2, q)}%;background:${lv2[2]}"></i><b>${f(q)}%</b></div>`;
+      return `<div class="ss-bar${s === i.ship ? ' me' : ''}"><span>${s === i.ship ? '★ ' : ''}${ko ? s[2] : s[1]}${s === i.ship ? L(' (yours)', ' (내 배)') : ''}</span><i style="width:${Math.max(2, q)}%;background:${lv2[2]}"></i><b>${f(q)}%</b></div>`;
     }).join('') + '</div>';
     const tips = k.q < 10 ? L('Most people will be fine. If you are very sensitive, keep remedies handy anyway.', '대부분 괜찮아요. 아주 예민하다면 멀미약 정도만 챙기세요.')
       : k.q < 45 ? L('Take a seasickness remedy before you board (not after you feel sick), pick a midship cabin, look at the horizon and get fresh air on deck.', '멀미약은 승선 전에 미리 드세요(울렁거린 뒤엔 효과가 약해요). 배 가운데 낮은 객실을 고르고, 수평선을 보며 갑판에서 바람을 쐬세요.')
@@ -173,6 +181,8 @@
     Object.entries({ sea, month, ship, deck, pos, hours }).forEach(([id, v]) => ($(id).value = v));
     $('calc').click();
   }));
+  let lastW = window.innerWidth;
+  window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - lastW) < 40) return; lastW = window.innerWidth; clearTimeout(window.ssT); window.ssT = setTimeout(() => $('calc').click(), 150); });
   const st = NT.state($('form'));
   st.load();
   NT.share($('share'));

@@ -35,21 +35,32 @@ window.NTChart = (function () {
   }
   function legend(series) {
     if (series.length < 2) return '';
-    return '<div class="ntc-legend">' + series.map((s, i) => `<span><i style="background:${s.color || C[i % 4]}${s.dash ? ';background:repeating-linear-gradient(90deg,' + (s.color || C[i % 4]) + ' 0 5px,transparent 5px 8px)' : ''}"></i>${esc(s.name)}</span>`).join('') + '</div>';
+    return '<div class="ntc-legend">' + series.map((s, i) => `<span><i style="${s.dash ? 'height:3px;width:16px;vertical-align:3px;border-radius:0;background:repeating-linear-gradient(90deg,' + (s.color || C[i % 4]) + ' 0 5px,transparent 5px 8px)' : 'background:' + (s.color || C[i % 4])}"></i>${esc(s.name)}</span>`).join('') + '</div>';
   }
 
   /* opts: {series:[{name,color,points:[[x,y],...],dash,area}], xLabel, yLabel, xFmt, yFmt, yMin, yMax, xMin, xMax,
             bands:[{y0,y1,color,label}] (horizontal) | xbands:[{x0,x1,color,label}], markers:[{x,label}] (vertical),
             dots:[{x,y,label,color}], height, title(aria) } */
+  const reg = new Map();
+  let rw = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (Math.abs(window.innerWidth - rw) < 40) return; rw = window.innerWidth;
+    clearTimeout(reg.t); reg.t = setTimeout(() => reg.forEach((v, el) => { if (el.isConnected) v[0](el, v[1]); else reg.delete(el); }), 150);
+  });
+  const width = (el) => Math.max(300, Math.min(640, el.clientWidth || (el.parentNode && el.parentNode.clientWidth) || 560));
   function line(el, o) {
-    const W = 560, H = o.height || 260, m = { l: 52, r: 16, t: 14, b: 40 };
-    const pw = W - m.l - m.r, ph = H - m.t - m.b;
+    reg.set(el, [line, o]);
+    const W = width(el), H = o.height || Math.round(Math.min(280, Math.max(210, W * 0.5)));
+    const yLab = (v) => (o.yFmt || fmt0)(v);
+    const m = { l: 0, r: 16, t: 14, b: 40 };
     const all = o.series.flatMap((s) => s.points);
     const xs = all.map((p) => p[0]), ys = all.map((p) => p[1]).filter(isFinite);
     (o.dots || []).forEach((d) => { xs.push(d.x); ys.push(d.y); });
     const xMin = o.xMin ?? Math.min(...xs), xMax = o.xMax ?? Math.max(...xs);
     let yMin = o.yMin ?? Math.min(0, ...ys), yMax = o.yMax ?? Math.max(...ys) * 1.08;
     const yt = ticks(yMin, yMax); yMin = o.yMin ?? yt[0]; yMax = o.yMax ?? yt[yt.length - 1];
+    m.l = Math.max(...yt.map((v) => String(yLab(v)).length)) * 6.6 + (o.yLabel ? 24 : 10);
+    const pw = W - m.l - m.r, ph = H - m.t - m.b;
     const X = (v) => m.l + (v - xMin) / (xMax - xMin || 1) * pw, Y = (v) => m.t + ph - (v - yMin) / (yMax - yMin || 1) * ph;
     const xf = o.xFmt || fmt0, yf = o.yFmt || fmt0;
     let g = `<svg viewBox="0 0 ${W} ${H}" class="ntc" role="img" aria-label="${esc(o.title || o.yLabel || '')}">`;
@@ -66,7 +77,7 @@ window.NTChart = (function () {
     yt.filter((v) => v >= yMin && v <= yMax).forEach((v) => {
       g += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="${GRID}"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="${INK2}">${yf(v)}</text>`;
     });
-    const xt = o.xTicks || ticks(xMin, xMax, 6).filter((v) => v >= xMin && v <= xMax);
+    const xt = o.xTicks || ticks(xMin, xMax, W < 420 ? 4 : 6).filter((v) => v >= xMin && v <= xMax);
     xt.forEach((v) => (g += `<text x="${X(v)}" y="${m.t + ph + 16}" text-anchor="middle" font-size="11" fill="${INK2}">${xf(v)}</text>`));
     g += `<line x1="${m.l}" x2="${m.l + pw}" y1="${m.t + ph}" y2="${m.t + ph}" stroke="#c5d1df"/>`;
     if (o.xLabel) g += `<text x="${m.l + pw / 2}" y="${H - 4}" text-anchor="middle" font-size="12" fill="${INK2}">${esc(o.xLabel)}</text>`;
@@ -84,7 +95,10 @@ window.NTChart = (function () {
     });
     (o.dots || []).forEach((d) => {
       g += `<circle cx="${X(d.x)}" cy="${Y(d.y)}" r="5.5" fill="${d.color || INK}" stroke="#fff" stroke-width="2"/>`;
-      if (d.label) g += `<text x="${X(d.x) + (X(d.x) > m.l + pw - 90 ? -9 : 9)}" y="${Y(d.y) - 9}" text-anchor="${X(d.x) > m.l + pw - 90 ? 'end' : 'start'}" font-size="12" font-weight="700" fill="${INK}">${esc(d.label)}</text>`;
+      if (d.label) {
+        const left = d.pos === 'left' || (d.pos !== 'right' && X(d.x) > m.l + pw - 90), below = d.pos === 'below' || Y(d.y) < m.t + 18;
+        g += `<text x="${X(d.x) + (left ? -9 : 9)}" y="${Y(d.y) + (below ? 18 : -9)}" text-anchor="${left ? 'end' : 'start'}" font-size="12" font-weight="700" fill="${INK}" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(d.label)}</text>`;
+      }
     });
     g += `<line class="ntc-x" x1="0" x2="0" y1="${m.t}" y2="${m.t + ph}" stroke="${INK2}" visibility="hidden"/>`;
     g += `<rect class="ntc-hit" x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" fill="transparent"/></svg>`;
@@ -117,17 +131,17 @@ window.NTChart = (function () {
     const max = o.max || Math.max(...items.map(tot), 1e-9), f = o.fmt || fmt0;
     let h = '<div class="ntc-host"><div class="ntc-bars">';
     items.forEach((it, i) => {
-      const segs = stacked ? it.parts.map((v, j) => `<i data-k="${i}:${j}" style="width:${v / max * 100}%;background:${C[j % 4]}"></i>`).join('')
+      const segs = stacked ? it.parts.map((v, j) => v > 0 ? `<i data-k="${i}:${j}" style="width:${v / max * 100}%;background:${(o.colors || C)[j % (o.colors || C).length]}"></i>` : '').join('')
         : `<i data-k="${i}" style="width:${Math.max(0.5, it.value / max * 100)}%;background:${it.color || C[0]}"></i>`;
-      h += `<div class="ntc-row${it.hl ? ' hl' : ''}"><span class="ntc-lab">${esc(it.label)}</span><span class="ntc-track">${segs}</span><b>${f(tot(it))}${o.unit ? ' ' + esc(o.unit) : ''}</b></div>`;
+      h += `<div class="ntc-row${it.hl ? ' hl' : ''}"><span class="ntc-lab">${esc(it.label)}</span><span class="ntc-track">${segs}</span>${o.noTotal ? '' : `<b>${f(tot(it))}${o.unit ? ' ' + esc(o.unit) : ''}</b>`}</div>`;
     });
-    h += '</div><div class="ntc-tip" hidden></div></div>' + (stacked ? legend(o.parts.map((n) => ({ name: n }))) : '');
+    h += '</div><div class="ntc-tip" hidden></div></div>' + (stacked ? legend(o.parts.map((n, j) => ({ name: n, color: (o.colors || C)[j % (o.colors || C).length] }))) : '');
     el.innerHTML = h;
     const host = el.querySelector('.ntc-host'), t = tip(host);
     host.querySelectorAll('[data-k]').forEach((s) => {
       const show = (ev) => {
         const [i, j] = s.dataset.k.split(':').map(Number), it = items[i];
-        t.innerHTML = `<div class="ntc-th">${esc(it.label)}</div>` + (stacked ? `<div><i style="background:${C[j % 4]}"></i>${esc(o.parts[j])}: <b>${f(it.parts[j])}</b></div>` : `<div><b>${f(it.value)}${o.unit ? ' ' + esc(o.unit) : ''}</b></div>`) + (it.note ? `<div>${esc(it.note)}</div>` : '');
+        t.innerHTML = `<div class="ntc-th">${esc(it.label)}</div>` + (stacked ? `<div><i style="background:${(o.colors || C)[j % (o.colors || C).length]}"></i>${esc(o.parts[j])}: <b>${f(it.parts[j])}</b></div>` : `<div><b>${f(it.value)}${o.unit ? ' ' + esc(o.unit) : ''}</b></div>`) + (it.note ? `<div>${esc(it.note)}</div>` : '');
         t.hidden = false; const r = host.getBoundingClientRect(), pt = ev.touches ? ev.touches[0] : ev; place(t, host, pt.clientX - r.left, pt.clientY - r.top);
       };
       s.addEventListener('mousemove', show); s.addEventListener('touchstart', show, { passive: true });
@@ -137,9 +151,12 @@ window.NTChart = (function () {
 
   /* opts: {cats:[labels], series:[{name, values:[...] }] (stacked if >1), fmt, unit, height, hlIndex, onPick(i), yLabel} */
   function cols(el, o) {
-    const W = 560, H = o.height || 220, m = { l: 48, r: 10, t: 14, b: 34 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
+    reg.set(el, [cols, o]);
+    const W = width(el), H = o.height || Math.round(Math.min(240, Math.max(190, W * 0.42))), m = { l: 48, r: 10, t: 14, b: 34 };
     const n = o.cats.length, tot = o.cats.map((_, i) => o.series.reduce((a, s) => a + (s.values[i] || 0), 0));
     const yt = ticks(0, Math.max(...tot, 1e-9)), yMax = yt[yt.length - 1], f = o.fmt || fmt0;
+    m.l = Math.max(...yt.map((v) => String(f(v)).length)) * 6.6 + (o.yLabel ? 24 : 10);
+    const pw = W - m.l - m.r, ph = H - m.t - m.b;
     const Y = (v) => m.t + ph - v / yMax * ph, bw = Math.min(46, pw / n * 0.7), step = pw / n;
     let g = `<svg viewBox="0 0 ${W} ${H}" class="ntc" role="img" aria-label="${esc(o.yLabel || '')}">`;
     yt.forEach((v) => (g += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="${GRID}"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="${INK2}">${f(v)}</text>`));
@@ -152,7 +169,8 @@ window.NTChart = (function () {
         const y1 = Y(acc + v), y0 = Y(acc); acc += v;
         g += `<rect data-k="${i}:${j}" x="${x}" y="${y1}" width="${bw}" height="${Math.max(1, y0 - y1 - (j < o.series.length - 1 ? 1 : 0))}" rx="${j === o.series.length - 1 || o.series.length === 1 ? 3 : 0}" fill="${s.colors ? s.colors[i] : s.color || C[j % 4]}"/>`;
       });
-      g += `<text x="${x + bw / 2}" y="${m.t + ph + 16}" text-anchor="middle" font-size="11" fill="${INK2}"${i === o.hlIndex ? ' font-weight="700"' : ''}>${esc(c)}</text>`;
+      const every = Math.ceil(n / Math.max(1, Math.floor(pw / 34)));
+      if (i % every === 0 || i === o.hlIndex) g += `<text x="${x + bw / 2}" y="${m.t + ph + 16}" text-anchor="middle" font-size="11" fill="${INK2}"${i === o.hlIndex ? ' font-weight="700"' : ''}>${esc(c)}</text>`;
       g += `<rect class="ntc-col" data-i="${i}" x="${m.l + step * i}" y="${m.t}" width="${step}" height="${ph + 22}" fill="transparent"${o.onPick ? ' style="cursor:pointer"' : ''}/>`;
     });
     g += `<line x1="${m.l}" x2="${m.l + pw}" y1="${m.t + ph}" y2="${m.t + ph}" stroke="#c5d1df"/></svg>`;

@@ -55,6 +55,7 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <div class="step"><i>2</i><span>Times in port</span></div>
 <div class="grid">
 <div><label for="nor">Notice of readiness tendered</label><input id="nor" type="datetime-local"></div>
+<div><label for="norrule">When laytime starts<span class="tip" tabindex="0" data-tip="Fixed turn time: laytime starts a set number of hours after NOR. GENCON style (cl. 6(c) wording): NOR given up to 12:00 starts laytime at 13:00 the same day; NOR after 12:00 starts it at 06:00 the next working day.">?</span></label><select id="norrule"><option value="turn">Fixed turn time after NOR</option><option value="gencon">GENCON style: 13:00 same day / 06:00 next working day</option></select></div>
 <div><label for="turn">Turn time (hours)<span class="tip" tabindex="0" data-tip="Free time after NOR before laytime starts, often 6 or 12 hours.">?</span></label><input id="turn" type="number" value="6"></div>
 <div><label for="done">Loading / discharge completed</label><input id="done" type="datetime-local"></div>
 <div><label for="hol">Holidays (YYYY-MM-DD, comma separated)</label><input id="hol" placeholder="e.g. 2027-01-01"></div>
@@ -65,6 +66,7 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <div class="step"><i>4</i><span>Rates</span></div>
 <div class="grid">
 <div><label for="demr">Demurrage rate (USD per day)</label><input id="demr" type="number" value="22000"></div>
+<div><label for="desb">Despatch basis<span class="tip" tabindex="0" data-tip="Working time saved (WTS): only laytime that would have counted. All time saved (ATS): every hour from completion until laytime would have expired, weekends and holidays included.">?</span></label><select id="desb"><option value="wts">Working time saved (WTS)</option><option value="ats">All time saved (ATS)</option></select></div>
 <div><label for="desr">Despatch rate (USD per day)<span class="tip" tabindex="0" data-tip="Leave empty for half the demurrage rate, the usual term.">?</span></label><input id="desr" type="number" placeholder="half demurrage"></div>
 </div>
 <div class="actions"><button id="calc">Calculate</button><button class="ghost" id="share" type="button">Copy link</button></div>
@@ -80,9 +82,10 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <li><b>Once on demurrage, always on demurrage:</b> after laytime expires, exclusions and most interruptions no longer stop the clock. Only stoppages caused by the ship (for example a crane breakdown) are normally deducted.</li>
 </ul>
 <h2>Example</h2>
-<p>50,000 t at 15,000 t per day gives 3 days 8 hours of laytime. NOR on Monday 09:00 with 6 hours turn time starts the clock at 15:00. A rain stoppage and the weekend under SATPM SHEX do not count, so laytime runs out later than the calendar suggests.</p>
+<p>50,000 t at 15,000 t per day gives 3 days 8 hours of laytime. NOR on Wednesday 09:00 with 6 hours turn time starts the clock at 15:00. A 7-hour rain stoppage on Thursday and the weekend under SATPM SHEX (Saturday 12:00 to Monday 08:00) do not count, so laytime runs out early on Tuesday, much later than the calendar suggests, and the ship goes on demurrage until loading ends.</p>
 <h2>Limits</h2>
-<p>Charter party wording decides everything: reversible laytime, "weather working day", shifting time and "time lost waiting for berth" clauses can change the result. Use this as a check on a laytime statement, not as a replacement for the charter party.</p>
+<p>Charter party wording decides everything: reversible laytime, "weather working day", shifting time and "time lost waiting for berth" clauses can change the result. "Unless used" variants (SHEX UU), where excepted periods count if work is done in them, are not modelled: excepted periods never count here, as under "even if used" (SHEX EIU) wording. Use this as a check on a laytime statement, not as a replacement for the charter party.</p>
+<style>.lt-tab td{white-space:nowrap}.lt-tab th{vertical-align:bottom}@media (max-width:640px){.lt-tab th,.lt-tab td{padding:6px 5px;font-size:.84rem}}.lt-tab td.num{font-variant-numeric:tabular-nums}</style>
 <script src="../assets/js/toolkit.js"></script>
 <script src="../assets/js/ntchart.js"></script>
 <script src="../assets/js/laytime.js"></script>

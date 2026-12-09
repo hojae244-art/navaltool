@@ -2,7 +2,10 @@
 (function () {
   const KO = document.documentElement.lang === 'ko';
   const T = KO ? {
-    turn: '회전', R: '후축 반경', Ro: '바깥 반경', Ri: '안쪽 반경', sw: '스웹트 폭', hitch: '최대 굴절각', clr: '최소 여유거리',
+    turn: '회전', R: '후축 반경', Ro: '바깥 반경', Ri: '안쪽 반경', sw: '점유 폭',
+    dir: { L: '좌회전', R: '우회전' }, turnTxt: (d, deg, st) => `${d}, 방향 ${deg}° 변경, 조향 ${st}°`,
+    details: '회전별 반경 상세', detailsSub: '바깥·안쪽 반경, 점유 폭', fitAll: '도면 전체 보기', fitRoute: '경로 확대',
+    eu: 'EU 96/53 회전 원 (단순화한 정상상태 검토)', euTxt: (ri) => `바깥 12.5 m일 때 안쪽 반경 ${ri} m (기준 ≥ 5.3 m)`, euBorder: '경계값이에요 (단순 모델 오차 범위)', euLock: (ro) => `최대 조향에서도 바깥 반경 ${ro} m > 12.5 m`, hitch: '최대 굴절각', clr: '최소 여유거리',
     hit: '충돌', tight: '여유 부족', ok: '통과', jack: '굴절각 한계 초과 (잭나이프 위험)', badScript: '경로 명령을 읽지 못했습니다',
     noObs: '장애물 없음 (도면을 불러오면 간섭을 검사합니다)', grade: '램프 구배', need: '최대 구배를 지키려면 필요한 램프 길이',
     layers: '레이어 (체크 = 장애물)', units: '도면 단위', loaded: '불러옴', clickHint: '도면을 클릭하면 시작 위치가 그곳으로 옮겨집니다.',
@@ -13,7 +16,10 @@
     chartHint0: '20 cm 간격으로 계산한 값이에요. 슬라이더를 움직이면 위치 표시가 따라가요.',
     presets: { custom: '직접 입력', eu: 'EU 세미트레일러 (16.5 m)', us: '미국 53 ft 트레일러', terminal: '터미널 트랙터 + 40 ft 로로 트레일러', chassis: '트랙터 + 40 ft 컨테이너 섀시' },
   } : {
-    turn: 'Turn', R: 'Rear-axle R', Ro: 'Outer radius', Ri: 'Inner radius', sw: 'Swept width', hitch: 'Max articulation', clr: 'Min clearance',
+    turn: 'Turn', R: 'Rear-axle R', Ro: 'Outer radius', Ri: 'Inner radius', sw: 'Swept width',
+    dir: { L: 'Left', R: 'Right' }, turnTxt: (d, deg, st) => `${d}, ${deg}° heading change, ${st}° steer`,
+    details: 'Turn radii details', detailsSub: 'outer/inner radius, swept width', fitAll: 'Show whole drawing', fitRoute: 'Zoom to route',
+    eu: 'EU 96/53 turning circle (simplified steady-state check)', euTxt: (ri) => `inner radius ${ri} m with outer 12.5 m (needs ≥ 5.3 m)`, euBorder: 'borderline (within the accuracy of this simple model)', euLock: (ro) => `outer radius ${ro} m > 12.5 m even at full lock`, hitch: 'Max articulation', clr: 'Min clearance',
     hit: 'Collision', tight: 'Below margin', ok: 'Clear', jack: 'Articulation limit exceeded (jackknife risk)', badScript: 'Could not read the route commands',
     noObs: 'No obstacles (load a drawing to check clearances)', grade: 'Ramp grade', need: 'Ramp length needed for the max grade',
     layers: 'Layers (ticked = obstacle)', units: 'Drawing units', loaded: 'Loaded', clickHint: 'Click the drawing to move the start position there.',
@@ -154,7 +160,7 @@
   }
 
   // ---------- main ----------
-  let sim = null;
+  let sim = null, fitAll = false;
   function draw(idx) {
     if (!sim) return;
     const { p, states, bb, clr } = sim;
@@ -177,7 +183,9 @@
     const s = states[Math.min(idx, states.length - 1)], b = bodies(s, p);
     g += `<polygon points="${b.tl.map(pt).join(' ')}" fill="#4aa3c7" fill-opacity="0.6" stroke="#1d2330" stroke-width="${sc * 0.2}"/><polygon points="${b.tr.map(pt).join(' ')}" fill="#e8a33d" fill-opacity="0.85" stroke="#1d2330" stroke-width="${sc * 0.2}"/>`;
     if (sim.worst) g += `<circle cx="${sim.worst.x}" cy="${-sim.worst.y}" r="${sc * 1.6}" fill="none" stroke="#d9484a" stroke-width="${sc * 0.4}"/>`;
-    $('svg').innerHTML = `<svg id="spSvg" xmlns="http://www.w3.org/2000/svg" viewBox="${bb[0]} ${-bb[3]} ${W} ${H}" style="width:100%;max-height:620px;background:#fafbfc;border-radius:10px;display:block;cursor:crosshair">${g}</svg>`;
+    const tg = dwg ? `<button type="button" class="ghost sp-fit" id="spFit">${fitAll ? T.fitRoute : T.fitAll}</button>` : '';
+    $('svg').innerHTML = tg + `<svg id="spSvg" xmlns="http://www.w3.org/2000/svg" viewBox="${bb[0]} ${-bb[3]} ${W} ${H}" style="width:100%;max-height:70vh;background:#fafbfc;border-radius:10px;display:block;cursor:crosshair">${g}</svg>`;
+    if ($('spFit')) $('spFit').onclick = () => { fitAll = !fitAll; calc(); };
     $('spSvg').addEventListener('click', (ev) => {
       const r = ev.currentTarget.getBoundingClientRect(), vb = ev.currentTarget.viewBox.baseVal;
       const k = Math.max(vb.width / r.width, vb.height / r.height), ox = (r.width - vb.width / k) / 2, oy = (r.height - vb.height / k) / 2;
@@ -211,13 +219,17 @@
         for (const poly of [b.tr, b.tl]) for (let k = 0; k < 4; k++) ri = Math.min(ri, segD(t.centre, poly[k], poly[(k + 1) % 4]));
       }
       const Rk = Math.hypot(t.R, p.c), Rt = Rk > p.L2 ? Math.sqrt(Rk * Rk - p.L2 * p.L2) : null;
-      return `<tr><td>${t.k}${t.deg}° @ ${t.steer.toFixed(0)}°</td><td class="num">${f2(t.R)}</td><td class="num">${f2(ro)}</td><td class="num">${f2(ri)}</td><td class="num">${f2(ro - ri)}</td><td class="num">${Rt ? f2(Rt) : '—'}</td></tr>`;
+      return `<tr><td>${T.turnTxt(T.dir[t.k], t.deg, t.steer.toFixed(0))}</td><td class="num">${f2(t.R)}</td><td class="num">${f2(ro)}</td><td class="num">${f2(ri)}</td><td class="num">${f2(ro - ri)}</td><td class="num">${Rt ? f2(Rt) : '—'}</td></tr>`;
     }).join('');
     // bounds
     const xs = [], ys = [];
     states.forEach((s, i) => { if (i % 8 === 0) { const b = bodies(s, p); b.tr.concat(b.tl).forEach((q) => { xs.push(q[0]); ys.push(q[1]); }); } });
-    if (dwg) { dwg.segs.forEach((s) => { xs.push(s.a[0], s.b[0]); ys.push(s.a[1], s.b[1]); }); dwg.circles.forEach((c) => { xs.push(c.c[0]); ys.push(c.c[1]); }); }
-    const pad = 3, bb = [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) + pad, Math.max(...ys) + pad];
+    const routeOnly = !fitAll && dwg;
+    if (dwg && !routeOnly) { dwg.segs.forEach((s) => { xs.push(s.a[0], s.b[0]); ys.push(s.a[1], s.b[1]); }); dwg.circles.forEach((c) => { xs.push(c.c[0]); ys.push(c.c[1]); }); }
+    const pad = routeOnly ? 5 : 3, bb = [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) + pad, Math.max(...ys) + pad];
+    // keep the drawing from getting too flat: at least 0.55 high per unit width (phones: 0.8)
+    const asp = window.innerWidth < 600 ? 0.8 : 0.55, bw = bb[2] - bb[0], bh = bb[3] - bb[1];
+    if (bh < bw * asp) { const cy = (bb[1] + bb[3]) / 2; bb[1] = cy - bw * asp / 2; bb[3] = cy + bw * asp / 2; }
     sim = { p, states, bb, clr, worst: hasObs && minC < v('margin') ? worst : null, hasObs, minC, minAt: worst ? worst.i : null };
 
     const st = (val, lab, cls) => `<div class="stat"${cls ? ` style="background:${cls}"` : ''}><b>${val}</b><span>${lab}</span></div>`;
@@ -227,13 +239,25 @@
     if (!hasObs) h += `<p class="hint">${T.noObs}</p>`;
     else h += `<p>${minC < 0 ? '❌ ' + T.hit : minC < v('margin') ? '⚠️ ' + T.tight + ` (< ${v('margin')} m)` : '✅ ' + T.ok}${worst && minC < v('margin') ? ` · ${T.at} x ${f2(worst.x)}, y ${f2(worst.y)}` : ''}</p>`;
     if (maxHitch > p.hitchMax) h += `<p style="color:#d33">${T.jack}</p>`;
-    if (rows) h += `<div class="tablewrap"><table class="small"><tr><th>${T.turn}</th><th class="num">${T.R} (m)</th><th class="num">${T.Ro} (m)</th><th class="num">${T.Ri} (m)</th><th class="num">${T.sw} (m)</th><th class="num">${T.ss} R<sub>t</sub></th></tr>${rows}</table></div>`;
+    let extra = '', tbl = '';
+    const det = $('spDetails');
+    if (det) {
+      const wasOpen = det.querySelector('details') && det.querySelector('details').open;
+      tbl = rows ? `<details class="adv"${wasOpen ? ' open' : ''}><summary>${T.details} <span class="hint">· ${T.detailsSub}</span></summary><div class="body"><div class="tablewrap"><table class="small"><tr><th>${T.turn}</th><th class="num">${T.R} (m)</th><th class="num">${T.Ro} (m)</th><th class="num">${T.Ri} (m)</th><th class="num">${T.sw} (m)</th><th class="num">${T.ss} R<sub>t</sub></th></tr>${rows}</table></div></div></details>` : '';
+    }
+    // EU 96/53 turning circle, steady state: outer radius 12.5 m, inner radius must stay >= 5.3 m
+    { const Rr = Math.sqrt(Math.max(0, 12.5 * 12.5 - p.tf * p.tf)) - p.tw / 2, needSteer = Math.atan(p.L1 / Math.max(Rr, 0.01));
+      let line;
+      if (Rr <= 0 || needSteer > p.steerRad) { const R0 = p.L1 / Math.tan(p.steerRad), ro = Math.hypot(R0 + p.tw / 2, p.tf); line = '✕ ' + T.euLock(f2(ro)); }
+      else { const q = Rr * Rr + p.c * p.c - p.L2 * p.L2, ri = q > 0 ? Math.sqrt(q) - p.rw / 2 : 0; line = (ri >= 5.3 ? '✓ ' : ri >= 5.15 ? '≈ ' : '✕ ') + T.euTxt(f2(ri)) + (ri < 5.3 && ri >= 5.15 ? ' · ' + T.euBorder : ''); }
+      extra += `<p class="hint sp-eu">${T.eu}: ${line}</p>`; }
     const rise = v('rise'), len = v('rlen'), gmax = v('gmax');
     if (rise > 0 && len > 0) {
       const gr = rise / len * 100;
-      h += `<p><b>${T.grade}:</b> ${gr.toFixed(1)}% (${(Math.atan(rise / len) / D2R).toFixed(1)}°) ${gmax > 0 ? (gr <= gmax ? '✅' : '❌') + ` ≤ ${gmax}% · ${T.need}: ${f2(rise / (gmax / 100))} m` : ''}</p>`;
+      extra += `<p class="small"><b>${T.grade}:</b> ${gr.toFixed(1)}% (${(Math.atan(rise / len) / D2R).toFixed(1)}°) ${gmax > 0 ? (gr <= gmax ? '✅' : '❌') + ` ≤ ${gmax}% · ${T.need}: ${f2(rise / (gmax / 100))} m` : ''}</p>`;
     }
     out.innerHTML = h;
+    if (det) det.innerHTML = extra + tbl;
     const sl = $('slider'); sl.max = states.length - 1; sl.value = states.length - 1;
     draw(states.length - 1);
     charts(null);

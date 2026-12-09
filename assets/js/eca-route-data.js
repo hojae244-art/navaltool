@@ -213,7 +213,7 @@ const GATES = {
   IND_S: [78, 4],
   ARAB: [65, 18],
   SOCOTRA: [54, 12],
-  OMAN: [59, 22],
+  OMAN: [60.3, 22.2],
   HORMUZ: [56.4, 26.5],
   GULF: [52, 26.5],
   BAB: [43.3, 12.6],
@@ -390,6 +390,7 @@ const EDGES = [
   ["SOPAC", "PAC_MID"],
   ["NZ_N", "SOPAC"],
   ["BLACK_S", "MED_E"],
+  ["BLACK_S", "MED_C"],
   ["EMED_L", "MED_E"],
   ["EMED_L", "SUEZ"],
   ["LABRADOR", "NATL_W"],
@@ -462,6 +463,23 @@ Object.entries(PORTS).forEach(([key, port]) => {
 });
 const ALL_EDGES = [...EDGES, ...AUTO_EDGES];
 
+// Points of a network link, following the sea (window.SEA_LANES from sea-lanes.js; straight great circle without it).
+function edgePts(a, b) {
+  const L = window.SEA_LANES || {}, k = a < b ? a + "|" + b : b + "|" + a, v = L[k];
+  if (!v) return [NODES[a], NODES[b]];
+  const mid = a < b ? v : v.slice().reverse();
+  return [NODES[a], ...mid, NODES[b]];
+}
+const EDGE_NM = {};
+function edgeLen(a, b) {
+  const k = a < b ? a + "|" + b : b + "|" + a;
+  if (EDGE_NM[k] === void 0 || /^C[m\d]/.test(a) || /^C[m\d]/.test(b)) {
+    const p = edgePts(a, b); let d = 0;
+    for (let i = 0; i < p.length - 1; i++) d += dist(p[i], p[i + 1]);
+    EDGE_NM[k] = d;
+  }
+  return EDGE_NM[k];
+}
 function findRoute(from, to, via) {
   const banned = new Set();
   if (via === "panama" || via === "cape") ["SUEZ", "SUEZ_S", "RED_S", "MED_E"].forEach((x) => banned.add(x));
@@ -485,7 +503,7 @@ function findRoute(from, to, via) {
     seen.add(u);
     if (u !== from && PORTS[u] && !ORIGINAL_PORT_KEYS.includes(u)) continue; // ports are not through-nodes
     for (const v of adj[u] || []) {
-      const nd = D[u] + dist(NODES[u], NODES[v]);
+      const nd = D[u] + edgeLen(u, v);
       if (D[v] === void 0 || nd < D[v]) {
         D[v] = nd;
         prev[v] = u;

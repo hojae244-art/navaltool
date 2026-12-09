@@ -194,3 +194,21 @@ document.querySelectorAll('.pagehead .lead').forEach(function (l) {
   d.innerHTML = '<span>' + (ko ? '최근 사용' : 'Recently used') + '</span>' + html;
   finder.parentNode.insertBefore(d, finder);
 })();
+
+/* Split layout: a "more below" button inside the pinned result card when it scrolls */
+(function () {
+  var card = document.querySelector('.tool.split > .card:last-child');
+  if (!card) return;
+  var ko = document.documentElement.lang === 'ko';
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'more-cue'; b.hidden = true;
+  b.textContent = ko ? '아래에 더 있어요 ↓' : 'More below ↓';
+  card.appendChild(b);
+  b.addEventListener('click', function () { card.scrollBy({ top: card.clientHeight * 0.8, behavior: 'smooth' }); });
+  function upd() {
+    if (b.parentNode !== card) card.appendChild(b);
+    b.hidden = !(card.scrollHeight - card.clientHeight - card.scrollTop > 60 && getComputedStyle(card).position === 'sticky');
+  }
+  card.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd);
+  if (window.MutationObserver) new MutationObserver(function () { setTimeout(upd, 50); }).observe(card, { childList: true, subtree: true });
+  setTimeout(upd, 300);
+})();
