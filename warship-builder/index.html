@@ -53,11 +53,14 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 </div>
 <div class="wb-nogl">3D view needs WebGL. The calculations below still work.</div>
 </div>
-<div class="tool">
+<div class="wb-panel">
+<div class="wb-kpi" id="kpi" role="button" tabindex="0"></div>
+<div class="wb-tabs" role="tablist"><button type="button" role="tab" data-tab="1" class="on" aria-selected="true">Presets</button><button type="button" role="tab" data-tab="2" aria-selected="false">Hull</button><button type="button" role="tab" data-tab="3" aria-selected="false">Speed</button><button type="button" role="tab" data-tab="4" aria-selected="false">Weapons</button><button type="button" role="tab" data-tab="5" aria-selected="false">Results</button></div>
 <div class="card" id="form">
-<div class="step"><i>1</i><span>Start from a design</span></div>
+<div class="wb-pane on" data-pane="1"><div class="step"><i>1</i><span>Start from a design</span></div>
 <div class="chips" id="presets"></div>
-<div class="step"><i>2</i><span>Hull</span></div>
+</div>
+<div class="wb-pane" data-pane="2"><div class="step"><i>2</i><span>Hull</span></div>
 <div class="grid">
 <div><label for="hull">Hull type</label><select id="hull"></select></div>
 <div><label for="paint">Paint</label><select id="paint"></select></div>
@@ -67,7 +70,8 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <div><label for="name">Ship name</label><input id="name" maxlength="24"></div>
 <div><label for="num">Hull number</label><input id="num" maxlength="4"></div>
 </div>
-<div class="step"><i>3</i><span>Speed and range</span></div>
+</div>
+<div class="wb-pane" data-pane="3"><div class="step"><i>3</i><span>Speed and range</span></div>
 <div class="grid">
 <div><label for="vmax">Top speed <b id="vmaxOut"></b> kn</label><input type="range" id="vmax" min="10" max="50" step="1"></div>
 <div><label for="vcr">Cruise speed <b id="vcrOut"></b> kn</label><input type="range" id="vcr" min="6" max="30" step="1"></div>
@@ -75,11 +79,13 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <div><label for="prop">Propulsion</label><select id="prop"></select></div>
 </div>
 <label class="ck" style="margin-top:10px"><input type="checkbox" id="crewless"> Unmanned (no crew on board)</label>
-<div class="step"><i>4</i><span>Weapons and sensors</span></div>
+</div>
+<div class="wb-pane" data-pane="4"><div class="step"><i>4</i><span>Weapons and sensors</span></div>
 <div id="slots" class="wb-slots"></div>
 <div class="actions"><button class="ghost" id="share" type="button">Copy link to this ship</button></div>
 </div>
-<div class="card out-card sticky"><div class="out-title"><h2>Your ship</h2><span class="live">Updates as you build</span></div><div id="out"></div></div>
+</div>
+<div class="wb-pane" data-pane="5"><div class="card out-card"><div class="out-title"><h2>Your ship</h2><span class="live">Updates as you build</span></div><div id="out"></div></div></div>
 </div>
 </div>
 <div class="ad-slot"></div>

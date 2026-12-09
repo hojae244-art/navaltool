@@ -108,32 +108,89 @@ document.querySelectorAll('main input[type=number]').forEach(function (el) {
   if (!el.hasAttribute('inputmode') && el.min !== '' && +el.min >= 0) el.setAttribute('inputmode', 'decimal');
 });
 
-/* Mobile: when the results card is off screen, a small pill shows the headline result; tap to jump there. */
+/* Mobile: when the results card is off screen, a floating preview shows the headline result and, on tools
+   with a map, plan or drawing, a live mini copy of it, so you can watch it change while you edit. Tap to jump. */
 (function () {
   var card = document.querySelector('.out-card');
   if (!card || document.querySelector('.wb-view') || !('IntersectionObserver' in window)) return;
   var ko = document.documentElement.lang === 'ko';
-  var pill = document.createElement('button'); pill.type = 'button'; pill.className = 'rpill';
+  var pill = document.createElement('div'); pill.className = 'rpill'; pill.setAttribute('role', 'button'); pill.tabIndex = 0;
   pill.setAttribute('aria-label', ko ? '결과로 이동' : 'Jump to results');
+  pill.innerHTML = '<div class="rthumb"></div><div class="rline"></div><button type="button" class="rclose" aria-label="' + (ko ? '닫기' : 'Close') + '">×</button>';
   document.body.appendChild(pill);
-  var visible = true, interacted = false, last = '';
+  var thumb = pill.querySelector('.rthumb'), line = pill.querySelector('.rline');
+  var visible = true, interacted = false, last = '', closed = false, tq = 0;
   function head() {
     var s = card.querySelector('.stat.hl') || card.querySelector('.stat');
     if (!s) return '';
     var b = s.querySelector('b'), l = s.querySelector('span');
     return b ? '<b>' + b.textContent + '</b><span>' + (l ? l.textContent : '') + '</span><em>↓</em>' : '';
   }
-  function update() {
-    var h = head(); if (h && h !== last) pill.innerHTML = last = h;
-    pill.classList.toggle('show', !!h && !visible && interacted && card.getBoundingClientRect().top > 0);
+  function bigVisual() {
+    var best = null;
+    card.querySelectorAll('svg, canvas').forEach(function (v) {
+      var r = v.getBoundingClientRect(); if (r.height > 80 && r.width > 200 && (!best || r.height * r.width > best.a)) best = { el: v, a: r.height * r.width };
+    });
+    return best && best.el;
   }
+  function copyVisual() {
+    tq = 0;
+    var v = bigVisual(); if (!v) { thumb.innerHTML = ''; pill.classList.remove('has-thumb'); return; }
+    var c;
+    if (v.tagName.toLowerCase() === 'canvas') { c = document.createElement('img'); try { c.src = v.toDataURL(); } catch (e) { return; } }
+    else {
+      c = v.cloneNode(true); c.removeAttribute('id');
+      if (!c.getAttribute('viewBox')) { var r = v.getBoundingClientRect(); c.setAttribute('viewBox', '0 0 ' + Math.round(r.width) + ' ' + Math.round(r.height)); }
+      c.removeAttribute('width'); c.removeAttribute('height'); c.style.width = '100%'; c.style.height = '100%';
+    }
+    thumb.innerHTML = ''; thumb.appendChild(c); pill.classList.add('has-thumb');
+  }
+  function update() {
+    var h = head(); if (h !== last) line.innerHTML = last = h;
+    var want = !closed && (!!h || pill.classList.contains('has-thumb')) && !visible && (interacted || window.pageYOffset > 250) && card.getBoundingClientRect().top > 0;
+    pill.classList.toggle('show', want);
+  }
+  function changed() { if (!tq) tq = setTimeout(function () { copyVisual(); update(); }, 250); update(); }
   new IntersectionObserver(function (es) { visible = es[0].isIntersecting; update(); }, { threshold: 0.05 }).observe(card);
-  new MutationObserver(update).observe(card, { childList: true, subtree: true, characterData: true });
-  document.addEventListener('input', function (e) { if (e.target.closest('main')) { interacted = true; update(); } });
-  document.addEventListener('change', function (e) { if (e.target.closest('main')) { interacted = true; update(); } });
+  new MutationObserver(changed).observe(card, { childList: true, subtree: true, characterData: true, attributes: true });
+  function touched(e) { if (e.target.closest('main')) { interacted = true; update(); } }
+  document.addEventListener('input', touched); document.addEventListener('change', touched);
+  document.addEventListener('click', function (e) { if (e.target.closest('main button')) { interacted = true; setTimeout(update, 50); } });
   window.addEventListener('scroll', update, { passive: true });
-  pill.addEventListener('click', function () {
+  copyVisual(); update();
+  pill.addEventListener('click', function (e) {
+    if (e.target.closest('.rclose')) { closed = true; update(); return; }
     window.scrollTo({ top: card.getBoundingClientRect().top + window.pageYOffset - 72, behavior: 'smooth' });
     if (window.ntTrack) window.ntTrack('jump_to_result');
   });
+  pill.addEventListener('keydown', function (e) { if (e.key === 'Enter') pill.click(); });
+})();
+
+/* Phone: the page intro is clipped to two lines; tap it to read the rest. */
+document.querySelectorAll('.pagehead .lead').forEach(function (l) {
+  l.addEventListener('click', function () { l.classList.toggle('open'); });
+});
+
+/* Recently used tools: remembered on this device only (localStorage), shown above the tool list. */
+(function () {
+  var KEY = 'nt_recent', list = [];
+  try { list = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+  var m = location.pathname.match(/^\/(?:ko\/)?([a-z0-9-]+)\/$/);
+  if (m && document.querySelector('.out-card, .wb-view, #out')) {
+    list = [m[1]].concat(list.filter(function (x) { return x !== m[1]; })).slice(0, 4);
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  var finder = document.querySelector('.finder');
+  if (!finder || !list.length) return;
+  var ko = document.documentElement.lang === 'ko', html = '';
+  list.forEach(function (slug) {
+    var card = document.querySelector('.tools a[href$="/' + slug + '/"], .tools a[href="' + slug + '/"]');
+    if (!card) return;
+    var icon = card.querySelector('.ticon svg'), name = card.querySelector('b').textContent;
+    html += '<a href="' + card.getAttribute('href') + '">' + (icon ? icon.outerHTML : '') + name + '</a>';
+  });
+  if (!html) return;
+  var d = document.createElement('div'); d.className = 'recent';
+  d.innerHTML = '<span>' + (ko ? '최근 사용' : 'Recently used') + '</span>' + html;
+  finder.parentNode.insertBefore(d, finder);
 })();

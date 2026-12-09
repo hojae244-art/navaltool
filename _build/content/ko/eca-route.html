@@ -1,5 +1,6 @@
 <h1>ECA 항로 계획</h1>
 <p class="lead">출발항과 도착항을 고르면 항로를 찾고, 항해일 기준으로 SOx·NOx 배출규제해역(ECA) 안에 들어가는 해리 수를 계산해 MGO·VLSFO 톤수, 연료비, CO2, 스크러버 회수 기간으로 보여 줍니다.</p>
+<div class="tool split">
 <div class="card" id="ecaForm">
 <datalist id="portlist"></datalist>
 <div class="quick"><div><b>1.</b> 출발항과 도착항을 입력하세요 (또는 "위도, 경도").</div><div><b>2.</b> 선종과 속력을 고르세요.</div><div><b>3.</b> 아래에서 비용, ECA 거리, 통항로 비교를 확인하세요. 세부 값은 고급 옵션에서.</div></div>
@@ -7,6 +8,7 @@
 <div class="actions"><button id="calc">계산하기</button><button class="ghost" id="share">이 항해 링크 복사</button><button class="ghost" id="csv">CSV 다운로드</button><button class="ghost" id="print">인쇄 / PDF</button></div>
 </div>
 <div class="card out-card"><div class="out-title"><h2>결과</h2><span class="live">입력하면 바로 갱신</span></div><div id="out"></div></div>
+</div>
 <div class="ad-slot"></div>
 <h2>계산 방법</h2>
 <p>항로는 약 150개 항구와 60개 해상 경유점(해협, 운하, 곶)으로 이루어진 네트워크에서 최단 경로를 찾고, 각 구간은 대권 항로로 그립니다. 항적을 5해리마다 샘플링해 MARPOL 부속서 VI 배출규제해역의 단순화된 경계와 비교합니다. 해역 적용 여부는 항해일에 따라 달라집니다. 0.10% 황 기준은 시행일 이후에만, NOx Tier III는 해역이 시행 중이면서 선박 용골 거치일이 기준일 이후일 때만 적용합니다.</p>

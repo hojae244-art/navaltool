@@ -36,6 +36,7 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../index.html">NavalTool</a> / Voyage & shipping</div><h1>ECA Route Planner</h1><p class="lead">Pick a load and discharge port. NavalTool finds the sea route, measures how many nautical miles fall inside SOx and NOx Emission Control Areas on your voyage date, and turns that into MGO and VLSFO tonnes, fuel cost, CO2 and a scrubber payback.</p><div class="badges"><span class="badge cat">Voyage & shipping</span><span class="badge">Free, no sign-up</span><span class="badge">Runs in your browser</span><span class="badge">Formulas shown</span></div></div></section>
 <div class="wrap">
 
+<div class="tool split">
 <div class="card" id="ecaForm">
 <datalist id="portlist"></datalist>
 <div class="quick"><div><b>1.</b> Type a load and discharge port (or "lat, lon").</div><div><b>2.</b> Pick a ship type and speed.</div><div><b>3.</b> Read the cost, ECA miles and route comparison below. Fine-tune in Advanced options.</div></div>
@@ -43,6 +44,7 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <div class="actions"><button id="calc">Calculate</button><button class="ghost" id="share">Copy link to this voyage</button><button class="ghost" id="csv">Download CSV</button><button class="ghost" id="print">Print / PDF</button></div>
 </div>
 <div class="card out-card"><div class="out-title"><h2>Results</h2><span class="live">Updates as you type</span></div><div id="out"></div></div>
+</div>
 <div class="ad-slot"></div>
 <h2>How it works</h2>
 <p>The route is the shortest path through a network of about 150 ports and 60 ocean waypoints (straits, canals, capes), with each leg drawn as a great circle. The track is sampled every 5 nautical miles and each point is tested against simplified outlines of the MARPOL Annex VI Emission Control Areas. Whether an area counts depends on your voyage date: the 0.10% sulphur limit only applies once it is in force, and NOx Tier III only applies if the area is in force <em>and</em> your ship's keel was laid after the area's cut-off date.</p>

@@ -23,7 +23,7 @@ const T = ko ? {
     fuel: [(r, c) => `연료가 배수량의 ${f(c.val * 100, 1)}%${c.warn ? ' (많은 편)' : ''}`, (r, c) => `연료가 배수량의 ${f(c.val * 100, 1)}%: 너무 많습니다. 항속 거리나 순항 속력을 줄이세요.`]
   },
   note: '개념 설계 수준의 추정입니다. 실제 함정 설계나 특정 함정의 성능이 아닙니다.', photoOn: '사진 모드 끄기', photoOff: '사진 모드', saved: 'PNG 저장됨',
-  slotsTitle: '무장·센서', sideHint: '여러 개 선택'
+  slotsTitle: '무장·센서', sideHint: '여러 개 선택', short: { sink: '과적', freeboard: '건현 부족', gm: '복원성(GM) 부족', power: '출력 과다', speed: '속력 과다', aviation: '헬기 갑판 공간 부족', fuel: '연료 과다' }, k: { disp: '배수량', T: '흘수', P: '출력', allOk: '점검 7개 모두 통과. 결과 탭에서 자세히 보기' }
 } : {
   disp: 'Full-load displacement', light: 'Lightship', draught: 'Draught', power: 'Installed power', crew: 'Crew', gm: 'Metacentric height GM', fuel: 'Fuel', endur: 'Endurance',
   fn: 'Froude number', cb: 'Block coefficient', lwl: 'Waterline length', cruise: 'Cruise power', elec: 'Generators', unmanned: 'Unmanned',
@@ -38,7 +38,7 @@ const T = ko ? {
     fuel: [(r, c) => `Fuel is ${f(c.val * 100, 1)}% of displacement${c.warn ? ' (on the heavy side)' : ''}`, (r, c) => `Fuel is ${f(c.val * 100, 1)}% of displacement, too much. Reduce range or cruise speed.`]
   },
   note: 'Concept-stage estimate. Not the design or performance of any real ship.', photoOn: 'Exit photo mode', photoOff: 'Photo mode', saved: 'PNG saved',
-  slotsTitle: 'Weapons & sensors', sideHint: 'pick any'
+  slotsTitle: 'Weapons & sensors', sideHint: 'pick any', short: { sink: 'overloaded', freeboard: 'low freeboard', gm: 'low stability (GM)', power: 'too much power', speed: 'too fast', aviation: 'no room for aviation', fuel: 'too much fuel' }, k: { disp: 'displacement', T: 'draught', P: 'power', allOk: 'All 7 checks pass. See Results for details' }
 };
 
 // ---------- state ----------
@@ -112,8 +112,13 @@ function showResults(r) {
   h += '<div class="wb-legend">' + Object.entries(G).map(([k, v]) => `<span><i style="background:${COLS[k]}"></i>${T.groups[k]} <b>${f(v)} t</b></span>`).join('') + '</div>';
   h += `<p class="hint">${T.note}</p>`;
   $('out').innerHTML = h;
+  // Always-visible summary above the tabs: key numbers and the first problem to fix.
+  const bad = r.checks.find((c) => !c.ok);
+  const kp = (v, l) => `<span><b>${v}</b>${l}</span>`;
+  $('kpi').innerHTML = '<div class="wb-kpis">' + kp(f(r.disp) + ' t', T.k.disp) + kp(f(r.h.T, 2) + ' m', T.k.T) + kp(f(r.Pinst / 1000, 1) + ' MW', T.k.P) + kp(f(r.GM, 2) + ' m', 'GM') + '</div>' +
+    (bad ? `<div class="wb-fix bad">✕ ${T.ck[bad.id][1](r, bad)}</div>` : `<div class="wb-fix ok">✓ ${T.k.allOk}</div>`);
   const okN = r.checks.filter((c) => c.ok).length;
-  $('badge').innerHTML = `<b>${escapeHtml(d.name || '')}${d.num ? ' · ' + escapeHtml(d.num) : ''}</b><span>${f(r.disp)} t · ${f(d.L)} m · ${f(d.vmax)} kn · <em class="${okN === 7 ? 'ok' : 'bad'}">${okN === 7 ? '✓' : '✕'} ${okN}/7</em></span>`;
+  $('badge').innerHTML = `<b>${escapeHtml(d.name || '')}${d.num ? ' · ' + escapeHtml(d.num) : ''}</b><span>${f(r.disp)} t · ${f(d.L)} m · ${f(d.vmax)} kn · <em class="${okN === 7 ? 'ok' : 'bad'}">${okN === 7 ? '✓' : '✕'} ${okN}/7</em></span>` + (bad ? `<i class="wb-bfix">✕ ${T.short[bad.id]}</i>` : '');
 }
 function escapeHtml(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); }
 
@@ -142,8 +147,27 @@ $('presets').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-p]'); if (!b) return;
   const keep = { name: d.name, num: d.num };
   d = JSON.parse(JSON.stringify(PRESETS[b.dataset.p])); Object.assign(d, keep);
+  document.querySelectorAll('#presets button').forEach((x) => x.classList.toggle('on', x === b));
   toForm(); firstView = true; rebuild();
 });
+
+// tabs: keep every control one tap away, right under the 3D view
+function openTab(n) {
+  document.querySelectorAll('.wb-tabs [data-tab]').forEach((b) => { const on = b.dataset.tab === String(n); b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  document.querySelectorAll('.wb-pane').forEach((p) => p.classList.toggle('on', p.dataset.pane === String(n)));
+  const panel = document.querySelector('.wb-panel');
+  if (panel && panel.scrollHeight > panel.clientHeight) panel.scrollTop = 0;
+  // Phone: if the tab bar is pinned under the view, bring the start of the new tab right under it.
+  const bar = document.querySelector('.wb-tabs'), pane = document.querySelector('.wb-pane.on');
+  if (bar && pane && getComputedStyle(bar).position === 'sticky' && window.innerWidth <= 900) {
+    const gap = pane.getBoundingClientRect().top - bar.getBoundingClientRect().bottom;
+    if (gap < 0 || pane.getBoundingClientRect().top > window.innerHeight) window.scrollBy(0, gap - 8);
+  }
+}
+document.querySelector('.wb-tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) openTab(b.dataset.tab); });
+$('kpi').addEventListener('click', () => openTab(5));
+$('badge').addEventListener('click', () => openTab(5));
+$('kpi').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTab(5); } });
 
 // toolbar
 const tb = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
