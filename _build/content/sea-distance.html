@@ -1,5 +1,6 @@
 <h1>Sea Distance Calculator</h1>
 <p class="lead">Distance between ports in nautical miles, sailing time at any speed and your estimated arrival. Compare Suez, Panama and Cape of Good Hope routes, add stops and share the result.</p>
+<div class="tool split">
 <div class="card" id="sdForm">
 <datalist id="portlist"></datalist>
 <div class="od">
@@ -24,6 +25,7 @@
 </div>
 </div>
 <div class="card out-card"><div class="out-title"><h2>Result</h2><span class="live">Updates as you type</span></div><div id="out"></div></div>
+</div>
 <div class="ad-slot"></div>
 <h2>How the distance is calculated</h2>
 <p>Ships cannot sail in a straight line on a map. The calculator finds the shortest path through a network of about 150 ports and 60 ocean waypoints at straits, canals and capes (Singapore Strait, Suez, Gibraltar, Dover, Panama, the Cape of Good Hope and others). Each leg is a great circle, the shortest line on the globe. Sailing time is <span class="f">distance ÷ (speed × 24)</span> days, plus the weather margin and any port time you add for stops.</p>

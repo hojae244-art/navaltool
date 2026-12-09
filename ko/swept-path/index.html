@@ -36,6 +36,7 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../../ko/index.html">NavalTool</a> / 화물·로로</div><h1>트레일러 회전 궤적 시뮬레이터</h1><p class="lead">트랙터와 세미트레일러가 로로선 데크, 램프 진입부, 터미널에서 경로를 지나갈 수 있는지 검토합니다. 데크 도면(DXF)이나 샘플 데크를 불러오고 경로를 입력하면 궤적, 벽·기둥과의 여유거리, 회전 반경, 굴절각을 보여 줍니다.</p><div class="badges"><span class="badge cat">화물·로로</span><span class="badge">무료, 가입 없음</span><span class="badge">브라우저에서 계산</span><span class="badge">공식 공개</span></div></div></section>
 <div class="wrap">
 
+<div class="tool split">
 <div class="card" id="spForm">
 <div class="quick"><div><b>1.</b> 샘플 로로 데크가 이미 불러와져 있습니다. 내 DXF를 올리면 바뀝니다.</div><div><b>2.</b> 차량 프리셋을 고르세요.</div><div><b>3.</b> 경로를 입력하거나(S = 직진, L/R = 회전) 도면을 클릭해 시작점을 옮기세요.</div></div><div class="step"><i>1</i><span>도면</span></div><p><button class="ghost" id="sample" data-src="../../assets/samples/roro-deck-sample.dxf" style="margin-top:0">샘플 로로 데크 불러오기</button>
 <label style="display:inline-block;margin:0 0 0 8px" for="dxf">또는 DXF 업로드</label> <input id="dxf" type="file" accept=".dxf" style="width:auto">
@@ -49,6 +50,7 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <div id="svg" style="margin-top:12px"></div>
 <div style="display:flex;gap:10px;align-items:center;margin-top:8px"><button class="ghost" id="play" style="margin:0">▶ 재생</button><input id="slider" type="range" min="0" max="100" value="0" style="flex:1"></div>
 <p class="hint">주황: 트랙터, 파랑: 트레일러, 빨간 면: 충돌, 빨간 선: 트랙터 앞 모서리, 파란 선: 트레일러 뒤 모서리. 격자 5 m. 도면을 클릭하면 시작점이 옮겨집니다.</p>
+</div>
 </div>
 <div class="ad-slot"></div>
 <h2>계산 모델</h2>

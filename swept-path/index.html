@@ -36,6 +36,7 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../index.html">NavalTool</a> / Cargo & Ro-Ro</div><h1>Tractor-Trailer Swept Path Simulator</h1><p class="lead">Check whether a tractor and semitrailer can drive a route on a Ro-Ro deck, ramp approach or terminal. Load your deck drawing (DXF) or the sample deck, type the route, and see the swept path, clearances to walls and pillars, turning radii and articulation.</p><div class="badges"><span class="badge cat">Cargo & Ro-Ro</span><span class="badge">Free, no sign-up</span><span class="badge">Runs in your browser</span><span class="badge">Formulas shown</span></div></div></section>
 <div class="wrap">
 
+<div class="tool split">
 <div class="card" id="spForm">
 <div class="quick"><div><b>1.</b> A sample Ro-Ro deck is already loaded. Upload your own DXF to replace it.</div><div><b>2.</b> Pick a vehicle preset.</div><div><b>3.</b> Type the route (S = straight, L/R = turn) or click the drawing to move the start.</div></div><div class="step"><i>1</i><span>Drawing</span></div><p><button class="ghost" id="sample" data-src="../assets/samples/roro-deck-sample.dxf" style="margin-top:0">Load sample Ro-Ro deck</button>
 <label style="display:inline-block;margin:0 0 0 8px" for="dxf">or upload DXF</label> <input id="dxf" type="file" accept=".dxf" style="width:auto">
@@ -49,6 +50,7 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <div id="svg" style="margin-top:12px"></div>
 <div style="display:flex;gap:10px;align-items:center;margin-top:8px"><button class="ghost" id="play" style="margin:0">▶ Play</button><input id="slider" type="range" min="0" max="100" value="0" style="flex:1"></div>
 <p class="hint">Orange: tractor. Blue: trailer. Red footprints: collision. Red lines: tractor front corners. Blue lines: trailer rear corners. Grid 5 m. Click the drawing to move the start point.</p>
+</div>
 </div>
 <div class="ad-slot"></div>
 <h2>The model</h2>

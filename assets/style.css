@@ -342,15 +342,48 @@ label.ck input{width:auto;margin:0}
 @media (max-width:700px){.wb-view{height:62vh;min-height:340px}.wb-slots{grid-template-columns:1fr}.wb-sliders input[type=range]{width:70px}.wb-view button{padding:5px 8px;font-size:.76rem}}
 .wb-badge em{font-style:normal;font-weight:700}.wb-badge em.ok{color:#7ee2a8}.wb-badge em.bad{color:#ffb4a8}
 .wb-optbtn{display:none}
-@media (max-width:700px){
-.wb-view{position:sticky;top:62px;z-index:5;height:40vh;min-height:250px;margin-left:-6px;margin-right:-6px}
-.wb-optbtn{display:inline-block}
-.wb-sliders{display:none}
-.wb-view.opts .wb-sliders{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-.wb-view.opts .wb-badge{display:none}
-.wb-views button:nth-child(n+5){display:none}
-.wb-badge{padding:5px 9px}.wb-badge b{font-size:.86rem}
+/* Configurator layout: the 3D view stays in sight while every control sits beside it (desktop) or right under it (phone). */
+.wb-wrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start;margin:4px 0 22px}
+.wb-wrap .wb-view{position:sticky;top:74px;height:calc(100vh - 90px);max-height:820px;min-height:420px;margin:0}
+.wb-panel{position:sticky;top:74px;max-height:calc(100vh - 90px);overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
+.wb-panel>.card,.wb-pane>.card{margin:0}
+.wb-kpi{background:var(--navy);color:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;flex:none}
+.wb-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.wb-kpis span{display:flex;flex-direction:column;font-size:.72rem;color:#b9cde0;line-height:1.25}
+.wb-kpis b{font-size:.98rem;color:#fff;white-space:nowrap}
+.wb-fix{margin-top:7px;font-size:.8rem;line-height:1.35;padding-top:7px;border-top:1px solid rgba(255,255,255,.15)}
+.wb-fix.bad{color:#ffc2b8}.wb-fix.ok{color:#8ee6b4}
+.wb-tabs{display:flex;gap:4px;background:#e9eff5;border-radius:12px;padding:4px;flex:none;position:sticky;top:0;z-index:3}
+.wb-tabs button{flex:1 1 0;text-align:center;justify-content:center;margin:0;padding:9px 4px;font-size:.84rem;font-weight:700;background:transparent;color:var(--navy-3);border:0;border-radius:9px;min-height:40px;white-space:nowrap}
+.wb-tabs button.on{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(11,37,69,.15)}
+.wb-pane{display:none}.wb-pane.on{display:block}
+.wb-pane>.step{display:none}
+#form .wb-pane .grid{margin-top:0}
+.wb-panel .wb-slots{grid-template-columns:1fr}
+#presets{margin-top:0}
+#presets button{min-height:40px;padding:8px 14px;font-size:.9rem}
+@media (max-width:900px){
+  .wb-wrap{display:block}
+  .wb-wrap .wb-view{position:sticky;top:62px;z-index:5;height:42vh;min-height:240px;max-height:none;margin:0 -10px;border-radius:0 0 14px 14px}
+  .wb-panel{position:static;max-height:none;overflow:visible;margin-top:10px}
+  .wb-tabs{position:sticky;top:calc(62px + 42vh);z-index:4;box-shadow:0 4px 10px rgba(11,37,69,.12)}
+  .wb-kpi{padding:8px 10px}
+  .wb-kpis b{font-size:.9rem}
+  .wb-optbtn{display:inline-block}
+  .wb-sliders{display:none}
+  .wb-view.opts .wb-sliders{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+  .wb-view.opts .wb-badge{display:none}
+  .wb-views button:nth-child(n+5){display:none}
+  .wb-badge{cursor:pointer;max-width:62%}
+  .wb-top{flex-wrap:nowrap;padding:8px}
+  .wb-views,.wb-acts{flex-wrap:nowrap;gap:4px}
+  .wb-view button{padding:5px 8px;font-size:.74rem}
+  #photo,#png{font-size:0;padding:5px 9px}
+  #photo::before{content:"📷";font-size:.85rem}
+  #png::before{content:"⤓";font-size:.95rem;font-weight:700}
 }
+.wb-bfix{display:block;font-style:normal;font-size:.76rem;color:#ffc2b8;margin-top:2px}
+@media (max-width:600px){ .wb-wrap .wb-view{margin:0 -16px} .wb-tabs button{font-size:.78rem;padding:8px 2px} }
 /* ---------- tool finder ---------- */
 .finder{display:flex;flex-direction:column;gap:10px;margin:0 0 18px}
 .fsearch{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;box-shadow:var(--shadow);max-width:560px}
@@ -363,11 +396,20 @@ label.ck input{width:auto;margin:0}
 .fempty{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--muted)}
 .tools a[hidden],.tgroup[hidden]{display:none!important}
 /* ---------- floating result pill (mobile) ---------- */
-.rpill{position:fixed;left:50%;bottom:14px;transform:translate(-50%,140%);z-index:60;display:flex;align-items:center;gap:10px;max-width:calc(100% - 28px);background:var(--navy);color:#fff;border:0;border-radius:999px;padding:10px 16px;box-shadow:0 8px 24px rgba(11,37,69,.35);font-size:.92rem;transition:transform .25s;margin:0;cursor:pointer}
-.rpill.show{transform:translate(-50%,0)}
+.rpill{position:fixed;left:50%;bottom:12px;transform:translate(-50%,160%);z-index:60;width:max-content;max-width:calc(100% - 24px);background:var(--navy);color:#fff;border-radius:22px;padding:9px 40px 9px 16px;box-shadow:0 8px 24px rgba(11,37,69,.35);font-size:.92rem;transition:transform .25s;cursor:pointer;opacity:0}
+.rpill.show{transform:translate(-50%,0);opacity:1}
+.rpill .rline{display:flex;align-items:center;gap:10px;min-width:0}
+.rpill .rline:empty{display:none}
 .rpill b{font-size:1.05rem;color:#7fdbe3;white-space:nowrap}
 .rpill span{opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rpill em{font-style:normal;opacity:.7}
+.rthumb{display:none}
+.rpill.has-thumb{width:calc(100% - 24px);max-width:460px;border-radius:16px;padding:8px 8px 9px}
+.rpill.has-thumb .rthumb{display:block;height:24vh;background:#f4f7fa;border-radius:10px;overflow:hidden;margin-bottom:7px}
+.rpill.has-thumb .rthumb>*{width:100%;height:100%;object-fit:contain;display:block}
+.rpill.has-thumb .rline{padding:0 34px 0 6px}
+.rclose{position:absolute;right:6px;bottom:5px;margin:0;width:30px;height:30px;padding:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;border:0;font-size:1.1rem;line-height:30px;min-height:0}
+.rpill:not(.has-thumb) .rclose{top:50%;transform:translateY(-50%);bottom:auto}
 @media (min-width:901px){.rpill{display:none}}
 @media (max-width:600px){
   .tools{gap:10px}
@@ -385,4 +427,25 @@ label.ck input{width:auto;margin:0}
   .finder .chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -16px;padding:0 16px}
   .finder .chips::-webkit-scrollbar{display:none}
   .finder .chip{flex:none}
+}
+/* ---------- phone: shorter page header so the tool starts sooner; bigger tap targets ---------- */
+@media (max-width:600px){
+  .pagehead .wrap{padding-top:14px;padding-bottom:16px}
+  .pagehead .crumbs{font-size:.82rem}
+  .pagehead .lead{font-size:.92rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+  .pagehead .lead.open{display:block}
+  .pagehead .badges{display:none}
+  .chips button,.popular button{min-height:38px;padding:6px 12px}
+}
+/* ---------- recently used tools ---------- */
+.recent{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}
+.recent>span{font-size:.85rem;color:var(--muted);font-weight:600}
+.recent a{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:.88rem;font-weight:600;color:var(--navy-3);text-decoration:none;box-shadow:var(--shadow)}
+.recent a:hover{border-color:var(--sea);color:var(--sea-2)}
+.recent a svg{width:16px;height:16px}
+/* Wide screens: inputs on the left, the result (map, plan, chart) pinned on the right so you see it change while you type. */
+.tool.split{display:block}
+@media (min-width:1100px){
+  .tool.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}
+  .tool.split>.card:last-child{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
 }
