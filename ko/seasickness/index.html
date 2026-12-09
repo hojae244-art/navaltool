@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뱃멀미 예측기 - 크루즈·여객선에서 멀미할까? (무료)</title>
+<meta name="description" content="무료 뱃멀미 계산기: 바다, 달, 배 크기, 객실 위치를 고르면 울렁거리는 사람 비율, 가장 편한 객실, 덜 흔들리는 달, 멀미 줄이는 팁을 알려 줍니다.">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://navaltool.com/ko/seasickness/">
+<link rel="alternate" hreflang="en" href="https://navaltool.com/seasickness/">
+<link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/seasickness/">
+<link rel="alternate" hreflang="x-default" href="https://navaltool.com/seasickness/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="뱃멀미 예측기 - 크루즈·여객선에서 멀미할까? (무료)">
+<meta property="og:description" content="무료 뱃멀미 계산기: 바다, 달, 배 크기, 객실 위치를 고르면 울렁거리는 사람 비율, 가장 편한 객실, 덜 흔들리는 달, 멀미 줄이는 팁을 알려 줍니다.">
+<meta property="og:url" content="https://navaltool.com/ko/seasickness/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c,ad_storage:c,ad_user_data:c,ad_personalization:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-J9FYN22C56');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5115778350829365" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../../ko/index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>Naval<b>Tool</b></span></a>
+<button class="menu-btn" aria-label="메뉴" aria-expanded="false">&#9776;</button>
+<nav><a href="../../ko/ship-on-map/">우리 동네에 배 올려보기</a><a href="../../ko/sea-distance/">해상 거리</a><a href="../../ko/container-load/">컨테이너 적재</a><a href="../../ko/warship-builder/">나만의 함정 만들기</a><a href="../../ko/tools/" class="on">전체 도구</a><a href="../../ko/guides/">가이드</a><a class="lang" href="../../seasickness/" hreflang="en">English</a></nav>
+</div></header>
+<main>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../../ko/index.html">NavalTool</a> / 선원·보트</div><h1>뱃멀미 예측기</h1><p class="lead">크루즈나 여객선에서 뱃멀미를 할까요? 바다, 달, 배, 객실을 고르면 보통 몇 명이 울렁거리는지, 어느 객실이 가장 편한지, 언제 가면 좋은지 알려 드려요.</p><div class="badges"><span class="badge cat">선원·보트</span><span class="badge">무료, 가입 없음</span><span class="badge">브라우저에서 계산</span><span class="badge">공식 공개</span></div></div></section>
+<div class="wrap">
+
+<div class="tool split">
+<div class="card" id="form" data-live="calc">
+<div class="chips" style="margin:0 0 14px"><span class="hint">예시:</span>
+<button type="button" data-preset="caribbean,2,mega,mid,mid,10">카리브해 크루즈</button>
+<button type="button" data-preset="drake,1,expedition,mid,mid,40">남극 (드레이크 해협)</button>
+<button type="button" data-preset="east_sea,4,smallferry,high,fwd,3">울릉도 여객선</button>
+<button type="button" data-preset="korea_s,4,fastcat,mid,fwd,1.5">섬 가는 쾌속선</button>
+</div>
+<div class="step"><i>1</i><span>어디로, 언제</span></div>
+<div class="grid">
+<div><label for="sea">바다</label><select id="sea"></select></div>
+<div id="monthbox"><label for="month">달</label><select id="month"></select></div>
+</div>
+<div class="grid" id="ownbox" hidden>
+<div><label for="hs">파고 (m)<span class="tip" tabindex="0" data-tip="해상 예보나 날씨 앱의 유의파고(파도 높이).">?</span></label><input id="hs" type="number" step="0.1" min="0" value="2"></div>
+<div><label for="tp">파도 주기 (초)<span class="tip" tabindex="0" data-tip="파도와 파도 사이 시간. 모르면 비워 두세요.">?</span></label><input id="tp" type="number" step="0.5" min="0" placeholder="예: 8"></div>
+</div>
+<div class="step"><i>2</i><span>배와 객실</span></div>
+<div class="grid">
+<div><label for="ship">배</label><select id="ship"></select></div>
+<div><label for="deck">층</label><select id="deck"><option value="low">낮은 층</option><option value="mid" selected>중간 층</option><option value="high">높은 층</option></select></div>
+<div><label for="pos">객실 위치</label><select id="pos"><option value="fwd">선수 쪽 (앞)</option><option value="mid" selected>배 가운데</option><option value="aft">선미 쪽 (뒤)</option></select></div>
+</div>
+<div class="step"><i>3</i><span>나</span></div>
+<div class="grid">
+<div><label for="sus">평소 멀미를 하나요?</label><select id="sus"><option value="low">거의 안 함</option><option value="avg" selected>가끔 (보통)</option><option value="high">잘 함</option><option value="vhigh">아주 잘 함</option></select></div>
+<div><label for="hours">바다 위 시간<span class="tip" tabindex="0" data-tip="한 번에 외해에 있는 시간. 8시간쯤 지나면 몸이 적응하기 시작해 위험이 더 늘지 않아요.">?</span></label><input id="hours" type="number" step="0.5" min="0" value="8"></div>
+</div>
+<details class="adv"><summary>더 보기 <span class="hint">· 파도 방향</span></summary><div class="body"><div class="grid">
+<div><label for="head">파도가 오는 방향</label><select id="head"><option value="any">모름</option><option value="head">앞에서 (앞뒤로 끄덕임)</option><option value="beam">옆에서 (좌우로 흔들림)</option><option value="follow">뒤에서</option></select></div>
+</div></div></details>
+<div class="actions"><button id="calc" hidden>계산</button><button class="ghost" id="share" type="button">링크 복사</button></div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>나의 뱃멀미 위험</h2><span class="live">바꾸면 바로 반영</span></div><div id="out"></div></div>
+</div>
+<div class="ad-slot"></div>
+<h2>뱃멀미는 왜 할까?</h2>
+<p>귀 안쪽(전정기관)은 배가 움직이는 걸 느끼는데, 객실 안에서 눈은 가만히 있는 방을 봐요. 뇌가 서로 다른 정보를 받으면서 메스꺼움으로 반응합니다. 5~10초에 한 번씩 천천히 오르내리는 배의 움직임이 사람을 가장 쉽게 멀미 나게 하는 흔들림이에요.</p>
+<h2>뱃멀미에 좋은 객실은?</h2>
+<p>배는 시소처럼 가운데를 중심으로 앞뒤로 끄덕여서(피칭) 선수가 가장 많이, 가운데가 가장 적게 움직여요. 좌우로 흔들릴 때(롤링)는 높은 층이 더 크게 흔들립니다. 그래서 <b>낮은 층, 배 가운데</b> 객실이 가장 편하고, 선수 쪽 높은 층이 가장 힘들어요. 위 객실 지도에서 내 여행 기준으로 차이를 볼 수 있어요.</p>
+<h2>큰 배가 덜 흔들릴까?</h2>
+<p>네, 훨씬 덜 흔들려요. 배는 자기 길이보다 훨씬 짧은 파도는 타고 넘고, 자기만큼 긴 파도에는 함께 움직여요. 보통 파도 길이는 40~150 m라서 300 m 크루즈선은 60 m 여객선을 흔드는 파도를 거의 느끼지 못해요. 요즘 크루즈선에는 횡요를 줄이는 핀 안정기도 달려 있어요.</p>
+<h2>효과 있는 팁</h2>
+<ul>
+<li>멀미약은 배를 타기 <b>전에</b> 드세요. 울렁거리기 시작하면 효과가 훨씬 떨어져요.</li>
+<li>갑판에 나가 수평선을 보고 바람을 쐬세요. 책이나 휴대폰은 보지 마세요.</li>
+<li>전날 술은 피하고, 가볍고 담백하게 드세요.</li>
+<li>심해지면 배 가운데 낮은 층에서 눈을 감고 누워 계세요.</li>
+<li>보통 바다에서 2~3일 지나면 몸이 적응해요.</li>
+</ul>
+<h2>계산 방법</h2>
+<p>바다별 값은 장기 파랑 기후에서 본 달별 평균적인 파고와 주기를 대략 정리한 것이고, 예보가 아니에요. 파고, 배 길이에 대한 파장 비율, 객실 위치로 배의 평균 상하 가속도를 추정한 뒤 ISO 2631-1의 멀미 노출량(MSDV, 가속도 × √시간, 노출량 수치의 약 3분의 1이 구토 비율 %)으로 계산합니다. 실제 배, 항로, 날씨에 따라 크게 달라질 수 있으니 참고용으로 보시고, 출발 며칠 전에는 해상 예보를 확인하세요. 예보가 있으면 "예보를 알고 있음"을 골라 파고를 넣으면 돼요.</p>
+<script src="../../assets/js/toolkit.js"></script>
+<script src="../../assets/js/seasickness.js"></script>
+<section class="related"><h2>관련 도구</h2><div class="tools"><a href="../../ko/ship-globe/" data-cat="util" data-k="ship globe 3d 세계 일주 항해 3d globe earth 3d world map shipping routes traffic voyage sail around the world game fun 지구본 세계 지도 항로 항해 3d 게임 재미 세계일주"><span class="tag new">New<span class="tc"> · 유틸리티·알아보기</span></span><span class="ticon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg></span><b>세계 일주 항해 3D</b><span class="d">실제 무역 항로 위로 배들이 오가는 로우폴리 3D 지구본. 내 배에 이름을 붙이고 항로를 골라 항해시켜 보세요.</span><span class="go">도구 열기 →</span></a><a href="../../ko/boat-fuel/" data-cat="crew" data-k="boat fuel & range 보트 연료·항속 yacht motorboat gallons litres range hull speed trip fuel cost planing 요트 보트 연료 리터 항속 비용"><span class="tag new">New<span class="tc"> · 선원·보트</span></span><span class="ticon s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h18l-3 5H6z"/><path d="M12 3v11M12 4l6 8h-6"/><path d="M2 22c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/></svg></span><b>보트 연료·항속</b><span class="d">연료 한 탱크로 갈 수 있는 거리, 항해 연료와 비용, 선체 속도, 가장 경제적인 rpm.</span><span class="go">도구 열기 →</span></a><a href="../../ko/rest-hours/" data-cat="crew" data-k="rest hours (mlc/stcw) 선원 휴식시간 seafarer crew watch work hours fatigue mlc stcw 선원 당직 근무 휴식 피로"><span class="tag new">New<span class="tc"> · 선원·보트</span></span><span class="ticon n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16M13 13h5M13 16h3"/></svg></span><b>선원 휴식시간</b><span class="d">일주일 당직을 그려 보고 어느 24시간에도 10시간, 7일 77시간 기준을 점검.</span><span class="go">도구 열기 →</span></a></div></section>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="../../ko/index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>NavalTool</span></a><p>해운, 화물, 선박 설계를 위한 무료 도구. 조선공학 전공자가 만들고 검토합니다.</p><p class="small">모든 계산은 브라우저 안에서만 이루어지며 입력값은 서버로 전송되지 않습니다. 결과는 초기 설계와 계획용 추정치입니다. 승인된 복원성 자료, 시운전 결과, 선급 규칙으로 반드시 확인하세요.</p></div>
+<div><h4>도구</h4><a href="../../ko/ship-globe/">세계 일주 항해 3D</a><a href="../../ko/ship-personality/">나는 어떤 배일까?</a><a href="../../ko/ship-on-map/">우리 동네에 배 올려보기</a><a href="../../ko/seasickness/">뱃멀미 예측기</a><a href="../../ko/warship-builder/">나만의 함정 만들기</a><a href="../../ko/sea-distance/">해상 거리</a><a href="../../ko/container-load/">컨테이너 적재</a><a href="../../ko/boat-fuel/">보트 연료·항속</a><a href="../../ko/cii-calculator/">CII 등급</a><a href="../../ko/laytime-calculator/">정박 기간·체선료</a><a href="../../ko/rest-hours/">선원 휴식시간</a><a href="../../ko/ship-size-comparison/">선박 크기 비교</a><a href="../../ko/eca-route-planner/">ECA 항로 계획</a><a href="../../ko/eca-fuel-planner/">ECA 연료 계획</a><a href="../../ko/swept-path/">회전 궤적</a><a href="../../ko/hull-coefficients/">선형 계수</a><a href="../../ko/admiralty-coefficient/">속력·마력</a><a href="../../ko/marine-unit-converter/">단위 변환</a></div>
+<div><h4>사이트</h4><a href="../../ko/about.html">소개</a><a href="../../ko/privacy.html">개인정보처리방침</a><a href="../../ko/contact.html">문의</a><a href="#" class="cookie-link">쿠키 설정</a></div>
+</div>
+<div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>규정·가격 데이터 기준 2026-12</span></div>
+</div></footer>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>
