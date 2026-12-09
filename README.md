@@ -3,7 +3,9 @@
 조선·해양 공학 무료 계산기 사이트. 영어 기본, `/ko/`에 한국어판. GitHub Pages로 배포하는 정적 사이트입니다.
 
 ## 도구
-- `eca-fuel-planner/` ECA 구간별 MGO/HFO 연료·비용·CO2
+- `eca-route-planner/` 항구 선택 → 자동 항로, ECA 거리(항해일 기준), MGO/VLSFO, 스크러버 NPV, 운하 검토
+- `swept-path/` 트랙터-트레일러 회전 궤적, 굴절각, 램프 구배
+- `eca-fuel-planner/` ECA 구간 직접 입력형 연료·비용·CO2
 - `hull-coefficients/` 선형 계수(Cb, Cp, Cm, Cwp, Cvp), 배수량, TPC
 - `admiralty-coefficient/` 어드미럴티 계수로 속력·마력·연료
 - `marine-unit-converter/` 해양 단위 변환

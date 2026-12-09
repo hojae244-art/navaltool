@@ -1,0 +1,68 @@
+<h1>ECA Route Planner</h1>
+<p class="lead">Pick a load and discharge port. NavalTool finds the sea route, measures how many nautical miles fall inside SOx and NOx Emission Control Areas on your voyage date, and turns that into MGO and VLSFO tonnes, fuel cost, CO2 and a scrubber payback.</p>
+<div class="card" id="ecaForm">
+<h2 style="margin-top:0">Voyage</h2>
+<div class="grid">
+<div><label for="from">From</label><select id="from"></select></div>
+<div><label for="to">To</label><select id="to"></select></div>
+<div><label for="via1">Via port 1 <span class="hint">(optional)</span></label><select id="via1"></select></div>
+<div><label for="via2">Via port 2 <span class="hint">(optional)</span></label><select id="via2"></select></div>
+<div><label for="pass">Passage</label><select id="pass"><option value="auto">Auto (shortest)</option><option value="suez">Suez, avoid Panama</option><option value="panama">Panama, avoid Suez</option><option value="cape">Cape of Good Hope</option></select></div>
+<div><label for="date">Voyage date</label><input id="date" type="date"></div>
+<div><label for="keel">Ship keel-laying year <span class="hint">(NOx Tier III)</span></label><input id="keel" type="number" value="2022"></div>
+</div>
+<h2>Ship &amp; consumption</h2>
+<div class="grid">
+<div><label for="speed">Service speed (kn)</label><input id="speed" type="number" step="0.1" value="15"></div>
+<div><label for="vref">Reference speed (kn)</label><input id="vref" type="number" step="0.1" value="15"></div>
+<div><label for="cref">ME fuel at ref. speed (t/day)</label><input id="cref" type="number" step="0.1" value="35"></div>
+<div><label for="aux">Aux. engines at sea (t/day)</label><input id="aux" type="number" step="0.1" value="3"></div>
+<div><label for="kmgo">MGO factor <span class="hint">(LCV ratio)</span></label><input id="kmgo" type="number" step="0.01" value="0.96"></div>
+<div><label for="voy">Voyages per year <span class="hint">(one-way)</span></label><input id="voy" type="number" value="8"></div>
+</div>
+<h2>Prices</h2>
+<div class="grid">
+<div><label for="pv">VLSFO (USD/t)</label><input id="pv" type="number" value="580"></div>
+<div><label for="pm">MGO (USD/t)</label><input id="pm" type="number" value="780"></div>
+<div><label for="ph">HSFO (USD/t)</label><input id="ph" type="number" value="470"></div>
+<div><label for="pu">Urea solution (USD/t)</label><input id="pu" type="number" value="350"></div>
+<div><label for="ureapct">Urea use <span class="hint">(% of fuel in NOx ECA)</span></label><input id="ureapct" type="number" step="0.5" value="6"></div>
+</div>
+<h2>Scrubber option</h2>
+<div class="grid">
+<div><label for="capex">Scrubber CAPEX (kUSD)</label><input id="capex" type="number" value="3500"></div>
+<div><label for="sopex">Scrubber OPEX (kUSD/yr)</label><input id="sopex" type="number" value="150"></div>
+<div><label for="khs">HSFO factor <span class="hint">(LCV + power)</span></label><input id="khs" type="number" step="0.01" value="1.03"></div>
+<div><label for="disc">Discount rate (%)</label><input id="disc" type="number" value="8"></div>
+<div><label for="yrs">Evaluation period (years)</label><input id="yrs" type="number" value="10"></div>
+</div>
+<h2>Main dimensions <span class="hint">(canal check)</span></h2>
+<div class="grid">
+<div><label for="loa">LOA (m)</label><input id="loa" type="number" step="0.1" value="229"></div>
+<div><label for="beam">Beam (m)</label><input id="beam" type="number" step="0.1" value="32.26"></div>
+<div><label for="draft">Draught (m)</label><input id="draft" type="number" step="0.1" value="12.2"></div>
+</div>
+<button id="calc">Calculate</button> <button class="ghost" id="share">Copy link to this voyage</button>
+</div>
+<div class="card"><div id="out"></div></div>
+<div class="ad-slot"></div>
+<h2>How it works</h2>
+<p>The route is the shortest path through a network of about 150 ports and 60 ocean waypoints (straits, canals, capes), with each leg drawn as a great circle. The track is sampled every 5 nautical miles and each point is tested against simplified outlines of the MARPOL Annex VI Emission Control Areas. Whether an area counts depends on your voyage date: the 0.10% sulphur limit only applies once it is in force, and NOx Tier III only applies if the area is in force <em>and</em> your ship's keel was laid after the area's cut-off date.</p>
+<p>Fuel per day is <span class="f">F = F<sub>ref</sub> × (V/V<sub>ref</sub>)³ + aux</span>. Inside SOx ECAs the ship burns MGO, scaled by the MGO factor (MGO has a higher calorific value, about 42.7 MJ/kg versus 41 MJ/kg for VLSFO, so fewer tonnes are needed). Option B assumes an exhaust gas cleaning system and HSFO everywhere; the HSFO factor covers its lower calorific value and the scrubber's power draw. CO2 uses IMO factors of 3.114 t/t for fuel oil and 3.206 t/t for MGO.</p>
+<h2>ECA dates used</h2>
+<table class="small">
+<tr><th>Area</th><th>0.10% sulphur</th><th>NOx Tier III</th></tr>
+<tr><td>North American, US Caribbean</td><td>since 1 Jan 2015</td><td>ships built from 1 Jan 2016</td></tr>
+<tr><td>Baltic Sea, North Sea</td><td>since 1 Jan 2015</td><td>ships built from 1 Jan 2021</td></tr>
+<tr><td>Mediterranean Sea</td><td>since 1 May 2025</td><td>not a NOx ECA</td></tr>
+<tr><td>Canadian Arctic</td><td>from 1 Mar 2027</td><td>from 1 Mar 2026, ships built from 1 Jan 2025</td></tr>
+<tr><td>Norwegian Sea</td><td>from 1 Mar 2027</td><td>from 1 Mar 2026 (three-date criteria)</td></tr>
+<tr><td>North-East Atlantic</td><td>from 1 Sep 2028</td><td>from 1 Sep 2027 (three-date criteria)</td></tr>
+</table>
+<p class="hint">Sources: MARPOL Annex VI Reg. 13 and 14; Resolutions MEPC.392(82) and MEPC.407(84). Area outlines are simplified for planning; the legal boundaries are the coordinates in MARPOL Annex VI Appendix VII. Local rules such as EU at-berth 0.10%, China's DECA or California's CARB zone are not included.</p>
+<h2>FAQ</h2>
+<p><b>Why is my distance different from a commercial distance table?</b><br>Commercial tables follow traffic separation schemes and coastal routing in detail. This tool uses a simplified waypoint network, so expect differences of a few percent. It is built for comparing ECA exposure and fuel strategy, not for passage planning.</p>
+<p><b>Can I share a calculation?</b><br>Yes. Every input is stored in the page address. Use "Copy link to this voyage" and send it to a colleague.</p>
+<p><b>Need simple manual legs instead?</b><br>Use the <a href="../eca-fuel-planner/">ECA Fuel Planner</a> to type in your own leg distances.</p>
+<script src="{{P}}assets/js/eca-route-data.js"></script>
+<script src="{{P}}assets/js/eca-route.js"></script>
