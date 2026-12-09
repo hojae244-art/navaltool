@@ -40,4 +40,5 @@ IP 목록 출처: https://docs.github.com/en/pages/configuring-a-custom-domain-f
 
 ## Credits
 
+- Ship on Your Map uses [MapLibre GL JS](https://maplibre.org/) (BSD-3-Clause, copy in `assets/vendor/maplibre/`), map tiles from [OpenFreeMap](https://openfreemap.org/) with [OpenStreetMap](https://www.openstreetmap.org/copyright) data, and place search from [Nominatim](https://nominatim.org/).
 - 3D rendering in the Warship Builder uses [three.js](https://threejs.org/) (MIT licence), including its Water and Sky examples and the `waternormals.jpg` texture. Source for the builder is in `_build/warship/` (`npm install && npm run build`).
