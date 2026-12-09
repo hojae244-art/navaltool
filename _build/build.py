@@ -4,6 +4,7 @@ import os, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "navaltool.com"
 GA_ID = "G-J9FYN22C56"  # Google Analytics 4 measurement ID
+ADSENSE_ID = "ca-pub-5115778350829365"  # Google AdSense publisher ID (also in /ads.txt)
 ICONS = {
  'distance': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M7 7.5c6 1 1 7 10 9.2" stroke-dasharray="2.5 2.5"/></svg>',
  'container': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-4 9 4v8l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v8M7.5 10v8M16.5 10v8"/></svg>',
@@ -246,13 +247,13 @@ def page(path, title, desc, body, lang="en"):
 <link rel="stylesheet" href="{p}assets/style.css">
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
-gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'}});
+gtag('consent','default',{{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'}});
 gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500}});
-try{{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{{analytics_storage:c}});}}catch(e){{}}
+try{{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{{analytics_storage:c,ad_storage:c,ad_user_data:c,ad_personalization:c}});}}catch(e){{}}
 gtag('js',new Date());gtag('config','{GA_ID}');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
-<!-- AdSense: paste the AdSense <script> here after approval -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_ID}" crossorigin="anonymous"></script>
 </head>
 <body>
 <header class="site"><div class="wrap">

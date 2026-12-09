@@ -48,15 +48,15 @@
   var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
   function setChoice(v) {
     try { localStorage.setItem(KEY, v); } catch (e) {}
-    if (typeof gtag === 'function') gtag('consent', 'update', { analytics_storage: v });
+    if (typeof gtag === 'function') gtag('consent', 'update', { analytics_storage: v, ad_storage: v, ad_user_data: v, ad_personalization: v });
     var el = document.getElementById('nt-consent'); if (el) el.remove();
   }
   function show() {
     if (document.getElementById('nt-consent')) return;
     var d = document.createElement('div'); d.id = 'nt-consent'; d.className = 'consent';
     var pp = document.querySelector('footer a[href$="privacy.html"]');
-    d.innerHTML = '<p>' + (ko ? '방문 통계(Google Analytics)를 위해 쿠키를 써도 될까요? 계산에 입력한 값은 수집하지 않습니다. '
-      : 'May we use cookies for visitor statistics (Google Analytics)? Values you enter in the calculators are never collected. ')
+    d.innerHTML = '<p>' + (ko ? '방문 통계(Google Analytics)와 광고(Google AdSense)에 쿠키를 써도 될까요? 계산에 입력한 값은 수집하지 않습니다. '
+      : 'May we use cookies for visitor statistics (Google Analytics) and ads (Google AdSense)? Values you enter in the calculators are never collected. ')
       + (pp ? '<a href="' + pp.getAttribute('href') + '">' + (ko ? '개인정보처리방침' : 'Privacy policy') + '</a>' : '') + '</p>'
       + '<div><button class="ghost" data-v="denied">' + (ko ? '거부' : 'Decline') + '</button><button data-v="granted">' + (ko ? '동의' : 'Accept') + '</button></div>';
     d.addEventListener('click', function (e) { var v = e.target.getAttribute('data-v'); if (v) setChoice(v); });
