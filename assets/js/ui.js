@@ -65,3 +65,10 @@
   if (!saved && /^(Europe|Atlantic\/(Reykjavik|Canary|Madeira|Azores))/.test(tz)) show();
   document.querySelectorAll('.cookie-link').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); show(); }); });
 })();
+
+/* Email links are assembled in the browser to keep the plain address out of the HTML. */
+document.querySelectorAll('a.em[data-u]').forEach(function (a) {
+  var m = a.getAttribute('data-u') + '@' + a.getAttribute('data-d');
+  a.href = 'mailto:' + m + '?subject=NavalTool'; a.textContent = m;
+  a.addEventListener('click', function () { if (window.ntTrack) window.ntTrack('contact_email'); });
+});
