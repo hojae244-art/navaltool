@@ -5,9 +5,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "navaltool.com"
 GA_ID = "G-J9FYN22C56"  # Google Analytics 4 measurement ID
 NAV = {"en": [("eca-route-planner/", "ECA Route Planner"), ("hull-coefficients/", "Hull Coefficients"),
-              ("swept-path/", "Swept Path"), ("admiralty-coefficient/", "Speed & Power"), ("marine-unit-converter/", "Units")],
+              ("swept-path/", "Swept Path"), ("admiralty-coefficient/", "Speed & Power"), ("marine-unit-converter/", "Units"), ("guides/", "Guides")],
        "ko": [("eca-route-planner/", "ECA 항로 계획"), ("hull-coefficients/", "선형 계수"),
-              ("swept-path/", "회전 궤적"), ("admiralty-coefficient/", "속력·마력"), ("marine-unit-converter/", "단위 변환")]}
+              ("swept-path/", "회전 궤적"), ("admiralty-coefficient/", "속력·마력"), ("marine-unit-converter/", "단위 변환"), ("guides/", "가이드")]}
 FOOT = {"en": ("About", "Privacy Policy", "Contact",
                "All calculations run in your browser; nothing you enter is sent to a server. Results are estimates for preliminary design and planning only. Always verify against approved stability booklets, sea trial data and class rules."),
         "ko": ("소개", "개인정보처리방침", "문의",
@@ -24,12 +24,12 @@ LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32
 CATS = {"eca-route-planner/": "reg", "eca-fuel-planner/": "reg", "hull-coefficients/": "design",
         "admiralty-coefficient/": "design", "swept-path/": "roro", "marine-unit-converter/": "util"}
 T = {"en": {"menu": "Menu", "cookies": "Cookie settings", "tools": "Tools", "home": "Home", "site": "Site",
-            "cats": {"reg": "Voyage & regulations", "design": "Ship design", "roro": "Ro-Ro & cargo", "util": "Utilities"},
-            "badges": ["Free, no sign-up", "Runs in your browser", "Formulas shown"],
+            "cats": {"guide": "Guide", "reg": "Voyage & regulations", "design": "Ship design", "roro": "Ro-Ro & cargo", "util": "Utilities"},
+            "badges": ["Free, no sign-up", "Runs in your browser", "Formulas shown"], "gbadges": ["Updated December 2026", "Sources cited"],
             "data": "Regulation & price data as of", "blurb": "Free calculators for naval architects, marine engineers and ship operators. Built and checked by a naval architect."},
      "ko": {"menu": "메뉴", "cookies": "쿠키 설정", "tools": "도구", "home": "홈", "site": "사이트",
-            "cats": {"reg": "항해·규정", "design": "선박 설계", "roro": "로로·화물", "util": "유틸리티"},
-            "badges": ["무료, 가입 없음", "브라우저에서 계산", "공식 공개"],
+            "cats": {"guide": "가이드", "reg": "항해·규정", "design": "선박 설계", "roro": "로로·화물", "util": "유틸리티"},
+            "badges": ["무료, 가입 없음", "브라우저에서 계산", "공식 공개"], "gbadges": ["2026년 12월 갱신", "출처 표기"],
             "data": "규정·가격 데이터 기준", "blurb": "조선 설계자, 기관사, 선박 운항자를 위한 무료 계산기. 조선공학 전공자가 만들고 검토합니다."}}
 HEAD_RE = re.compile(r'^\s*<h1>(.*?)</h1>\s*(?:<p class="lead">(.*?)</p>)?', re.S)
 
@@ -45,9 +45,11 @@ def page(path, title, desc, body, lang="en"):
     other = ("ko/" + path) if lang == "en" else path
     t = T[lang]
     sect = path.replace("index.html", "")
-    nav = "".join(f'<a href="{home}{h}"{" class=\"on\"" if h == sect else ""}>{n}</a>' for h, n in NAV[lang])
+    nav = "".join(f'<a href="{home}{h}"{" class=\"on\"" if h == sect or (h == "guides/" and sect.startswith("guides/")) else ""}>{n}</a>' for h, n in NAV[lang])
     toggle = f'<a class="lang" href="{p}{other.replace("index.html", "")}" hreflang="{"ko" if lang == "en" else "en"}">{"한국어" if lang == "en" else "English"}</a>'
     a, pr, c, note = FOOT[lang]
+    if '{{GUIDES}}' in body:
+        body = body.replace('{{GUIDES}}', guide_list(lang, 3))
     body = body.replace('{{P}}', p).replace('{{ASOF}}', AS_OF)
     if body.lstrip().startswith("<!--full-->"):
         main = body
@@ -56,9 +58,11 @@ def page(path, title, desc, body, lang="en"):
         m = HEAD_RE.match(body)
         if m:
             body = body[m.end():]
-            cat = CATS.get(sect)
-            badges = (f'<span class="badge cat">{t["cats"][cat]}</span>' if cat else "") + "".join(f'<span class="badge">{b}</span>' for b in t["badges"]) if cat else ""
-            crumbs = f'<div class="crumbs"><a href="{home}index.html">NavalTool</a> / ' + (f'{t["cats"][cat]}' if cat else t["site"]) + '</div>'
+            if sect.startswith("guides/") and sect != "guides/":
+                body = '<article class="prose">' + body + '</article>'
+            cat = "guide" if sect.startswith("guides/") else CATS.get(sect)
+            badges = (f'<span class="badge cat">{t["cats"][cat]}</span>' if cat else "") + "".join(f'<span class="badge">{b}</span>' for b in t["gbadges" if cat == "guide" else "badges"]) if cat else ""
+            crumbs = f'<div class="crumbs"><a href="{home}index.html">NavalTool</a> / ' + ((f'<a href="{home}guides/">{t["cats"][cat]}</a>' if cat == "guide" else f'{t["cats"][cat]}') if cat else t["site"]) + '</div>'
             head = (f'<section class="pagehead"><div class="wrap">{crumbs}<h1>{m.group(1)}</h1>'
                     + (f'<p class="lead">{m.group(2)}</p>' if m.group(2) else "")
                     + (f'<div class="badges">{badges}</div>' if badges else "") + '</div></section>\n')
@@ -117,6 +121,37 @@ gtag('js',new Date());gtag('config','{GA_ID}');
 def load(name):
     return (ROOT / "_build" / "content" / name).read_text()
 
+GUIDES = [  # slug, tool path, (en title, en desc), (ko title, ko desc)
+ ("eca-2027", "eca-route-planner/", ("New Emission Control Areas 2026-2028: Norwegian Sea, Canadian Arctic, North-East Atlantic", "Dates for the 0.10% sulphur limit and NOx Tier III in the new Norwegian Sea, Canadian Arctic and North-East Atlantic ECAs, and what they mean for voyages."),
+  ("2026~2028 신규 배출규제해역: 노르웨이해, 캐나다 북극, 북동대서양", "노르웨이해, 캐나다 북극, 북동대서양 ECA의 황 0.10% 기준과 NOx Tier III 적용일, 항해에 미치는 영향.")),
+ ("mgo-vlsfo-scrubber", "eca-route-planner/", ("MGO vs VLSFO vs Scrubber: Comparing Fuel Strategies in ECAs", "How to compare MGO in ECAs with a scrubber burning HSFO: calorific value factors, fuel spreads, OPEX, NPV and payback with a worked example."),
+  ("MGO vs VLSFO vs 스크러버: ECA 연료 전략 비교", "ECA 안 MGO와 스크러버+HSFO를 비교하는 방법: 발열량 계수, 가격 차, 운영비, 순현재가치와 회수 기간 계산 예시.")),
+ ("suez-vs-cape", "eca-route-planner/", ("Suez Canal or Cape of Good Hope? Comparing Asia-Europe Voyage Cost", "Distance, extra days, fuel, hire, canal toll, war risk and EU ETS: how to compare the Suez and Cape of Good Hope routes."),
+  ("수에즈 운하냐 희망봉이냐? 아시아-유럽 항차 비용 비교", "거리, 추가 일수, 연료, 용선료, 통행료, 전쟁 위험 보험, EU ETS로 수에즈와 희망봉 항로를 비교하는 방법.")),
+ ("eu-ets-shipping", "eca-route-planner/", ("EU ETS for Shipping in 2026: Who Pays, How Much and How to Estimate It", "Scope, 50%/100% coverage, phase-in to 100% with methane from 2026, emission factors and a worked voyage cost example."),
+  ("2026년 해운 EU ETS: 누가, 얼마나 내고, 어떻게 추정하나", "적용 대상, 50%·100% 규칙, 2026년 100%와 메탄 포함, 배출계수, 항차 비용 계산 예시.")),
+ ("eca-fuel-changeover", "eca-fuel-planner/", ("Planning ECA Fuel Changeover and MGO Quantities", "Split the voyage into legs, estimate MGO by leg, calculate changeover time before the ECA boundary and keep the required records."),
+  ("ECA 연료 전환과 MGO 수량 계획", "항차를 구간으로 나누고 구간별 MGO를 추정하며, ECA 경계 전 전환 시간을 계산하고 필요한 기록을 남기는 방법.")),
+ ("hull-coefficients", "hull-coefficients/", ("Block, Prismatic and Midship Coefficients Explained (Cb, Cp, Cm, Cwp)", "What each hull form coefficient means, how to calculate it, typical values by ship type and common mistakes, with a worked example."),
+  ("방형계수·주형계수·중앙단면계수 쉽게 이해하기 (Cb, Cp, Cm, Cwp)", "각 선형 계수의 의미와 계산법, 선종별 대표값, 흔한 실수를 계산 예시와 함께 정리.")),
+ ("admiralty-slow-steaming", "admiralty-coefficient/", ("The Admiralty Coefficient and Slow Steaming: How Much Fuel Do You Save?", "Use the Admiralty coefficient to estimate power and fuel at a lower speed, why fuel per mile scales with V squared, and where the method breaks down."),
+  ("어드미럴티 계수와 감속 운항: 연료는 얼마나 줄까?", "어드미럴티 계수로 감속 시 마력과 연료를 추정하는 방법, 해리당 연료가 V²에 비례하는 이유, 방법의 한계.")),
+ ("swept-path-basics", "swept-path/", ("Swept Path Basics for Ro-Ro Decks and Terminals", "Off-tracking, turning radius and swept path width of tractor-semitrailers, with design guidance for Ro-Ro lanes, pillars and ramps."),
+  ("로로선 데크와 터미널을 위한 회전 궤적 기초", "트랙터-세미트레일러의 오프트래킹, 회전 반경, 궤적 폭과 로로 차로·기둥·램프 설계 지침.")),
+]
+GL = {"en": ("Guides", "Guides - Naval Architecture & Shipping Explained | NavalTool", "Plain-language guides on ECA rules, EU ETS, fuel strategy, hull form coefficients, slow steaming and Ro-Ro swept paths, each linked to a free calculator.",
+             "Plain-language explainers on regulations, fuel and ship design. Each guide links to a calculator so you can check the numbers yourself.", "Read guide →", "Related tool"),
+      "ko": ("가이드", "가이드 - 조선·해운 쉽게 이해하기 | NavalTool", "ECA 규정, EU ETS, 연료 전략, 선형 계수, 감속 운항, 로로 회전 궤적을 쉽게 설명한 가이드. 각 글은 무료 계산기와 연결됩니다.",
+             "규정, 연료, 선박 설계를 쉽게 풀어 쓴 글입니다. 글마다 계산기가 연결되어 숫자를 직접 확인할 수 있습니다.", "글 읽기 →", "관련 도구")}
+def guide_list(lang, n=None):
+    pre = "" if lang == "en" else "ko/"
+    items = GUIDES[:n] if n else GUIDES
+    out = '<div class="glist">'
+    for slug, tool, en, ko in items:
+        ti, de = en if lang == "en" else ko
+        out += f'<a href="{{{{P}}}}{pre}guides/{slug}/"><b>{ti}</b><span>{de}</span><span class="go">{GL[lang][4]}</span></a>'
+    return out + '</div>'
+
 page("index.html", "NavalTool - Free Naval Architecture & Marine Engineering Calculators",
      "Free online calculators for naval architects, marine engineers and ship operators: ECA fuel planning (MGO/HFO), hull form coefficients, Admiralty coefficient speed-power and marine unit conversion.",
      load("index.html"))
@@ -141,6 +176,15 @@ page("marine-unit-converter/index.html", "Marine Unit Converter - Knots, Nautica
 page("about.html", "About - NavalTool", "About NavalTool", load("about.html"))
 page("privacy.html", "Privacy Policy - NavalTool", "NavalTool privacy policy", load("privacy.html"))
 page("contact.html", "Contact - NavalTool", "Contact NavalTool", load("contact.html"))
+
+for lang in ("en", "ko"):
+    h, title, desc, lead, _, _ = GL[lang]
+    page("guides/index.html", title, desc, f'<h1>{h}</h1>\n<p class="lead">{lead}</p>\n' + guide_list(lang), lang)
+    for slug, tool, en, ko in GUIDES:
+        ti, de = en if lang == "en" else ko
+        src = ("guides/" if lang == "en" else "ko/guides/") + slug + ".html"
+        page(f"guides/{slug}/index.html", f"{ti} | NavalTool", de, load(src), lang)
+
 
 KO = [
  ("index.html", "NavalTool - 무료 조선·해양 공학 계산기", "조선 설계자, 기관사, 선박 운항자를 위한 무료 온라인 계산기. ECA 연료 계획(MGO/HFO), 선형 계수, 어드미럴티 계수 속력·마력, 해양 단위 변환.", "ko/index.html"),

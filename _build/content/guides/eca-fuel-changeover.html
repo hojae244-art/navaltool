@@ -1,0 +1,30 @@
+<h1>Planning ECA Fuel Changeover and MGO Quantities</h1>
+<p class="lead">How much MGO does a voyage need, when should the changeover start before an ECA boundary, and what has to be logged? A practical guide for voyage planners and chief engineers.</p>
+<p class="meta">Updated December 2026</p>
+<h2>Step 1: split the voyage into legs</h2>
+<p>Start with the passage plan and mark the points where the track enters and leaves each Emission Control Area. Each stretch becomes a leg with a distance, a planned speed and a flag: inside or outside an ECA. Remember that the ECA list keeps growing (the Mediterranean since 2025, the Norwegian Sea and Canadian Arctic from 2027 for sulphur, the North-East Atlantic from 2028), and check the date of your voyage against each area.</p>
+<h2>Step 2: fuel per leg</h2>
+<p>For each leg, sailing time is <span class="f">days = distance / (speed × 24)</span>. Main engine consumption follows the cubic law from a known reference point:</p>
+<p><span class="f">F = F<sub>ref</sub> × (V / V<sub>ref</sub>)<sup>3</sup> + auxiliary consumption</span></p>
+<p>Legs inside a sulphur ECA count as MGO (or another 0.10% S fuel), the rest as your main fuel. Add port consumption, using MGO for EU ports, where fuel at berth must be 0.10% S after two hours alongside.</p>
+<h2>Step 3: the changeover itself</h2>
+<p>The ship must be burning compliant fuel <b>before</b> it crosses the ECA boundary. The time needed depends on how long it takes to flush high-sulphur fuel out of the service tank, settling lines and mixing column. A simple dilution estimate:</p>
+<p><span class="f">t = (V<sub>sys</sub> / Q) × ln(S<sub>0</sub> / S<sub>target</sub>)</span></p>
+<p>where V<sub>sys</sub> is the volume of fuel in the system downstream of the changeover valve, Q the fuel flow, S<sub>0</sub> the starting sulphur content and S<sub>target</sub> a safe target below 0.10%, for example 0.08%. Ships typically need from one to several hours. Many operators keep a ship-specific changeover calculator or table, prepared with the engine maker's guidance.</p>
+<h3>Safety points</h3>
+<ul>
+<li>Change temperature gradually (engine makers often recommend no more than about 2°C per minute) to avoid thermal shock and fuel pump sticking.</li>
+<li>Keep viscosity at the engine inlet above the minimum, often about 2 cSt for two-stroke engines; low-viscosity MGO may need a fuel cooler or chiller.</li>
+<li>Watch for incompatibility when blending different fuels, and check lubricating oil base number when running on low-sulphur fuel for long periods.</li>
+</ul>
+<h2>Step 4: records</h2>
+<p>MARPOL Annex VI requires a written changeover procedure, and on each entry to and exit from an ECA the ship must log the date, time and position when the changeover was completed (or started, when leaving), and the volume of low-sulphur fuel in each tank. Port state control inspectors check these entries together with bunker delivery notes and sulphur samples.</p>
+<h2>Step 5: add a margin</h2>
+<p>Weather, routeing changes and waiting time can all increase MGO use. A margin of 5-10% on the MGO quantity is common, plus the fuel burned during the changeover period itself.</p>
+<div class="callout"><b>Do the leg arithmetic in seconds.</b> The <a href="{{P}}eca-fuel-planner/">ECA Fuel Planner</a> lets you type in your own legs and gives MGO, main fuel, cost and CO2. If you only know the ports, the <a href="{{P}}eca-route-planner/">ECA Route Planner</a> finds the route and measures the ECA miles for you.</div>
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://www.imo.org/en/OurWork/Environment/Pages/Sulphur-oxides-(SOx)-%E2%80%93-Regulation-14.aspx" rel="nofollow">IMO: Sulphur oxides, MARPOL Annex VI Regulation 14</a></li>
+<li><a href="https://eur-lex.europa.eu/eli/dir/2016/802/oj" rel="nofollow">Directive (EU) 2016/802, sulphur content of marine fuels (0.10% at berth)</a></li>
+<li>MAN Energy Solutions, <i>Guidelines for Fuels and Lubes</i>, and engine-specific service letters on fuel changeover.</li>
+</ul>

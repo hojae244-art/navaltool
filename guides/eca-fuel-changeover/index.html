@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planning ECA Fuel Changeover and MGO Quantities | NavalTool</title>
+<meta name="description" content="Split the voyage into legs, estimate MGO by leg, calculate changeover time before the ECA boundary and keep the required records.">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://navaltool.com/guides/eca-fuel-changeover/">
+<link rel="alternate" hreflang="en" href="https://navaltool.com/guides/eca-fuel-changeover/">
+<link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/guides/eca-fuel-changeover/">
+<link rel="alternate" hreflang="x-default" href="https://navaltool.com/guides/eca-fuel-changeover/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Planning ECA Fuel Changeover and MGO Quantities | NavalTool">
+<meta property="og:description" content="Split the voyage into legs, estimate MGO by leg, calculate changeover time before the ECA boundary and keep the required records.">
+<meta property="og:url" content="https://navaltool.com/guides/eca-fuel-changeover/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-J9FYN22C56');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
+<!-- AdSense: paste the AdSense <script> here after approval -->
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>Naval<b>Tool</b></span></a>
+<button class="menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav><a href="../../eca-route-planner/">ECA Route Planner</a><a href="../../hull-coefficients/">Hull Coefficients</a><a href="../../swept-path/">Swept Path</a><a href="../../admiralty-coefficient/">Speed & Power</a><a href="../../marine-unit-converter/">Units</a><a href="../../guides/" class="on">Guides</a><a class="lang" href="../../ko/guides/eca-fuel-changeover/" hreflang="ko">한국어</a></nav>
+</div></header>
+<main>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../../index.html">NavalTool</a> / <a href="../../guides/">Guide</a></div><h1>Planning ECA Fuel Changeover and MGO Quantities</h1><p class="lead">How much MGO does a voyage need, when should the changeover start before an ECA boundary, and what has to be logged? A practical guide for voyage planners and chief engineers.</p><div class="badges"><span class="badge cat">Guide</span><span class="badge">Updated December 2026</span><span class="badge">Sources cited</span></div></div></section>
+<div class="wrap">
+<article class="prose">
+<p class="meta">Updated December 2026</p>
+<h2>Step 1: split the voyage into legs</h2>
+<p>Start with the passage plan and mark the points where the track enters and leaves each Emission Control Area. Each stretch becomes a leg with a distance, a planned speed and a flag: inside or outside an ECA. Remember that the ECA list keeps growing (the Mediterranean since 2025, the Norwegian Sea and Canadian Arctic from 2027 for sulphur, the North-East Atlantic from 2028), and check the date of your voyage against each area.</p>
+<h2>Step 2: fuel per leg</h2>
+<p>For each leg, sailing time is <span class="f">days = distance / (speed × 24)</span>. Main engine consumption follows the cubic law from a known reference point:</p>
+<p><span class="f">F = F<sub>ref</sub> × (V / V<sub>ref</sub>)<sup>3</sup> + auxiliary consumption</span></p>
+<p>Legs inside a sulphur ECA count as MGO (or another 0.10% S fuel), the rest as your main fuel. Add port consumption, using MGO for EU ports, where fuel at berth must be 0.10% S after two hours alongside.</p>
+<h2>Step 3: the changeover itself</h2>
+<p>The ship must be burning compliant fuel <b>before</b> it crosses the ECA boundary. The time needed depends on how long it takes to flush high-sulphur fuel out of the service tank, settling lines and mixing column. A simple dilution estimate:</p>
+<p><span class="f">t = (V<sub>sys</sub> / Q) × ln(S<sub>0</sub> / S<sub>target</sub>)</span></p>
+<p>where V<sub>sys</sub> is the volume of fuel in the system downstream of the changeover valve, Q the fuel flow, S<sub>0</sub> the starting sulphur content and S<sub>target</sub> a safe target below 0.10%, for example 0.08%. Ships typically need from one to several hours. Many operators keep a ship-specific changeover calculator or table, prepared with the engine maker's guidance.</p>
+<h3>Safety points</h3>
+<ul>
+<li>Change temperature gradually (engine makers often recommend no more than about 2°C per minute) to avoid thermal shock and fuel pump sticking.</li>
+<li>Keep viscosity at the engine inlet above the minimum, often about 2 cSt for two-stroke engines; low-viscosity MGO may need a fuel cooler or chiller.</li>
+<li>Watch for incompatibility when blending different fuels, and check lubricating oil base number when running on low-sulphur fuel for long periods.</li>
+</ul>
+<h2>Step 4: records</h2>
+<p>MARPOL Annex VI requires a written changeover procedure, and on each entry to and exit from an ECA the ship must log the date, time and position when the changeover was completed (or started, when leaving), and the volume of low-sulphur fuel in each tank. Port state control inspectors check these entries together with bunker delivery notes and sulphur samples.</p>
+<h2>Step 5: add a margin</h2>
+<p>Weather, routeing changes and waiting time can all increase MGO use. A margin of 5-10% on the MGO quantity is common, plus the fuel burned during the changeover period itself.</p>
+<div class="callout"><b>Do the leg arithmetic in seconds.</b> The <a href="../../eca-fuel-planner/">ECA Fuel Planner</a> lets you type in your own legs and gives MGO, main fuel, cost and CO2. If you only know the ports, the <a href="../../eca-route-planner/">ECA Route Planner</a> finds the route and measures the ECA miles for you.</div>
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://www.imo.org/en/OurWork/Environment/Pages/Sulphur-oxides-(SOx)-%E2%80%93-Regulation-14.aspx" rel="nofollow">IMO: Sulphur oxides, MARPOL Annex VI Regulation 14</a></li>
+<li><a href="https://eur-lex.europa.eu/eli/dir/2016/802/oj" rel="nofollow">Directive (EU) 2016/802, sulphur content of marine fuels (0.10% at berth)</a></li>
+<li>MAN Energy Solutions, <i>Guidelines for Fuels and Lubes</i>, and engine-specific service letters on fuel changeover.</li>
+</ul>
+</article>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="../../index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>NavalTool</span></a><p>Free calculators for naval architects, marine engineers and ship operators. Built and checked by a naval architect.</p><p class="small">All calculations run in your browser; nothing you enter is sent to a server. Results are estimates for preliminary design and planning only. Always verify against approved stability booklets, sea trial data and class rules.</p></div>
+<div><h4>Tools</h4><a href="../../eca-route-planner/">ECA Route Planner</a><a href="../../hull-coefficients/">Hull Coefficients</a><a href="../../swept-path/">Swept Path</a><a href="../../admiralty-coefficient/">Speed & Power</a><a href="../../marine-unit-converter/">Units</a><a href="../../guides/">Guides</a></div>
+<div><h4>Site</h4><a href="../../about.html">About</a><a href="../../privacy.html">Privacy Policy</a><a href="../../contact.html">Contact</a><a href="#" class="cookie-link">Cookie settings</a></div>
+</div>
+<div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>Regulation & price data as of 2026-12</span></div>
+</div></footer>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block, Prismatic and Midship Coefficients Explained (Cb, Cp, Cm, Cwp) | NavalTool</title>
+<meta name="description" content="What each hull form coefficient means, how to calculate it, typical values by ship type and common mistakes, with a worked example.">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://navaltool.com/guides/hull-coefficients/">
+<link rel="alternate" hreflang="en" href="https://navaltool.com/guides/hull-coefficients/">
+<link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/guides/hull-coefficients/">
+<link rel="alternate" hreflang="x-default" href="https://navaltool.com/guides/hull-coefficients/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Block, Prismatic and Midship Coefficients Explained (Cb, Cp, Cm, Cwp) | NavalTool">
+<meta property="og:description" content="What each hull form coefficient means, how to calculate it, typical values by ship type and common mistakes, with a worked example.">
+<meta property="og:url" content="https://navaltool.com/guides/hull-coefficients/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-J9FYN22C56');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
+<!-- AdSense: paste the AdSense <script> here after approval -->
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>Naval<b>Tool</b></span></a>
+<button class="menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav><a href="../../eca-route-planner/">ECA Route Planner</a><a href="../../hull-coefficients/">Hull Coefficients</a><a href="../../swept-path/">Swept Path</a><a href="../../admiralty-coefficient/">Speed & Power</a><a href="../../marine-unit-converter/">Units</a><a href="../../guides/" class="on">Guides</a><a class="lang" href="../../ko/guides/hull-coefficients/" hreflang="ko">한국어</a></nav>
+</div></header>
+<main>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../../index.html">NavalTool</a> / <a href="../../guides/">Guide</a></div><h1>Block, Prismatic and Midship Coefficients Explained (Cb, Cp, Cm, Cwp)</h1><p class="lead">The form coefficients are the first numbers a naval architect looks at to describe a hull. What each one means, how to calculate it, typical values by ship type and the mistakes to avoid.</p><div class="badges"><span class="badge cat">Guide</span><span class="badge">Updated December 2026</span><span class="badge">Sources cited</span></div></div></section>
+<div class="wrap">
+<article class="prose">
+<p class="meta">Updated December 2026</p>
+<h2>Why form coefficients matter</h2>
+<p>Two ships with the same length, breadth and draught can have very different underwater shapes. A tanker is almost a box; a frigate is slender and fine. Form coefficients put that difference into a single number between 0 and 1, by comparing the real hull with a simple reference shape. They feed directly into early estimates of displacement, resistance, power and stability.</p>
+<h2>The five coefficients</h2>
+<div class="tablewrap"><table>
+<tr><th>Coefficient</th><th>Formula</th><th>Compares the hull with</th></tr>
+<tr><td>Block, C<sub>B</sub></td><td><span class="f">∇ / (L·B·T)</span></td><td>a rectangular box L × B × T</td></tr>
+<tr><td>Midship, C<sub>M</sub></td><td><span class="f">A<sub>M</sub> / (B·T)</span></td><td>a rectangle B × T at midship</td></tr>
+<tr><td>Prismatic, C<sub>P</sub></td><td><span class="f">∇ / (A<sub>M</sub>·L) = C<sub>B</sub>/C<sub>M</sub></span></td><td>a prism with the midship section along the full length</td></tr>
+<tr><td>Waterplane, C<sub>WP</sub></td><td><span class="f">A<sub>WP</sub> / (L·B)</span></td><td>a rectangle L × B at the waterline</td></tr>
+<tr><td>Vertical prismatic, C<sub>VP</sub></td><td><span class="f">∇ / (A<sub>WP</sub>·T) = C<sub>B</sub>/C<sub>WP</sub></span></td><td>a vertical prism of the waterplane</td></tr>
+</table></div>
+<p>Here ∇ is the displaced volume, L the length (LBP or LWL), B the moulded breadth, T the draught, A<sub>M</sub> the immersed midship section area and A<sub>WP</sub> the waterplane area.</p>
+<h2>Worked example</h2>
+<p>A bulk carrier has L = 180 m, B = 32 m, T = 11 m and a displaced volume of 50,000 m³. The midship section area is 345 m² and the waterplane area 4,900 m².</p>
+<ul>
+<li>C<sub>B</sub> = 50,000 / (180 × 32 × 11) = 50,000 / 63,360 = <b>0.789</b></li>
+<li>C<sub>M</sub> = 345 / (32 × 11) = <b>0.980</b></li>
+<li>C<sub>P</sub> = 0.789 / 0.980 = <b>0.805</b></li>
+<li>C<sub>WP</sub> = 4,900 / (180 × 32) = <b>0.851</b></li>
+<li>Displacement Δ = 1.025 × 50,000 = <b>51,250 t</b>; TPC = 1.025 × 4,900 / 100 = <b>50.2 t/cm</b></li>
+</ul>
+<p>A C<sub>B</sub> of about 0.79 and C<sub>M</sub> close to 0.98 are typical of a full-bodied bulk carrier.</p>
+<h2>Typical values</h2>
+<div class="tablewrap"><table>
+<tr><th>Ship type</th><th>C<sub>B</sub></th><th>C<sub>M</sub></th><th>Froude number</th></tr>
+<tr><td>VLCC / large tanker</td><td>0.80-0.85</td><td>0.99+</td><td>0.12-0.15</td></tr>
+<tr><td>Bulk carrier</td><td>0.78-0.86</td><td>0.98-0.99</td><td>0.13-0.16</td></tr>
+<tr><td>Container ship</td><td>0.60-0.70</td><td>0.96-0.98</td><td>0.20-0.27</td></tr>
+<tr><td>Ro-Ro / car carrier</td><td>0.55-0.65</td><td>0.95-0.98</td><td>0.22-0.28</td></tr>
+<tr><td>Frigate / destroyer</td><td>0.45-0.52</td><td>0.75-0.85</td><td>0.35-0.45</td></tr>
+</table></div>
+<p>The pattern is clear: the faster the ship (higher Froude number), the finer the hull. Wave-making resistance grows quickly with speed, and a low prismatic coefficient spreads the volume away from the ends to keep the bow and stern waves small.</p>
+<h2>Which coefficient for what?</h2>
+<ul>
+<li><b>C<sub>B</sub></b> gives displacement from main dimensions in concept design: <span class="f">Δ = ρ·C<sub>B</sub>·L·B·T</span>.</li>
+<li><b>C<sub>P</sub></b> is the one resistance methods care about, because it describes how volume is spread along the length.</li>
+<li><b>C<sub>WP</sub></b> drives the waterplane inertia and therefore the transverse metacentric radius BM, and it gives TPC.</li>
+<li><b>C<sub>M</sub></b> mostly tells you how sharp the bilge is.</li>
+</ul>
+<h2>Common mistakes</h2>
+<ol>
+<li><b>Mixing LBP and LWL.</b> Either is fine, but use the same length throughout. Coefficients on LWL come out slightly lower.</li>
+<li><b>Using a different draught for volume and coefficient.</b> All values must refer to the same loading condition.</li>
+<li><b>Forgetting appendages and shell plating.</b> Moulded volume excludes them; displacement in the hydrostatic tables usually includes them.</li>
+</ol>
+<div class="callout"><b>Try it.</b> The <a href="../../hull-coefficients/">Hull Form Coefficients calculator</a> gives all five coefficients, displacement and TPC as you type.</div>
+<h2>Sources</h2>
+<ul class="sources">
+<li>Molland, A. F. (ed.), <i>The Maritime Engineering Reference Book</i>, Butterworth-Heinemann, 2008.</li>
+<li>Lewis, E. V. (ed.), <i>Principles of Naval Architecture</i>, Vol. I, SNAME, 1988.</li>
+<li>Barrass, C. B. and Derrett, D. R., <i>Ship Stability for Masters and Mates</i>, 7th ed., Butterworth-Heinemann, 2012.</li>
+</ul>
+</article>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="../../index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>NavalTool</span></a><p>Free calculators for naval architects, marine engineers and ship operators. Built and checked by a naval architect.</p><p class="small">All calculations run in your browser; nothing you enter is sent to a server. Results are estimates for preliminary design and planning only. Always verify against approved stability booklets, sea trial data and class rules.</p></div>
+<div><h4>Tools</h4><a href="../../eca-route-planner/">ECA Route Planner</a><a href="../../hull-coefficients/">Hull Coefficients</a><a href="../../swept-path/">Swept Path</a><a href="../../admiralty-coefficient/">Speed & Power</a><a href="../../marine-unit-converter/">Units</a><a href="../../guides/">Guides</a></div>
+<div><h4>Site</h4><a href="../../about.html">About</a><a href="../../privacy.html">Privacy Policy</a><a href="../../contact.html">Contact</a><a href="#" class="cookie-link">Cookie settings</a></div>
+</div>
+<div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>Regulation & price data as of 2026-12</span></div>
+</div></footer>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>

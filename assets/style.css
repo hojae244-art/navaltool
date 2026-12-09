@@ -229,3 +229,20 @@ footer.site .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:22px;padd
 .consent div{display:flex;gap:8px}
 .consent button{margin:0;padding:8px 16px}
 @media print{.consent{display:none!important}}
+/* guides */
+.prose{max-width:760px}
+.prose h2{margin-top:1.6em}
+.prose p,.prose li{font-size:1.02rem}
+.prose li{margin:4px 0}
+.meta{color:var(--muted);font-size:.85rem;border-bottom:1px solid var(--line);padding-bottom:12px;margin-top:18px}
+.callout{background:var(--sea-soft);border:1px solid #bfe6e9;border-left:4px solid var(--sea);border-radius:10px;padding:14px 16px;margin:22px 0}
+.sources{font-size:.9rem;color:var(--muted)}
+.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:18px}
+.glist a{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--text);box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.glist a:hover{transform:translateY(-2px);border-color:#9fd3d8;color:var(--text)}
+.glist b{font-size:1.02rem;line-height:1.35;margin-bottom:6px}
+.glist span{color:var(--muted);font-size:.9rem;flex:1}
+.glist .go{flex:none;margin-top:10px;color:var(--sea-2);font-weight:700}
+.sec-head>a{font-weight:700;text-decoration:none;color:var(--sea-2);white-space:nowrap}
+@media (max-width:600px){.glist{grid-template-columns:1fr}}
+html[lang=ko] body{word-break:keep-all;overflow-wrap:anywhere}
