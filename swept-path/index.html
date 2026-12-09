@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tractor-Trailer Swept Path Simulator - Turning Radius & Off-tracking for Ro-Ro Decks</title>
+<meta name="description" content="Simulate a tractor-semitrailer turn: turning radius, off-tracking, swept path width, articulation angle and ramp grade check for Ro-Ro deck and terminal layout.">
+<link rel="canonical" href="https://navaltool.com/swept-path/">
+<link rel="alternate" hreflang="en" href="https://navaltool.com/swept-path/">
+<link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/swept-path/">
+<link rel="alternate" hreflang="x-default" href="https://navaltool.com/swept-path/">
+<link rel="stylesheet" href="../assets/style.css">
+<!-- AdSense: paste the AdSense <script> here after approval -->
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html">NavalTool</a>
+<nav><a href="../eca-route-planner/">ECA Route Planner</a><a href="../hull-coefficients/">Hull Coefficients</a><a href="../swept-path/">Swept Path</a><a href="../admiralty-coefficient/">Speed & Power</a><a href="../marine-unit-converter/">Units</a><a class="lang" href="../ko/swept-path/" hreflang="ko">한국어</a></nav>
+</div></header>
+<main class="wrap">
+<h1>Tractor-Trailer Swept Path Simulator</h1>
+<p class="lead">Check whether an articulated truck or terminal tractor with a trailer can make a turn on a Ro-Ro deck, ramp approach or quay. Set the vehicle and the steering angle, and see turning radii, off-tracking, swept path width and the full swept envelope.</p>
+<div class="card" id="spForm">
+<h2 style="margin-top:0">Vehicle <span class="hint">(defaults: tractor with 40 ft trailer)</span></h2>
+<div class="grid">
+<div><label for="L1">Tractor wheelbase L1 (m) <span class="hint">front axle to kingpin</span></label><input id="L1" type="number" step="0.01" value="4.0"></div>
+<div><label for="tf">Tractor front, from kingpin (m)</label><input id="tf" type="number" step="0.01" value="5.0"></div>
+<div><label for="tb">Tractor rear, from kingpin (m)</label><input id="tb" type="number" step="0.01" value="1.0"></div>
+<div><label for="tw">Tractor width (m)</label><input id="tw" type="number" step="0.01" value="2.5"></div>
+<div><label for="L2">Trailer wheelbase L2 (m) <span class="hint">kingpin to axle group centre</span></label><input id="L2" type="number" step="0.01" value="8.23"></div>
+<div><label for="rf">Trailer front, from kingpin (m)</label><input id="rf" type="number" step="0.01" value="1.0"></div>
+<div><label for="rb">Trailer rear, from kingpin (m)</label><input id="rb" type="number" step="0.01" value="11.2"></div>
+<div><label for="rw">Trailer width (m)</label><input id="rw" type="number" step="0.01" value="2.6"></div>
+<div><label for="steer">Steering angle (°)</label><input id="steer" type="number" step="0.5" value="32"></div>
+<div><label for="hitchMax">Articulation limit (°)</label><input id="hitchMax" type="number" value="75"></div>
+</div>
+<h2>Manoeuvre</h2>
+<div class="grid">
+<div><label for="turn">Turn angle (°)</label><input id="turn" type="number" value="90"></div>
+<div><label for="entry">Straight before turn (m)</label><input id="entry" type="number" value="15"></div>
+<div><label for="exit">Straight after turn (m)</label><input id="exit" type="number" value="20"></div>
+<div><label for="lane">Available lane width (m) <span class="hint">(optional)</span></label><input id="lane" type="number" step="0.1" value="9"></div>
+</div>
+<h2>Ramp grade <span class="hint">(optional)</span></h2>
+<div class="grid">
+<div><label for="rise">Deck height difference (m)</label><input id="rise" type="number" step="0.01" value="2.2"></div>
+<div><label for="rlen">Ramp length (m)</label><input id="rlen" type="number" step="0.1" value="20"></div>
+<div><label for="gmax">Max allowed grade (%)</label><input id="gmax" type="number" step="0.5" value="12"></div>
+</div>
+<button id="calc">Simulate</button>
+</div>
+<div class="card">
+<div id="out"></div>
+<div id="svg" style="margin-top:12px"></div>
+<div style="display:flex;gap:10px;align-items:center;margin-top:8px"><button class="ghost" id="play" style="margin:0">▶ Play</button><input id="slider" type="range" min="0" max="100" value="0" style="flex:1"></div>
+<p class="hint">Orange: tractor. Blue: trailer. Red lines: tractor front corners. Dark blue lines: trailer rear corners. Grid: 5 m.</p>
+</div>
+<div class="ad-slot"></div>
+<h2>The model</h2>
+<p>The simulator uses the standard low-speed kinematic model of a tractor-semitrailer, with no tyre slip and the kingpin over the tractor's rear axle. The tractor's rear axle follows a circle of radius <span class="f">R = L1 / tan δ</span>, and the trailer heading changes as <span class="f">dθ₂/ds = sin(θ₁ − θ₂) / L2</span>. The equations are integrated with a 4th-order Runge-Kutta scheme every 5 cm.</p>
+<p>Once the turn is long enough, the trailer axle settles on a smaller circle, <span class="f">R<sub>t</sub> = √(R² − L2²)</span>. The difference <span class="f">R − R<sub>t</sub></span> is the off-tracking. The outer edge of the swept path is traced by the tractor's outer front corner, <span class="f">R<sub>o</sub> = √((R + w/2)² + f²)</span>, and the inner edge by the trailer's inner side, <span class="f">R<sub>i</sub> = R<sub>t</sub> − w<sub>t</sub>/2</span>.</p>
+<h2>Using it for Ro-Ro and terminal design</h2>
+<ul>
+<li>Typical road tractors have 30-35° maximum steering; terminal tractors (Mafi-type) can reach 40-45°.</li>
+<li>Leave a margin of about 0.5 m to bulkheads, pillars and lashing points on top of the swept width.</li>
+<li>Ramp grades on Ro-Ro ships are commonly limited to about 1:8 to 1:10 (10-12.5%) for loaded trailers; check the vessel's cargo securing manual and class rules.</li>
+<li>Steady-state values are conservative for short turns: in a 90° turn the trailer may not fully reach R<sub>t</sub>, so the simulated envelope is the better guide.</li>
+</ul>
+<script src="../assets/js/swept-path.js"></script>
+
+</main>
+<footer class="site"><div class="wrap">
+<a href="../about.html">About</a><a href="../privacy.html">Privacy Policy</a><a href="../contact.html">Contact</a>
+<p>All calculations run in your browser; nothing you enter is sent to a server. Results are estimates for preliminary design and planning only. Always verify against approved stability booklets, sea trial data and class rules.</p>
+</div></footer>
+</body>
+</html>

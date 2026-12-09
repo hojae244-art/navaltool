@@ -3,10 +3,10 @@
 import os, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "navaltool.com"
-NAV = {"en": [("eca-fuel-planner/", "ECA Fuel Planner"), ("hull-coefficients/", "Hull Coefficients"),
-              ("admiralty-coefficient/", "Speed & Power"), ("marine-unit-converter/", "Unit Converter")],
-       "ko": [("eca-fuel-planner/", "ECA 연료 계획"), ("hull-coefficients/", "선형 계수"),
-              ("admiralty-coefficient/", "속력·마력"), ("marine-unit-converter/", "단위 변환")]}
+NAV = {"en": [("eca-route-planner/", "ECA Route Planner"), ("hull-coefficients/", "Hull Coefficients"),
+              ("swept-path/", "Swept Path"), ("admiralty-coefficient/", "Speed & Power"), ("marine-unit-converter/", "Units")],
+       "ko": [("eca-route-planner/", "ECA 항로 계획"), ("hull-coefficients/", "선형 계수"),
+              ("swept-path/", "회전 궤적"), ("admiralty-coefficient/", "속력·마력"), ("marine-unit-converter/", "단위 변환")]}
 FOOT = {"en": ("About", "Privacy Policy", "Contact",
                "All calculations run in your browser; nothing you enter is sent to a server. Results are estimates for preliminary design and planning only. Always verify against approved stability booklets, sea trial data and class rules."),
         "ko": ("소개", "개인정보처리방침", "문의",
@@ -46,7 +46,7 @@ def page(path, title, desc, body, lang="en"):
 <nav>{nav}{toggle}</nav>
 </div></header>
 <main class="wrap">
-{body}
+{body.replace('{{P}}', p)}
 </main>
 <footer class="site"><div class="wrap">
 <a href="{home}about.html">{a}</a><a href="{home}privacy.html">{pr}</a><a href="{home}contact.html">{c}</a>
@@ -65,6 +65,12 @@ page("index.html", "NavalTool - Free Naval Architecture & Marine Engineering Cal
 page("eca-fuel-planner/index.html", "ECA Fuel Planner - MGO vs HFO Voyage Fuel & Cost Calculator",
      "Plan voyage fuel by leg inside and outside Emission Control Areas. Estimates MGO and HFO/VLSFO consumption, bunker cost and CO2 with the cubic speed law.",
      load("eca.html"))
+page("eca-route-planner/index.html", "ECA Route Planner - Emission Control Area Distance, MGO & Scrubber Cost Calculator",
+     "Pick two ports and see the sea route, distance inside SOx and NOx Emission Control Areas, MGO and VLSFO consumption, fuel cost, CO2, scrubber payback and canal fit.",
+     load("eca-route.html"))
+page("swept-path/index.html", "Tractor-Trailer Swept Path Simulator - Turning Radius & Off-tracking for Ro-Ro Decks",
+     "Simulate a tractor-semitrailer turn: turning radius, off-tracking, swept path width, articulation angle and ramp grade check for Ro-Ro deck and terminal layout.",
+     load("swept.html"))
 page("hull-coefficients/index.html", "Hull Form Coefficients Calculator - Cb, Cp, Cm, Cwp & Displacement",
      "Calculate block coefficient, prismatic coefficient, midship coefficient, waterplane coefficient, displacement and TPC from main dimensions.",
      load("hull.html"))
@@ -81,6 +87,8 @@ page("contact.html", "Contact - NavalTool", "Contact NavalTool", load("contact.h
 KO = [
  ("index.html", "NavalTool - 무료 조선·해양 공학 계산기", "조선 설계자, 기관사, 선박 운항자를 위한 무료 온라인 계산기. ECA 연료 계획(MGO/HFO), 선형 계수, 어드미럴티 계수 속력·마력, 해양 단위 변환.", "ko/index.html"),
  ("eca-fuel-planner/index.html", "ECA 연료 계획 - MGO·HFO 항해 구간별 연료량과 비용 계산", "배출규제해역(ECA) 안팎의 항해 구간별로 MGO와 HFO/VLSFO 소모량, 벙커 비용, CO2를 추정합니다.", "ko/eca.html"),
+ ("eca-route-planner/index.html", "ECA 항로 계획 - 배출규제해역 거리, MGO·스크러버 비용 계산", "두 항구를 고르면 항로, SOx·NOx 배출규제해역 통과 거리, MGO·VLSFO 소모량, 연료비, CO2, 스크러버 회수 기간, 운하 통과 여부를 보여 줍니다.", "ko/eca-route.html"),
+ ("swept-path/index.html", "트레일러 회전 궤적 시뮬레이터 - 로로선 데크 회전 반경·오프트래킹", "트랙터-세미트레일러 회전을 시뮬레이션해 회전 반경, 오프트래킹, 스웹트 패스 폭, 굴절각, 램프 구배를 검토합니다.", "ko/swept.html"),
  ("hull-coefficients/index.html", "선형 계수 계산기 - 방형계수 Cb, 주형계수 Cp, 중앙단면계수 Cm, 배수량", "주요 치수로 방형계수, 주형계수, 중앙단면계수, 수선면계수, 배수량, TPC를 계산합니다.", "ko/hull.html"),
  ("admiralty-coefficient/index.html", "어드미럴티 계수 계산기 - 선박 속력, 마력, 연료 소모량", "어드미럴티 계수로 새 속력이나 배수량에서 필요한 마력과 연료 소모량을 추정하고 감속 운항 절감 효과를 봅니다.", "ko/admiralty.html"),
  ("marine-unit-converter/index.html", "해양 단위 변환기 - 노트, 해리, 롱톤, kW·마력 변환", "노트, km/h, 해리, 롱톤, 톤, kW, 마력, 배럴, 세제곱미터 등 해양 단위를 변환합니다.", "ko/units.html"),
