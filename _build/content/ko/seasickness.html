@@ -1,0 +1,56 @@
+<h1>뱃멀미 예측기</h1>
+<p class="lead">크루즈나 여객선에서 뱃멀미를 할까요? 바다, 달, 배, 객실을 고르면 보통 몇 명이 울렁거리는지, 어느 객실이 가장 편한지, 언제 가면 좋은지 알려 드려요.</p>
+<div class="tool split">
+<div class="card" id="form" data-live="calc">
+<div class="chips" style="margin:0 0 14px"><span class="hint">예시:</span>
+<button type="button" data-preset="caribbean,2,mega,mid,mid,10">카리브해 크루즈</button>
+<button type="button" data-preset="drake,1,expedition,mid,mid,40">남극 (드레이크 해협)</button>
+<button type="button" data-preset="east_sea,4,smallferry,high,fwd,3">울릉도 여객선</button>
+<button type="button" data-preset="korea_s,4,fastcat,mid,fwd,1.5">섬 가는 쾌속선</button>
+</div>
+<div class="step"><i>1</i><span>어디로, 언제</span></div>
+<div class="grid">
+<div><label for="sea">바다</label><select id="sea"></select></div>
+<div id="monthbox"><label for="month">달</label><select id="month"></select></div>
+</div>
+<div class="grid" id="ownbox" hidden>
+<div><label for="hs">파고 (m)<span class="tip" tabindex="0" data-tip="해상 예보나 날씨 앱의 유의파고(파도 높이).">?</span></label><input id="hs" type="number" step="0.1" min="0" value="2"></div>
+<div><label for="tp">파도 주기 (초)<span class="tip" tabindex="0" data-tip="파도와 파도 사이 시간. 모르면 비워 두세요.">?</span></label><input id="tp" type="number" step="0.5" min="0" placeholder="예: 8"></div>
+</div>
+<div class="step"><i>2</i><span>배와 객실</span></div>
+<div class="grid">
+<div><label for="ship">배</label><select id="ship"></select></div>
+<div><label for="deck">층</label><select id="deck"><option value="low">낮은 층</option><option value="mid" selected>중간 층</option><option value="high">높은 층</option></select></div>
+<div><label for="pos">객실 위치</label><select id="pos"><option value="fwd">선수 쪽 (앞)</option><option value="mid" selected>배 가운데</option><option value="aft">선미 쪽 (뒤)</option></select></div>
+</div>
+<div class="step"><i>3</i><span>나</span></div>
+<div class="grid">
+<div><label for="sus">평소 멀미를 하나요?</label><select id="sus"><option value="low">거의 안 함</option><option value="avg" selected>가끔 (보통)</option><option value="high">잘 함</option><option value="vhigh">아주 잘 함</option></select></div>
+<div><label for="hours">바다 위 시간<span class="tip" tabindex="0" data-tip="한 번에 외해에 있는 시간. 8시간쯤 지나면 몸이 적응하기 시작해 위험이 더 늘지 않아요.">?</span></label><input id="hours" type="number" step="0.5" min="0" value="8"></div>
+</div>
+<details class="adv"><summary>더 보기 <span class="hint">· 파도 방향</span></summary><div class="body"><div class="grid">
+<div><label for="head">파도가 오는 방향</label><select id="head"><option value="any">모름</option><option value="head">앞에서 (앞뒤로 끄덕임)</option><option value="beam">옆에서 (좌우로 흔들림)</option><option value="follow">뒤에서</option></select></div>
+</div></div></details>
+<div class="actions"><button id="calc" hidden>계산</button><button class="ghost" id="share" type="button">링크 복사</button></div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>나의 뱃멀미 위험</h2><span class="live">바꾸면 바로 반영</span></div><div id="out"></div></div>
+</div>
+<div class="ad-slot"></div>
+<h2>뱃멀미는 왜 할까?</h2>
+<p>귀 안쪽(전정기관)은 배가 움직이는 걸 느끼는데, 객실 안에서 눈은 가만히 있는 방을 봐요. 뇌가 서로 다른 정보를 받으면서 메스꺼움으로 반응합니다. 5~10초에 한 번씩 천천히 오르내리는 배의 움직임이 사람을 가장 쉽게 멀미 나게 하는 흔들림이에요.</p>
+<h2>뱃멀미에 좋은 객실은?</h2>
+<p>배는 시소처럼 가운데를 중심으로 앞뒤로 끄덕여서(피칭) 선수가 가장 많이, 가운데가 가장 적게 움직여요. 좌우로 흔들릴 때(롤링)는 높은 층이 더 크게 흔들립니다. 그래서 <b>낮은 층, 배 가운데</b> 객실이 가장 편하고, 선수 쪽 높은 층이 가장 힘들어요. 위 객실 지도에서 내 여행 기준으로 차이를 볼 수 있어요.</p>
+<h2>큰 배가 덜 흔들릴까?</h2>
+<p>네, 훨씬 덜 흔들려요. 배는 자기 길이보다 훨씬 짧은 파도는 타고 넘고, 자기만큼 긴 파도에는 함께 움직여요. 보통 파도 길이는 40~150 m라서 300 m 크루즈선은 60 m 여객선을 흔드는 파도를 거의 느끼지 못해요. 요즘 크루즈선에는 횡요를 줄이는 핀 안정기도 달려 있어요.</p>
+<h2>효과 있는 팁</h2>
+<ul>
+<li>멀미약은 배를 타기 <b>전에</b> 드세요. 울렁거리기 시작하면 효과가 훨씬 떨어져요.</li>
+<li>갑판에 나가 수평선을 보고 바람을 쐬세요. 책이나 휴대폰은 보지 마세요.</li>
+<li>전날 술은 피하고, 가볍고 담백하게 드세요.</li>
+<li>심해지면 배 가운데 낮은 층에서 눈을 감고 누워 계세요.</li>
+<li>보통 바다에서 2~3일 지나면 몸이 적응해요.</li>
+</ul>
+<h2>계산 방법</h2>
+<p>바다별 값은 장기 파랑 기후에서 본 달별 평균적인 파고와 주기를 대략 정리한 것이고, 예보가 아니에요. 파고, 배 길이에 대한 파장 비율, 객실 위치로 배의 평균 상하 가속도를 추정한 뒤 ISO 2631-1의 멀미 노출량(MSDV, 가속도 × √시간, 노출량 수치의 약 3분의 1이 구토 비율 %)으로 계산합니다. 실제 배, 항로, 날씨에 따라 크게 달라질 수 있으니 참고용으로 보시고, 출발 며칠 전에는 해상 예보를 확인하세요. 예보가 있으면 "예보를 알고 있음"을 골라 파고를 넣으면 돼요.</p>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/seasickness.js"></script>

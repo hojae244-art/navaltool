@@ -6,6 +6,7 @@ SITE = "navaltool.com"
 GA_ID = "G-J9FYN22C56"  # Google Analytics 4 measurement ID
 ADSENSE_ID = "ca-pub-5115778350829365"  # Google AdSense publisher ID (also in /ads.txt)
 ICONS = {
+ 'wave': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14l-2 4H7z"/><path d="M9 12V9h5v3"/><path d="M2 20c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/><path d="M19 4c-1 1-1 2 0 3M21 3c-1.6 1.6-1.6 3.4 0 5"/></svg>',
  'globe': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg>',
  'quiz': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M10.3 7.6a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1"/><path d="M12 12.2v.1"/><path d="M3 18c2 1.6 4 1.6 6 0s4-1.6 6 0 4 1.6 6 0"/></svg>',
  'shipmap': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/><path d="M5.5 12.5l3-1.2 7 0 3 1.2-3 1.2h-7z" fill="currentColor" stroke="none"/></svg>',
@@ -41,6 +42,11 @@ TOOLS = [
    "Ship on Your Map - How Big Is a Ship Compared to Your Street? (Free)", "Put a real-size ship on any place on the map: the largest container ship, cruise ship, aircraft carrier or the Titanic over your street, school or city. Drag, turn, save a picture and share."),
   ("우리 동네에 배 올려보기", "실제 크기의 컨테이너선, 항공모함, 타이타닉을 우리 동네 지도 위에 올리고 돌려 보고 사진으로 공유.",
    "우리 동네에 배 올려보기 - 배는 실제로 얼마나 클까? (무료)", "실제 크기의 배를 지도 위 어디든 올려 보세요. 초대형 컨테이너선, 크루즈선, 항공모함, 타이타닉을 우리 집, 학교, 도시 위에 겹쳐 보고 사진으로 저장·공유.")),
+ ("seasickness/", "seasickness.html", "crew", "wave", "n", True,
+  ("Seasickness Risk", "Will you get seasick? Pick the sea, month, ship and cabin and see the risk, the calmest cabin and the best month.",
+   "Seasickness Risk Planner - Will I Get Seasick on a Cruise or Ferry? (Free)", "Free seasickness calculator for cruises and ferries: choose the sea area, month, ship size and cabin to see how many people feel queasy, the calmest cabin, the best month to go and tips."),
+  ("뱃멀미 예측기", "뱃멀미를 할까? 바다, 달, 배, 객실을 고르면 멀미 위험, 가장 편한 객실, 덜 흔들리는 달을 알려 줘요.",
+   "뱃멀미 예측기 - 크루즈·여객선에서 멀미할까? (무료)", "무료 뱃멀미 계산기: 바다, 달, 배 크기, 객실 위치를 고르면 울렁거리는 사람 비율, 가장 편한 객실, 덜 흔들리는 달, 멀미 줄이는 팁을 알려 줍니다.")),
  ("warship-builder/", "warship-builder.html", "design", "ship3d", "", True,
   ("Warship Builder 3D", "Design your own naval ship in 3D: hull, guns, missiles, radar, helicopter deck, with displacement, power and stability.",
    "Warship Builder - Design Your Own Naval Ship in 3D (Free)", "Free 3D warship designer: shape a hull, fit guns, missiles, radars and a helicopter deck on a realistic ocean, and see displacement, draught, power, GM stability and range."),
@@ -126,6 +132,7 @@ KEYS = {
  "cii-calculator/": "carbon intensity imo emissions co2 rating aer 탄소 배출 등급 imo",
  "laytime-calculator/": "charter party demurrage despatch nor shinc shex voyage charter 용선 체선료 조출료 정박",
  "rest-hours/": "seafarer crew watch work hours fatigue mlc stcw 선원 당직 근무 휴식 피로",
+ "seasickness/": "seasick motion sickness nausea cruise ferry cabin waves rough sea which cabin best month 멀미 뱃멀미 크루즈 여객선 객실 파도 울릉도 제주 배멀미",
  "ship-globe/": "globe earth 3d world map shipping routes traffic voyage sail around the world game fun 지구본 세계 지도 항로 항해 3d 게임 재미 세계일주",
  "ship-personality/": "mbti personality test quiz type fun share which ship am i 16 types 성격 테스트 심리 유형 엠비티아이 재미 공유 나는 어떤 배",
  "ship-on-map/": "map city street overlay compare real size how big titanic carrier cruise container fun share 지도 동네 실제 크기 얼마나 큰지 타이타닉 항공모함 크루즈 재미 공유",
