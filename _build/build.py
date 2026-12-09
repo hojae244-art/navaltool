@@ -98,6 +98,24 @@ CATS = {t[0]: t[2] for t in TOOLS}
 TOPNAV = ["sea-distance/", "container-load/", "warship-builder/"]
 NAV = {lang: [(h, TOOL_BY[h][6 if lang == "en" else 7][0]) for h in TOPNAV] + [("tools/", "All tools" if lang == "en" else "전체 도구"), ("guides/", "Guides" if lang == "en" else "가이드")] for lang in ("en", "ko")}
 
+# Extra search words for the tool finder (both languages; the name and description are searched too).
+KEYS = {
+ "warship-builder/": "navy frigate destroyer corvette 3d game design military 군함 함정 구축함 호위함 게임 설계",
+ "sea-distance/": "port route voyage nm nautical miles eta days suez panama cape 항구 거리 항로 항해 도착 수에즈 파나마",
+ "container-load/": "cbm carton box pallet teu feu 20ft 40ft high cube freight shipping 박스 상자 팔레트 컨테이너 수출 물류",
+ "boat-fuel/": "yacht motorboat gallons litres range hull speed trip fuel cost planing 요트 보트 연료 리터 항속 비용",
+ "cii-calculator/": "carbon intensity imo emissions co2 rating aer 탄소 배출 등급 imo",
+ "laytime-calculator/": "charter party demurrage despatch nor shinc shex voyage charter 용선 체선료 조출료 정박",
+ "rest-hours/": "seafarer crew watch work hours fatigue mlc stcw 선원 당직 근무 휴식 피로",
+ "ship-size-comparison/": "panamax suezmax capesize vlcc ulcv titanic aircraft carrier length size 파나막스 크기 길이 타이타닉 항공모함",
+ "eca-route-planner/": "emission control area map sulphur mgo vlsfo ets eu carbon cost route 배출규제 황 연료 지도 탄소",
+ "eca-fuel-planner/": "mgo hfo vlsfo bunker changeover fuel switch ets 벙커 연료 전환",
+ "swept-path/": "trailer truck turning ro-ro deck dxf ramp clearance 트레일러 트럭 회전 로로 데크",
+ "hull-coefficients/": "block coefficient cb cp cm displacement tpc naval architecture 방형계수 배수량 조선",
+ "admiralty-coefficient/": "slow steaming power speed fuel consumption draught 감속 운항 마력 속력 연료",
+ "marine-unit-converter/": "knot nautical mile tonne kw hp barrel convert 노트 해리 톤 마력 배럴 변환",
+}
+
 def tool_cards(lang, paths=None, feature=None):
     pre = "{{P}}" + ("" if lang == "en" else "ko/")
     out = '<div class="tools">'
@@ -106,10 +124,26 @@ def tool_cards(lang, paths=None, feature=None):
         name, d = tl[6 if lang == "en" else 7][:2]
         catl = T[lang]["cats"][tl[2]]
         feat = tl[0] == feature
-        tag = ("New · " if lang == "en" else "New · ") + catl if tl[5] else catl
-        out += (f'<a href="{pre}{tl[0]}"{" class=\"feature\"" if feat else ""}><span class="tag{" new" if tl[5] else ""}">{tag}</span>'
+        tag = f'New<span class="tc"> · {catl}</span>' if tl[5] else catl
+        k = " ".join([tl[6][0], tl[7][0], KEYS.get(tl[0], "")]).lower().replace('"', "")
+        out += (f'<a href="{pre}{tl[0]}" data-cat="{tl[2]}" data-k="{k}"{" class=\"feature\"" if feat else ""}><span class="tag{" new" if tl[5] else ""}">{tag}</span>'
                 f'<span class="ticon {tl[4]}">{ICONS[tl[3]]}</span><b>{name}</b><span class="d">{d}</span><span class="go">{"Open tool →" if lang == "en" else "도구 열기 →"}</span></a>')
     return out + '</div>'
+
+def finder(lang):
+    """Search box and category chips; ui.js filters the .tools cards below it."""
+    en = lang == "en"
+    chips = f'<button type="button" class="chip on" data-cat="">{"All" if en else "전체"} <i>{len(TOOLS)}</i></button>'
+    for c in ("reg", "roro", "crew", "design", "util"):
+        n = sum(1 for t in TOOLS if t[2] == c)
+        chips += f'<button type="button" class="chip" data-cat="{c}">{T[lang]["cats"][c]} <i>{n}</i></button>'
+    ph = "Search: distance, container, fuel, CII, demurrage…" if en else "검색: 거리, 컨테이너, 연료, CII, 체선료…"
+    empty = ("No tool matches yet. <a href=\"{{P}}contact.html\">Suggest it</a> and we may build it." if en
+             else "맞는 도구가 아직 없습니다. <a href=\"{{P}}ko/contact.html\">제안해 주시면</a> 만들어 볼게요.")
+    return (f'<div class="finder" role="search"><label class="fsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
+            f'<input type="search" id="tfind" placeholder="{ph}" aria-label="{"Search tools" if en else "도구 검색"}" autocomplete="off"></label>'
+            f'<div class="chips" role="group" aria-label="{"Category" if en else "분류"}">{chips}</div></div>'
+            f'<p class="fempty" hidden>{empty}</p>')
 
 def related(path, lang):
     me = TOOL_BY[path]
@@ -169,7 +203,7 @@ def page(path, title, desc, body, lang="en"):
     toggle = f'<a class="lang" href="{p}{other.replace("index.html", "")}" hreflang="{"ko" if lang == "en" else "en"}">{"한국어" if lang == "en" else "English"}</a>'
     a, pr, c, note = FOOT[lang]
     if '{{TOOLCARDS}}' in body:
-        body = body.replace('{{TOOLCARDS}}', tool_cards(lang, feature="sea-distance/"))
+        body = body.replace('{{TOOLCARDS}}', finder(lang) + tool_cards(lang, feature="sea-distance/"))
     if sect in TOOL_BY and '<!--norelated-->' not in body:
         body = body + related(sect, lang)
     if '{{GUIDES}}' in body:
@@ -186,7 +220,7 @@ def page(path, title, desc, body, lang="en"):
                 body = '<article class="prose">' + body + '</article>'
             cat = "guide" if sect.startswith("guides/") else CATS.get(sect)
             badges = (f'<span class="badge cat">{t["cats"][cat]}</span>' if cat else "") + "".join(f'<span class="badge">{b}</span>' for b in t["gbadges" if cat == "guide" else "badges"]) if cat else ""
-            crumbs = f'<div class="crumbs"><a href="{home}index.html">NavalTool</a> / ' + ((f'<a href="{home}guides/">{t["cats"][cat]}</a>' if cat == "guide" else f'{t["cats"][cat]}') if cat else t["site"]) + '</div>'
+            crumbs = f'<div class="crumbs"><a href="{home}index.html">NavalTool</a> / ' + ((f'<a href="{home}guides/">{t["cats"][cat]}</a>' if cat == "guide" else f'{t["cats"][cat]}') if cat else (("All tools" if lang == "en" else "전체 도구") if sect == "tools/" else t["site"])) + '</div>'
             head = (f'<section class="pagehead"><div class="wrap">{crumbs}<h1>{m.group(1)}</h1>'
                     + (f'<p class="lead">{m.group(2)}</p>' if m.group(2) else "")
                     + (f'<div class="badges">{badges}</div>' if badges else "") + '</div></section>\n')
@@ -304,8 +338,9 @@ TL = {"en": ("All tools", "All Free Maritime Calculators - Shipping, Cargo & Shi
 for lang in ("en", "ko"):
     h, title, desc, lead = TL[lang]
     body = f'<h1>{h}</h1>\n<p class="lead">{lead}</p>\n'
+    body += finder(lang)
     for cat in ("reg", "roro", "crew", "design", "util"):
-        body += f'<h2>{T[lang]["cats"][cat]}</h2>' + tool_cards(lang, [t[0] for t in TOOLS if t[2] == cat])
+        body += f'<section class="tgroup"><h2>{T[lang]["cats"][cat]}</h2>' + tool_cards(lang, [t[0] for t in TOOLS if t[2] == cat]) + '</section>'
     page("tools/index.html", title, desc, body, lang)
 page("about.html", "About - NavalTool", "About NavalTool", load("about.html"))
 page("privacy.html", "Privacy Policy - NavalTool", "NavalTool privacy policy", load("privacy.html"))

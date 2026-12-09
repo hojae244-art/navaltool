@@ -72,3 +72,68 @@ document.querySelectorAll('a.em[data-u]').forEach(function (a) {
   a.href = 'mailto:' + m + '?subject=NavalTool'; a.textContent = m;
   a.addEventListener('click', function () { if (window.ntTrack) window.ntTrack('contact_email'); });
 });
+
+/* Tool finder: search box + category chips filter the tool cards (home and All tools pages). */
+(function () {
+  var box = document.querySelector('.finder'); if (!box) return;
+  var input = box.querySelector('input'), chips = box.querySelectorAll('.chip'), empty = document.querySelector('.fempty');
+  var scope = box.parentNode, cat = '', t;
+  function norm(s) { return (s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, ''); }
+  function apply() {
+    var words = norm(input.value).split(/\s+/).filter(Boolean), shown = 0;
+    scope.querySelectorAll('.tools a[data-k]').forEach(function (a) {
+      var hay = norm(a.getAttribute('data-k') + ' ' + a.textContent);
+      var ok = (!cat || a.getAttribute('data-cat') === cat) && words.every(function (w) { return hay.indexOf(w) >= 0; });
+      a.hidden = !ok; if (ok) shown++;
+    });
+    scope.querySelectorAll('.tgroup').forEach(function (g) { g.hidden = !g.querySelector('a[data-k]:not([hidden])'); });
+    if (empty) empty.hidden = shown > 0;
+  }
+  input.addEventListener('input', function () {
+    apply(); clearTimeout(t);
+    t = setTimeout(function () { if (input.value && window.ntTrack) window.ntTrack('tool_search', { search_term: input.value.slice(0, 40) }); }, 1500);
+  });
+  box.addEventListener('click', function (e) {
+    var c = e.target.closest('.chip'); if (!c) return;
+    cat = c.getAttribute('data-cat');
+    chips.forEach(function (x) { x.classList.toggle('on', x === c); x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+    apply();
+  });
+  chips.forEach(function (x) { x.setAttribute('aria-pressed', x.classList.contains('on') ? 'true' : 'false'); });
+})();
+
+/* Phone keyboards: show the number pad on numeric inputs. */
+document.querySelectorAll('main input[type=number]').forEach(function (el) {
+  // iOS decimal pads have no minus key, so only inputs that cannot go negative get one.
+  if (!el.hasAttribute('inputmode') && el.min !== '' && +el.min >= 0) el.setAttribute('inputmode', 'decimal');
+});
+
+/* Mobile: when the results card is off screen, a small pill shows the headline result; tap to jump there. */
+(function () {
+  var card = document.querySelector('.out-card');
+  if (!card || document.querySelector('.wb-view') || !('IntersectionObserver' in window)) return;
+  var ko = document.documentElement.lang === 'ko';
+  var pill = document.createElement('button'); pill.type = 'button'; pill.className = 'rpill';
+  pill.setAttribute('aria-label', ko ? '결과로 이동' : 'Jump to results');
+  document.body.appendChild(pill);
+  var visible = true, interacted = false, last = '';
+  function head() {
+    var s = card.querySelector('.stat.hl') || card.querySelector('.stat');
+    if (!s) return '';
+    var b = s.querySelector('b'), l = s.querySelector('span');
+    return b ? '<b>' + b.textContent + '</b><span>' + (l ? l.textContent : '') + '</span><em>↓</em>' : '';
+  }
+  function update() {
+    var h = head(); if (h && h !== last) pill.innerHTML = last = h;
+    pill.classList.toggle('show', !!h && !visible && interacted && card.getBoundingClientRect().top > 0);
+  }
+  new IntersectionObserver(function (es) { visible = es[0].isIntersecting; update(); }, { threshold: 0.05 }).observe(card);
+  new MutationObserver(update).observe(card, { childList: true, subtree: true, characterData: true });
+  document.addEventListener('input', function (e) { if (e.target.closest('main')) { interacted = true; update(); } });
+  document.addEventListener('change', function (e) { if (e.target.closest('main')) { interacted = true; update(); } });
+  window.addEventListener('scroll', update, { passive: true });
+  pill.addEventListener('click', function () {
+    window.scrollTo({ top: card.getBoundingClientRect().top + window.pageYOffset - 72, behavior: 'smooth' });
+    if (window.ntTrack) window.ntTrack('jump_to_result');
+  });
+})();

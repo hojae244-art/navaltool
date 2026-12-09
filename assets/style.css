@@ -351,3 +351,38 @@ label.ck input{width:auto;margin:0}
 .wb-views button:nth-child(n+5){display:none}
 .wb-badge{padding:5px 9px}.wb-badge b{font-size:.86rem}
 }
+/* ---------- tool finder ---------- */
+.finder{display:flex;flex-direction:column;gap:10px;margin:0 0 18px}
+.fsearch{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;box-shadow:var(--shadow);max-width:560px}
+.fsearch:focus-within{border-color:var(--sea);box-shadow:0 0 0 3px rgba(20,150,160,.15)}
+.fsearch svg{width:20px;height:20px;color:var(--muted);flex:none}
+.fsearch input{border:0;outline:0;box-shadow:none;padding:12px 0;margin:0;font-size:1rem;width:100%;background:transparent}
+.finder .chips{margin:0}
+.finder .chip{padding:7px 12px;font-size:.88rem}
+.finder .chip i{font-style:normal;opacity:.65;font-weight:500;margin-left:2px}
+.fempty{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--muted)}
+.tools a[hidden],.tgroup[hidden]{display:none!important}
+/* ---------- floating result pill (mobile) ---------- */
+.rpill{position:fixed;left:50%;bottom:14px;transform:translate(-50%,140%);z-index:60;display:flex;align-items:center;gap:10px;max-width:calc(100% - 28px);background:var(--navy);color:#fff;border:0;border-radius:999px;padding:10px 16px;box-shadow:0 8px 24px rgba(11,37,69,.35);font-size:.92rem;transition:transform .25s;margin:0;cursor:pointer}
+.rpill.show{transform:translate(-50%,0)}
+.rpill b{font-size:1.05rem;color:#7fdbe3;white-space:nowrap}
+.rpill span{opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rpill em{font-style:normal;opacity:.7}
+@media (min-width:901px){.rpill{display:none}}
+@media (max-width:600px){
+  .tools{gap:10px}
+  .tools a{display:grid;grid-template-columns:44px 1fr;column-gap:12px;padding:14px;align-items:start}
+  .tools a .ticon{grid-column:1;grid-row:1/span 3;width:44px;height:44px;margin:0;order:0}
+  .tools a b,.tools a span.d{grid-column:2}
+  .tools a b{order:1}.tools a span.d{order:2}
+  .tools a .ticon svg{width:24px;height:24px}
+  .tools a b{margin:0 0 2px;font-size:1rem}
+  .tools a span.d{font-size:.86rem;line-height:1.4}
+  .tools a .go{display:none}
+  .tools a .tag .tc{display:none}
+  .tools a .tag{display:none}
+  .tools a .tag.new{display:inline-block;order:3;position:static;grid-column:2;justify-self:start;margin-top:6px;font-size:.66rem;padding:2px 6px}
+  .finder .chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+  .finder .chips::-webkit-scrollbar{display:none}
+  .finder .chip{flex:none}
+}
