@@ -179,7 +179,10 @@ def related(path, lang):
     same = [t[0] for t in TOOLS if t[0] != path and t[2] == me[2]]
     other = [t[0] for t in TOOLS if t[0] != path and t[2] != me[2]]
     pick = (same + other)[:3]
-    return f'<section class="related"><h2>{"Related tools" if lang == "en" else "관련 도구"}</h2>' + tool_cards(lang, pick) + '</section>'
+    pre = "" if lang == "en" else "ko/"
+    gl = [g for g in GUIDES if g[1] == path]
+    gh = "".join(f'<div class="callout"><b>{"Read the guide" if lang == "en" else "해설 글 읽기"}:</b> <a href="{{{{P}}}}{pre}guides/{g[0]}/">{(g[2] if lang == "en" else g[3])[0]}</a></div>' for g in gl)
+    return gh + f'<section class="related"><h2>{"Related tools" if lang == "en" else "관련 도구"}</h2>' + tool_cards(lang, pick) + '</section>'
 
 FOOT = {"en": ("About", "Privacy Policy", "Contact",
                "All calculations run in your browser; nothing you enter is sent to a server. Results are estimates for preliminary design and planning only. Always verify against approved stability booklets, sea trial data and class rules."),
@@ -309,6 +312,14 @@ def load(name):
     return (ROOT / "_build" / "content" / name).read_text()
 
 GUIDES = [  # slug, tool path, (en title, en desc), (ko title, ko desc)
+ ("seasickness-best-cabin", "seasickness/", ("How to Avoid Seasickness: The Best Cabin, Ship and Month for Your Cruise", "Why people get seasick, why a low midship cabin and a bigger ship help, which months and routes are calmest, and tips that work."),
+  ("뱃멀미 피하는 법: 크루즈·여객선에서 가장 편한 객실, 배, 시기", "뱃멀미가 생기는 이유, 낮은 층 가운데 객실과 큰 배가 좋은 이유, 잔잔한 시기와 항로, 효과 있는 팁.")),
+ ("how-big-is-a-ship", "ship-on-map/", ("How Big Is a Ship? The Largest Ships Compared With Things You Know", "The biggest container ships, cruise ships, tankers and carriers compared with football pitches, skyscrapers and city streets."),
+  ("배는 얼마나 클까? 가장 큰 배를 익숙한 것과 비교해 보기", "가장 큰 컨테이너선, 크루즈선, 유조선, 항공모함을 축구장, 63빌딩, 롯데월드타워, 동네 길과 비교.")),
+ ("types-of-ships", "ship-personality/", ("16 Types of Ships and What They Really Do", "Container ships, bulk carriers, tugs, icebreakers, submarines and more: what each ship does and why it looks the way it does."),
+  ("배의 종류 16가지와 하는 일", "컨테이너선, 벌크선, 예인선, 쇄빙선, 잠수함 등 배마다 하는 일과 생김새가 그런 이유.")),
+ ("world-shipping-routes", "ship-globe/", ("The World's Main Shipping Routes and Chokepoints, Explained", "Asia-Europe, transpacific and transatlantic lanes, and why Malacca, Suez, Hormuz, Panama and Dover matter to world trade."),
+  ("세계 주요 해상 항로와 길목(초크포인트) 한눈에 보기", "아시아~유럽, 태평양·대서양 항로와 말라카, 수에즈, 호르무즈, 파나마, 도버 해협이 중요한 이유.")),
  ("warship-design-basics", "warship-builder/", ("How a Warship Is Designed: Weight, Stability and Speed in Plain Language", "Weight groups, slender hulls and the Froude hump, GM stability, freeboard, helicopters and multihulls: the first trade-offs of warship design."),
   ("군함은 어떻게 설계할까: 무게, 복원성, 속력", "중량 그룹, 날씬한 선체와 프루드 수, GM 복원성, 건현, 헬기, 다동선: 군함 설계의 첫 균형.")),
  ("cii-rating-explained", "cii-calculator/", ("CII Rating Explained: How the A-E Carbon Intensity Grade Works (2023-2030)", "Attained vs required CII, the 2027-2030 reduction factors, rating boundaries, and what ships do when they slip to D or E."),
