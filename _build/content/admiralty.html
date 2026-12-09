@@ -1,7 +1,12 @@
 <h1>Admiralty Coefficient Calculator</h1>
 <p class="lead">Estimate the engine power and fuel needed at a new speed or displacement from one known operating point, and see how much slow steaming saves.</p>
-<div class="tool">
+<div class="tool split">
 <div class="card" data-live="calc">
+<div class="chips" style="margin:0 0 14px"><span class="hint">Examples (typical round numbers):</span>
+<button type="button" data-adm="95000,14,9000,170,95000,12,11000">Bulk carrier</button>
+<button type="button" data-adm="110000,22,40000,165,110000,19,55000">Container ship</button>
+<button type="button" data-adm="130000,14.5,11000,170,130000,13,14000">Tanker</button>
+</div>
 <div class="step"><i>1</i><span>Known condition</span></div>
 <div class="grid">
 <div><label for="d1">Displacement Δ₁ (t)</label><input id="d1" type="number" value="60000"></div>
@@ -12,11 +17,12 @@
 <div class="step"><i>2</i><span>New condition</span></div>
 <div class="grid">
 <div><label for="d2">Displacement Δ₂ (t)</label><input id="d2" type="number" value="60000"></div>
-<div><label for="v2">Speed V₂ (kn)</label><input id="v2" type="number" step="0.1" value="12"></div>
+<div><label for="v2">Speed V₂ (kn)</label><input id="v2" type="number" step="0.1" value="12.5"></div>
+<div><label for="mcr">Engine MCR (kW) <span class="hint">optional</span><span class="tip" tabindex="0" data-tip="Maximum continuous rating of the main engine. Shows the new power as a percentage of MCR.">?</span></label><input id="mcr" type="number" placeholder="e.g. 11000"></div>
 </div>
 <button id="calc" hidden>Calculate</button>
 </div>
-<div class="card out-card sticky"><div class="out-title"><h2>Results</h2><span class="live">Updates as you type</span></div><div id="out"></div>
+<div class="card out-card"><div class="out-title"><h2>Results</h2><span class="live">Updates as you type</span></div><div id="out"></div>
 </div>
 </div>
 <div class="ad-slot"></div>
@@ -32,17 +38,66 @@
 <li>SFOC is not constant: it rises at low engine load. Below about 40% MCR, expect higher consumption than shown unless the engine is tuned for low load.</li>
 <li>Hull fouling, weather and trim change the coefficient. Calibrate with recent noon reports.</li>
 </ul>
+<style>
+.adm-h{margin:18px 0 4px;font-size:1rem}
+.adm-note{margin:4px 0 0}
+.adm-chips{margin-top:10px}
+.adm-chip{display:inline-block;padding:4px 10px;border-radius:999px;background:#fff7e6;border:1px solid #f5d38f;color:#7a4b00;font-size:.84rem;font-weight:600}
+</style>
+<script src="{{P}}assets/js/ntchart.js"></script>
 <script>
+(function(){
+const ko=document.documentElement.lang==='ko';
+const T=ko?{fill:'기준 조건과 새 속력을 입력하세요.',cadm:'어드미럴티 계수 (참고)',p2:'새 속력에서 필요한 마력',fday:'하루 연료 (주기관)',fnm:'1000해리당 연료',
+ less:'{p}% 절약',more:'{p}% 증가',chg:'해리당 연료, 기준 대비',mcrP:'MCR의 {p}%',
+ tblH:'Δ₂에서 속력별 표',spd:'속력 (kn)',pw:'마력 (kW)',fd:'연료 (t/일)',fn:'1000해리당 연료 (t)',days:'1000해리 소요일',mcrC:'MCR %',
+ chP:'속력-마력 곡선',chD:'속력별 하루 연료',chN:'속력별 1000해리당 연료',xs:'속력 (kn)',known:'기준',neu:'새 조건',atD2:'Δ₂ = {d} t',atD1:'Δ₁ = {d} t',
+ rough:'대략적인 추정: 신뢰 범위 밖이에요',roughWhy:'새 속력이 기준 속력의 ±15%를 벗어나거나 배수량이 20% 넘게 달라지면 오차가 커져요.',
+ lowL:'MCR 40% 미만: 저부하에서는 SFOC가 올라가서 실제 연료가 더 많을 수 있어요.',hiL:'MCR 90% 초과: 엔진 여유가 거의 없어요. 날씨나 오염이 있으면 이 속력을 못 낼 수 있어요.',
+ mcrBand:'파란 띠: MCR 40~90%, 엔진이 무리 없이 쓰는 범위예요.',
+ rel:'음영: 기준 속력 ±15%, 이 방법을 믿을 만한 범위예요. 그 밖은 참고용이에요.',sfoc:'SFOC는 일정하다고 가정했어요.',aux:'발전기 등 보조기관 연료는 포함하지 않았어요.'}
+:{fill:'Fill in the known condition and new speed.',cadm:'Admiralty coefficient (for reference)',p2:'Power needed at new speed',fday:'Fuel per day (main engine)',fnm:'Fuel per 1000 nm',
+ less:'{p}% less',more:'{p}% more',chg:'Fuel per mile vs known speed',mcrP:'{p}% of MCR',
+ tblH:'Speed table at Δ₂',spd:'Speed (kn)',pw:'Power (kW)',fd:'Fuel (t/day)',fn:'Fuel per 1000 nm (t)',days:'Days per 1000 nm',mcrC:'% MCR',
+ chP:'Speed–power curve',chD:'Fuel per day by speed',chN:'Fuel per 1000 nm by speed',xs:'Speed (kn)',known:'Known',neu:'New',atD2:'Δ₂ = {d} t',atD1:'Δ₁ = {d} t',
+ rough:'Rough estimate: outside reliable range',roughWhy:'The new speed is more than ±15% from the known speed, or displacement changes by more than 20%, so errors grow.',
+ lowL:'Below 40% MCR: SFOC rises at low load, so real fuel use is likely higher than shown.',hiL:'Above 90% MCR: little engine margin left. In bad weather or with a fouled hull the ship may not make this speed.',
+ mcrBand:'Blue band: 40–90% MCR, the engine\'s comfortable range.',
+ rel:'Shaded: known speed ±15%, where the method is reliable. Outside it, treat values as rough.',sfoc:'Assumes constant SFOC.',aux:'Auxiliary engines (generators) are not included.'};
 const $=id=>document.getElementById(id), v=id=>parseFloat($(id).value)||0;
-const f=(x,d=0)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
-const st=(val,lab)=>`<div class="stat"><b>${val}</b><span>${lab}</span></div>`;
-$('calc').onclick=()=>{const d1=v('d1'),v1=v('v1'),p1=v('p1'),d2=v('d2')||d1,v2=v('v2'),s=v('sfoc');
- if(!d1||!v1||!p1||!v2){$('out').textContent='Fill in the known condition and new speed.';return}
- const C=Math.pow(d1,2/3)*v1**3/p1,P=x=>Math.pow(d2,2/3)*x**3/C,day=p=>p*s*24/1e6;
- const p2=P(v2),f1=day(p1),f2=day(p2);
- $('out').innerHTML='<div class="grid">'+st(f(C),'Admiralty coeff.')+st(f(p2)+' kW','Power P₂')+st(f(f2,1)+' t','Fuel per day')+st(f(f2/(v2*24)*1000,1)+' t','Fuel per 1000 nm')+st((f2/(v2*24)/(f1/(v1*24))*100-100).toFixed(0)+'%','Fuel/nm vs known')+'</div>';
- let h='<h2>Speed table at Δ₂</h2><div class="tablewrap"><table><tr><th>Speed (kn)</th><th class="num">Power (kW)</th><th class="num">Fuel (t/day)</th><th class="num">Fuel per 1000 nm (t)</th><th class="num">Days per 1000 nm</th></tr>';
- for(let x=Math.max(1,Math.round(v1-4));x<=Math.round(v1+2);x++){const p=P(x),fd=day(p);h+=`<tr><td>${x}</td><td class="num">${f(p)}</td><td class="num">${f(fd,1)}</td><td class="num">${f(fd/(x*24)*1000,1)}</td><td class="num">${f(1000/(x*24),2)}</td></tr>`}
+const f=(x,d=0)=>x.toLocaleString(ko?'ko-KR':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const st=(val,lab,hl)=>`<div class="stat${hl?' hl':''}"><b>${val}</b><span>${lab}</span></div>`;
+document.querySelectorAll('[data-adm]').forEach(b=>b.addEventListener('click',()=>{
+ const k=['d1','v1','p1','sfoc','d2','v2','mcr'];b.dataset.adm.split(',').forEach((x,i)=>$(k[i]).value=x);$('calc').click();}));
+$('calc').onclick=()=>{const d1=v('d1'),v1=v('v1'),p1=v('p1'),d2=v('d2')||d1,v2=v('v2'),s=v('sfoc'),mcr=v('mcr');
+ if(!d1||!v1||!p1||!v2){$('out').textContent=T.fill;$('tbl').innerHTML='';return}
+ const C=Math.pow(d1,2/3)*v1**3/p1,P=x=>Math.pow(d2,2/3)*x**3/C,P1=x=>Math.pow(d1,2/3)*x**3/C,day=p=>p*s*24/1e6,nm=(fd,x)=>fd/(x*24)*1000;
+ const p2=P(v2),f1=day(p1),f2=day(p2),chg=v2*v2*Math.pow(d2/d1,2/3)/(v1*v1)*100-100;
+ const outR=Math.abs(v2/v1-1)>0.15+1e-9||Math.abs(d2/d1-1)>0.2, pm=mcr?p2/mcr*100:0;
+ let o='<div class="grid kpis">'+st(f(p2)+' kW',T.p2+(mcr?' · '+T.mcrP.replace('{p}',f(pm)):''),true)
+  +(s?st(T[chg<=0?'less':'more'].replace('{p}',f(Math.abs(chg))),T.chg):'')
+  +(s?st(f(f2,1)+' t',T.fday)+st(f(nm(f2,v2),1)+' t',T.fnm):'')+st(f(C),T.cadm)+'</div>';
+ if(outR)o+=`<div class="adm-chips"><span class="adm-chip">⚠ ${T.rough}</span></div><p class="hint adm-note">${T.roughWhy}</p>`;
+ if(mcr&&pm<40)o+=`<div class="msg" style="margin-top:10px">${T.lowL}</div>`;
+ if(mcr&&pm>90)o+=`<div class="msg" style="margin-top:10px">${T.hiL}</div>`;
+ o+=`<h3 class="adm-h">${T.chP}</h3><div id="adm-p"></div>${s?`<h3 class="adm-h">${T.chD}</h3><div id="adm-d"></div><h3 class="adm-h">${T.chN}</h3><div id="adm-n"></div>`:''}<p class="hint adm-note">${T.rel} ${mcr?T.mcrBand+' ':''}${s?T.sfoc+' '+T.aux:''}</p>`;
+ $('out').innerHTML=o;
+ const lo=Math.max(1,Math.floor(Math.min(v1,v2)*0.6)),hi=Math.ceil(Math.max(v1,v2)*1.2),xs=[];
+ for(let x=lo;x<=hi+1e-9;x+=(hi-lo)/80)xs.push(x);
+ const same=Math.abs(d2-d1)<1e-6, xb=[{x0:Math.max(lo,v1*0.85),x1:Math.min(hi,v1*1.15),color:'#0e9aa7'}];
+ const lab=(a,b)=>Math.abs(a-b)<(hi-lo)*0.12;
+ const dots=(yk,yn)=>{const a=[{x:v1,y:yk,label:T.known,color:'#5b6b7f'},{x:v2,y:yn,label:lab(v1,v2)?'':T.neu,color:'#0b2545'}];if(!lab(v1,v2)){a[0].pos=v1<v2?'left':'right';a[1].pos=v1<v2?'right':'left';if(a[1].pos==='right'&&v2>lo+(hi-lo)*0.85)a[1].pos='left';}return a};
+ const ser=fn=>{const a=[{name:T.atD2.replace('{d}',f(d2)),points:xs.map(x=>[x,fn(P(x),x)])}];if(!same)a.push({name:T.atD1.replace('{d}',f(d1)),points:xs.map(x=>[x,fn(P1(x),x)]),dash:true});return a};
+ const base={xLabel:T.xs,xMin:lo,xMax:hi,xbands:xb,height:$('out').clientWidth<480?290:210,xFmt:x=>f(x)};
+ const bands=mcr?[{y0:0.4*mcr,y1:0.9*mcr,color:'#257de0'}]:[];
+ NTChart.line($('adm-p'),Object.assign({},base,{series:ser(p=>p),bands,yLabel:'kW',yFmt:y=>y>=10000?f(y/1000)+'k':f(y),dots:dots(p1,p2),title:T.chP}));
+ if(s){
+  NTChart.line($('adm-d'),Object.assign({},base,{series:ser(p=>day(p)),yLabel:ko?'t/일':'t/day',yFmt:y=>f(y,y<10&&y%1?1:0),dots:dots(f1,f2),title:T.chD}));
+  NTChart.line($('adm-n'),Object.assign({},base,{series:ser((p,x)=>nm(day(p),x)),yLabel:'t / 1000 nm',yFmt:y=>f(y,y<10&&y%1?1:0),dots:dots(nm(f1,v1),nm(f2,v2)),title:T.chN}));
+ }
+ let h=`<h2>${T.tblH}</h2><div class="tablewrap"><table><tr><th>${T.spd}</th><th class="num">${T.pw}</th>${mcr?`<th class="num">${T.mcrC}</th>`:''}<th class="num">${T.fd}</th><th class="num">${T.fn}</th><th class="num">${T.days}</th></tr>`;
+ for(let x=Math.max(1,Math.round(v1-4));x<=Math.round(v1+2);x++){const p=P(x),fd=day(p);h+=`<tr${x===Math.round(v2)?' class="best"':''}><td>${x}</td><td class="num">${f(p)}</td>${mcr?`<td class="num">${f(p/mcr*100)}%</td>`:''}<td class="num">${f(fd,1)}</td><td class="num">${f(nm(fd,x),1)}</td><td class="num">${f(1000/(x*24),2)}</td></tr>`}
  $('tbl').innerHTML=h+'</table></div>';};
 $('calc').click();
+})();
 </script>

@@ -1,6 +1,6 @@
 <h1>Boat Fuel, Range & Hull Speed Calculator</h1>
 <p class="lead">How far can your boat go on a tank, how much fuel will the trip take, and what is your hull speed? Works for runabouts, cruisers, trawlers and sailboats under power.</p>
-<div class="tool">
+<div class="tool split">
 <div class="card" id="form" data-live="calc">
 <div class="chips" style="margin:0 0 14px"><span class="hint">Examples:</span>
 <button type="button" data-preset="us,17,3000,150,g4,p,50,75">19 ft runabout</button>
@@ -36,6 +36,19 @@
 </div>
 <div class="card out-card"><div class="out-title"><h2>Results</h2><span class="live">Updates as you type</span></div><div id="out"></div></div>
 </div>
+<style>
+.bf-h{margin:18px 0 4px;font-size:1rem}
+.bf-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:#5b6b7f;margin:0 0 6px}
+.bf-key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.bf-tank{position:relative;display:flex;gap:2px;height:22px;border-radius:6px;overflow:visible;margin:8px 0 6px}
+.bf-seg{flex:1;opacity:.85}.bf-seg:first-child{border-radius:6px 0 0 6px}
+.bf-res{background:repeating-linear-gradient(45deg,#cbd5e1 0 6px,#e2e8f0 6px 12px);border-radius:0 6px 6px 0;opacity:1}
+.bf-trip{position:absolute;top:-5px;bottom:-5px;width:0;border-left:2px solid #0b2545}
+.bf-tlab{display:grid;grid-template-columns:repeat(3,1fr);font-size:.84rem;color:#334155;gap:4px}
+.bf-tlab b{display:block;color:#0b2545}
+.bf-turn{margin:6px 0 0}
+.bf-tbl{margin-top:16px}
+</style>
 <div class="ad-slot"></div>
 <h2>What is hull speed?</h2>
 <p>A displacement hull makes a bow wave and a stern wave. As speed rises the wave gets longer, and at about <span class="f">1.34 × √LWL</span> knots (LWL in feet) the wave is as long as the boat. Going faster means climbing your own bow wave, which takes a lot more power. That speed is called hull speed. A 30 ft waterline gives about 7.3 knots; a 40 ft waterline about 8.5 knots.</p>
@@ -44,7 +57,8 @@
 <ul>
 <li><b>Power at cruise:</b> propeller power rises with the cube of rpm, so 75% rpm ≈ 42% power.</li>
 <li><b>Fuel burn:</b> power × specific fuel consumption ÷ fuel weight. Typical values: gasoline 4-stroke 0.50 lb/hp·h, diesel 0.40 lb/hp·h; gasoline weighs 6.1 lb/gal, diesel 7.1 lb/gal. A quick rule: gasoline ≈ hp × 0.08 gal/h, diesel ≈ hp × 0.055 gal/h at the power actually used. Engines are less efficient at low load, so the calculator adds a part-load penalty.</li>
-<li><b>Displacement speed:</b> Dave Gerr's formula, speed-length ratio = 10.665 ÷ (lb per shp)<sup>1/3</sup>, capped near hull speed.</li>
+<li><b>Displacement speed:</b> Dave Gerr's formula, speed-length ratio = 10.665 ÷ (lb per shp)<sup>1/3</sup>, levelling off smoothly near hull speed (no hard cap).</li>
+<li><b>Getting on plane:</b> for planing hulls the estimate blends smoothly from displacement speed to planing speed; the shaded "getting on plane" zone on the charts is where the boat climbs its bow wave and economy is poor.</li>
 <li><b>Planing speed:</b> Crouch's formula, mph = C ÷ √(lb per shp), with C ≈ 150 for typical runabouts and cruisers, 190 for performance boats.</li>
 </ul>
 <h2>The rule of thirds</h2>
@@ -53,4 +67,5 @@
 <p><b>Why is my best economy at low rpm?</b><br>For displacement boats, fuel per mile keeps falling as you slow down. Planing boats often have a second sweet spot just after getting on plane; below that they plough and burn more per mile.</p>
 <p><b>Is this accurate for my boat?</b><br>It is a planning estimate. Measure your real burn once (fill up, run a known distance, fill up again) and type it under More options for a much better range.</p>
 <script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/ntchart.js"></script>
 <script src="{{P}}assets/js/boat-fuel.js"></script>

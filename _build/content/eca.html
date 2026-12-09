@@ -1,5 +1,5 @@
 <h1>ECA Fuel Planner (MGO / HFO)</h1>
-<p class="lead">Estimate voyage fuel by leg. Inside an Emission Control Area the ship burns ECA-compliant fuel (MGO, 0.10% S); outside it burns your main fuel (HFO with scrubber, or VLSFO). Main engine consumption is scaled with the cubic speed law.</p>
+<p class="lead">Estimate voyage fuel by leg. Inside an Emission Control Area the ship burns ECA-compliant fuel (MGO, 0.10% S); outside it burns your main fuel (HFO with scrubber, or VLSFO). Main engine fuel use rises steeply with speed: about a third more per day for 10% more speed.</p>
 <div class="tool split">
 <div class="card" data-live="calc">
 <div class="step"><i>1</i><span>Ship data</span></div>
@@ -7,7 +7,6 @@
 <div><label for="vref">Reference speed (kn)</label><input id="vref" type="number" step="0.1" value="14"></div>
 <div><label for="fref">ME fuel at ref. speed (t/day)</label><input id="fref" type="number" step="0.1" value="30"></div>
 <div><label for="aux">Aux. engines at sea (t/day)</label><input id="aux" type="number" step="0.1" value="2"></div>
-<div><label for="exp">Speed exponent <span class="hint">(3 = cubic)</span><span class="tip" tabindex="0" data-tip="Power rises with roughly the cube of speed. Use 3 unless you have a better speed-power curve.">?</span></label><input id="exp" type="number" step="0.1" value="3"></div>
 </div>
 <div class="step"><i>2</i><span>Fuel prices &amp; port</span></div>
 <div class="grid">
@@ -17,7 +16,12 @@
 <div><label for="pcons">Port consumption (t/day)</label><input id="pcons" type="number" step="0.1" value="3"></div>
 </div>
 <label><input id="peca" type="checkbox" checked style="width:auto"> Port fuel is MGO <span class="hint">(EU ports require 0.10% S at berth; most ECA ports too)</span></label>
-<div class="grid"><div><label for="margin">Safety margin (%)<span class="tip" tabindex="0" data-tip="Minimum gap you want between the vehicle body and any wall or pillar.">?</span></label><input id="margin" type="number" value="5"></div></div>
+<div class="grid"><div><label for="margin">Safety margin (%)<span class="tip" tabindex="0" data-tip="Extra fuel added on top of the estimate for weather, currents and other uncertainty.">?</span></label><input id="margin" type="number" value="5"></div></div>
+<details class="adv"><summary>More options <span class="hint">· speed exponent, MGO factor, daily hire</span></summary><div class="body"><div class="grid">
+<div><label for="exp">Speed exponent <span class="hint">(3 = cubic)</span><span class="tip" tabindex="0" data-tip="Daily fuel is scaled with (speed / reference speed) to this power. 3 is the usual rule of thumb; use your own speed-power curve if you have one.">?</span></label><input id="exp" type="number" step="0.1" value="3"></div>
+<div><label for="kmgo">MGO factor <span class="hint">(LCV ratio)</span><span class="tip" tabindex="0" data-tip="MGO holds more energy per tonne (about 42.7 MJ/kg) than HFO/VLSFO (about 40.2 to 41 MJ/kg), so the engines need fewer tonnes for the same work. Sea consumption inside ECAs is multiplied by this factor; 0.96 is typical. Port consumption is taken as entered.">?</span></label><input id="kmgo" type="number" step="0.01" value="0.96"></div>
+<div><label for="hire">Daily hire / TCE (USD/day) <span class="hint">(optional)</span><span class="tip" tabindex="0" data-tip="Charter hire or daily running cost. When set, the speed chart shows the total voyage cost (bunkers + hire), so you can see the cheapest speed.">?</span></label><input id="hire" type="number" step="500" value="0"></div>
+</div></div></details>
 <div class="step"><i>3</i><span>Voyage legs</span></div>
 <div class="tablewrap"><table class="legs"><thead><tr><th>Leg</th><th>Distance (nm)</th><th>Speed (kn)</th><th>In ECA</th><th></th></tr></thead><tbody id="legs"></tbody></table></div>
 <button class="ghost" id="add">+ Add leg</button> <button id="calc" hidden>Calculate</button>
@@ -27,42 +31,104 @@
 </div>
 <div class="ad-slot"></div>
 <h2>How the estimate works</h2>
-<p>For each leg, sailing time is <span class="f">days = distance / (speed × 24)</span>. Main engine consumption per day follows <span class="f">F = F<sub>ref</sub> × (V / V<sub>ref</sub>)<sup>n</sup></span>, where n is usually taken as 3 (power proportional to speed cubed). Fuel for the leg is daily consumption times days, plus auxiliary engine consumption. Legs marked "In ECA" are counted as MGO, the rest as main fuel. Port consumption is added at the end, and the safety margin is applied to the total.</p>
+<p>For each leg, sailing time is <span class="f">days = distance / (speed × 24)</span>. Main engine consumption per day follows <span class="f">F = F<sub>ref</sub> × (V / V<sub>ref</sub>)<sup>n</sup></span>, where n is usually taken as 3 (power proportional to speed cubed). Fuel for the leg is daily consumption times days, plus auxiliary engine consumption. Legs marked "In ECA" are counted as MGO, the rest as main fuel. Because MGO has a higher calorific value (about 42.7 MJ/kg against about 40.2 MJ/kg for HFO), ECA sea consumption is multiplied by an MGO factor of 0.96 (adjustable under More options), the same as in the ECA route planner. Port consumption is added at the end, and the safety margin is applied to the total.</p>
 <p>CO2 uses the IMO carbon factors from the EEDI/CII guidelines: <b>3.114 t CO2 per t HFO</b> and <b>3.206 t CO2 per t MGO/MDO</b>. VLSFO is usually reported with the HFO factor.</p>
 <h2>Where are the Emission Control Areas?</h2>
 <p>Under MARPOL Annex VI, the sulphur ECAs (SECAs) are the Baltic Sea, the North Sea (including the English Channel), the North American ECA (200 nm off the US and Canadian coasts), the US Caribbean ECA, and the Mediterranean Sea ECA, in force since 1 May 2025. The Canadian Arctic and Norwegian Sea ECAs entered into force on 1 March 2026 with the 0.10% sulphur limit applying from 1 March 2027, and a North-East Atlantic ECA (MEPC.407(84)) follows from 1 September 2027, with its sulphur limit from 1 September 2028. Inside an ECA the fuel sulphur limit is 0.10%, compared with 0.50% globally. China's domestic emission control areas and California's CARB 24 nm zone set similar local limits. Always check the latest IMO and port state rules for your route.</p>
 <h2>Tips for better numbers</h2>
 <ul>
 <li>Use a reference consumption from recent noon reports at a similar draught and weather, not the sea trial figure.</li>
-<li>The cubic law is reasonable within roughly ±15% of the reference speed. For larger changes use a speed-power curve.</li>
+<li>Scaling fuel with the cube of speed is reasonable within roughly ±15% of the reference speed. For larger changes use a speed-power curve.</li>
+<li>Enter a daily hire or TCE under More options to see the speed with the lowest total voyage cost, not just the lowest bunker bill.</li>
 <li>Add the fuel needed for changeover (flushing the system to MGO before ECA entry), typically a few hours of consumption.</li>
 </ul>
 <p class="hint">Estimates only. Not a substitute for bunker planning by the vessel's chief engineer.</p>
 <script src="{{P}}assets/js/navaltool-data.js"></script>
+<script src="{{P}}assets/js/ntchart.js"></script>
+<style>
+.eca-share .ntc-row b{display:none}
+.eca-legs .ntc-track{gap:0}
+.eca-share .ntc-row{grid-template-columns:minmax(90px,40%) 1fr}
+.eca-what td,.eca-what th,.eca-det td.num,.eca-det th.num{white-space:nowrap}
+.eca-hero{margin-bottom:10px}
+.eca-hero b{font-size:2rem}
+.eca-hero span{font-size:.9rem}
+.eca-what td .hint{font-size:.78rem}
+@media (max-width:480px){.eca-what{font-size:.84rem}.eca-what td,.eca-what th{padding-left:5px;padding-right:5px}}
+.eca-kpis{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+</style>
 <script>
 const $=id=>document.getElementById(id), v=id=>parseFloat($(id).value)||0;
+const ko=document.documentElement.lang==='ko';
+const L=ko?{legs:[['로테르담 - 도버 해협',200,12,true],['도버 - 지브롤터',1150,14,false],['지브롤터 - 포트사이드',1950,14,true]],leg:'구간 ',need:'기준 속력과 소모량을 입력하세요.',
+ th:['구간','일수','t/일','MGO (t)','주 연료 (t)'],port:d=>`정박 (${d}일)`,s:['MGO (여유 포함)','주 연료 (여유 포함)','벙커 비용','CO2','총 항해 일수'],
+ hero:t=>`총 벙커 비용 · 연료 합계 ${t} t (여유 포함)`,hireS:'용선료 포함 총비용',
+ mgo:'MGO (ECA 안)',main:'주 연료 (ECA 밖)',legT:'구간별 연료',legNote:'여유율 적용 전 값이에요. ECA 안 해상 소모량에는 MGO 계수를 곱했어요.',shareT:'MGO와 주 연료의 비중',
+ fuel:'연료량',cost:'비용',co2:'CO2',spdT:'속력을 바꾸면?',spdX:'평균 해상 속력 (kn)',spdY:'비용 (천 USD)',bunk:'벙커 비용',tot:'총 항해 비용 (벙커 + 용선료)',now:'현재',min:'최저',
+ spdNote:'모든 구간 속력을 같은 비율로 바꾼 추정치예요(속력 지수 n 적용, 정박·여유율 포함).',hireNote:'용선료는 정박을 포함한 전체 항해 일수에 곱했어요.',noHire:'추가 옵션에 일일 용선료(TCE)를 넣으면 용선료까지 더한 총비용과 가장 경제적인 속력을 보여 줘요.',
+ edge:'최저점이 그래프 범위 밖에 있어요.',spdCol:['속력','일수','연료 t','벙커 $','CO2 t','총비용 $'],t:'t',d:'일',tblT:'구간별 상세'}
+:{legs:[['Rotterdam - Dover Strait',200,12,true],['Dover - Gibraltar',1150,14,false],['Gibraltar - Port Said',1950,14,true]],leg:'Leg ',need:'Enter reference speed and consumption.',
+ th:['Leg','Days','t/day','MGO (t)','Main fuel (t)'],port:d=>`Port (${d} days)`,s:['MGO incl. margin','Main fuel incl. margin','Bunker cost','CO2','Voyage days'],
+ hero:t=>`Total bunker cost · ${t} t fuel in total (incl. margin)`,hireS:'Total incl. hire',
+ mgo:'MGO (inside ECA)',main:'Main fuel (outside ECA)',legT:'Fuel by leg',legNote:'Before the safety margin. Sea consumption inside ECAs includes the MGO factor.',shareT:'MGO vs main fuel share',
+ fuel:'Fuel',cost:'Cost',co2:'CO2',spdT:'What if the speed changes?',spdX:'Average sea speed (kn)',spdY:'Cost (k USD)',bunk:'Bunker cost',tot:'Total voyage cost (bunkers + hire)',now:'Now',min:'Lowest',
+ spdNote:'Estimate: every leg speed scaled by the same factor (speed exponent n applied; port time and margin included).',hireNote:'Hire is charged for all voyage days, port days included.',noHire:'Add a daily hire / TCE under More options to see the total voyage cost and the most economical speed.',
+ edge:'The lowest point is outside the chart range.',spdCol:['Speed','Days','Fuel t','Bunkers $','CO2 t','Total $'],t:'t',d:'d',tblT:'Leg details'};
 const legs=$('legs');
 $('pm').value=NAVALTOOL_DATA.prices.vlsfo;$('pe').value=NAVALTOOL_DATA.prices.mgo;
 function addLeg(n,d,s,e){const tr=document.createElement('tr');
  tr.innerHTML=`<td><input value="${n}"></td><td><input type="number" value="${d}"></td><td><input type="number" step="0.1" value="${s}"></td><td style="text-align:center"><input type="checkbox" ${e?'checked':''}></td><td><button class="ghost" style="margin:0;padding:4px 9px">×</button></td>`;
- tr.querySelector('button').onclick=()=>tr.remove();legs.appendChild(tr);}
-addLeg('Rotterdam - Dover Strait',200,12,true);addLeg('Dover - Gibraltar',1150,14,false);addLeg('Gibraltar - Port Said',1950,14,true);
-$('add').onclick=()=>addLeg('Leg '+(legs.children.length+1),500,14,false);
+ tr.querySelector('button').onclick=()=>{tr.remove();$('calc').click();};legs.appendChild(tr);}
+L.legs.forEach(a=>addLeg(...a));
+$('add').onclick=()=>{addLeg(L.leg+(legs.children.length+1),500,14,false);$('calc').click();};
 const f=(x,d=1)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+// whole voyage for a speed factor k (k=1: as planned)
+function voyage(k){
+ const vref=v('vref'),fref=v('fref'),aux=v('aux'),n=v('exp')||3,km=$('kmgo').value===''?0.96:v('kmgo')||1,rows=[];let mgo=0,main=0,days=0,dist=0;
+ for(const tr of legs.children){const i=tr.querySelectorAll('input');const d=parseFloat(i[1].value)||0,s=(parseFloat(i[2].value)||0)*k,eca=i[3].checked;
+  if(!d||!s)continue;const t=d/(s*24),cpd=(fref*Math.pow(s/vref,n)+aux)*(eca?km:1),fu=cpd*t;days+=t;dist+=d;
+  if(eca)mgo+=fu;else main+=fu;rows.push({name:i[0].value,t,cpd,fu,eca});}
+ const pd=v('pdays'),pf=pd*v('pcons'),pe=$('peca').checked;if(pe)mgo+=pf;else main+=pf;
+ const m=1+v('margin')/100,M=mgo*m,H=main*m,cost=M*v('pe')+H*v('pm'),D=days+pd;
+ return{rows,pf,pe,raw:{mgo,main},mgo:M,main:H,cost,co2:M*3.206+H*3.114,days:D,sea:days,avg:days?dist/(days*24):0,total:cost+D*v('hire')};
+}
 $('calc').onclick=()=>{
- const vref=v('vref'),fref=v('fref'),aux=v('aux'),n=v('exp')||3;
- if(!vref||!fref){$('out').textContent='Enter reference speed and consumption.';return}
- let h='<div class="tablewrap"><table><tr><th>Leg</th><th class="num">Days</th><th class="num">t/day</th><th class="num">MGO (t)</th><th class="num">Main fuel (t)</th></tr>';
- let mgo=0,main=0,days=0;
- for(const tr of legs.children){const i=tr.querySelectorAll('input');const d=parseFloat(i[1].value)||0,s=parseFloat(i[2].value)||0,eca=i[3].checked;
-  if(!d||!s)continue;const t=d/(s*24),cpd=fref*Math.pow(s/vref,n)+aux,fu=cpd*t;days+=t;
-  if(eca)mgo+=fu;else main+=fu;
-  h+=`<tr><td>${i[0].value.replace(/</g,'&lt;')}</td><td class="num">${f(t,2)}</td><td class="num">${f(cpd)}</td><td class="num">${eca?f(fu):'-'}</td><td class="num">${eca?'-':f(fu)}</td></tr>`;}
- const pf=v('pdays')*v('pcons');if($('peca').checked)mgo+=pf;else main+=pf;
- h+=`<tr><td>Port (${f(v('pdays'))} days)</td><td></td><td class="num">${f(v('pcons'))}</td><td class="num">${$('peca').checked?f(pf):'-'}</td><td class="num">${$('peca').checked?'-':f(pf)}</td></tr></table></div>`;
- const m=1+v('margin')/100;mgo*=m;main*=m;
- const cost=mgo*v('pe')+main*v('pm'),co2=mgo*3.206+main*3.114;
- h+=`<div class="grid" style="margin-top:12px"><div class="stat"><b>${f(mgo)} t</b><span>MGO incl. margin</span></div><div class="stat"><b>${f(main)} t</b><span>Main fuel incl. margin</span></div><div class="stat"><b>$${f(cost,0)}</b><span>Bunker cost</span></div><div class="stat"><b>${f(co2,0)} t</b><span>CO2</span></div><div class="stat"><b>${f(days+v('pdays'),1)}</b><span>Voyage days</span></div></div>`;
- $('out').innerHTML=h;};
+ const vref=v('vref'),fref=v('fref'),hire=v('hire');
+ if(!vref||!fref){$('out').textContent=L.need;return}
+ const V=voyage(1);
+ let tb=`<div class="tablewrap"><table class="eca-det"><tr><th>${L.th[0]}</th><th class="num">${L.th[1]}</th><th class="num">${L.th[2]}</th><th class="num">${L.th[3]}</th><th class="num">${L.th[4]}</th></tr>`;
+ V.rows.forEach(r=>{tb+=`<tr><td>${esc(r.name)}</td><td class="num">${f(r.t,2)}</td><td class="num">${f(r.cpd)}</td><td class="num">${r.eca?f(r.fu):'-'}</td><td class="num">${r.eca?'-':f(r.fu)}</td></tr>`;});
+ tb+=`<tr><td>${L.port(f(v('pdays')))}</td><td></td><td class="num">${f(v('pcons'))}</td><td class="num">${V.pe?f(V.pf):'-'}</td><td class="num">${V.pe?'-':f(V.pf)}</td></tr></table></div>`;
+ let h='';
+ h+=`<div class="stat hl eca-hero"><b>$${f(V.cost,0)}</b><span>${L.hero(f(V.mgo+V.main,0))}</span></div>`;
+ h+=`<div class="grid eca-kpis"><div class="stat"><b>${f(V.mgo)} t</b><span>${L.s[0]}</span></div><div class="stat"><b>${f(V.main)} t</b><span>${L.s[1]}</span></div><div class="stat"><b>${f(V.co2,0)} t</b><span>${L.s[3]}</span></div><div class="stat"><b>${f(V.days,1)}</b><span>${L.s[4]}</span></div>${hire>0?`<div class="stat"><b>$${f(V.total,0)}</b><span>${L.hireS}</span></div>`:''}</div>`;
+ h+=`<h3>${L.legT}</h3><div id="ecaLegs" class="eca-legs"></div><p class="hint">${L.legNote}</p>`;
+ h+=`<h3>${L.shareT}</h3><div id="ecaShare" class="eca-share"></div>`;
+ if(V.avg>0)h+=`<h3>${L.spdT}</h3><div id="ecaSpd"></div><p class="hint" id="ecaSpdNote"></p><div class="tablewrap"><table class="eca-what"><tr>${L.spdCol.slice(0,hire>0?6:5).map((c,i)=>`<th${i?' class="num"':''}>${c}</th>`).join('')}</tr><tbody id="ecaWhat"></tbody></table></div><p class="hint">${L.spdNote}${hire>0?' '+L.hireNote:''}</p>`;
+ h+=`<h3>${L.tblT}</h3>`+tb;
+ $('out').innerHTML=h;
+ if(!window.NTChart)return;
+ const items=V.rows.map(r=>({label:r.name,parts:r.eca?[r.fu,0]:[0,r.fu],note:f(r.t,2)+' '+L.d}));
+ if(V.pf>0)items.push({label:L.port(f(v('pdays'))),parts:V.pe?[V.pf,0]:[0,V.pf]});
+ if(items.length)NTChart.bars($('ecaLegs'),{items,parts:[L.mgo,L.main],unit:L.t,fmt:x=>f(x,0)});
+ const tm=V.mgo+V.main,cm=V.mgo*v('pe'),ch=V.main*v('pm'),em=V.mgo*3.206,eh=V.main*3.114,pc=(a,b)=>a+b>0?[a/(a+b)*100,b/(a+b)*100]:[0,0];
+ const sh=[[`${L.fuel} · ${f(tm,0)} t`,pc(V.mgo,V.main)],[`${L.cost} · $${f(cm+ch,0)}`,pc(cm,ch)],[`${L.co2} · ${f(em+eh,0)} t`,pc(em,eh)]];
+ NTChart.bars($('ecaShare'),{items:sh.map(([label,parts])=>({label,parts})),parts:[L.mgo,L.main],max:100,noTotal:true,fmt:x=>f(x,0)+'%'});
+ if(V.avg>0){
+  const pts=[],tot=[];let best=null;
+  for(let k=0.6;k<=1.3001;k+=0.01){const W=voyage(k);pts.push([W.avg,W.cost/1000]);tot.push([W.avg,W.total/1000]);if(!best||W.total<best.total)best=Object.assign(W,{k});}
+  const series=hire>0?[{name:L.tot,points:tot},{name:L.bunk,points:pts,dash:true}]:[{name:L.bunk,points:pts}];
+  const yNow=hire>0?V.total/1000:V.cost/1000,dots=[{x:V.avg,y:yNow,label:`${L.now} ${f(V.avg,1)} kn`,pos:'right'}];
+  let note=hire>0?'':L.noHire;
+  if(hire>0){const edge=best.k<0.605||best.k>1.295;
+   if(edge)note=L.edge;else if(Math.abs(best.avg-V.avg)>0.15){dots.push({x:best.avg,y:best.total/1000,label:`${L.min} ${f(best.avg,1)} kn · $${f(best.total/1000,0)}k`,color:NTChart.C[2],pos:'below'});dots[0].pos=best.avg<V.avg?'right':'left';}
+   else dots[0].label+=` (${L.min.toLowerCase()})`;}
+  NTChart.line($('ecaSpd'),{series,xLabel:L.spdX,yLabel:L.spdY,height:240,yMin:hire>0?NTChart.ticks(Math.min(...pts.map(p=>p[1]))*0.8,Math.max(...tot.map(p=>p[1])))[0]:0,
+   xFmt:x=>f(x,x%1?1:0),yFmt:y=>f(y,0),dots});
+  $('ecaSpdNote').textContent=note;$('ecaSpdNote').hidden=!note;
+  $('ecaWhat').innerHTML=[0.9,0.95,1,1.05,1.1].map(k=>{const W=voyage(k);return `<tr${k===1?' class="best"':''}><td>${k===1?L.now:(k>1?'+':'−')+Math.round(Math.abs(k-1)*100)+'%'}<br><span class="hint">${f(W.avg,1)} kn</span></td><td class="num">${f(W.days,1)}</td><td class="num">${f(W.mgo+W.main,0)}</td><td class="num">$${f(W.cost/1000,0)}k</td><td class="num">${f(W.co2,0)}</td>${hire>0?`<td class="num">$${f(W.total/1000,0)}k</td>`:''}</tr>`}).join('');
+ }
+};
 $('calc').click();
 </script>

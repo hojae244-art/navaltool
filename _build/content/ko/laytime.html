@@ -19,6 +19,7 @@
 <div class="step"><i>2</i><span>입항 후 시각</span></div>
 <div class="grid">
 <div><label for="nor">하역 준비 완료 통지(NOR) 시각</label><input id="nor" type="datetime-local"></div>
+<div><label for="norrule">정박 기간 시작 기준<span class="tip" tabindex="0" data-tip="고정 턴 타임: NOR 후 정해진 시간이 지나면 시작해요. GENCON 방식(제6조 (c) 문구): 12:00까지 NOR을 내면 같은 날 13:00, 12:00 이후면 다음 작업일 06:00에 시작해요.">?</span></label><select id="norrule"><option value="turn">NOR 후 고정 턴 타임</option><option value="gencon">GENCON 방식: 당일 13:00 / 다음 작업일 06:00</option></select></div>
 <div><label for="turn">턴 타임 (시간)<span class="tip" tabindex="0" data-tip="NOR 후 정박 기간이 시작되기 전까지의 유예 시간. 보통 6시간 또는 12시간.">?</span></label><input id="turn" type="number" value="6"></div>
 <div><label for="done">하역 완료 시각</label><input id="done" type="datetime-local"></div>
 <div><label for="hol">공휴일 (YYYY-MM-DD, 쉼표로 구분)</label><input id="hol" placeholder="예: 2027-01-01"></div>
@@ -29,6 +30,7 @@
 <div class="step"><i>4</i><span>요율</span></div>
 <div class="grid">
 <div><label for="demr">체선료 (USD/일)</label><input id="demr" type="number" value="22000"></div>
+<div><label for="desb">조출 계산 기준<span class="tip" tabindex="0" data-tip="작업 시간 절약(WTS): 계산됐을 정박 시간만 셈해요. 전체 시간 절약(ATS): 하역 완료부터 정박 기간이 만료됐을 시각까지 주말·공휴일을 포함한 모든 시간을 셈해요.">?</span></label><select id="desb"><option value="wts">작업 시간 절약 (WTS)</option><option value="ats">전체 시간 절약 (ATS)</option></select></div>
 <div><label for="desr">조출료 (USD/일)<span class="tip" tabindex="0" data-tip="비워 두면 관례대로 체선료의 절반으로 계산합니다.">?</span></label><input id="desr" type="number" placeholder="체선료의 절반"></div>
 </div>
 <div class="actions"><button id="calc">계산</button><button class="ghost" id="share" type="button">링크 복사</button></div>
@@ -44,9 +46,11 @@
 <li><b>한번 체선이면 계속 체선:</b> 정박 기간이 끝나면 제외 조건과 대부분의 중단은 더 이상 시계를 멈추지 못합니다. 크레인 고장처럼 본선 사유만 보통 공제됩니다.</li>
 </ul>
 <h2>예시</h2>
-<p>50,000톤을 하루 15,000톤으로 실으면 정박 기간은 3일 8시간입니다. 월요일 09:00에 NOR을 내고 턴 타임이 6시간이면 15:00부터 계산합니다. 비로 멈춘 시간과 SATPM SHEX 조건의 주말은 빠지므로 달력보다 늦게 끝납니다.</p>
+<p>50,000톤을 하루 15,000톤으로 실으면 정박 기간은 3일 8시간입니다. 수요일 09:00에 NOR을 내고 턴 타임이 6시간이면 15:00부터 계산합니다. 목요일에 비로 멈춘 7시간과 SATPM SHEX 조건의 주말(토요일 12:00~월요일 08:00)은 빠지므로 정박 기간은 화요일 새벽에야 끝나고, 그 뒤 하역이 끝날 때까지 체선이 됩니다.</p>
 <h2>한계</h2>
-<p>결과는 용선계약 문구가 정합니다. 가역 정박 기간(reversible), 기상 작업일(WWD), 이동 시간, 선석 대기 조항에 따라 달라질 수 있으니 정박 기간 계산서 검토용으로 쓰고 계약서를 대신하지는 마세요.</p>
+<p>결과는 용선계약 문구가 정합니다. 가역 정박 기간(reversible), 기상 작업일(WWD), 이동 시간, 선석 대기 조항에 따라 달라질 수 있습니다. 제외 기간에 작업하면 그 시간을 계산하는 "SHEX UU(unless used)" 조건은 반영하지 않습니다. 여기서는 "SHEX EIU(even if used)"처럼 제외 기간을 늘 계산하지 않습니다. 그러니 정박 기간 계산서 검토용으로 쓰고 계약서를 대신하지는 마세요.</p>
+<style>.lt-tab td{white-space:nowrap}.lt-tab th{vertical-align:bottom}@media (max-width:640px){.lt-tab th,.lt-tab td{padding:6px 5px;font-size:.84rem}}.lt-tab td.num{font-variant-numeric:tabular-nums}</style>
 <script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/ntchart.js"></script>
 <script src="{{P}}assets/js/laytime.js"></script>
 <script>document.getElementById('form').addEventListener('change',()=>document.getElementById('calc').click());document.getElementById('form').addEventListener('input',e=>{if(e.target.type!=='datetime-local')clearTimeout(window._lt),window._lt=setTimeout(()=>document.getElementById('calc').click(),350)});</script>

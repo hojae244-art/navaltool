@@ -33,7 +33,7 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <nav><a href="../ship-on-map/">Ship on Your Map</a><a href="../sea-distance/">Sea Distance</a><a href="../container-load/">Container Load</a><a href="../warship-builder/">Warship Builder 3D</a><a href="../tools/" class="on">All tools</a><a href="../guides/">Guides</a><a class="lang" href="../ko/marine-unit-converter/" hreflang="ko">한국어</a></nav>
 </div></header>
 <main>
-<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../index.html">NavalTool</a> / Utilities & explore</div><h1>Marine Unit Converter</h1><p class="lead">Convert the units that show up in ship specs, charter parties and engine data. Type in any box and the rest update.</p><div class="badges"><span class="badge cat">Utilities & explore</span><span class="badge">Free, no sign-up</span><span class="badge">Runs in your browser</span><span class="badge">Formulas shown</span></div></div></section>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../index.html">NavalTool</a> / Utilities & explore</div><h1>Marine Unit Converter</h1><p class="lead">Convert the units that show up in ship specs, charter parties and engine data: speed, distance, mass, power, pressure, temperature, fuel density and API gravity, and fuel tonnes to cubic metres, barrels or litres per hour at the density you choose. Type in any box and the rest update.</p><div class="badges"><span class="badge cat">Utilities & explore</span><span class="badge">Free, no sign-up</span><span class="badge">Runs in your browser</span><span class="badge">Formulas shown</span></div></div></section>
 <div class="wrap">
 
 <div id="groups"></div>
@@ -44,24 +44,104 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <li><b>Long ton</b> (imperial ton): 2,240 lb = 1,016.047 kg. Older deadweight figures and some charter parties still use it. A <b>short ton</b> (US) is 2,000 lb.</li>
 <li><b>Horsepower</b>: metric horsepower (PS, CV, hk) is 735.499 W and is used by most engine makers in Europe and Asia; mechanical/imperial horsepower (hp, bhp) is 745.700 W.</li>
 <li><b>Barrel</b> (oil): 42 US gallons = 0.158987 m³. For fuel mass, multiply m³ by density (e.g. about 0.99 t/m³ for HFO, 0.89 t/m³ for MGO at 15°C).</li>
+<li><b>API gravity</b>: °API = 141.5 ÷ SG − 131.5, where SG is the specific gravity at 60°F. Water is 10 °API; a typical MGO (860 kg/m³) is about 33 °API and a heavy fuel oil (990 kg/m³) about 11 °API.</li>
 <li><b>Gross tonnage (GT)</b> is a dimensionless volume index from the 1969 Tonnage Convention, not a weight, so it cannot be converted to DWT or tonnes.</li>
 </ul>
+<script src="../assets/js/ntchart.js"></script>
+<style>
+.uc-ref{margin-top:14px;border-top:1px solid var(--line-2);padding-top:6px}
+.uc-ref h3{margin:.6em 0 .3em;font-size:.98rem}
+.uc-ref table td,.uc-ref table th{white-space:nowrap}
+@media (min-width:900px){.uc-ref.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}}
+.uc-ref .ntc-row{grid-template-columns:minmax(120px,48%) 1fr auto}
+.uc-card.on{border-color:var(--sea)}
+.uc-param{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 12px;background:#f3f6fa;border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;margin:0 0 12px}
+.uc-param>div{flex:0 1 220px}
+.uc-param input{max-width:220px}
+.uc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.uc-chips button{margin:0;padding:5px 10px;font-size:.82rem}
+.uc-note{margin:8px 0 0}
+</style>
 <script>
+(function(){
+const ko=document.documentElement.lang==='ko';
+const T=ko?{ref:'빠른 환산표',you:'입력값',scale:'익숙한 속력과 비교',scaleL:'익숙한 길이와 비교',approx:'참고용 대략값이에요.',rho:'15°C 밀도 (kg/m³)',typ:'대표값:'}
+ :{ref:'Quick reference',you:'Your value',scale:'Compared with familiar speeds',scaleL:'Compared with familiar lengths',approx:'Rough typical values, for a feel only.',rho:'Density at 15°C (kg/m³)',typ:'Typical:'};
+const WATER60=999.016; // kg/m³, pure water at 60°F, the reference for SG 60/60°F and API gravity
+let rhoOf={};
+const R=gi=>rhoOf[gi]||940;
+// unit: [name en, name ko, factor to base | {to:(x,gi)=>base, from:(b,gi)=>x}]
+// group: {en, ko, u:[units], cols:[reference columns], vals:[reference values in unit 0], def, scale, param, note, neg}
 const G=[
- ['Speed',[['knots',0.514444],['km/h',1/3.6],['m/s',1],['mph',0.44704]]],
- ['Distance',[['nautical miles',1852],['kilometres',1000],['statute miles',1609.344],['cables (0.1 nm)',185.2],['metres',1]]],
- ['Mass',[['metric tonnes',1000],['long tons',1016.0469],['short tons',907.18474],['kilograms',1],['pounds',0.45359237]]],
- ['Power',[['kW',1000],['metric hp (PS)',735.49875],['imperial hp',745.69987],['MW',1e6]]],
- ['Volume',[['m³',1],['barrels (oil)',0.158987295],['US gallons',0.003785411784],['litres',0.001],['cubic feet',0.0283168466]]],
- ['Length',[['metres',1],['feet',0.3048],['inches',0.0254],['fathoms',1.8288]]],
+ {en:'Speed',ko:'속력',u:[['knots','노트',0.514444],['km/h','km/h',1/3.6],['m/s','m/s',1],['mph','mph',0.44704]],cols:[0,1,3,2],vals:[1,5,10,12,14,16,20,25,30,35,40],def:14,
+  scale:{u:0,unit:'kn',title:'scale',refs:[[2.7,'Walking pace','걷기'],[10.8,'Cycling','자전거'],[16,'Container ship, typical','컨테이너선 (보통)'],[35,'Fast ferry','고속 페리']]}},
+ {en:'Distance',ko:'거리',u:[['nautical miles','해리 (nm)',1852],['kilometres','킬로미터',1000],['statute miles','법정 마일',1609.344],['cables (0.1 nm)','케이블 (0.1 nm)',185.2],['metres','미터',1]],cols:[0,1,2],vals:[0.1,0.5,1,5,10,50,100,500,1000,5000]},
+ {en:'Mass','ko':'질량',u:[['metric tonnes','메트릭 톤',1000],['long tons','롱톤',1016.0469],['short tons','쇼트톤',907.18474],['kilograms','킬로그램',1],['pounds','파운드',0.45359237]],cols:[0,1,2],vals:[1,10,100,1000,10000,50000,100000,200000]},
+ {en:'Power',ko:'동력',u:[['kW','kW',1000],['metric hp (PS)','미터 마력 (PS)',735.49875],['imperial hp','영국 마력 (hp)',745.69987],['MW','MW',1e6]],cols:[0,1,2],vals:[100,500,1000,2000,5000,10000,20000,50000,80000]},
+ {en:'Volume',ko:'부피',u:[['m³','m³',1],['barrels (oil)','배럴 (석유)',0.158987295],['US gallons','미국 갤런',0.003785411784],['litres','리터',0.001],['cubic feet','세제곱피트',0.0283168466]],cols:[0,1,2,3],vals:[0.1,1,10,100,1000,10000]},
+ {en:'Length',ko:'길이',u:[['metres','미터',1],['feet','피트',0.3048],['inches','인치',0.0254],['fathoms','패덤',1.8288]],cols:[0,1,3],vals:[1,2,5,10,20,50,100,200,300,400],
+  scale:{u:0,unit:'m',title:'scaleL',refs:[[12,'City bus','시내버스'],[50,'Olympic pool','올림픽 수영장'],[105,'Football pitch','축구장'],[294,'Panamax max. length','파나맥스 최대 길이'],[400,'Largest container ships','최대 컨테이너선']]}},
+ {en:'Pressure',ko:'압력',u:[['bar','bar',1e5],['psi','psi',6894.757],['MPa','MPa',1e6],['kPa','kPa',1000]],cols:[0,1,2],vals:[0.5,1,2,3,5,7,10,16,25,40,100,250],def:1,
+  note:['Gauge or absolute is the same in every unit: 1 atm = 1.01325 bar = 14.70 psi.','게이지압·절대압 구분은 단위와 상관없어요. 1 atm = 1.01325 bar = 14.70 psi예요.']},
+ {en:'Temperature',ko:'온도',u:[['°C','°C',{to:x=>x,from:b=>b}],['°F','°F',{to:x=>(x-32)*5/9,from:b=>b*9/5+32}],['kelvin (K)','켈빈 (K)',{to:x=>x-273.15,from:b=>b+273.15}]],cols:[0,1,2],vals:[-40,-20,0,15,20,40,50,60,100,135],def:15,neg:true},
+ {en:'Density & API gravity',ko:'밀도와 API 비중',u:[['kg/m³','kg/m³',1],['t/m³ (= kg/L)','t/m³ (= kg/L)',1000],['specific gravity 60/60°F','비중 (60/60°F)',WATER60],['API gravity (°API)','API 비중 (°API)',{to:x=>141.5/(x+131.5)*WATER60,from:b=>141.5/(b/WATER60)-131.5}]],cols:[0,2,3],vals:[820,840,860,890,920,940,960,980,991,1010],def:940,
+  note:['SG = density ÷ density of water at 60°F (999.0 kg/m³); °API = 141.5 ÷ SG − 131.5. Fuel densities are quoted at 15°C, close enough to 60°F (15.6°C) for planning.','비중 = 밀도 ÷ 60°F 물의 밀도(999.0 kg/m³), °API = 141.5 ÷ 비중 − 131.5예요. 연료 밀도는 15°C 기준이지만 계획용으로는 60°F(15.6°C)와 거의 같아요.']},
+ {en:'Fuel: mass ↔ volume',ko:'연료: 무게 ↔ 부피',param:true,u:[['tonnes','톤 (t)',1],['m³','m³',{to:(x,g)=>x*R(g)/1000,from:(b,g)=>b*1000/R(g)}],['US barrels','미국 배럴',{to:(x,g)=>x*0.158987295*R(g)/1000,from:(b,g)=>b*1000/R(g)/0.158987295}],['litres','리터',{to:(x,g)=>x*R(g)/1e6,from:(b,g)=>b*1e6/R(g)}]],cols:[0,1,2],vals:[1,10,50,100,500,1000,2000,5000],def:1000,
+  note:['Volume at 15°C. Tank soundings at higher temperature read more volume (about 0.07% per °C for fuel oil).','15°C 기준 부피예요. 온도가 높으면 같은 무게라도 부피가 커져요(연료유는 1°C에 약 0.07%).']},
+ {en:'Fuel consumption rate',ko:'연료 소모율',param:true,u:[['t/day','t/일',1],['kg/h','kg/h',0.024],['L/h','L/h',{to:(x,g)=>x*0.024*R(g)/1000,from:(b,g)=>b*1000/R(g)/0.024}],['m³/day','m³/일',{to:(x,g)=>x*R(g)/1000,from:(b,g)=>b*1000/R(g)}]],cols:[0,1,2],vals:[1,2,5,10,20,30,40,60,80,100,150],def:30}
 ];
+const RHO=[['HFO',990],['VLSFO',940],['MGO',860]];
+const toB=(g,i,x,gi)=>{const k=G[g].u[i][2];return typeof k==='number'?x*k:k.to(x,gi);};
+const fromB=(g,i,b,gi)=>{const k=G[g].u[i][2];return typeof k==='number'?b/k:k.from(b,gi);};
+const conv=(g,v,a,b)=>fromB(g,b,toB(g,a,v,g),g);
+// shown values: 4 significant figures (5 between 100 and 1000, whole numbers from 1000)
+const rnd=x=>{if(!isFinite(x))return NaN;const a=Math.abs(x);if(a>=1000)return Math.round(x);if(a===0)return 0;return +x.toPrecision(a>=100?5:4);};
+const nf=x=>{if(!isFinite(x))return'–';const r=rnd(x);return r.toLocaleString(ko?'ko-KR':'en-US',{maximumFractionDigits:10});};
 const root=document.getElementById('groups');
-for(const [name,u] of G){const c=document.createElement('div');c.className='card';
- c.innerHTML=`<h2 style="margin-top:0">${name}</h2><div class="grid">`+u.map(([n],i)=>`<div><label>${n}</label><input type="number" data-i="${i}"></div>`).join('')+'</div>';
- const ins=[...c.querySelectorAll('input')];
- ins.forEach(inp=>inp.addEventListener('input',()=>{const x=parseFloat(inp.value);const base=x*u[inp.dataset.i][1];
-  ins.forEach(o=>{if(o!==inp)o.value=isNaN(x)?'':+(base/u[o.dataset.i][1]).toPrecision(8)})}));
- root.appendChild(c);ins[0].value=1;ins[0].dispatchEvent(new Event('input'));}
+const cards=[];
+function scaleBars(el,sc,valU){
+ const items=sc.refs.map(([x,en,k])=>({label:ko?k:en,value:x,color:'#9fb3c8'}));
+ items.push({label:T.you,value:valU,color:NTChart.C[0],hl:true});
+ items.sort((a,b)=>a.value-b.value);
+ NTChart.bars(el,{items,unit:sc.unit,fmt:nf});
+}
+function renderRef(gi){
+ cards.forEach((c,i)=>{c.el.classList.toggle('on',i===gi);if(i!==gi)c.ref.innerHTML='';});
+ const c=cards[gi],g=G[gi],u=g.u,cols=g.cols,sc=g.scale,x0=parseFloat(c.ins[cols[0]].value);
+ const nm=i=>ko?u[i][1]:u[i][0];
+ let rows=g.vals.map(v=>({v,me:false}));
+ if(isFinite(x0)&&(x0>0||g.neg)){const hit=rows.find(r=>Math.abs(r.v-x0)<=Math.max(Math.abs(x0)*1e-9,1e-12));if(hit)hit.me=true;else{rows.push({v:x0,me:true});rows.sort((a,b)=>a.v-b.v);}}
+ let h=`<div><h3>${T.ref}${g.param?` <span class="hint">(${f0(R(gi))} kg/m³)</span>`:''}</h3><div class="tablewrap"><table><tr>${cols.map((ci,j)=>`<th${j?' class="num"':''}>${nm(ci)}</th>`).join('')}</tr>`;
+ rows.forEach(r=>{h+=`<tr${r.me?' class="best"':''}>`+cols.map((ci,j)=>`<td${j?' class="num"':''}>${nf(conv(gi,r.v,cols[0],ci))}${!j&&r.me?` <span class="hint">(${T.you.toLowerCase()})</span>`:''}</td>`).join('')+'</tr>';});
+ h+='</table></div></div>';
+ const xs=sc?parseFloat(c.ins[sc.u].value):NaN,sh=sc&&isFinite(xs)&&xs>=0&&window.NTChart;
+ if(sh)h+=`<div><h3>${T[sc.title]}</h3><div class="uc-bars"></div><p class="hint">${T.approx}</p></div>`;
+ c.ref.classList.toggle('two',!!sh);c.ref.innerHTML=h;
+ if(sh)scaleBars(c.ref.querySelector('.uc-bars'),sc,xs);
+}
+const f0=x=>x.toLocaleString(ko?'ko-KR':'en-US',{maximumFractionDigits:1});
+let active=0;
+G.forEach((g,gi)=>{const c=document.createElement('div');c.className='card uc-card';const u=g.u;
+ if(g.param)rhoOf[gi]=940;
+ c.innerHTML=`<h2 style="margin-top:0">${ko?g.ko:g.en}</h2>`+
+  (g.param?`<div class="uc-param"><div><label for="ucp${gi}">${T.rho}</label><input id="ucp${gi}" type="number" step="1" value="${rhoOf[gi]}"></div><div class="uc-chips"><span class="hint" style="align-self:center">${T.typ}</span>${RHO.map(([n,r])=>`<button type="button" class="ghost" data-r="${r}">${n} ${r}</button>`).join('')}</div></div>`:'')+
+  `<div class="grid">`+u.map((n,i)=>`<div><label for="uc${gi}_${i}">${ko?n[1]:n[0]}</label><input id="uc${gi}_${i}" type="number" step="any" data-i="${i}"></div>`).join('')+'</div>'+
+  (g.note?`<p class="hint uc-note">${g.note[ko?1:0]}</p>`:'')+'<div class="uc-ref" aria-live="polite"></div>';
+ const ins=[...c.querySelectorAll('input[data-i]')],ref=c.querySelector('.uc-ref');
+ cards.push({el:c,ins,ref});
+ let src=0; // the box the user last typed in stays as typed; the others are recomputed
+ const fill=()=>{const x=parseFloat(ins[src].value);const b=toB(gi,src,x,gi);ins.forEach((o,i)=>{if(i!==src)o.value=isNaN(x)?'':rnd(fromB(gi,i,b,gi));});};
+ ins.forEach(inp=>{
+  inp.addEventListener('input',()=>{src=+inp.dataset.i;fill();active=gi;renderRef(gi);});
+  inp.addEventListener('focus',()=>{if(active!==gi){active=gi;renderRef(gi);}});
+ });
+ if(g.param){const pi=c.querySelector('#ucp'+gi);
+  const setR=()=>{const r=parseFloat(pi.value);if(r>300&&r<2000){rhoOf[gi]=r;fill();active=gi;renderRef(gi);}};
+  pi.addEventListener('input',setR);
+  c.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{pi.value=b.dataset.r;setR();}));}
+ root.appendChild(c);ins[0].value=g.def??1;fill();});
+renderRef(0);
+})();
 </script>
 <section class="related"><h2>Related tools</h2><div class="tools"><a href="../ship-globe/" data-cat="util" data-k="ship globe 3d 세계 일주 항해 3d globe earth 3d world map shipping routes traffic voyage sail around the world game fun 지구본 세계 지도 항로 항해 3d 게임 재미 세계일주"><span class="tag new">New<span class="tc"> · Utilities & explore</span></span><span class="ticon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg></span><b>Ship Globe 3D</b><span class="d">A low-poly 3D world with ships on real trade routes. Name your ship, pick a voyage and watch it sail.</span><span class="go">Open tool →</span></a><a href="../ship-personality/" data-cat="util" data-k="which ship are you? 나는 어떤 배일까? mbti personality test quiz type fun share which ship am i 16 types 성격 테스트 심리 유형 엠비티아이 재미 공유 나는 어떤 배"><span class="tag new">New<span class="tc"> · Utilities & explore</span></span><span class="ticon s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M10.3 7.6a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1"/><path d="M12 12.2v.1"/><path d="M3 18c2 1.6 4 1.6 6 0s4-1.6 6 0 4 1.6 6 0"/></svg></span><b>Which Ship Are You?</b><span class="d">A fun 12-question personality test: are you an aircraft carrier, a tugboat, a submarine or a cruise ship? Share your result card.</span><span class="go">Open tool →</span></a><a href="../ship-on-map/" data-cat="util" data-k="ship on your map 우리 동네에 배 올려보기 map city street overlay compare real size how big titanic carrier cruise container fun share 지도 동네 실제 크기 얼마나 큰지 타이타닉 항공모함 크루즈 재미 공유"><span class="tag new">New<span class="tc"> · Utilities & explore</span></span><span class="ticon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/><path d="M5.5 12.5l3-1.2 7 0 3 1.2-3 1.2h-7z" fill="currentColor" stroke="none"/></svg></span><b>Ship on Your Map</b><span class="d">Drop a real-size container ship, aircraft carrier or the Titanic on your street or city, turn it and share a picture.</span><span class="go">Open tool →</span></a></div></section>
 </div>

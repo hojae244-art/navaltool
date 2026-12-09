@@ -36,7 +36,7 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../index.html">NavalTool</a> / Voyage & shipping</div><h1>CII Calculator: Carbon Intensity Rating A to E</h1><p class="lead">Work out your ship's attained CII, the required CII for 2023 to 2030 and the A-E rating from a year of fuel and distance data. Shows how much CO2 or speed you need to cut to stay at C.</p><div class="badges"><span class="badge cat">Voyage & shipping</span><span class="badge">Free, no sign-up</span><span class="badge">Runs in your browser</span><span class="badge">Formulas shown</span></div></div></section>
 <div class="wrap">
 
-<div class="tool">
+<div class="tool split">
 <div class="card" id="form" data-live="calc">
 <div class="step"><i>1</i><span>Ship</span></div>
 <div class="grid">
@@ -50,6 +50,11 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 </div>
 <p class="hint" style="margin:10px 0 4px">Fuel burned in the year (tonnes), any engines and boilers:</p>
 <div class="grid" id="fuels"></div>
+<p class="hint" style="margin:6px 0 0">VLSFO is counted as LFO (Cf 3.151). If your DCS data reports it as HFO, enter it under HFO (Cf 3.114) instead.</p>
+<details class="adv"><summary>More options <span class="hint">· G1 corrections and voyage adjustments</span></summary><div class="body"><div class="grid">
+<div><label for="xfuel">Fuel excluded under correction factors / voyage adjustments (t)<span class="tip" tabindex="0" data-tip="Fuel your flag or class accepts to leave out of the attained CII under MEPC.355(78), e.g. navigation in ice, ship-to-ship transfer, cargo heating, reliquefaction or other allowed exclusions. It is subtracted at the average carbon factor of your fuel mix.">?</span></label><input id="xfuel" type="number" min="0" step="1" value="0"></div>
+<div><label for="xdist">Distance excluded (nm) <span class="hint">(optional)</span><span class="tip" tabindex="0" data-tip="For voyage adjustments that also remove the distance sailed in that period (for example sailing in ice). Leave 0 if only fuel is excluded.">?</span></label><input id="xdist" type="number" min="0" step="1" value="0"></div>
+</div></div></details>
 <div class="actions"><button id="calc" hidden>Calculate</button><button class="ghost" id="share" type="button">Copy link</button></div>
 </div>
 <div class="card out-card"><div class="out-title"><h2>Result</h2><span class="live">Updates as you type</span></div><div id="out"></div></div>
@@ -64,11 +69,21 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <p>A, B, C, D and E bands are set by multiplying the required CII by four ship-type factors. For a bulk carrier these are 0.86, 0.94, 1.06 and 1.18: within 6% above the required value is still C. A ship rated D three years in a row, or E once, must add a corrective action plan to its SEEMP.</p>
 <h2>Limits</h2>
 <ul>
-<li>This calculator gives the basic attained CII. It does not apply the correction factors and voyage adjustments allowed by the G1 guidelines (for example ice class, shuttle tankers, refrigerated containers, electrical consumption, or time waiting at anchor).</li>
+<li>This calculator gives the basic attained CII. Under More options you can subtract fuel (and distance) that is excluded under the correction factors and voyage adjustments of MEPC.355(78), but it does not work out those amounts for you (for example ice class, shuttle tankers, refrigerated containers, cargo heating, or ship-to-ship transfer).</li>
 <li>For official reporting use the verified IMO DCS data and your flag or class society's tools.</li>
 </ul>
 <p class="hint">Sources: IMO resolutions MEPC.352(78) and MEPC.353(78) (G1, G2), MEPC.338(76) as amended by MEPC.400(83) (G3), MEPC.354(78) (G4).</p>
+<style>
+.cii-hero{display:flex;gap:16px;align-items:center;background:var(--navy);color:#fff;border-radius:14px;padding:16px 18px;margin:0 0 12px}
+.cii-letter{flex:0 0 auto;width:76px;height:76px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:800;line-height:1;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.cii-hero p{margin:0 0 4px;font-size:1.06rem;line-height:1.4;color:#fff}
+.cii-hero small{color:#bcd0e6;font-size:.84rem}
+.cii-tbl td,.cii-tbl th{padding-left:6px;padding-right:6px}
+.cii-tbl td:first-child,.cii-tbl td.num{white-space:nowrap}.cii-tbl td .hint{font-size:.78rem}
+@media (max-width:480px){.cii-letter{width:64px;height:64px;font-size:44px}.cii-hero{padding:14px;gap:12px}.cii-hero p{font-size:.98rem}.cii-tbl{font-size:.84rem}}
+</style>
 <script src="../assets/js/toolkit.js"></script>
+<script src="../assets/js/ntchart.js"></script>
 <script src="../assets/js/cii.js"></script>
 <script>(function(){const s=document.getElementById('f_lfo');if(s&&!location.hash){s.value=5000;document.getElementById('f_mgo').value=300;document.getElementById('calc').click();}})();</script>
 <div class="callout"><b>Read the guide:</b> <a href="../guides/cii-rating-explained/">CII Rating Explained: How the A-E Carbon Intensity Grade Works (2023-2030)</a></div><section class="related"><h2>Related tools</h2><div class="tools"><a href="../sea-distance/" data-cat="reg" data-k="sea distance 해상 거리 port route voyage nm nautical miles eta days suez panama cape 항구 거리 항로 항해 도착 수에즈 파나마"><span class="tag new">New<span class="tc"> · Voyage & shipping</span></span><span class="ticon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M7 7.5c6 1 1 7 10 9.2" stroke-dasharray="2.5 2.5"/></svg></span><b>Sea Distance</b><span class="d">Distance between ports in nautical miles, sailing days at any speed and ETA. Compare Suez, Panama and the Cape.</span><span class="go">Open tool →</span></a><a href="../laytime-calculator/" data-cat="reg" data-k="laytime & demurrage 정박 기간·체선료 charter party demurrage despatch nor shinc shex voyage charter 용선 체선료 조출료 정박"><span class="tag new">New<span class="tc"> · Voyage & shipping</span></span><span class="ticon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M17 3.5l2.5 2.5"/></svg></span><b>Laytime & Demurrage</b><span class="d">Laytime used, demurrage or despatch with SHINC/SHEX terms, turn time and stoppages.</span><span class="go">Open tool →</span></a><a href="../eca-route-planner/" data-cat="reg" data-k="eca route planner eca 항로 계획 emission control area map sulphur mgo vlsfo ets eu carbon cost route 배출규제 황 연료 지도 탄소"><span class="tag">Voyage & shipping</span><span class="ticon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M7 17c5-1 3-7 8-9.5"/><path d="M3 9h5M3 6h3" opacity=".6"/></svg></span><b>ECA Route Planner</b><span class="d">Route map, distance inside Emission Control Areas, MGO vs VLSFO, EU ETS, Suez vs Cape and scrubber payback.</span><span class="go">Open tool →</span></a></div></section>

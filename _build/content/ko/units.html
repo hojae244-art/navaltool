@@ -1,29 +1,109 @@
 <h1>해양 단위 변환기</h1>
-<p class="lead">선박 제원, 용선 계약서, 엔진 자료에 나오는 단위를 변환합니다. 아무 칸에나 입력하면 나머지가 바로 바뀝니다.</p>
+<p class="lead">선박 제원, 용선 계약서, 엔진 자료에 나오는 단위를 변환해요. 속력, 거리, 질량, 동력, 압력, 온도, 연료 밀도와 API 비중, 그리고 원하는 밀도에서 연료 톤을 m³·배럴·시간당 리터로 바꿀 수 있어요. 아무 칸에나 입력하면 나머지가 바로 바뀌어요.</p>
 <div id="groups"></div>
 <div class="ad-slot"></div>
 <h2>단위 정의 참고</h2>
 <ul>
-<li><b>해리</b>: 정확히 1,852 m(1929년 국제 정의). <b>노트</b>는 시간당 1해리이므로 1 kn = 0.514444 m/s입니다.</li>
-<li><b>롱톤</b>(영국 톤): 2,240 lb = 1,016.047 kg. 옛 재화중량이나 일부 용선 계약서에 아직 쓰입니다. <b>쇼트톤</b>(미국 톤)은 2,000 lb입니다.</li>
-<li><b>마력</b>: 미터 마력(PS)은 735.499 W로 유럽·아시아 엔진 제작사가 주로 씁니다. 영국 마력(hp, bhp)은 745.700 W입니다.</li>
-<li><b>배럴</b>(석유): 42 미국 갤런 = 0.158987 m³. 연료 무게는 m³에 밀도를 곱합니다(15°C 기준 HFO 약 0.99 t/m³, MGO 약 0.89 t/m³).</li>
-<li><b>총톤수(GT)</b>는 1969 톤수측정협약에 따른 무차원 용적 지수이지 무게가 아니어서 DWT나 톤으로 환산할 수 없습니다.</li>
+<li><b>해리</b>: 정확히 1,852 m(1929년 국제 정의). <b>노트</b>는 시간당 1해리이므로 1 kn = 0.514444 m/s예요.</li>
+<li><b>롱톤</b>(영국 톤): 2,240 lb = 1,016.047 kg. 옛 재화중량이나 일부 용선 계약서에 아직 쓰여요. <b>쇼트톤</b>(미국 톤)은 2,000 lb예요.</li>
+<li><b>마력</b>: 미터 마력(PS)은 735.499 W로 유럽·아시아 엔진 제작사가 주로 써요. 영국 마력(hp, bhp)은 745.700 W예요.</li>
+<li><b>배럴</b>(석유): 42 미국 갤런 = 0.158987 m³. 연료 무게는 m³에 밀도를 곱해요(15°C 기준 HFO 약 0.99 t/m³, MGO 약 0.89 t/m³).</li>
+<li><b>API 비중</b>: °API = 141.5 ÷ 비중 − 131.5이고, 비중은 60°F 기준이에요. 물은 10 °API, 보통 MGO(860 kg/m³)는 약 33 °API, 중유(990 kg/m³)는 약 11 °API예요.</li>
+<li><b>총톤수(GT)</b>는 1969 톤수측정협약에 따른 무차원 용적 지수이지 무게가 아니어서 DWT나 톤으로 환산할 수 없어요.</li>
 </ul>
+<script src="{{P}}assets/js/ntchart.js"></script>
+<style>
+.uc-ref{margin-top:14px;border-top:1px solid var(--line-2);padding-top:6px}
+.uc-ref h3{margin:.6em 0 .3em;font-size:.98rem}
+.uc-ref table td,.uc-ref table th{white-space:nowrap}
+@media (min-width:900px){.uc-ref.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}}
+.uc-ref .ntc-row{grid-template-columns:minmax(120px,48%) 1fr auto}
+.uc-card.on{border-color:var(--sea)}
+.uc-param{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 12px;background:#f3f6fa;border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;margin:0 0 12px}
+.uc-param>div{flex:0 1 220px}
+.uc-param input{max-width:220px}
+.uc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.uc-chips button{margin:0;padding:5px 10px;font-size:.82rem}
+.uc-note{margin:8px 0 0}
+</style>
 <script>
+(function(){
+const ko=document.documentElement.lang==='ko';
+const T=ko?{ref:'빠른 환산표',you:'입력값',scale:'익숙한 속력과 비교',scaleL:'익숙한 길이와 비교',approx:'참고용 대략값이에요.',rho:'15°C 밀도 (kg/m³)',typ:'대표값:'}
+ :{ref:'Quick reference',you:'Your value',scale:'Compared with familiar speeds',scaleL:'Compared with familiar lengths',approx:'Rough typical values, for a feel only.',rho:'Density at 15°C (kg/m³)',typ:'Typical:'};
+const WATER60=999.016; // kg/m³, pure water at 60°F, the reference for SG 60/60°F and API gravity
+let rhoOf={};
+const R=gi=>rhoOf[gi]||940;
+// unit: [name en, name ko, factor to base | {to:(x,gi)=>base, from:(b,gi)=>x}]
+// group: {en, ko, u:[units], cols:[reference columns], vals:[reference values in unit 0], def, scale, param, note, neg}
 const G=[
- ['속력',[['노트',0.514444],['km/h',1/3.6],['m/s',1],['mph',0.44704]]],
- ['거리',[['해리 (nm)',1852],['킬로미터',1000],['법정 마일',1609.344],['케이블 (0.1 nm)',185.2],['미터',1]]],
- ['질량',[['메트릭 톤',1000],['롱톤',1016.0469],['쇼트톤',907.18474],['킬로그램',1],['파운드',0.45359237]]],
- ['동력',[['kW',1000],['미터 마력 (PS)',735.49875],['영국 마력 (hp)',745.69987],['MW',1e6]]],
- ['부피',[['m³',1],['배럴 (석유)',0.158987295],['미국 갤런',0.003785411784],['리터',0.001],['세제곱피트',0.0283168466]]],
- ['길이',[['미터',1],['피트',0.3048],['인치',0.0254],['패덤',1.8288]]],
+ {en:'Speed',ko:'속력',u:[['knots','노트',0.514444],['km/h','km/h',1/3.6],['m/s','m/s',1],['mph','mph',0.44704]],cols:[0,1,3,2],vals:[1,5,10,12,14,16,20,25,30,35,40],def:14,
+  scale:{u:0,unit:'kn',title:'scale',refs:[[2.7,'Walking pace','걷기'],[10.8,'Cycling','자전거'],[16,'Container ship, typical','컨테이너선 (보통)'],[35,'Fast ferry','고속 페리']]}},
+ {en:'Distance',ko:'거리',u:[['nautical miles','해리 (nm)',1852],['kilometres','킬로미터',1000],['statute miles','법정 마일',1609.344],['cables (0.1 nm)','케이블 (0.1 nm)',185.2],['metres','미터',1]],cols:[0,1,2],vals:[0.1,0.5,1,5,10,50,100,500,1000,5000]},
+ {en:'Mass','ko':'질량',u:[['metric tonnes','메트릭 톤',1000],['long tons','롱톤',1016.0469],['short tons','쇼트톤',907.18474],['kilograms','킬로그램',1],['pounds','파운드',0.45359237]],cols:[0,1,2],vals:[1,10,100,1000,10000,50000,100000,200000]},
+ {en:'Power',ko:'동력',u:[['kW','kW',1000],['metric hp (PS)','미터 마력 (PS)',735.49875],['imperial hp','영국 마력 (hp)',745.69987],['MW','MW',1e6]],cols:[0,1,2],vals:[100,500,1000,2000,5000,10000,20000,50000,80000]},
+ {en:'Volume',ko:'부피',u:[['m³','m³',1],['barrels (oil)','배럴 (석유)',0.158987295],['US gallons','미국 갤런',0.003785411784],['litres','리터',0.001],['cubic feet','세제곱피트',0.0283168466]],cols:[0,1,2,3],vals:[0.1,1,10,100,1000,10000]},
+ {en:'Length',ko:'길이',u:[['metres','미터',1],['feet','피트',0.3048],['inches','인치',0.0254],['fathoms','패덤',1.8288]],cols:[0,1,3],vals:[1,2,5,10,20,50,100,200,300,400],
+  scale:{u:0,unit:'m',title:'scaleL',refs:[[12,'City bus','시내버스'],[50,'Olympic pool','올림픽 수영장'],[105,'Football pitch','축구장'],[294,'Panamax max. length','파나맥스 최대 길이'],[400,'Largest container ships','최대 컨테이너선']]}},
+ {en:'Pressure',ko:'압력',u:[['bar','bar',1e5],['psi','psi',6894.757],['MPa','MPa',1e6],['kPa','kPa',1000]],cols:[0,1,2],vals:[0.5,1,2,3,5,7,10,16,25,40,100,250],def:1,
+  note:['Gauge or absolute is the same in every unit: 1 atm = 1.01325 bar = 14.70 psi.','게이지압·절대압 구분은 단위와 상관없어요. 1 atm = 1.01325 bar = 14.70 psi예요.']},
+ {en:'Temperature',ko:'온도',u:[['°C','°C',{to:x=>x,from:b=>b}],['°F','°F',{to:x=>(x-32)*5/9,from:b=>b*9/5+32}],['kelvin (K)','켈빈 (K)',{to:x=>x-273.15,from:b=>b+273.15}]],cols:[0,1,2],vals:[-40,-20,0,15,20,40,50,60,100,135],def:15,neg:true},
+ {en:'Density & API gravity',ko:'밀도와 API 비중',u:[['kg/m³','kg/m³',1],['t/m³ (= kg/L)','t/m³ (= kg/L)',1000],['specific gravity 60/60°F','비중 (60/60°F)',WATER60],['API gravity (°API)','API 비중 (°API)',{to:x=>141.5/(x+131.5)*WATER60,from:b=>141.5/(b/WATER60)-131.5}]],cols:[0,2,3],vals:[820,840,860,890,920,940,960,980,991,1010],def:940,
+  note:['SG = density ÷ density of water at 60°F (999.0 kg/m³); °API = 141.5 ÷ SG − 131.5. Fuel densities are quoted at 15°C, close enough to 60°F (15.6°C) for planning.','비중 = 밀도 ÷ 60°F 물의 밀도(999.0 kg/m³), °API = 141.5 ÷ 비중 − 131.5예요. 연료 밀도는 15°C 기준이지만 계획용으로는 60°F(15.6°C)와 거의 같아요.']},
+ {en:'Fuel: mass ↔ volume',ko:'연료: 무게 ↔ 부피',param:true,u:[['tonnes','톤 (t)',1],['m³','m³',{to:(x,g)=>x*R(g)/1000,from:(b,g)=>b*1000/R(g)}],['US barrels','미국 배럴',{to:(x,g)=>x*0.158987295*R(g)/1000,from:(b,g)=>b*1000/R(g)/0.158987295}],['litres','리터',{to:(x,g)=>x*R(g)/1e6,from:(b,g)=>b*1e6/R(g)}]],cols:[0,1,2],vals:[1,10,50,100,500,1000,2000,5000],def:1000,
+  note:['Volume at 15°C. Tank soundings at higher temperature read more volume (about 0.07% per °C for fuel oil).','15°C 기준 부피예요. 온도가 높으면 같은 무게라도 부피가 커져요(연료유는 1°C에 약 0.07%).']},
+ {en:'Fuel consumption rate',ko:'연료 소모율',param:true,u:[['t/day','t/일',1],['kg/h','kg/h',0.024],['L/h','L/h',{to:(x,g)=>x*0.024*R(g)/1000,from:(b,g)=>b*1000/R(g)/0.024}],['m³/day','m³/일',{to:(x,g)=>x*R(g)/1000,from:(b,g)=>b*1000/R(g)}]],cols:[0,1,2],vals:[1,2,5,10,20,30,40,60,80,100,150],def:30}
 ];
+const RHO=[['HFO',990],['VLSFO',940],['MGO',860]];
+const toB=(g,i,x,gi)=>{const k=G[g].u[i][2];return typeof k==='number'?x*k:k.to(x,gi);};
+const fromB=(g,i,b,gi)=>{const k=G[g].u[i][2];return typeof k==='number'?b/k:k.from(b,gi);};
+const conv=(g,v,a,b)=>fromB(g,b,toB(g,a,v,g),g);
+// shown values: 4 significant figures (5 between 100 and 1000, whole numbers from 1000)
+const rnd=x=>{if(!isFinite(x))return NaN;const a=Math.abs(x);if(a>=1000)return Math.round(x);if(a===0)return 0;return +x.toPrecision(a>=100?5:4);};
+const nf=x=>{if(!isFinite(x))return'–';const r=rnd(x);return r.toLocaleString(ko?'ko-KR':'en-US',{maximumFractionDigits:10});};
 const root=document.getElementById('groups');
-for(const [name,u] of G){const c=document.createElement('div');c.className='card';
- c.innerHTML=`<h2 style="margin-top:0">${name}</h2><div class="grid">`+u.map(([n],i)=>`<div><label>${n}</label><input type="number" data-i="${i}"></div>`).join('')+'</div>';
- const ins=[...c.querySelectorAll('input')];
- ins.forEach(inp=>inp.addEventListener('input',()=>{const x=parseFloat(inp.value);const base=x*u[inp.dataset.i][1];
-  ins.forEach(o=>{if(o!==inp)o.value=isNaN(x)?'':+(base/u[o.dataset.i][1]).toPrecision(8)})}));
- root.appendChild(c);ins[0].value=1;ins[0].dispatchEvent(new Event('input'));}
+const cards=[];
+function scaleBars(el,sc,valU){
+ const items=sc.refs.map(([x,en,k])=>({label:ko?k:en,value:x,color:'#9fb3c8'}));
+ items.push({label:T.you,value:valU,color:NTChart.C[0],hl:true});
+ items.sort((a,b)=>a.value-b.value);
+ NTChart.bars(el,{items,unit:sc.unit,fmt:nf});
+}
+function renderRef(gi){
+ cards.forEach((c,i)=>{c.el.classList.toggle('on',i===gi);if(i!==gi)c.ref.innerHTML='';});
+ const c=cards[gi],g=G[gi],u=g.u,cols=g.cols,sc=g.scale,x0=parseFloat(c.ins[cols[0]].value);
+ const nm=i=>ko?u[i][1]:u[i][0];
+ let rows=g.vals.map(v=>({v,me:false}));
+ if(isFinite(x0)&&(x0>0||g.neg)){const hit=rows.find(r=>Math.abs(r.v-x0)<=Math.max(Math.abs(x0)*1e-9,1e-12));if(hit)hit.me=true;else{rows.push({v:x0,me:true});rows.sort((a,b)=>a.v-b.v);}}
+ let h=`<div><h3>${T.ref}${g.param?` <span class="hint">(${f0(R(gi))} kg/m³)</span>`:''}</h3><div class="tablewrap"><table><tr>${cols.map((ci,j)=>`<th${j?' class="num"':''}>${nm(ci)}</th>`).join('')}</tr>`;
+ rows.forEach(r=>{h+=`<tr${r.me?' class="best"':''}>`+cols.map((ci,j)=>`<td${j?' class="num"':''}>${nf(conv(gi,r.v,cols[0],ci))}${!j&&r.me?` <span class="hint">(${T.you.toLowerCase()})</span>`:''}</td>`).join('')+'</tr>';});
+ h+='</table></div></div>';
+ const xs=sc?parseFloat(c.ins[sc.u].value):NaN,sh=sc&&isFinite(xs)&&xs>=0&&window.NTChart;
+ if(sh)h+=`<div><h3>${T[sc.title]}</h3><div class="uc-bars"></div><p class="hint">${T.approx}</p></div>`;
+ c.ref.classList.toggle('two',!!sh);c.ref.innerHTML=h;
+ if(sh)scaleBars(c.ref.querySelector('.uc-bars'),sc,xs);
+}
+const f0=x=>x.toLocaleString(ko?'ko-KR':'en-US',{maximumFractionDigits:1});
+let active=0;
+G.forEach((g,gi)=>{const c=document.createElement('div');c.className='card uc-card';const u=g.u;
+ if(g.param)rhoOf[gi]=940;
+ c.innerHTML=`<h2 style="margin-top:0">${ko?g.ko:g.en}</h2>`+
+  (g.param?`<div class="uc-param"><div><label for="ucp${gi}">${T.rho}</label><input id="ucp${gi}" type="number" step="1" value="${rhoOf[gi]}"></div><div class="uc-chips"><span class="hint" style="align-self:center">${T.typ}</span>${RHO.map(([n,r])=>`<button type="button" class="ghost" data-r="${r}">${n} ${r}</button>`).join('')}</div></div>`:'')+
+  `<div class="grid">`+u.map((n,i)=>`<div><label for="uc${gi}_${i}">${ko?n[1]:n[0]}</label><input id="uc${gi}_${i}" type="number" step="any" data-i="${i}"></div>`).join('')+'</div>'+
+  (g.note?`<p class="hint uc-note">${g.note[ko?1:0]}</p>`:'')+'<div class="uc-ref" aria-live="polite"></div>';
+ const ins=[...c.querySelectorAll('input[data-i]')],ref=c.querySelector('.uc-ref');
+ cards.push({el:c,ins,ref});
+ let src=0; // the box the user last typed in stays as typed; the others are recomputed
+ const fill=()=>{const x=parseFloat(ins[src].value);const b=toB(gi,src,x,gi);ins.forEach((o,i)=>{if(i!==src)o.value=isNaN(x)?'':rnd(fromB(gi,i,b,gi));});};
+ ins.forEach(inp=>{
+  inp.addEventListener('input',()=>{src=+inp.dataset.i;fill();active=gi;renderRef(gi);});
+  inp.addEventListener('focus',()=>{if(active!==gi){active=gi;renderRef(gi);}});
+ });
+ if(g.param){const pi=c.querySelector('#ucp'+gi);
+  const setR=()=>{const r=parseFloat(pi.value);if(r>300&&r<2000){rhoOf[gi]=r;fill();active=gi;renderRef(gi);}};
+  pi.addEventListener('input',setR);
+  c.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{pi.value=b.dataset.r;setR();}));}
+ root.appendChild(c);ins[0].value=g.def??1;fill();});
+renderRef(0);
+})();
 </script>

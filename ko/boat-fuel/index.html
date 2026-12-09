@@ -36,7 +36,7 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../../ko/index.html">NavalTool</a> / 선원·보트</div><h1>보트 연료·항속 거리·선체 속도 계산기</h1><p class="lead">연료 한 탱크로 얼마나 갈 수 있는지, 이번 항해에 연료가 얼마나 드는지, 선체 속도(hull speed)는 얼마인지 계산합니다. 소형 보트, 크루저, 트롤러, 기주 중인 요트에 쓸 수 있습니다.</p><div class="badges"><span class="badge cat">선원·보트</span><span class="badge">무료, 가입 없음</span><span class="badge">브라우저에서 계산</span><span class="badge">공식 공개</span></div></div></section>
 <div class="wrap">
 
-<div class="tool">
+<div class="tool split">
 <div class="card" id="form" data-live="calc">
 <div class="chips" style="margin:0 0 14px"><span class="hint">예시:</span>
 <button type="button" data-preset="m,5.2,1360,112,g4,p,190,75">6 m 런어바웃</button>
@@ -72,6 +72,19 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 </div>
 <div class="card out-card"><div class="out-title"><h2>결과</h2><span class="live">입력하면 바로 계산</span></div><div id="out"></div></div>
 </div>
+<style>
+.bf-h{margin:18px 0 4px;font-size:1rem}
+.bf-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:#5b6b7f;margin:0 0 6px}
+.bf-key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.bf-tank{position:relative;display:flex;gap:2px;height:22px;border-radius:6px;overflow:visible;margin:8px 0 6px}
+.bf-seg{flex:1;opacity:.85}.bf-seg:first-child{border-radius:6px 0 0 6px}
+.bf-res{background:repeating-linear-gradient(45deg,#cbd5e1 0 6px,#e2e8f0 6px 12px);border-radius:0 6px 6px 0;opacity:1}
+.bf-trip{position:absolute;top:-5px;bottom:-5px;width:0;border-left:2px solid #0b2545}
+.bf-tlab{display:grid;grid-template-columns:repeat(3,1fr);font-size:.84rem;color:#334155;gap:4px}
+.bf-tlab b{display:block;color:#0b2545}
+.bf-turn{margin:6px 0 0}
+.bf-tbl{margin-top:16px}
+</style>
 <div class="ad-slot"></div>
 <h2>선체 속도(hull speed)란?</h2>
 <p>배수량형 선체는 앞뒤로 파도를 만듭니다. 속력이 오를수록 파도가 길어지고, 약 <span class="f">1.34 × √LWL</span> 노트(LWL은 피트 단위, 미터라면 <span class="f">2.43 × √LWL</span>)에서 파도 길이가 배 길이와 같아집니다. 이보다 빨리 가려면 자기 선수파를 타고 올라가야 해서 출력이 크게 늘어납니다. 이 속력을 선체 속도라고 합니다. 수선 길이 9 m면 약 7.3노트, 12 m면 약 8.4노트입니다.</p>
@@ -80,7 +93,8 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <ul>
 <li><b>순항 출력:</b> 프로펠러 출력은 rpm의 세제곱에 비례하므로 75% rpm은 약 42% 출력입니다.</li>
 <li><b>연료 소모:</b> 출력 × 연료소비율 ÷ 연료 밀도. 대표값은 가솔린 4행정 약 300 g/kWh, 디젤 약 245 g/kWh, 가솔린 0.73 kg/L, 디젤 0.85 kg/L입니다. 간단히는 실제 쓰는 출력 1 kW당 가솔린 약 0.41 L/h, 디젤 약 0.29 L/h입니다. 엔진은 저부하에서 효율이 떨어지므로 계산기는 저부하 보정을 더합니다.</li>
-<li><b>배수량형 속력:</b> Dave Gerr 공식, 속장비 = 10.665 ÷ (lb/shp)<sup>1/3</sup>, 선체 속도 근처에서 상한.</li>
+<li><b>배수량형 속력:</b> Dave Gerr 공식, 속장비 = 10.665 ÷ (lb/shp)<sup>1/3</sup>, 선체 속도 근처에서 부드럽게 한계에 가까워져요 (딱 끊는 상한 없음).</li>
+<li><b>활주 진입:</b> 활주형 선체는 배수량형 속력에서 활주 속력으로 부드럽게 이어서 계산해요. 그래프의 "활주 진입 구간"은 배가 선수파를 넘어가는 구간으로, 연비가 나빠요.</li>
 <li><b>활주 속력:</b> Crouch 공식, mph = C ÷ √(lb/shp). 일반 보트 C ≈ 150, 고성능 보트 190.</li>
 </ul>
 <h2>3분의 1 규칙</h2>
@@ -89,6 +103,7 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <p><b>왜 낮은 rpm에서 연비가 가장 좋나요?</b><br>배수량형은 느릴수록 해리당 연료가 계속 줄어듭니다. 활주형은 막 활주에 오른 직후에 두 번째 경제 속력이 있는 경우가 많고, 그보다 느리면 물을 밀어 해리당 연료가 오히려 늘어납니다.</p>
 <p><b>내 보트에도 맞나요?</b><br>계획용 추정값입니다. 연료를 가득 채우고 정해진 거리를 달린 뒤 다시 채워 실제 소모량을 한 번 재고, 고급 설정에 넣으면 훨씬 정확해집니다.</p>
 <script src="../../assets/js/toolkit.js"></script>
+<script src="../../assets/js/ntchart.js"></script>
 <script src="../../assets/js/boat-fuel.js"></script>
 <div class="callout"><b>해설 글 읽기:</b> <a href="../../ko/guides/boat-fuel-range/">보트 연료 소모량과 항속 거리: 출항 전에 계산하는 법</a></div><section class="related"><h2>관련 도구</h2><div class="tools"><a href="../../ko/seasickness/" data-cat="crew" data-k="seasickness risk 뱃멀미 예측기 seasick motion sickness nausea cruise ferry cabin waves rough sea which cabin best month 멀미 뱃멀미 크루즈 여객선 객실 파도 울릉도 제주 배멀미"><span class="tag new">New<span class="tc"> · 선원·보트</span></span><span class="ticon n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14l-2 4H7z"/><path d="M9 12V9h5v3"/><path d="M2 20c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/><path d="M19 4c-1 1-1 2 0 3M21 3c-1.6 1.6-1.6 3.4 0 5"/></svg></span><b>뱃멀미 예측기</b><span class="d">뱃멀미를 할까? 바다, 달, 배, 객실을 고르면 멀미 위험, 가장 편한 객실, 덜 흔들리는 달을 알려 줘요.</span><span class="go">도구 열기 →</span></a><a href="../../ko/boat-propeller-calculator/" data-cat="crew" data-k="propeller calculator 프로펠러 계산기 prop slip pitch rpm wot gear ratio outboard sterndrive stainless aluminum prop 프로펠러 피치 슬립 선외기 기어비 rpm"><span class="tag new">New<span class="tc"> · 선원·보트</span></span><span class="ticon s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M12 10c-1-3-.5-6 1.5-7 1.5 2 .5 5-1.5 7zM13.7 13c3 .5 5.3 2.5 5 4.7-2.4.3-4.6-2-5-4.7zM10.3 13c-2.4 1.8-5.4 2.2-6.8.4 1.4-2 4.5-2 6.8-.4z"/></svg></span><b>프로펠러 계산기</b><span class="d">프로펠러 슬립, 이론 속력, 피치가 엔진 최대 rpm에 맞는지와 다음에 써 볼 피치.</span><span class="go">도구 열기 →</span></a><a href="../../ko/boat-capacity/" data-cat="crew" data-k="boat capacity 보트 정원 boat capacity plate persons weight uscg how many people overload pontoon jon boat 정원 인원 몇 명 적재 과적 보트"><span class="tag new">New<span class="tc"> · 선원·보트</span></span><span class="ticon s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="2.3"/><circle cx="16" cy="7" r="2.3"/><path d="M4 13a4 3 0 0 1 8 0M12 13a4 3 0 0 1 8 0"/><path d="M2 16h20l-2.5 4h-15z"/></svg></span><b>보트 정원</b><span class="d">보트에 몇 명까지 탈 수 있는지, 사람·엔진·연료·짐이 정원표 적재량 안에 드는지.</span><span class="go">도구 열기 →</span></a></div></section>
 </div>
