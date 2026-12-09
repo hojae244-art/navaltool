@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>군함은 어떻게 설계할까: 무게, 복원성, 속력 | NavalTool</title>
+<meta name="description" content="중량 그룹, 날씬한 선체와 프루드 수, GM 복원성, 건현, 헬기, 다동선: 군함 설계의 첫 균형.">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://navaltool.com/ko/guides/warship-design-basics/">
+<link rel="alternate" hreflang="en" href="https://navaltool.com/guides/warship-design-basics/">
+<link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/guides/warship-design-basics/">
+<link rel="alternate" hreflang="x-default" href="https://navaltool.com/guides/warship-design-basics/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="군함은 어떻게 설계할까: 무게, 복원성, 속력 | NavalTool">
+<meta property="og:description" content="중량 그룹, 날씬한 선체와 프루드 수, GM 복원성, 건현, 헬기, 다동선: 군함 설계의 첫 균형.">
+<meta property="og:url" content="https://navaltool.com/ko/guides/warship-design-basics/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-J9FYN22C56');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
+<!-- AdSense: paste the AdSense <script> here after approval -->
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../../../ko/index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>Naval<b>Tool</b></span></a>
+<button class="menu-btn" aria-label="메뉴" aria-expanded="false">&#9776;</button>
+<nav><a href="../../../ko/sea-distance/">해상 거리</a><a href="../../../ko/container-load/">컨테이너 적재</a><a href="../../../ko/warship-builder/">나만의 함정 만들기</a><a href="../../../ko/tools/">전체 도구</a><a href="../../../ko/guides/" class="on">가이드</a><a class="lang" href="../../../guides/warship-design-basics/" hreflang="en">English</a></nav>
+</div></header>
+<main>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../../../ko/index.html">NavalTool</a> / <a href="../../../ko/guides/">가이드</a></div><h1>군함은 어떻게 설계할까: 무게, 복원성, 속력 쉽게 이해하기</h1><p class="lead">호위함은 왜 길고 날씬할까요? 큰 레이더는 왜 복원성 문제일까요? 마지막 몇 노트에 왜 그렇게 큰 마력이 들까요? 조선 엔지니어가 새 설계의 첫 주에 저울질하는 기본 균형을 정리합니다.</p><div class="badges"><span class="badge cat">가이드</span><span class="badge">2026년 12월 갱신</span><span class="badge">출처 표기</span></div></div></section>
+<div class="wrap">
+<article class="prose">
+<p class="meta">2026년 12월 업데이트</p>
+<h2>무게부터 시작합니다. 바다는 정직하니까요</h2>
+<p>배는 자기 무게만큼의 물을 밀어내야 뜹니다. 함포든 침대든 1톤을 더할 때마다 선체는 조금씩 더 잠깁니다. 그래서 설계자는 첫날부터 <b>중량 추정</b>을 관리합니다. 호위함이라면 대략 다음과 같습니다.</p>
+<div class="tablewrap"><table>
+<tr><th>그룹</th><th class="num">만재 배수량 중 비율</th></tr>
+<tr><td>선체 구조 (강재)</td><td class="num">30~40%</td></tr>
+<tr><td>의장·보기 계통 (배관, 공조, 설비)</td><td class="num">15~25%</td></tr>
+<tr><td>추진 기관</td><td class="num">8~15%</td></tr>
+<tr><td>전기 설비</td><td class="num">3~6%</td></tr>
+<tr><td>무장과 센서</td><td class="num">5~10%</td></tr>
+<tr><td>연료, 승조원, 보급품, 여유</td><td class="num">15~25%</td></tr>
+</table></div>
+<p>많은 사람이 놀라는 점은 군함에서 무장이 차지하는 무게가 생각보다 작다는 것입니다. 무게 대부분은 무장을 싣고 다니는 배 자체입니다.</p>
+<h2>형상: 빠르려면 길고 날씬하게</h2>
+<p>고속에서는 저항 대부분이 선체가 만드는 파도에서 나옵니다. 같은 배수량이라도 길고 날씬한 선체가 파도를 덜 만들기 때문에 호위함과 구축함은 보통 길이가 폭의 7.5~9배입니다. 수면 아래 선체가 얼마나 "네모난지"를 나타내는 방형계수는 0.45~0.50 정도로, 0.80이 넘는 유조선과 대조적입니다.</p>
+<p>핵심 숫자는 <b>프루드 수</b> <span class="f">Fn = V / √(g × L)</span>입니다. 약 0.3 아래에서는 마찰 저항이 지배적이라 마력이 속력의 세제곱 정도로 늘지만, 0.4~0.5 근처에서는 조파 저항이 "혹(hump)"처럼 커져서 1노트 더 내는 데 큰 비용이 듭니다. 130 m 호위함이 28노트를 내려면 16노트일 때보다 대략 10배의 마력이 필요한 이유입니다.</p>
+<h2>복원성: GM</h2>
+<p>배가 기울면 부심이 낮은 쪽으로 옮겨 가 배를 다시 세웁니다. 그 힘의 크기는 <b>메타센터 높이</b>로 나타냅니다.</p>
+<p><span class="f">GM = KB + BM − KG</span></p>
+<ul>
+<li><b>KB</b>는 부심 높이로 흘수의 절반쯤입니다.</li>
+<li><b>BM</b>은 수선면에 따라 정해지며 폭의 세제곱에 비례해 커집니다. 폭을 조금만 늘려도 복원성이 크게 늘어납니다.</li>
+<li><b>KG</b>는 무게중심 높이입니다. 무거운 장비가 높이 있을수록 올라갑니다.</li>
+</ul>
+<p>다면 고정형 레이더는 20~30톤이 수면 위 높은 곳에 올라갑니다. 설계자는 이를 낮추려 애쓰거나, 가벼운 복합재 마스트를 쓰거나, 폭을 늘립니다. GM이 너무 커도 문제입니다. 배가 너무 빨리 되돌아와 횡동요가 거칠어지고, 승조원과 헬기 운용에 부담이 됩니다.</p>
+<h2>건현과 내항성</h2>
+<p>수면에서 갑판까지의 높이인 <b>건현</b>은 갑판을 마르게 하고, 선체가 손상됐을 때 예비 부력이 됩니다. 군함은 물보라를 옆으로 밀어내는 플레어가 있는 높은 선수와 넉넉한 중앙부 건현을 가집니다.</p>
+<h2>헬기가 모든 것을 바꿉니다</h2>
+<p>중형 헬기를 운용하려면 길이 20~26 m의 비행갑판, 약 15 m의 격납고, 항공유, 정비실, 20명 안팎의 추가 인원이 필요합니다. 그래서 실제로는 배 길이가 약 90 m 이상이 됩니다. 초계함과 호위함을 가르는 가장 뚜렷한 선 중 하나입니다.</p>
+<h2>다동선</h2>
+<p>쌍동선과 삼동선은 부력을 날씬한 선체 2~3개에 나눕니다. 선체 하나하나가 작은 파도만 만들기 때문에 같은 마력으로 더 빨리 갈 수 있고, 넓은 갑판으로 공간과 큰 복원성을 얻습니다. 대신 침수 표면적이 늘어 저속 마찰이 크고, 구조가 복잡하며, 무거운 기관을 낮게 둘 공간이 부족합니다.</p>
+<div class="callout"><b>직접 만들어 보세요.</b> <a href="../../../ko/warship-builder/">나만의 함정 만들기</a>에서 선체를 만들고 무장과 센서를 달면 3D 바다 위에서 배수량, 흘수, 마력, GM, 항속 거리가 바로 바뀌는 것을 볼 수 있습니다.</div>
+<h2>출처</h2>
+<ul class="sources">
+<li>K. J. Rawson, E. C. Tupper, <i>Basic Ship Theory</i>, Butterworth-Heinemann.</li>
+<li>미국 조선해양공학회(SNAME), <i>Principles of Naval Architecture</i>.</li>
+<li>ITTC 권장 절차: 1957 모형선-실선 상관선.</li>
+</ul>
+</article>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="../../../ko/index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>NavalTool</span></a><p>해운, 화물, 선박 설계를 위한 무료 도구. 조선공학 전공자가 만들고 검토합니다.</p><p class="small">모든 계산은 브라우저 안에서만 이루어지며 입력값은 서버로 전송되지 않습니다. 결과는 초기 설계와 계획용 추정치입니다. 승인된 복원성 자료, 시운전 결과, 선급 규칙으로 반드시 확인하세요.</p></div>
+<div><h4>도구</h4><a href="../../../ko/warship-builder/">나만의 함정 만들기</a><a href="../../../ko/sea-distance/">해상 거리</a><a href="../../../ko/container-load/">컨테이너 적재</a><a href="../../../ko/boat-fuel/">보트 연료·항속</a><a href="../../../ko/cii-calculator/">CII 등급</a><a href="../../../ko/laytime-calculator/">정박 기간·체선료</a><a href="../../../ko/rest-hours/">선원 휴식시간</a><a href="../../../ko/ship-size-comparison/">선박 크기 비교</a><a href="../../../ko/eca-route-planner/">ECA 항로 계획</a><a href="../../../ko/eca-fuel-planner/">ECA 연료 계획</a><a href="../../../ko/swept-path/">회전 궤적</a><a href="../../../ko/hull-coefficients/">선형 계수</a><a href="../../../ko/admiralty-coefficient/">속력·마력</a><a href="../../../ko/marine-unit-converter/">단위 변환</a></div>
+<div><h4>사이트</h4><a href="../../../ko/about.html">소개</a><a href="../../../ko/privacy.html">개인정보처리방침</a><a href="../../../ko/contact.html">문의</a><a href="#" class="cookie-link">쿠키 설정</a></div>
+</div>
+<div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>규정·가격 데이터 기준 2026-12</span></div>
+</div></footer>
+<script src="../../../assets/js/ui.js"></script>
+</body>
+</html>

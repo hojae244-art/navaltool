@@ -1,0 +1,67 @@
+<h1>Warship Builder: Design Your Own Naval Ship in 3D</h1>
+<p class="lead">Pick a hull, set the size and speed, fit guns, missiles, radars and a helicopter deck, and watch your ship come to life on a realistic ocean. Displacement, power, stability and range update as you build.</p>
+<div class="wb-wrap">
+<div class="wb-view" id="view" data-root="{{P}}">
+<div class="wb-top">
+<div class="wb-views"><button type="button" data-view="hero">3/4</button><button type="button" data-view="side">Side</button><button type="button" data-view="bow">Bow</button><button type="button" data-view="stern">Stern</button><button type="button" data-view="top">Top</button><button type="button" data-view="low">Low</button></div>
+<div class="wb-acts"><button type="button" id="photo">Photo mode</button><button type="button" id="png">Save PNG</button><button type="button" id="opts" class="wb-optbtn" aria-label="Scene settings">⚙</button><button type="button" id="full" aria-label="Full screen">⛶</button></div>
+</div>
+<div class="wb-bottom">
+<div class="wb-badge" id="badge"></div>
+<div class="wb-sliders">
+<label>Sun <input type="range" id="sun" min="1" max="60" value="18"></label>
+<label>Sea <input type="range" id="sea" min="0" max="5" step="0.5" value="2"></label>
+<label>Speed <input type="range" id="spd" min="0" max="1" step="0.05" value="0.5"></label>
+<label>Quality <select id="quality"><option value="high">High</option><option value="low">Fast</option></select></label>
+</div>
+</div>
+<div class="wb-nogl">3D view needs WebGL. The calculations below still work.</div>
+</div>
+<div class="tool">
+<div class="card" id="form">
+<div class="step"><i>1</i><span>Start from a design</span></div>
+<div class="chips" id="presets"></div>
+<div class="step"><i>2</i><span>Hull</span></div>
+<div class="grid">
+<div><label for="hull">Hull type</label><select id="hull"></select></div>
+<div><label for="paint">Paint</label><select id="paint"></select></div>
+<div><label for="L">Length <b id="LOut"></b> m</label><input type="range" id="L" min="12" max="220" step="1"></div>
+<div><label for="B">Beam <b id="BOut"></b> m</label><input type="range" id="B" min="3" max="40" step="0.1"></div>
+<div><label for="D">Depth to main deck <b id="DOut"></b> m<span class="tip" tabindex="0" data-tip="Height from keel to the main deck amidships. Draught is worked out from the weight.">?</span></label><input type="range" id="D" min="1.5" max="20" step="0.1"></div>
+<div><label for="name">Ship name</label><input id="name" maxlength="24"></div>
+<div><label for="num">Hull number</label><input id="num" maxlength="4"></div>
+</div>
+<div class="step"><i>3</i><span>Speed and range</span></div>
+<div class="grid">
+<div><label for="vmax">Top speed <b id="vmaxOut"></b> kn</label><input type="range" id="vmax" min="10" max="50" step="1"></div>
+<div><label for="vcr">Cruise speed <b id="vcrOut"></b> kn</label><input type="range" id="vcr" min="6" max="30" step="1"></div>
+<div><label for="range">Range <b id="rangeOut"></b> nm</label><input type="range" id="range" min="200" max="10000" step="100"></div>
+<div><label for="prop">Propulsion</label><select id="prop"></select></div>
+</div>
+<label class="ck" style="margin-top:10px"><input type="checkbox" id="crewless"> Unmanned (no crew on board)</label>
+<div class="step"><i>4</i><span>Weapons and sensors</span></div>
+<div id="slots" class="wb-slots"></div>
+<div class="actions"><button class="ghost" id="share" type="button">Copy link to this ship</button></div>
+</div>
+<div class="card out-card sticky"><div class="out-title"><h2>Your ship</h2><span class="live">Updates as you build</span></div><div id="out"></div></div>
+</div>
+</div>
+<div class="ad-slot"></div>
+<h2>How the numbers are worked out</h2>
+<p>This is a concept-design model, the kind of quick estimate naval architects make before any drawings exist. Every number comes from the hull you shape and the equipment you fit:</p>
+<ul>
+<li><b>Hull and hydrostatics:</b> the hull surface is generated from your length, beam and depth. The tool integrates the underwater volume section by section and finds the draught at which buoyancy equals weight. KB, BM and the waterplane come from the same integration.</li>
+<li><b>Weight:</b> structure and outfit scale with length × beam × depth (steel above 55 m, aluminium for small craft and multihulls), machinery with installed power, plus every weapon and sensor, crew, fuel and an 8% margin.</li>
+<li><b>Power:</b> friction from the ITTC-1957 line with a form factor, plus an empirical wave-making term that depends on Froude number and slenderness. Installed power includes a 15% margin.</li>
+<li><b>Stability:</b> GM = KB + BM − KG, with KG summed from every weight group and item height, plus allowances.</li>
+<li><b>Fuel:</b> cruise power and hotel load × specific fuel consumption × time at sea for the range you ask for, plus 10% reserve.</li>
+</ul>
+<h2>Tips for a good design</h2>
+<ul>
+<li>A slender hull (length about 8 times the beam) is fast; a wide hull is stable. Most frigates and destroyers have L/B between 7.5 and 9.</li>
+<li>Heavy items high up, like a big radar on a tall mast, raise KG and reduce GM. Add beam if GM fails.</li>
+<li>Above about Froude number 0.45 power climbs steeply. For 35+ knots on a large ship, try the trimaran.</li>
+<li>Use Photo mode, drop the sun to 5° for golden hour and save a PNG of your ship.</li>
+</ul>
+<p class="hint">All designs, equipment and figures in this tool are generic and fictional. They do not describe any real ship, product or navy.</p>
+<script src="{{P}}assets/js/warship.bundle.js" defer></script>

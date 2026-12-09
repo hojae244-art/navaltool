@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나만의 함정 만들기 - 3D 군함 설계 도구 (무료)</title>
+<meta name="description" content="무료 3D 함정 설계 도구: 선체를 만들고 함포, 미사일, 레이더, 헬기 갑판을 달아 실감 나는 바다 위에서 배수량, 흘수, 마력, GM, 항속 거리를 확인합니다.">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://navaltool.com/ko/warship-builder/">
+<link rel="alternate" hreflang="en" href="https://navaltool.com/warship-builder/">
+<link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/warship-builder/">
+<link rel="alternate" hreflang="x-default" href="https://navaltool.com/warship-builder/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="나만의 함정 만들기 - 3D 군함 설계 도구 (무료)">
+<meta property="og:description" content="무료 3D 함정 설계 도구: 선체를 만들고 함포, 미사일, 레이더, 헬기 갑판을 달아 실감 나는 바다 위에서 배수량, 흘수, 마력, GM, 항속 거리를 확인합니다.">
+<meta property="og:url" content="https://navaltool.com/ko/warship-builder/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-J9FYN22C56');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
+<!-- AdSense: paste the AdSense <script> here after approval -->
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../../ko/index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>Naval<b>Tool</b></span></a>
+<button class="menu-btn" aria-label="메뉴" aria-expanded="false">&#9776;</button>
+<nav><a href="../../ko/sea-distance/">해상 거리</a><a href="../../ko/container-load/">컨테이너 적재</a><a href="../../ko/warship-builder/" class="on">나만의 함정 만들기</a><a href="../../ko/tools/">전체 도구</a><a href="../../ko/guides/">가이드</a><a class="lang" href="../../warship-builder/" hreflang="en">English</a></nav>
+</div></header>
+<main>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../../ko/index.html">NavalTool</a> / 선박 설계</div><h1>나만의 함정 만들기: 3D 군함 설계 도구</h1><p class="lead">선체를 고르고 크기와 속력을 정한 뒤 함포, 미사일, 레이더, 헬기 갑판을 달아 보세요. 실감 나는 바다 위에서 내 함정이 완성되고, 배수량·마력·복원성·항속 거리가 바로 계산됩니다.</p><div class="badges"><span class="badge cat">선박 설계</span><span class="badge">무료, 가입 없음</span><span class="badge">브라우저에서 계산</span><span class="badge">공식 공개</span></div></div></section>
+<div class="wrap">
+
+<div class="wb-wrap">
+<div class="wb-view" id="view" data-root="../../">
+<div class="wb-top">
+<div class="wb-views"><button type="button" data-view="hero">3/4</button><button type="button" data-view="side">측면</button><button type="button" data-view="bow">선수</button><button type="button" data-view="stern">선미</button><button type="button" data-view="top">위</button><button type="button" data-view="low">낮게</button></div>
+<div class="wb-acts"><button type="button" id="photo">사진 모드</button><button type="button" id="png">PNG 저장</button><button type="button" id="opts" class="wb-optbtn" aria-label="장면 설정">⚙</button><button type="button" id="full" aria-label="전체 화면">⛶</button></div>
+</div>
+<div class="wb-bottom">
+<div class="wb-badge" id="badge"></div>
+<div class="wb-sliders">
+<label>해 높이 <input type="range" id="sun" min="1" max="60" value="18"></label>
+<label>파도 <input type="range" id="sea" min="0" max="5" step="0.5" value="2"></label>
+<label>속력 <input type="range" id="spd" min="0" max="1" step="0.05" value="0.5"></label>
+<label>화질 <select id="quality"><option value="high">높음</option><option value="low">빠름</option></select></label>
+</div>
+</div>
+<div class="wb-nogl">3D 화면은 WebGL이 필요합니다. 아래 계산은 그대로 쓸 수 있습니다.</div>
+</div>
+<div class="tool">
+<div class="card" id="form">
+<div class="step"><i>1</i><span>기본 설계 고르기</span></div>
+<div class="chips" id="presets"></div>
+<div class="step"><i>2</i><span>선체</span></div>
+<div class="grid">
+<div><label for="hull">선체 형식</label><select id="hull"></select></div>
+<div><label for="paint">도색</label><select id="paint"></select></div>
+<div><label for="L">길이 <b id="LOut"></b> m</label><input type="range" id="L" min="12" max="220" step="1"></div>
+<div><label for="B">폭 <b id="BOut"></b> m</label><input type="range" id="B" min="3" max="40" step="0.1"></div>
+<div><label for="D">주갑판까지 깊이 <b id="DOut"></b> m<span class="tip" tabindex="0" data-tip="중앙부에서 용골부터 주갑판까지의 높이. 흘수는 무게로 자동 계산합니다.">?</span></label><input type="range" id="D" min="1.5" max="20" step="0.1"></div>
+<div><label for="name">함명</label><input id="name" maxlength="24"></div>
+<div><label for="num">선체 번호</label><input id="num" maxlength="4"></div>
+</div>
+<div class="step"><i>3</i><span>속력과 항속 거리</span></div>
+<div class="grid">
+<div><label for="vmax">최고 속력 <b id="vmaxOut"></b> 노트</label><input type="range" id="vmax" min="10" max="50" step="1"></div>
+<div><label for="vcr">순항 속력 <b id="vcrOut"></b> 노트</label><input type="range" id="vcr" min="6" max="30" step="1"></div>
+<div><label for="range">항속 거리 <b id="rangeOut"></b> 해리</label><input type="range" id="range" min="200" max="10000" step="100"></div>
+<div><label for="prop">추진 방식</label><select id="prop"></select></div>
+</div>
+<label class="ck" style="margin-top:10px"><input type="checkbox" id="crewless"> 무인 (승조원 없음)</label>
+<div class="step"><i>4</i><span>무장과 센서</span></div>
+<div id="slots" class="wb-slots"></div>
+<div class="actions"><button class="ghost" id="share" type="button">이 함정 링크 복사</button></div>
+</div>
+<div class="card out-card sticky"><div class="out-title"><h2>내 함정</h2><span class="live">만드는 대로 바로 계산</span></div><div id="out"></div></div>
+</div>
+</div>
+<div class="ad-slot"></div>
+<h2>계산 방법</h2>
+<p>도면이 나오기 전에 조선 엔지니어가 하는 개념 설계 수준의 빠른 추정입니다. 모든 숫자는 여러분이 만든 선체와 장비에서 나옵니다.</p>
+<ul>
+<li><b>선체와 유체정역학:</b> 길이, 폭, 깊이로 선체 곡면을 만들고, 단면별로 수면 아래 부피를 적분해 부력과 무게가 같아지는 흘수를 찾습니다. KB, BM, 수선면도 같은 적분에서 나옵니다.</li>
+<li><b>중량:</b> 선체 구조와 의장은 길이 × 폭 × 깊이에 비례(55 m 이상은 강선, 소형선과 다동선은 알루미늄), 기관은 설치 출력에 비례하고, 여기에 무장·센서, 승조원, 연료, 8% 여유를 더합니다.</li>
+<li><b>마력:</b> ITTC-1957 마찰 저항선과 형상 계수, 프루드 수와 세장비에 따른 조파 저항 경험식을 씁니다. 설치 출력에는 15% 여유가 들어 있습니다.</li>
+<li><b>복원성:</b> GM = KB + BM − KG. KG는 모든 중량 그룹과 장비 높이를 합해 구하고 여유를 더합니다.</li>
+<li><b>연료:</b> 원하는 항속 거리에 대해 순항 출력과 선내 전력 × 연료 소비율 × 항해 시간, 그리고 예비 10%.</li>
+</ul>
+<h2>좋은 설계를 위한 팁</h2>
+<ul>
+<li>날씬한 선체(길이가 폭의 약 8배)는 빠르고, 넓은 선체는 안정적입니다. 대부분의 호위함과 구축함은 L/B가 7.5~9입니다.</li>
+<li>높은 마스트의 큰 레이더처럼 무거운 장비가 높이 있으면 KG가 오르고 GM이 줄어듭니다. GM이 부족하면 폭을 늘리세요.</li>
+<li>프루드 수 약 0.45를 넘으면 마력이 급증합니다. 큰 배로 35노트 이상을 원하면 삼동선을 써 보세요.</li>
+<li>사진 모드에서 해 높이를 5°로 낮추면 노을 장면이 됩니다. PNG로 저장해 보세요.</li>
+</ul>
+<p class="hint">이 도구의 설계, 장비, 수치는 모두 일반적인 가상 값이며 실제 함정, 제품, 해군을 나타내지 않습니다.</p>
+<script src="../../assets/js/warship.bundle.js" defer></script>
+<section class="related"><h2>관련 도구</h2><div class="tools"><a href="../../ko/sea-distance/"><span class="tag new">New · 항해·해운</span><span class="ticon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M7 7.5c6 1 1 7 10 9.2" stroke-dasharray="2.5 2.5"/></svg></span><b>해상 거리</b><span class="d">항구 사이 거리(해리), 속력별 항해 일수와 도착 예정 시각. 수에즈·파나마·희망봉 비교.</span><span class="go">도구 열기 →</span></a><a href="../../ko/hull-coefficients/"><span class="tag">선박 설계</span><span class="ticon n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h20l-2.5 5a2 2 0 0 1-1.8 1.1H6.3A2 2 0 0 1 4.5 18z"/><path d="M7 13V8h6v5M13 10h4v3"/><path d="M2 22c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/></svg></span><b>선형 계수</b><span class="d">주요 치수로 Cb, Cp, Cm, Cwp, Cvp, 배수량, TPC 계산.</span><span class="go">도구 열기 →</span></a><a href="../../ko/admiralty-coefficient/"><span class="tag">선박 설계</span><span class="ticon n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15a9 9 0 0 1 18 0"/><path d="M12 15l4.5-5"/><circle cx="12" cy="15" r="1.4"/><path d="M3 19h18"/></svg></span><b>속력·마력</b><span class="d">어드미럴티 계수로 새 속력·흘수의 마력과 일일 연료량, 감속 운항 표.</span><span class="go">도구 열기 →</span></a></div></section>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="../../ko/index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>NavalTool</span></a><p>해운, 화물, 선박 설계를 위한 무료 도구. 조선공학 전공자가 만들고 검토합니다.</p><p class="small">모든 계산은 브라우저 안에서만 이루어지며 입력값은 서버로 전송되지 않습니다. 결과는 초기 설계와 계획용 추정치입니다. 승인된 복원성 자료, 시운전 결과, 선급 규칙으로 반드시 확인하세요.</p></div>
+<div><h4>도구</h4><a href="../../ko/warship-builder/">나만의 함정 만들기</a><a href="../../ko/sea-distance/">해상 거리</a><a href="../../ko/container-load/">컨테이너 적재</a><a href="../../ko/boat-fuel/">보트 연료·항속</a><a href="../../ko/cii-calculator/">CII 등급</a><a href="../../ko/laytime-calculator/">정박 기간·체선료</a><a href="../../ko/rest-hours/">선원 휴식시간</a><a href="../../ko/ship-size-comparison/">선박 크기 비교</a><a href="../../ko/eca-route-planner/">ECA 항로 계획</a><a href="../../ko/eca-fuel-planner/">ECA 연료 계획</a><a href="../../ko/swept-path/">회전 궤적</a><a href="../../ko/hull-coefficients/">선형 계수</a><a href="../../ko/admiralty-coefficient/">속력·마력</a><a href="../../ko/marine-unit-converter/">단위 변환</a></div>
+<div><h4>사이트</h4><a href="../../ko/about.html">소개</a><a href="../../ko/privacy.html">개인정보처리방침</a><a href="../../ko/contact.html">문의</a><a href="#" class="cookie-link">쿠키 설정</a></div>
+</div>
+<div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>규정·가격 데이터 기준 2026-12</span></div>
+</div></footer>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>

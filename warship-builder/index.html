@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warship Builder - Design Your Own Naval Ship in 3D (Free)</title>
+<meta name="description" content="Free 3D warship designer: shape a hull, fit guns, missiles, radars and a helicopter deck on a realistic ocean, and see displacement, draught, power, GM stability and range.">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://navaltool.com/warship-builder/">
+<link rel="alternate" hreflang="en" href="https://navaltool.com/warship-builder/">
+<link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/warship-builder/">
+<link rel="alternate" hreflang="x-default" href="https://navaltool.com/warship-builder/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Warship Builder - Design Your Own Naval Ship in 3D (Free)">
+<meta property="og:description" content="Free 3D warship designer: shape a hull, fit guns, missiles, radars and a helicopter deck on a realistic ocean, and see displacement, draught, power, GM stability and range.">
+<meta property="og:url" content="https://navaltool.com/warship-builder/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-J9FYN22C56');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
+<!-- AdSense: paste the AdSense <script> here after approval -->
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>Naval<b>Tool</b></span></a>
+<button class="menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav><a href="../sea-distance/">Sea Distance</a><a href="../container-load/">Container Load</a><a href="../warship-builder/" class="on">Warship Builder 3D</a><a href="../tools/">All tools</a><a href="../guides/">Guides</a><a class="lang" href="../ko/warship-builder/" hreflang="ko">한국어</a></nav>
+</div></header>
+<main>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../index.html">NavalTool</a> / Ship design</div><h1>Warship Builder: Design Your Own Naval Ship in 3D</h1><p class="lead">Pick a hull, set the size and speed, fit guns, missiles, radars and a helicopter deck, and watch your ship come to life on a realistic ocean. Displacement, power, stability and range update as you build.</p><div class="badges"><span class="badge cat">Ship design</span><span class="badge">Free, no sign-up</span><span class="badge">Runs in your browser</span><span class="badge">Formulas shown</span></div></div></section>
+<div class="wrap">
+
+<div class="wb-wrap">
+<div class="wb-view" id="view" data-root="../">
+<div class="wb-top">
+<div class="wb-views"><button type="button" data-view="hero">3/4</button><button type="button" data-view="side">Side</button><button type="button" data-view="bow">Bow</button><button type="button" data-view="stern">Stern</button><button type="button" data-view="top">Top</button><button type="button" data-view="low">Low</button></div>
+<div class="wb-acts"><button type="button" id="photo">Photo mode</button><button type="button" id="png">Save PNG</button><button type="button" id="opts" class="wb-optbtn" aria-label="Scene settings">⚙</button><button type="button" id="full" aria-label="Full screen">⛶</button></div>
+</div>
+<div class="wb-bottom">
+<div class="wb-badge" id="badge"></div>
+<div class="wb-sliders">
+<label>Sun <input type="range" id="sun" min="1" max="60" value="18"></label>
+<label>Sea <input type="range" id="sea" min="0" max="5" step="0.5" value="2"></label>
+<label>Speed <input type="range" id="spd" min="0" max="1" step="0.05" value="0.5"></label>
+<label>Quality <select id="quality"><option value="high">High</option><option value="low">Fast</option></select></label>
+</div>
+</div>
+<div class="wb-nogl">3D view needs WebGL. The calculations below still work.</div>
+</div>
+<div class="tool">
+<div class="card" id="form">
+<div class="step"><i>1</i><span>Start from a design</span></div>
+<div class="chips" id="presets"></div>
+<div class="step"><i>2</i><span>Hull</span></div>
+<div class="grid">
+<div><label for="hull">Hull type</label><select id="hull"></select></div>
+<div><label for="paint">Paint</label><select id="paint"></select></div>
+<div><label for="L">Length <b id="LOut"></b> m</label><input type="range" id="L" min="12" max="220" step="1"></div>
+<div><label for="B">Beam <b id="BOut"></b> m</label><input type="range" id="B" min="3" max="40" step="0.1"></div>
+<div><label for="D">Depth to main deck <b id="DOut"></b> m<span class="tip" tabindex="0" data-tip="Height from keel to the main deck amidships. Draught is worked out from the weight.">?</span></label><input type="range" id="D" min="1.5" max="20" step="0.1"></div>
+<div><label for="name">Ship name</label><input id="name" maxlength="24"></div>
+<div><label for="num">Hull number</label><input id="num" maxlength="4"></div>
+</div>
+<div class="step"><i>3</i><span>Speed and range</span></div>
+<div class="grid">
+<div><label for="vmax">Top speed <b id="vmaxOut"></b> kn</label><input type="range" id="vmax" min="10" max="50" step="1"></div>
+<div><label for="vcr">Cruise speed <b id="vcrOut"></b> kn</label><input type="range" id="vcr" min="6" max="30" step="1"></div>
+<div><label for="range">Range <b id="rangeOut"></b> nm</label><input type="range" id="range" min="200" max="10000" step="100"></div>
+<div><label for="prop">Propulsion</label><select id="prop"></select></div>
+</div>
+<label class="ck" style="margin-top:10px"><input type="checkbox" id="crewless"> Unmanned (no crew on board)</label>
+<div class="step"><i>4</i><span>Weapons and sensors</span></div>
+<div id="slots" class="wb-slots"></div>
+<div class="actions"><button class="ghost" id="share" type="button">Copy link to this ship</button></div>
+</div>
+<div class="card out-card sticky"><div class="out-title"><h2>Your ship</h2><span class="live">Updates as you build</span></div><div id="out"></div></div>
+</div>
+</div>
+<div class="ad-slot"></div>
+<h2>How the numbers are worked out</h2>
+<p>This is a concept-design model, the kind of quick estimate naval architects make before any drawings exist. Every number comes from the hull you shape and the equipment you fit:</p>
+<ul>
+<li><b>Hull and hydrostatics:</b> the hull surface is generated from your length, beam and depth. The tool integrates the underwater volume section by section and finds the draught at which buoyancy equals weight. KB, BM and the waterplane come from the same integration.</li>
+<li><b>Weight:</b> structure and outfit scale with length × beam × depth (steel above 55 m, aluminium for small craft and multihulls), machinery with installed power, plus every weapon and sensor, crew, fuel and an 8% margin.</li>
+<li><b>Power:</b> friction from the ITTC-1957 line with a form factor, plus an empirical wave-making term that depends on Froude number and slenderness. Installed power includes a 15% margin.</li>
+<li><b>Stability:</b> GM = KB + BM − KG, with KG summed from every weight group and item height, plus allowances.</li>
+<li><b>Fuel:</b> cruise power and hotel load × specific fuel consumption × time at sea for the range you ask for, plus 10% reserve.</li>
+</ul>
+<h2>Tips for a good design</h2>
+<ul>
+<li>A slender hull (length about 8 times the beam) is fast; a wide hull is stable. Most frigates and destroyers have L/B between 7.5 and 9.</li>
+<li>Heavy items high up, like a big radar on a tall mast, raise KG and reduce GM. Add beam if GM fails.</li>
+<li>Above about Froude number 0.45 power climbs steeply. For 35+ knots on a large ship, try the trimaran.</li>
+<li>Use Photo mode, drop the sun to 5° for golden hour and save a PNG of your ship.</li>
+</ul>
+<p class="hint">All designs, equipment and figures in this tool are generic and fictional. They do not describe any real ship, product or navy.</p>
+<script src="../assets/js/warship.bundle.js" defer></script>
+<section class="related"><h2>Related tools</h2><div class="tools"><a href="../sea-distance/"><span class="tag new">New · Voyage & shipping</span><span class="ticon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M7 7.5c6 1 1 7 10 9.2" stroke-dasharray="2.5 2.5"/></svg></span><b>Sea Distance</b><span class="d">Distance between ports in nautical miles, sailing days at any speed and ETA. Compare Suez, Panama and the Cape.</span><span class="go">Open tool →</span></a><a href="../hull-coefficients/"><span class="tag">Ship design</span><span class="ticon n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h20l-2.5 5a2 2 0 0 1-1.8 1.1H6.3A2 2 0 0 1 4.5 18z"/><path d="M7 13V8h6v5M13 10h4v3"/><path d="M2 22c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/></svg></span><b>Hull Coefficients</b><span class="d">Cb, Cp, Cm, Cwp, Cvp, displacement and TPC from main dimensions.</span><span class="go">Open tool →</span></a><a href="../admiralty-coefficient/"><span class="tag">Ship design</span><span class="ticon n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15a9 9 0 0 1 18 0"/><path d="M12 15l4.5-5"/><circle cx="12" cy="15" r="1.4"/><path d="M3 19h18"/></svg></span><b>Speed & Power</b><span class="d">Power and daily fuel at a new speed or draught with the Admiralty coefficient, plus a slow-steaming table.</span><span class="go">Open tool →</span></a></div></section>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="../index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>NavalTool</span></a><p>Free tools for shipping, cargo and ship design. Built and checked by a naval architect.</p><p class="small">All calculations run in your browser; nothing you enter is sent to a server. Results are estimates for preliminary design and planning only. Always verify against approved stability booklets, sea trial data and class rules.</p></div>
+<div><h4>Tools</h4><a href="../warship-builder/">Warship Builder 3D</a><a href="../sea-distance/">Sea Distance</a><a href="../container-load/">Container Load</a><a href="../boat-fuel/">Boat Fuel & Range</a><a href="../cii-calculator/">CII Rating</a><a href="../laytime-calculator/">Laytime & Demurrage</a><a href="../rest-hours/">Rest Hours (MLC/STCW)</a><a href="../ship-size-comparison/">Ship Size Comparison</a><a href="../eca-route-planner/">ECA Route Planner</a><a href="../eca-fuel-planner/">ECA Fuel Planner</a><a href="../swept-path/">Swept Path</a><a href="../hull-coefficients/">Hull Coefficients</a><a href="../admiralty-coefficient/">Speed & Power</a><a href="../marine-unit-converter/">Units</a></div>
+<div><h4>Site</h4><a href="../about.html">About</a><a href="../privacy.html">Privacy Policy</a><a href="../contact.html">Contact</a><a href="#" class="cookie-link">Cookie settings</a></div>
+</div>
+<div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>Regulation & price data as of 2026-12</span></div>
+</div></footer>
+<script src="../assets/js/ui.js"></script>
+</body>
+</html>

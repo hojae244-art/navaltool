@@ -37,3 +37,7 @@ IP 목록 출처: https://docs.github.com/en/pages/configuring-a-custom-domain-f
 ## 애드센스
 도구가 10개 안팎이 되고 검색 유입이 생긴 뒤 신청. 승인 후 각 페이지 `<head>`의 주석 자리에 코드, 루트에 `ads.txt` 추가.
 연락처 메일(navaltool.contact@gmail.com)은 `_build/content/contact.html`, `ko/contact.html`, 개인정보처리방침에 있으며, 스팸 수집을 줄이려고 `assets/js/ui.js`가 화면에서 주소를 조합합니다.
+
+## Credits
+
+- 3D rendering in the Warship Builder uses [three.js](https://threejs.org/) (MIT licence), including its Water and Sky examples and the `waternormals.jpg` texture. Source for the builder is in `_build/warship/` (`npm install && npm run build`).
