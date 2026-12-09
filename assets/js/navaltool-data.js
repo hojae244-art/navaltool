@@ -4,6 +4,23 @@ const NAVALTOOL_DATA = {
   asOf: '2026-12',
   // Reference bunker prices, USD/t (rough global port average; users can overwrite on the page)
   prices: { vlsfo: 580, mgo: 780, hsfo: 470, urea: 350 },
+  // EU ETS: allowance price (EUR/t CO2e), EUR->USD, share of emissions surrendered for the year
+  ets: { euaEur: 75, eurUsd: 1.08, phaseIn: { 2024: 0.4, 2025: 0.7, 2026: 1.0 } },
+  // EU/EEA ports in the port list (for EU ETS). Non-EU transshipment hubs (Tanger Med, East Port Said)
+  // do not count as a port of call under the ETS rules, so they are not listed.
+  euPorts: ['RTM', 'ANR', 'HAM', 'BRV', 'LEH', 'DUB', 'GDN', 'GOT', 'OSL', 'ZEE', 'AMS', 'KLA', 'RIG', 'HEL', 'BIL', 'LIS',
+    'PIR', 'GOA', 'GIT', 'BCN', 'VLC', 'ALG', 'MRS', 'NAP', 'LIV', 'CSK', 'RJK'],
+  // Indicative ship presets: speed (kn), main engine t/day at that speed, aux t/day, LOA, B, T (m)
+  ships: {
+    feeder: { en: 'Container feeder (~1,700 TEU)', ko: '컨테이너 피더 (~1,700 TEU)', v: 16, me: 30, aux: 3, loa: 172, b: 27.6, t: 9.5 },
+    neo: { en: 'Container neo-panamax (~13,000 TEU)', ko: '컨테이너 네오파나맥스 (~13,000 TEU)', v: 17, me: 95, aux: 7, loa: 366, b: 48.2, t: 15.0 },
+    ulcv: { en: 'Container ULCV (~24,000 TEU)', ko: '초대형 컨테이너선 (~24,000 TEU)', v: 16, me: 120, aux: 9, loa: 400, b: 61.5, t: 16.0 },
+    supramax: { en: 'Bulk carrier Supramax/Ultramax (~60k dwt)', ko: '벌크선 수프라맥스 (~6만 dwt)', v: 12.5, me: 24, aux: 2.5, loa: 200, b: 32.3, t: 13.0 },
+    capesize: { en: 'Bulk carrier Capesize (~180k dwt)', ko: '벌크선 케이프사이즈 (~18만 dwt)', v: 12.5, me: 42, aux: 3, loa: 292, b: 45, t: 18.2 },
+    mr: { en: 'Product tanker MR (~50k dwt)', ko: '석유제품선 MR (~5만 dwt)', v: 13, me: 25, aux: 3.5, loa: 183, b: 32.2, t: 13.3 },
+    vlcc: { en: 'Crude tanker VLCC (~300k dwt)', ko: '원유운반선 VLCC (~30만 dwt)', v: 13, me: 62, aux: 6, loa: 333, b: 60, t: 22.5 },
+    pctc: { en: 'Car carrier PCTC (~7,000 CEU)', ko: '자동차운반선 PCTC (~7,000 CEU)', v: 17, me: 48, aux: 4, loa: 200, b: 32.3, t: 9.5 },
+  },
   sources: {
     regulations: 'MARPOL Annex VI Reg. 13 & 14; MEPC.392(82); MEPC.407(84)',
     prices: 'Indicative averages of published Singapore, Rotterdam and Fujairah bunker prices',
