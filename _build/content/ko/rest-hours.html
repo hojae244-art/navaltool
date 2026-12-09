@@ -1,0 +1,33 @@
+<h1>선원 휴식시간 점검기 (MLC·STCW)</h1>
+<p class="lead">격자를 누르거나 끌어서 일주일 근무 시간을 표시하세요. MLC 2006과 STCW 최소 휴식시간 기준을 모든 24시간·7일 구간에 대해 검사하고, 어디서 기준을 어기는지 보여 줍니다.</p>
+<div class="card" id="form">
+<div class="chips" style="margin:0 0 12px"><span class="hint">시작 일정:</span>
+<button type="button" data-pre="w4">4시간 근무 8시간 휴식 (00-04 / 12-16)</button>
+<button type="button" data-pre="w4b">4시간 근무 8시간 휴식 (04-08 / 16-20)</button>
+<button type="button" data-pre="w6">6시간 교대</button>
+<button type="button" data-pre="day">주간 근무 08-17</button>
+<button type="button" data-pre="port">당직 + 입항 2일</button>
+<button type="button" data-pre="clear">지우기</button>
+</div>
+<div class="rh-wrap"><div id="grid"></div></div>
+<div class="rh-key"><span>휴식</span><span class="w">근무</span><span>한 칸은 30분입니다. 끌어서 칠하고, 다시 누르면 지워집니다.</span></div>
+<div class="actions"><button class="ghost" id="share" type="button">링크 복사</button></div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>점검 결과</h2><span class="live">그리는 대로 바로 점검</span></div><div id="out"></div></div>
+<div class="ad-slot"></div>
+<h2>휴식시간 기준</h2>
+<p>해사노동협약(MLC 2006, 기준 A2.3)과 STCW(제VIII/1규칙, A-VIII/1절)는 선원의 최소 휴식시간을 정합니다.</p>
+<ul>
+<li><b>어느 24시간 동안에도 10시간 이상</b> 휴식.</li>
+<li><b>어느 7일 동안에도 77시간 이상</b> 휴식.</li>
+<li>휴식은 <b>최대 두 번</b>으로 나눌 수 있고, 그중 한 번은 <b>6시간 이상</b>이어야 합니다.</li>
+<li>휴식과 다음 휴식 사이 간격은 <b>14시간</b>을 넘으면 안 됩니다.</li>
+</ul>
+<p>"어느 24시간"은 자정부터 자정까지가 아니라 움직이는 구간입니다. 날짜별로는 괜찮아 보여도 예를 들어 오늘 18시부터 내일 18시 사이에서 기준을 어길 수 있습니다. 이 점검기는 30분마다 시작점을 바꿔 모두 검사합니다.</p>
+<h2>근무시간 기준</h2>
+<p>MLC는 기국이 휴식시간 대신 최대 근무시간을 정하도록 허용합니다. 어느 24시간에도 14시간, 어느 7일에도 72시간 이하입니다. 일정이 이를 넘으면 안내 문구를 보여 줍니다.</p>
+<h2>훈련, 비상 상황, 예외</h2>
+<p>소집과 훈련은 휴식을 최대한 덜 방해하게 해야 하고, 빼앗긴 휴식은 보상해야 합니다. 비상 시 선장은 일정을 중단할 수 있습니다. STCW는 기국 승인 예외(예: 연속 2주 이내 7일 70시간)도 허용하지만 이 도구는 반영하지 않습니다.</p>
+<p class="hint">공식 기록은 본선의 승인된 휴식시간 기록부나 소프트웨어를 쓰세요. 이 도구는 당직 일정을 짜고 일주일을 한눈에 점검하는 용도입니다.</p>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/rest-hours.js"></script>

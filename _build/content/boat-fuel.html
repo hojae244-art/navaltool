@@ -1,0 +1,56 @@
+<h1>Boat Fuel, Range & Hull Speed Calculator</h1>
+<p class="lead">How far can your boat go on a tank, how much fuel will the trip take, and what is your hull speed? Works for runabouts, cruisers, trawlers and sailboats under power.</p>
+<div class="tool">
+<div class="card" id="form" data-live="calc">
+<div class="chips" style="margin:0 0 14px"><span class="hint">Examples:</span>
+<button type="button" data-preset="us,17,3000,150,g4,p,50,75">19 ft runabout</button>
+<button type="button" data-preset="us,21,5500,250,g4,p,90,75">24 ft cuddy cabin</button>
+<button type="button" data-preset="us,31,22000,220,d,d,300,75">34 ft trawler</button>
+<button type="button" data-preset="us,29,15000,40,d,d,40,75">35 ft sailboat</button>
+</div>
+<div class="step"><i>1</i><span>Your boat</span></div>
+<div class="grid">
+<div><label for="units">Units</label><select id="units"><option value="us">US (ft, lb, hp, gal)</option><option value="m">Metric (m, kg, kW, L)</option></select></div>
+<div><label for="hull">Hull type<span class="tip" tabindex="0" data-tip="Displacement: sailboats, trawlers, workboats that push through the water. Planing: boats that climb on top of the water at speed.">?</span></label><select id="hull"><option value="d">Displacement</option><option value="s">Semi-displacement</option><option value="p" selected>Planing</option><option value="f">Planing, performance</option></select></div>
+<div><label for="lwl">Waterline length (<span class="u-len">ft</span>)<span class="tip" tabindex="0" data-tip="Length at the waterline, usually 85-90% of the overall length.">?</span></label><input id="lwl" type="number" step="0.1" value="17"></div>
+<div><label for="wt">Loaded weight (<span class="u-wt">lb</span>)<span class="tip" tabindex="0" data-tip="Boat + engine + fuel + people + gear.">?</span></label><input id="wt" type="number" value="3000"></div>
+</div>
+<div class="step"><i>2</i><span>Engine and tank</span></div>
+<div class="grid">
+<div><label for="hp">Total engine power (<span class="u-pw">hp</span>)</label><input id="hp" type="number" value="150"></div>
+<div><label for="eng">Engine</label><select id="eng"><option value="g4">Gasoline 4-stroke</option><option value="g2">Gasoline 2-stroke (DFI)</option><option value="d">Diesel</option></select></div>
+<div><label for="rpm">Cruise RPM (% of max)<span class="tip" tabindex="0" data-tip="Example: 4,000 rpm on a 5,500 rpm engine is 73%. Power drops with the cube of rpm.">?</span></label><input id="rpm" type="number" min="30" max="100" value="75"></div>
+<div><label for="tank">Fuel tank (<span class="u-vol">US gal</span>)</label><input id="tank" type="number" value="50"></div>
+</div>
+<div class="step"><i>3</i><span>Trip <span class="hint">(optional)</span></span></div>
+<div class="grid">
+<div><label for="dist">Trip distance (nm)</label><input id="dist" type="number" placeholder="e.g. 40"></div>
+<div><label for="price">Fuel price per <span class="u-vol">US gal</span></label><input id="price" type="number" step="0.01" placeholder="e.g. 4.50"></div>
+</div>
+<details class="adv"><summary>More options <span class="hint">· known fuel burn, speed, reserve</span></summary><div class="body"><div class="grid">
+<div><label for="gph">Known fuel burn (<span class="u-fph">gal/h</span>)<span class="tip" tabindex="0" data-tip="From your fuel flow meter or engine maker's chart. Overrides the estimate.">?</span></label><input id="gph" type="number" step="0.1"></div>
+<div><label for="kn">Known speed (kn)<span class="tip" tabindex="0" data-tip="From your GPS at that rpm. Overrides the estimate.">?</span></label><input id="kn" type="number" step="0.1"></div>
+<div><label for="res">Reserve (%)</label><input id="res" type="number" value="10"></div>
+</div></div></details>
+<div class="actions"><button id="calc" hidden>Calculate</button><button class="ghost" id="share" type="button">Copy link</button></div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>Results</h2><span class="live">Updates as you type</span></div><div id="out"></div></div>
+</div>
+<div class="ad-slot"></div>
+<h2>What is hull speed?</h2>
+<p>A displacement hull makes a bow wave and a stern wave. As speed rises the wave gets longer, and at about <span class="f">1.34 × √LWL</span> knots (LWL in feet) the wave is as long as the boat. Going faster means climbing your own bow wave, which takes a lot more power. That speed is called hull speed. A 30 ft waterline gives about 7.3 knots; a 40 ft waterline about 8.5 knots.</p>
+<p>Planing boats get past this by lifting onto the water surface. They need far more power per pound, but once on plane the speed is set mainly by the weight-to-power ratio, not the length.</p>
+<h2>How the estimate works</h2>
+<ul>
+<li><b>Power at cruise:</b> propeller power rises with the cube of rpm, so 75% rpm ≈ 42% power.</li>
+<li><b>Fuel burn:</b> power × specific fuel consumption ÷ fuel weight. Typical values: gasoline 4-stroke 0.50 lb/hp·h, diesel 0.40 lb/hp·h; gasoline weighs 6.1 lb/gal, diesel 7.1 lb/gal. A quick rule: gasoline ≈ hp × 0.08 gal/h, diesel ≈ hp × 0.055 gal/h at the power actually used. Engines are less efficient at low load, so the calculator adds a part-load penalty.</li>
+<li><b>Displacement speed:</b> Dave Gerr's formula, speed-length ratio = 10.665 ÷ (lb per shp)<sup>1/3</sup>, capped near hull speed.</li>
+<li><b>Planing speed:</b> Crouch's formula, mph = C ÷ √(lb per shp), with C ≈ 150 for typical runabouts and cruisers, 190 for performance boats.</li>
+</ul>
+<h2>The rule of thirds</h2>
+<p>Many boaters plan with one third of the tank for the trip out, one third for the way back and one third in reserve. Wind, current and a heavier load can easily raise burn by a third, so the reserve is not wasted fuel.</p>
+<h2>FAQ</h2>
+<p><b>Why is my best economy at low rpm?</b><br>For displacement boats, fuel per mile keeps falling as you slow down. Planing boats often have a second sweet spot just after getting on plane; below that they plough and burn more per mile.</p>
+<p><b>Is this accurate for my boat?</b><br>It is a planning estimate. Measure your real burn once (fill up, run a known distance, fill up again) and type it under More options for a much better range.</p>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/boat-fuel.js"></script>

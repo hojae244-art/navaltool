@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정박 기간과 체선료 기초: NOR, SHINC, SHEX, 조출료 | NavalTool</title>
+<meta name="description" content="항해용선의 정박 기간 계산법, 약어 뜻, 정박 기간 계산서 검토 순서.">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://navaltool.com/ko/guides/laytime-demurrage-basics/">
+<link rel="alternate" hreflang="en" href="https://navaltool.com/guides/laytime-demurrage-basics/">
+<link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/guides/laytime-demurrage-basics/">
+<link rel="alternate" hreflang="x-default" href="https://navaltool.com/guides/laytime-demurrage-basics/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="정박 기간과 체선료 기초: NOR, SHINC, SHEX, 조출료 | NavalTool">
+<meta property="og:description" content="항해용선의 정박 기간 계산법, 약어 뜻, 정박 기간 계산서 검토 순서.">
+<meta property="og:url" content="https://navaltool.com/ko/guides/laytime-demurrage-basics/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-J9FYN22C56');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
+<!-- AdSense: paste the AdSense <script> here after approval -->
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../../../ko/index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>Naval<b>Tool</b></span></a>
+<button class="menu-btn" aria-label="메뉴" aria-expanded="false">&#9776;</button>
+<nav><a href="../../../ko/sea-distance/">해상 거리</a><a href="../../../ko/container-load/">컨테이너 적재</a><a href="../../../ko/eca-route-planner/">ECA 항로 계획</a><a href="../../../ko/tools/">전체 도구</a><a href="../../../ko/guides/" class="on">가이드</a><a class="lang" href="../../../guides/laytime-demurrage-basics/" hreflang="en">English</a></nav>
+</div></header>
+<main>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../../../ko/index.html">NavalTool</a> / <a href="../../../ko/guides/">가이드</a></div><h1>정박 기간과 체선료 기초: NOR, SHINC, SHEX, 조출료 쉽게 이해하기</h1><p class="lead">항해용선에서 정박 기간(laytime)을 어떻게 계산하는지, 자주 쓰는 약어는 무슨 뜻인지, 정박 기간 계산서를 한 줄씩 어떻게 검토하는지 쉽게 정리합니다.</p><div class="badges"><span class="badge cat">가이드</span><span class="badge">2026년 12월 갱신</span><span class="badge">출처 표기</span></div></div></section>
+<div class="wrap">
+<article class="prose">
+<p class="meta">2026년 12월 업데이트</p>
+<h2>정박 기간이 왜 있을까</h2>
+<p>항해용선에서 선주는 화물을 운송하고 운임을 받습니다. 항구에 머무는 시간은 선주에게 비용이므로 용선계약은 용선자에게 짐을 싣고 내리는 데 쓸 수 있는 시간, 곧 <b>정박 기간</b>을 정해 줍니다. 이 시간을 넘기면 용선자는 미리 정한 일일 요율로 <b>체선료</b>를 내고, 일찍 끝내면 관례상 체선료의 절반인 <b>조출료</b>를 받을 수 있습니다.</p>
+<h2>정박 기간은 얼마?</h2>
+<p>보통 "기상 작업일당 10,000톤"처럼 하역 속도로 적거나 고정 시간으로 적습니다. 하역 속도로 적었다면 <span class="f">정박 기간 = 화물량 ÷ 하역 속도</span>입니다. 50,000톤을 하루 15,000톤으로 하역하면 3.333일, 곧 3일 8시간입니다.</p>
+<h2>언제부터 계산할까?</h2>
+<p>정박 기간은 세 가지가 갖춰져야 시작합니다. 배가 (선석이나 약정 대기 장소에) <b>도착</b>했고, 하역 <b>준비</b>가 됐고, 선장이 유효한 <b>하역 준비 완료 통지(NOR)</b>를 냈어야 합니다. 대부분의 계약은 그 뒤 보통 6시간이나 12시간의 <b>턴 타임</b>을 두고 나서 계산을 시작합니다. GENCON 방식에서는 정오 전 NOR이면 당일 13:00, 정오 후면 다음 작업일 06:00부터 계산합니다.</p>
+<h2>약어 정리</h2>
+<div class="tablewrap"><table>
+<tr><th>약어</th><th>뜻</th></tr>
+<tr><td>SHINC</td><td>일요일·공휴일 포함: 모든 시간을 계산.</td></tr>
+<tr><td>SHEX</td><td>일요일·공휴일 제외.</td></tr>
+<tr><td>SATPM SHEX</td><td>토요일 오후·일요일·공휴일 제외. 보통 토 12:00 ~ 월 08:00.</td></tr>
+<tr><td>SSHEX</td><td>토·일·공휴일 제외.</td></tr>
+<tr><td>FHEX</td><td>금요일·공휴일 제외. 중동 항구에서 흔함.</td></tr>
+<tr><td>WWD</td><td>기상 작업일: 날씨 때문에 작업할 수 없는 시간은 계산하지 않음.</td></tr>
+<tr><td>UU / EIU</td><td>사용하지 않으면 / 사용해도: 제외 시간에 실제 작업하면 계산하는지 여부.</td></tr>
+</table></div>
+<h2>한번 체선이면 계속 체선</h2>
+<p>정박 기간이 끝나면 배는 체선 상태가 되고 예외 조항은 더 이상 적용되지 않습니다. 주말, 공휴일, 비도 시계를 멈추지 못합니다. 본선 크레인 고장처럼 선주 책임인 중단만 보통 공제됩니다. 그래서 분쟁에서는 정박 기간이 끝난 정확한 시각이 매우 중요합니다.</p>
+<h2>정박 기간 계산서 읽는 법</h2>
+<ol>
+<li>NOR 시각과 유효성, 턴 타임 뒤 정박 기간 시작 시각을 확인합니다.</li>
+<li>사실 기록서(SOF)를 구간별로 보며 전부 계산하는 시간, 50%만 계산하는 시간(일부 창구만 비로 멈춘 경우 등), 계산하지 않는 시간을 나눕니다.</li>
+<li>SHEX, FHEX 같은 조건은 정박 기간이 끝날 때까지만 적용합니다.</li>
+<li>정박 기간 만료 시각을 찾습니다. 그 뒤는 선주 책임 중단을 빼고 모두 체선입니다.</li>
+<li>체선 시간(일 단위 소수)에 일일 요율을 곱합니다.</li>
+</ol>
+<p>예: 월요일 15:00부터 3일 8시간의 정박 기간이 시작되고 화요일에 비로 7시간 멈췄다면 금요일 06:00에 끝납니다. 토요일 05:00에 하역을 마치면 체선 23시간이고, 일 22,000달러라면 체선료는 21,083달러입니다.</p>
+<h2>가역 정박 기간과 평균 계산</h2>
+<p><b>가역(reversible)</b> 정박 기간은 선적과 양하 시간을 합쳐서, 선적항에서 아낀 시간을 양하항에서 쓸 수 있게 합니다. <b>평균(averaging)</b>은 항구별로 따로 계산한 뒤 체선료와 조출료를 상계합니다. 결과가 꽤 달라질 수 있으니 계산 전에 조항을 확인하세요.</p>
+<div class="callout"><b>계산서를 검토해 보세요.</b> <a href="../../../ko/laytime-calculator/">정박 기간·체선료 계산기</a>는 SHINC, SHEX, SATPM, 금요일 조건, 턴 타임, 공휴일, 공제 시간을 분 단위로 반영하고 공유할 수 있는 일별 계산서를 만들어 줍니다.</div>
+<h2>출처</h2>
+<ul class="sources">
+<li>BIMCO, CMI, FONASBA, INTERCARGO: Laytime Definitions for Charter Parties 2013.</li>
+<li>BIMCO GENCON 1994 표준 항해용선계약서, 제6조(정박 기간).</li>
+</ul>
+</article>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="../../../ko/index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>NavalTool</span></a><p>해운, 화물, 선박 설계를 위한 무료 도구. 조선공학 전공자가 만들고 검토합니다.</p><p class="small">모든 계산은 브라우저 안에서만 이루어지며 입력값은 서버로 전송되지 않습니다. 결과는 초기 설계와 계획용 추정치입니다. 승인된 복원성 자료, 시운전 결과, 선급 규칙으로 반드시 확인하세요.</p></div>
+<div><h4>도구</h4><a href="../../../ko/sea-distance/">해상 거리</a><a href="../../../ko/container-load/">컨테이너 적재</a><a href="../../../ko/boat-fuel/">보트 연료·항속</a><a href="../../../ko/cii-calculator/">CII 등급</a><a href="../../../ko/laytime-calculator/">정박 기간·체선료</a><a href="../../../ko/rest-hours/">선원 휴식시간</a><a href="../../../ko/ship-size-comparison/">선박 크기 비교</a><a href="../../../ko/eca-route-planner/">ECA 항로 계획</a><a href="../../../ko/eca-fuel-planner/">ECA 연료 계획</a><a href="../../../ko/swept-path/">회전 궤적</a><a href="../../../ko/hull-coefficients/">선형 계수</a><a href="../../../ko/admiralty-coefficient/">속력·마력</a><a href="../../../ko/marine-unit-converter/">단위 변환</a></div>
+<div><h4>사이트</h4><a href="../../../ko/about.html">소개</a><a href="../../../ko/privacy.html">개인정보처리방침</a><a href="../../../ko/contact.html">문의</a><a href="#" class="cookie-link">쿠키 설정</a></div>
+</div>
+<div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>규정·가격 데이터 기준 2026-12</span></div>
+</div></footer>
+<script src="../../../assets/js/ui.js"></script>
+</body>
+</html>

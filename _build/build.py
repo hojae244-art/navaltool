@@ -13,6 +13,11 @@ ICONS = {
  'power': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15a9 9 0 0 1 18 0"/><path d="M12 15l4.5-5"/><circle cx="12" cy="15" r="1.4"/><path d="M3 19h18"/></svg>',
  'units': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>',
  'truck': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="6" width="12" height="9" rx="1"/><path d="M13.5 9h4l3 3v3h-7"/><circle cx="5.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>',
+ 'boat': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h18l-3 5H6z"/><path d="M12 3v11M12 4l6 8h-6"/><path d="M2 22c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/></svg>',
+ 'leaf': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 19l8-8"/></svg>',
+ 'clock': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M17 3.5l2.5 2.5"/></svg>',
+ 'rest': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16M13 13h5M13 16h3"/></svg>',
+ 'size': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h14l-2 3H4z"/><path d="M2 17h20l-2.5 3H4.5z"/><path d="M5 6v3M9 4v5"/></svg>',
 }
 # path, content file, category, icon, tint, new?, en=(menu name, card desc, <title>, meta description), ko=(...)
 TOOLS = [
@@ -26,6 +31,31 @@ TOOLS = [
    "Container Load Calculator - CBM, 20ft/40ft/HC & 3D Loading Plan", "Free container load calculator: total CBM and weight, number of 20ft, 40ft and 40ft high cube containers, pallets, stacking rules and a 3D loading plan."),
   ("컨테이너 적재", "CBM, 무게, 20피트·40피트·하이큐브가 몇 개 필요한지와 3D 적재도.",
    "컨테이너 적재 계산기 - CBM, 20피트·40피트·하이큐브, 3D 적재도", "무료 컨테이너 적재 계산기: 총 CBM과 무게, 20피트·40피트·40피트 하이큐브 수량, 팔레트, 적층 조건, 3D 적재도.")),
+ ("boat-fuel/", "boat-fuel.html", "crew", "boat", "s", True,
+  ("Boat Fuel & Range", "How far your boat goes on a tank, trip fuel and cost, hull speed and the most economical rpm.",
+   "Boat Fuel & Range Calculator - Fuel Burn, MPG, Hull Speed", "Free boat fuel calculator: gallons or litres per hour, range on a tank, trip fuel and cost, hull speed, rule of thirds and the most economical rpm for planing and displacement boats."),
+  ("보트 연료·항속", "연료 한 탱크로 갈 수 있는 거리, 항해 연료와 비용, 선체 속도, 가장 경제적인 rpm.",
+   "보트 연료·항속 거리 계산기 - 시간당 연료, 연비, 선체 속도", "무료 보트 연료 계산기: 시간당 연료(L/h), 한 탱크 항속 거리, 항해 연료와 비용, 선체 속도, 3분의 1 규칙, 경제 rpm.")),
+ ("cii-calculator/", "cii.html", "reg", "leaf", "", True,
+  ("CII Rating", "Attained and required CII, A to E rating for 2023-2030 and the CO2 or speed cut needed to stay at C.",
+   "CII Calculator - Carbon Intensity Indicator Rating A-E (2023-2030)", "Free IMO CII calculator: attained CII, required CII with 2027-2030 reduction factors, A-E rating boundaries for every ship type, and the CO2 cut needed to reach C."),
+  ("CII 등급", "달성·요구 CII, 2023~2030년 A~E 등급, C 등급 유지에 필요한 CO2·속력 감축.",
+   "CII 계산기 - 탄소집약도 지표 A~E 등급 (2023~2030)", "무료 IMO CII 계산기: 달성 CII, 2027~2030 감축률을 반영한 요구 CII, 선종별 A~E 등급 경계, C 등급에 필요한 CO2 감축량.")),
+ ("laytime-calculator/", "laytime.html", "reg", "clock", "", True,
+  ("Laytime & Demurrage", "Laytime used, demurrage or despatch with SHINC/SHEX terms, turn time and stoppages.",
+   "Laytime & Demurrage Calculator - SHINC, SHEX, Despatch", "Free laytime calculator: laytime allowed and used, demurrage or despatch, SHINC, SHEX, SATPM and Friday exclusions, turn time, holidays, deductions and a daily statement."),
+  ("정박 기간·체선료", "SHINC·SHEX 조건, 턴 타임, 작업 중단을 반영한 정박 기간과 체선료·조출료.",
+   "정박 기간(레이타임)·체선료 계산기 - SHINC, SHEX, 조출료", "무료 레이타임 계산기: 허용·사용 정박 기간, 체선료와 조출료, SHINC·SHEX·SATPM·금요일 제외, 턴 타임, 공휴일, 공제 시간, 일별 계산서.")),
+ ("rest-hours/", "rest-hours.html", "crew", "rest", "n", True,
+  ("Rest Hours (MLC/STCW)", "Draw your week of watches and check the 10 h / 77 h rest rules for every 24-hour period.",
+   "Seafarer Rest Hours Calculator - MLC 2006 & STCW Compliance Check", "Free MLC and STCW hours of rest checker: draw a week of watches and test 10 hours in any 24, 77 hours in any 7 days, two rest periods and the 14-hour interval."),
+  ("선원 휴식시간", "일주일 당직을 그려 보고 어느 24시간에도 10시간, 7일 77시간 기준을 점검.",
+   "선원 휴식시간 계산기 - MLC 2006·STCW 기준 점검", "무료 MLC·STCW 휴식시간 점검기: 일주일 당직을 그리면 24시간 10시간, 7일 77시간, 휴식 2회 분할, 14시간 간격 기준을 검사합니다.")),
+ ("ship-size-comparison/", "ship-size.html", "util", "size", "n", True,
+  ("Ship Size Comparison", "Container ships, tankers, carriers and the Titanic side by side, to scale, with canal fit.",
+   "Ship Size Comparison - Container Ship vs Titanic vs Aircraft Carrier", "Compare ship sizes to scale: ultra large container ships, VLCC, Valemax, LNG carriers, cruise ships, aircraft carriers, the Titanic, a football pitch and the Eiffel Tower."),
+  ("선박 크기 비교", "컨테이너선, 탱커, 항공모함, 타이타닉을 같은 축척으로 나란히, 운하 통과 여부까지.",
+   "선박 크기 비교 - 컨테이너선 vs 타이타닉 vs 항공모함", "같은 축척으로 선박 크기 비교: 초대형 컨테이너선, VLCC, 광석선, LNG선, 크루즈선, 항공모함, 타이타닉, 축구장, 에펠탑.")),
  ("eca-route-planner/", "eca-route.html", "reg", "route", "", False,
   ("ECA Route Planner", "Route map, distance inside Emission Control Areas, MGO vs VLSFO, EU ETS, Suez vs Cape and scrubber payback.",
    "ECA Route Planner - Emission Control Area Distance, MGO & Scrubber Cost Calculator", "Pick two ports and see the sea route, distance inside SOx and NOx Emission Control Areas, MGO and VLSFO consumption, fuel cost, CO2, scrubber payback and canal fit."),
@@ -108,11 +138,11 @@ LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32
 
 # category label and breadcrumb section for each tool page (English path -> key)
 T = {"en": {"menu": "Menu", "cookies": "Cookie settings", "tools": "Tools", "home": "Home", "site": "Site",
-            "cats": {"guide": "Guide", "reg": "Voyage & shipping", "design": "Ship design", "roro": "Cargo & Ro-Ro", "util": "Utilities"},
+            "cats": {"guide": "Guide", "reg": "Voyage & shipping", "design": "Ship design", "roro": "Cargo & Ro-Ro", "crew": "Seafarers & boating", "util": "Utilities & explore"},
             "badges": ["Free, no sign-up", "Runs in your browser", "Formulas shown"], "gbadges": ["Updated December 2026", "Sources cited"],
             "data": "Regulation & price data as of", "blurb": "Free tools for shipping, cargo and ship design. Built and checked by a naval architect."},
      "ko": {"menu": "메뉴", "cookies": "쿠키 설정", "tools": "도구", "home": "홈", "site": "사이트",
-            "cats": {"guide": "가이드", "reg": "항해·해운", "design": "선박 설계", "roro": "화물·로로", "util": "유틸리티"},
+            "cats": {"guide": "가이드", "reg": "항해·해운", "design": "선박 설계", "roro": "화물·로로", "crew": "선원·보트", "util": "유틸리티·알아보기"},
             "badges": ["무료, 가입 없음", "브라우저에서 계산", "공식 공개"], "gbadges": ["2026년 12월 갱신", "출처 표기"],
             "data": "규정·가격 데이터 기준", "blurb": "해운, 화물, 선박 설계를 위한 무료 도구. 조선공학 전공자가 만들고 검토합니다."}}
 HEAD_RE = re.compile(r'^\s*<h1>(.*?)</h1>\s*(?:<p class="lead">(.*?)</p>)?', re.S)
@@ -138,7 +168,7 @@ def page(path, title, desc, body, lang="en"):
         body = body + related(sect, lang)
     if '{{GUIDES}}' in body:
         body = body.replace('{{GUIDES}}', guide_list(lang, 3))
-    body = body.replace('{{P}}', p).replace('{{ASOF}}', AS_OF)
+    body = body.replace('{{P}}', p).replace('{{ASOF}}', AS_OF).replace('{{NTOOLS}}', str(len(TOOLS)))
     if body.lstrip().startswith("<!--full-->"):
         main = body
     else:
@@ -210,6 +240,16 @@ def load(name):
     return (ROOT / "_build" / "content" / name).read_text()
 
 GUIDES = [  # slug, tool path, (en title, en desc), (ko title, ko desc)
+ ("cii-rating-explained", "cii-calculator/", ("CII Rating Explained: How the A-E Carbon Intensity Grade Works (2023-2030)", "Attained vs required CII, the 2027-2030 reduction factors, rating boundaries, and what ships do when they slip to D or E."),
+  ("CII 등급 쉽게 이해하기: A~E 탄소집약도 등급의 원리", "달성·요구 CII, 2027~2030 감축률, 등급 경계, D·E 등급일 때 할 수 있는 일.")),
+ ("laytime-demurrage-basics", "laytime-calculator/", ("Laytime and Demurrage Basics: NOR, SHINC, SHEX and Despatch Explained", "How laytime is counted in a voyage charter, what the abbreviations mean, and how to check a laytime statement step by step."),
+  ("정박 기간과 체선료 기초: NOR, SHINC, SHEX, 조출료", "항해용선의 정박 기간 계산법, 약어 뜻, 정박 기간 계산서 검토 순서.")),
+ ("seafarer-rest-hours", "rest-hours/", ("Seafarer Rest Hours: The MLC and STCW Rules in Plain Language", "10 hours in any 24, 77 in any 7 days, two periods and the 14-hour gap: the rules, the rolling-window trap and common watch systems."),
+  ("선원 휴식시간: MLC와 STCW 기준 쉽게 정리", "24시간 10시간, 7일 77시간, 휴식 2회, 14시간 간격 기준과 움직이는 24시간 함정, 당직 방식 비교.")),
+ ("boat-fuel-range", "boat-fuel/", ("Boat Fuel Consumption and Range: How to Estimate It Before You Go", "Gallons per hour, nautical miles per gallon, hull speed, planing sweet spots and the rule of thirds, with rules of thumb."),
+  ("보트 연료 소모량과 항속 거리: 출항 전에 계산하는 법", "시간당 연료, 연비, 선체 속도, 활주형 경제 속력, 3분의 1 규칙과 경험식.")),
+ ("ship-sizes-explained", "ship-size-comparison/", ("Ship Sizes Explained: Panamax, Suezmax, Capesize, VLCC and More", "What the -max names mean, the size classes of bulk carriers, tankers and container ships, and how big the largest ships really are."),
+  ("선박 크기 총정리: 파나막스, 수에즈막스, 케이프사이즈, VLCC", "-막스 이름의 뜻, 벌크선·탱커·컨테이너선 선형, 가장 큰 배는 얼마나 큰지.")),
  ("sea-distance-sailing-time", "sea-distance/", ("How to Calculate Sea Distance, Sailing Time and ETA", "Nautical miles, knots and great circles: how to turn port-to-port distance into days at sea and an ETA, with examples for major trade routes."),
   ("해상 거리, 항해 시간, ETA 계산하는 법", "해리, 노트, 대권 항로: 항구 간 거리를 항해 일수와 ETA로 바꾸는 법과 주요 항로 예시.")),
  ("container-cbm", "container-load/", ("How Many Boxes Fit in a Container? A Practical CBM Guide", "Calculate CBM, realistic fill for 20ft, 40ft and high cube containers, pallet counts and when weight is the limit."),
@@ -256,7 +296,7 @@ TL = {"en": ("All tools", "All Free Maritime Calculators - Shipping, Cargo & Shi
 for lang in ("en", "ko"):
     h, title, desc, lead = TL[lang]
     body = f'<h1>{h}</h1>\n<p class="lead">{lead}</p>\n'
-    for cat in ("reg", "roro", "design", "util"):
+    for cat in ("reg", "roro", "crew", "design", "util"):
         body += f'<h2>{T[lang]["cats"][cat]}</h2>' + tool_cards(lang, [t[0] for t in TOOLS if t[2] == cat])
     page("tools/index.html", title, desc, body, lang)
 page("about.html", "About - NavalTool", "About NavalTool", load("about.html"))

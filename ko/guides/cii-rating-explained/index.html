@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CII 등급 쉽게 이해하기: A~E 탄소집약도 등급의 원리 | NavalTool</title>
+<meta name="description" content="달성·요구 CII, 2027~2030 감축률, 등급 경계, D·E 등급일 때 할 수 있는 일.">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://navaltool.com/ko/guides/cii-rating-explained/">
+<link rel="alternate" hreflang="en" href="https://navaltool.com/guides/cii-rating-explained/">
+<link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/guides/cii-rating-explained/">
+<link rel="alternate" hreflang="x-default" href="https://navaltool.com/guides/cii-rating-explained/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="CII 등급 쉽게 이해하기: A~E 탄소집약도 등급의 원리 | NavalTool">
+<meta property="og:description" content="달성·요구 CII, 2027~2030 감축률, 등급 경계, D·E 등급일 때 할 수 있는 일.">
+<meta property="og:url" content="https://navaltool.com/ko/guides/cii-rating-explained/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-J9FYN22C56');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
+<!-- AdSense: paste the AdSense <script> here after approval -->
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../../../ko/index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>Naval<b>Tool</b></span></a>
+<button class="menu-btn" aria-label="메뉴" aria-expanded="false">&#9776;</button>
+<nav><a href="../../../ko/sea-distance/">해상 거리</a><a href="../../../ko/container-load/">컨테이너 적재</a><a href="../../../ko/eca-route-planner/">ECA 항로 계획</a><a href="../../../ko/tools/">전체 도구</a><a href="../../../ko/guides/" class="on">가이드</a><a class="lang" href="../../../guides/cii-rating-explained/" hreflang="en">English</a></nav>
+</div></header>
+<main>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../../../ko/index.html">NavalTool</a> / <a href="../../../ko/guides/">가이드</a></div><h1>CII 등급 쉽게 이해하기: A~E 탄소집약도 등급의 원리 (2023~2030)</h1><p class="lead">IMO 탄소집약도 지표(CII)가 무엇을 재는지, 달성 CII와 요구 CII는 어떻게 계산하는지, 새로 정해진 2027~2030 감축률, 등급이 D나 E로 떨어졌을 때 무엇을 할 수 있는지 정리합니다.</p><div class="badges"><span class="badge cat">가이드</span><span class="badge">2026년 12월 갱신</span><span class="badge">출처 표기</span></div></div></section>
+<div class="wrap">
+<article class="prose">
+<p class="meta">2026년 12월 업데이트</p>
+<h2>CII가 재는 것</h2>
+<p>2023년 1월 1일부터 총톤수 5,000톤 이상의 화물선, 로로선, 크루즈선은 MARPOL 부속서 VI 제28규칙에 따라 매년 탄소집약도 등급을 받습니다. 개념은 간단합니다. 용량 1톤을 1해리 옮기는 데 CO2를 몇 그램 내보내는가입니다.</p>
+<p><span class="f">달성 CII = Σ (연료 소모량 × Cf) ÷ (용량 × 항해 거리)</span></p>
+<ul>
+<li><b>연료 소모량</b>은 IMO 연료 소모 데이터 수집 제도(DCS)에 보고한 모든 엔진·보일러 연료입니다.</li>
+<li><b>Cf</b>는 연료를 CO2로 바꾸는 계수입니다. HFO 1톤당 3.114톤, 경질 연료유 3.151, MGO/MDO 3.206, LNG 2.750.</li>
+<li><b>용량</b>은 대부분의 화물선은 재화중량(DWT), 크루즈선·카페리·자동차 운반선은 총톤수(GT)입니다.</li>
+</ul>
+<h2>요구 CII: 매년 내려가는 기준선</h2>
+<p>선종마다 선대 보고 자료로 만든 2019년 기준선 <span class="f">CII<sub>ref</sub> = a × 용량<sup>−c</sup></span>가 있습니다. 요구값은 이 기준선을 해마다 커지는 감축률 Z만큼 낮춘 값입니다.</p>
+<div class="tablewrap"><table>
+<tr><th>연도</th><th class="num">Z</th><th>연도</th><th class="num">Z</th></tr>
+<tr><td>2023</td><td class="num">5%</td><td>2027</td><td class="num">13.625%</td></tr>
+<tr><td>2024</td><td class="num">7%</td><td>2028</td><td class="num">16.25%</td></tr>
+<tr><td>2025</td><td class="num">9%</td><td>2029</td><td class="num">18.875%</td></tr>
+<tr><td>2026</td><td class="num">11%</td><td>2030</td><td class="num">21.5%</td></tr>
+</table></div>
+<p>2027~2030년 값은 2025년 4월 MEPC 83에서 채택됐고, 매년 2.625%포인트씩 일정하게 강화됩니다. 아무것도 하지 않는 배는 해마다 등급이 내려갑니다.</p>
+<h2>비율에서 등급으로</h2>
+<p>등급은 달성 CII를 요구 CII로 나눈 비율을 선종별 경계값 4개와 비교해 정합니다. 벌크선 경계는 0.86, 0.94, 1.06, 1.18입니다.</p>
+<ul>
+<li>A: 0.86 이하</li><li>B: 0.86~0.94</li><li>C: 0.94~1.06 (목표 구간)</li><li>D: 1.06~1.18</li><li>E: 1.18 초과</li>
+</ul>
+<p>예: 58,000 DWT 벌크선이 1년에 60,000해리를 항해하며 VLSFO 5,000톤, MGO 300톤을 썼다면 CO2는 16,717톤, 달성 CII는 4.80입니다. 2026년 요구 CII는 4.60이므로 비율 104%로 C 등급입니다. 같은 운항을 계속하면 2027년에는 D, 2030년에는 E가 됩니다.</p>
+<h2>D나 E를 받으면</h2>
+<p>3년 연속 D 또는 한 번이라도 E를 받은 배는 선박에너지효율관리계획서(SEEMP Part III)에 C 이상으로 올리는 시정 조치 계획을 넣어 제출해야 합니다. A·B 등급에 인센티브를 주는 항만과 화주도 있고, 용선계약에 CII 조항을 넣는 경우도 늘고 있습니다.</p>
+<h2>등급을 올리는 방법</h2>
+<ul>
+<li><b>감속 운항:</b> 해리당 연료는 속력의 제곱에 비례해 줄어서 속력 5%를 줄이면 해리당 CO2가 약 10% 줄어듭니다.</li>
+<li><b>선체·프로펠러 청소:</b> 오손만으로 연료가 10% 이상 늘 수 있습니다.</li>
+<li><b>에너지 절감 장치:</b> 프로펠러 덕트, 로터 세일, 공기 윤활, 폐열 회수.</li>
+<li><b>Cf가 낮은 연료:</b> LNG, 바이오 연료, 메탄올 (기본 공식에서는 Cf로 반영).</li>
+<li><b>대기 시간 줄이기:</b> CII는 묘박 대기 연료까지 모두 세므로 항해 최적화와 적시 도착(JIT)이 도움이 됩니다.</li>
+</ul>
+<h2>비판</h2>
+<p>CII는 거리로 나누기 때문에 묘박 대기가 길거나 짧은 항해가 많은 배는 총배출이 적어도 불리하게 나옵니다. IMO가 제도를 검토하고 있고, G1 지침은 일부 항해 조정과 보정을 허용합니다. 이 글과 계산기는 그런 조정 없이 기본 공식을 씁니다.</p>
+<div class="callout"><b>직접 확인해 보세요.</b> <a href="../../../ko/cii-calculator/">CII 계산기</a>는 달성·요구 CII, 2030년까지 연도별 A~E 등급, C 등급 유지에 필요한 CO2·속력 감축을 보여 줍니다.</div>
+<h2>출처</h2>
+<ul class="sources">
+<li><a href="https://www.imo.org/en/MediaCentre/HotTopics/Pages/EEXI-CII-FAQ.aspx" rel="nofollow">IMO: EEXI와 CII, 탄소집약도 등급 제도 (FAQ)</a></li>
+<li>IMO 결의서 MEPC.352(78) (G1), MEPC.353(78) (G2), MEPC.400(83)으로 개정된 MEPC.338(76) (G3), MEPC.354(78) (G4).</li>
+<li><a href="https://www.dnv.com/news/imo-mepc-83-ghg-requirements-approved-taking-effect-from-2028/" rel="nofollow">DNV: IMO MEPC 83 요약</a></li>
+</ul>
+</article>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="../../../ko/index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>NavalTool</span></a><p>해운, 화물, 선박 설계를 위한 무료 도구. 조선공학 전공자가 만들고 검토합니다.</p><p class="small">모든 계산은 브라우저 안에서만 이루어지며 입력값은 서버로 전송되지 않습니다. 결과는 초기 설계와 계획용 추정치입니다. 승인된 복원성 자료, 시운전 결과, 선급 규칙으로 반드시 확인하세요.</p></div>
+<div><h4>도구</h4><a href="../../../ko/sea-distance/">해상 거리</a><a href="../../../ko/container-load/">컨테이너 적재</a><a href="../../../ko/boat-fuel/">보트 연료·항속</a><a href="../../../ko/cii-calculator/">CII 등급</a><a href="../../../ko/laytime-calculator/">정박 기간·체선료</a><a href="../../../ko/rest-hours/">선원 휴식시간</a><a href="../../../ko/ship-size-comparison/">선박 크기 비교</a><a href="../../../ko/eca-route-planner/">ECA 항로 계획</a><a href="../../../ko/eca-fuel-planner/">ECA 연료 계획</a><a href="../../../ko/swept-path/">회전 궤적</a><a href="../../../ko/hull-coefficients/">선형 계수</a><a href="../../../ko/admiralty-coefficient/">속력·마력</a><a href="../../../ko/marine-unit-converter/">단위 변환</a></div>
+<div><h4>사이트</h4><a href="../../../ko/about.html">소개</a><a href="../../../ko/privacy.html">개인정보처리방침</a><a href="../../../ko/contact.html">문의</a><a href="#" class="cookie-link">쿠키 설정</a></div>
+</div>
+<div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>규정·가격 데이터 기준 2026-12</span></div>
+</div></footer>
+<script src="../../../assets/js/ui.js"></script>
+</body>
+</html>

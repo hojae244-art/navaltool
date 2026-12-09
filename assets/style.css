@@ -274,3 +274,30 @@ table.items .x{margin:0;padding:6px 10px}
 .vizbar button{margin:0 0 0 6px;padding:5px 11px}
 #viz{background:linear-gradient(#f7f9fc,#eef3f8);border-radius:12px;padding:8px;margin-bottom:12px}
 @media (max-width:600px){.tablewrap table{font-size:.86rem}.tablewrap td,.tablewrap th{padding:7px 6px}#viz{padding:2px}}
+/* rest hours grid */
+.rh-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0 4px}
+#grid{min-width:700px;user-select:none;-webkit-user-select:none;touch-action:none}
+.rh-row{display:grid;grid-template-columns:62px repeat(48,1fr) 26px;align-items:center;gap:0}
+.rh-row>span{font-size:.82rem;font-weight:600;color:var(--navy-3)}
+.rh-head b{grid-column:span 2;font-size:.7rem;color:var(--muted);font-weight:600;border-left:1px solid var(--line);padding-left:2px}
+.rh-row i{height:30px;background:#e3f5f6;border-left:1px solid #fff;border-bottom:3px solid #fff;cursor:pointer}
+.rh-row i:nth-of-type(2n+1){border-left:1px solid #b9dfe2}
+.rh-row i.w{background:var(--navy-3)}
+.rh-row em{font-style:normal;text-align:center;font-weight:800}
+.rh-row em.ok{color:var(--ok)}.rh-row em.bad{color:var(--bad)}
+.rh-key{display:flex;gap:14px;font-size:.85rem;color:var(--muted);margin-top:6px}
+.rh-key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px;background:#e3f5f6;border:1px solid #b9dfe2}
+.rh-key span.w::before{background:var(--navy-3);border-color:var(--navy-3)}
+/* ship size */
+.pick-g{margin-bottom:10px}.pick-g .chips{margin-top:4px}
+.chips button.on{background:var(--navy-3);border-color:var(--navy-3);color:#fff}
+#viz.size{background:linear-gradient(#eaf4fb,#d9ebf6);border-radius:12px;padding:10px}
+#grid.n{min-width:0}
+#grid.n .rh-row{grid-template-columns:74px repeat(24,1fr) 20px}
+#grid.n .rh-row>span{font-size:.74rem;line-height:1.1}
+#grid.n .rh-row>span small{color:var(--muted);font-weight:400;display:block}
+#grid.n .rh-row.pm>span small{display:inline}
+#grid.n .rh-head b{grid-column:span 2;font-size:.55rem;padding-left:1px}
+#grid.n .rh-row i{height:24px}
+#grid.n .rh-row.pm i{border-bottom-width:8px}
+.nw td,.nw th{white-space:nowrap}
