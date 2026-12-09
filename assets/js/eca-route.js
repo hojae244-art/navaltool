@@ -22,6 +22,9 @@
       etsNote: (pct, n) => `EU ETS: ${pct}% of the ${n} year's emissions are surrendered; 100% of CO2 on voyages between EU/EEA ports, 50% on voyages to or from a non-EU port. At-berth emissions are not included.`,
       compliance: (n) => `Compliance options (${n} voyages/year)`, yr: 'yr', asOf: 'Regulations and reference prices as of',
       custom: 'Custom position',
+      splitT: 'Distance inside and outside ECAs', outEca: 'Outside ECA', soxEca: 'SOx ECA (MGO)', noxOnly: 'NOx ECA only',
+      costT: 'Voyage cost breakdown', costCmpT: 'Voyage cost by route', speedT: 'Voyage cost vs speed', speedX: 'Speed (kn)', costY: 'Voyage cost (USD)',
+      now: 'now', speedHint: 'Estimate: fuel follows the cube law from your reference point, hire scales with sea days. Hover to read, click to set the speed.', canalT: 'Canal toll',
     },
     ko: {
       kind: { seca: 'SOx ECA: MGO', neca: 'NOx Tier III 전용', both: 'SOx + NOx ECA', none: 'ECA 밖: VLSFO', future: '시행 전 ECA' },
@@ -40,6 +43,9 @@
       etsNote: (pct, n) => `EU ETS: ${n}년 배출량의 ${pct}%를 정산합니다. EU/EEA 항만 간 항해는 CO2의 100%, EU 밖 항만과의 항해는 50%가 대상입니다. 정박 중 배출은 포함하지 않았습니다.`,
       compliance: (n) => `준수 방식 비교 (연간 ${n}항차)`, yr: '연', asOf: '규정·기준 가격 기준일',
       custom: '직접 입력 위치',
+      splitT: 'ECA 안팎 거리', outEca: 'ECA 밖', soxEca: 'SOx ECA (MGO)', noxOnly: 'NOx ECA 전용',
+      costT: '항차 비용 구성', costCmpT: '통항로별 항차 비용', speedT: '속력별 항차 비용', speedX: '속력 (노트)', costY: '항차 비용 (USD)',
+      now: '현재', speedHint: '추정값이에요. 연료는 기준점에서 3제곱 법칙으로, 용선료는 항해 일수에 비례해 계산해요. 마우스를 올리면 값이 보이고, 클릭하면 그 속력으로 바뀌어요.', canalT: '운하 통행료',
     },
   }[LANG];
 
@@ -161,8 +167,8 @@
     return res;
   }
   // Fuel, CO2 and EU ETS for a voyage result
-  function economics(res, date) {
-    const V = num('speed') || 1, rate = num('cref') * Math.pow(V / (num('vref') || V), 3) + num('aux');
+  function economics(res, date, Vset) {
+    const V = Vset || num('speed') || 1, rate = num('cref') * Math.pow(V / (num('vref') || V), 3) + num('aux');
     const kM = num('kmgo') || 1, kH = num('khs') || 1;
     const year = +date.slice(0, 4), phase = DATA.ets.phaseIn[year] !== undefined ? DATA.ets.phaseIn[year] : (year < 2024 ? 0 : 1);
     const eua = num('eua') * (num('eurusd') || 1);
@@ -250,12 +256,15 @@
     const via = res.path.filter((k) => GATE_LABEL_EN[k] || stops.includes(k)).map((k) => PORTS[k] ? esc(pname(k)) : (LANG === 'ko' ? GATE_LABEL[k] : GATE_LABEL_EN[k]));
     h += `<p class="hint">${T.route}: ${via.join(' → ')}.</p>`;
     h += `<p class="hint">${T.etsNote(Math.round(e.phase * 100), e.year)}</p>`;
+    h += `<h3>${T.splitT}</h3><div id="ecaSplit"></div><h3 id="ecaCostH">${T.costT}</h3><div id="ecaCost"></div><h3>${T.speedT}</h3><div id="ecaSpeed"></div><p class="hint">${T.speedHint}</p>`;
+    let rowsCmp = null;
 
     // route options comparison
     const opts = ['suez', 'panama', 'cape'].map((p) => ({ p, res: analyzeVoyage(stops, p, date, keel) })).filter((o) => o.res);
     const uniq = []; opts.forEach((o) => { if (!uniq.some((u) => Math.abs(u.res.total - o.res.total) < 1)) uniq.push(o); });
     if (uniq.length > 1) {
       const rows = uniq.map((o) => ({ ...o, e: economics(o.res, date) }));
+      rowsCmp = rows;
       const best = Math.min(...rows.map((x) => x.e.totalA));
       h += `<h3>${T.cmpTitle}</h3><div class="tablewrap"><table><tr><th>${T.passage}</th><th class="num">nm</th><th class="num">${T.days}</th><th class="num">${T.cost}</th><th class="num">${T.hire}</th><th class="num">${T.toll}</th><th class="num">EU ETS</th><th class="num">${T.totalCost}</th></tr>` +
         rows.map((x) => `<tr${x.e.totalA === best ? ' style="background:#e8f0fe;font-weight:600"' : ''}><td>${T.pass[x.p]}${x.e.totalA === best ? ' ✓ ' + T.cheapest : ''}</td><td class="num">${f0(x.res.total)}</td><td class="num">${f1(x.e.days)}</td><td class="num">${usd(x.e.fuelA)}</td><td class="num">${usd(x.e.hire)}</td><td class="num">${usd(x.e.toll)}</td><td class="num">${usd(x.e.etsA)}</td><td class="num">${usd(x.e.totalA)}</td></tr>`).join('') + '</table></div>';
@@ -290,6 +299,57 @@
 
     out.innerHTML = h;
     last = { stops, res, e, date };
+    drawCharts(res, e, date, rowsCmp);
+  }
+
+  // ---------- charts (NTChart) ----------
+  const usdK = (x) => { const a = Math.abs(x); return (x < 0 ? '-$' : '$') + (a >= 1e6 ? (a / 1e6).toFixed(a >= 1e7 ? 0 : 1) + 'M' : a >= 1e3 ? Math.round(a / 1e3) + 'k' : f0(a)); };
+  function splitNm(r) {
+    const o = { none: 0, sox: 0, neca: 0 };
+    runs(r).forEach((x) => { const d = x.end - x.start; if (x.kind === 'seca' || x.kind === 'both') o.sox += d; else if (x.kind === 'neca') o.neca += d; else o.none += d; });
+    return o;
+  }
+  function drawCharts(res, e, date, rows) {
+    if (!window.NTChart || !$('ecaSplit')) return;
+    const same = (r) => Math.abs(r.total - res.total) < 1;
+    const opts = rows ? rows : [{ p: null, res, e }];
+    const lab = (o) => (o.p ? T.pass[o.p] : T.total);
+    // 1. distance split
+    const sp = opts.map((o) => ({ o, s: splitNm(o.res) })), hasNox = sp.some((x) => x.s.neca > 0.5);
+    const parts = [T.outEca, T.soxEca].concat(hasNox ? [T.noxOnly] : []);
+    NTChart.bars($('ecaSplit'), {
+      parts, unit: 'nm', fmt: (v) => f0(v),
+      items: sp.map(({ o, s }) => ({ label: lab(o), parts: [s.none, s.sox].concat(hasNox ? [s.neca] : []), hl: rows ? same(o.res) : false,
+        note: `${((s.sox / (o.res.total || 1)) * 100).toFixed(1)}% ${T.soxEca}` })),
+    });
+    // 2. cost breakdown
+    const C = NTChart.C, comps = [
+      { name: T.vlsfo, k: (x) => x.tVls * num('pv'), color: C[0] }, { name: T.mgo, k: (x) => x.tMgo * num('pm'), color: C[1] },
+      { name: 'EU ETS', k: (x) => x.etsA, color: C[2] }, { name: T.canalT, k: (x) => x.toll, color: C[3] }, { name: T.hire, k: (x) => x.hire, color: '#9aa5b1' },
+    ].filter((c) => opts.some((o) => c.k(o.e) > 0.5));
+    if (rows) {
+      $('ecaCostH').textContent = T.costCmpT;
+      NTChart.cols($('ecaCost'), {
+        cats: opts.map(lab), hlIndex: opts.findIndex((o) => same(o.res)), fmt: usdK, yLabel: 'USD', height: 230,
+        series: comps.map((c) => ({ name: c.name, color: c.color, values: opts.map((o) => c.k(o.e)) })),
+      });
+    } else {
+      NTChart.bars($('ecaCost'), { fmt: usd, items: comps.map((c) => ({ label: c.name, value: c.k(e), color: c.color })) });
+    }
+    // 3. cost vs speed
+    const V = e.V, lo = Math.max(4, Math.floor(V * 0.6)), hi = Math.ceil(V * 1.3);
+    const curve = (r) => { const a = []; for (let v = lo; v <= hi + 1e-9; v += 0.25) a.push([v, economics(r, date, v).totalA]); return a; };
+    const others = rows ? rows.filter((o) => !same(o.res)) : [];
+    const cur = rows ? rows.find((o) => same(o.res)) : null;
+    const series = [{ name: cur ? T.pass[cur.p] : T.voyCost, points: curve(res), color: C[0] }]
+      .concat(others.map((o, i) => ({ name: T.pass[o.p], points: curve(o.res), color: C[i + 1], dash: true })));
+    const minY = Math.min(...series.flatMap((x) => x.points.map((q) => q[1])));
+    const yt = NTChart.ticks(minY * 0.85, Math.max(...series.flatMap((x) => x.points.map((q) => q[1]))));
+    NTChart.line($('ecaSpeed'), {
+      series, yMin: Math.max(0, yt[0]), xLabel: T.speedX, yLabel: T.costY, xMin: lo, xMax: hi, xFmt: (x) => String(+x.toFixed(2)), yFmt: usdK,
+      dots: [{ x: V, y: e.totalA, label: `${T.now} ${V} kn · ${usdK(e.totalA)}` }],
+      onPick: (x) => { const v = Math.round(x * 2) / 2; if (v > 0) { $('speed').value = v; calc(); } },
+    });
   }
 
   function csv() {

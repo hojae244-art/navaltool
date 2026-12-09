@@ -1,6 +1,6 @@
 <h1>CII Calculator: Carbon Intensity Rating A to E</h1>
 <p class="lead">Work out your ship's attained CII, the required CII for 2023 to 2030 and the A-E rating from a year of fuel and distance data. Shows how much CO2 or speed you need to cut to stay at C.</p>
-<div class="tool">
+<div class="tool split">
 <div class="card" id="form" data-live="calc">
 <div class="step"><i>1</i><span>Ship</span></div>
 <div class="grid">
@@ -33,5 +33,6 @@
 </ul>
 <p class="hint">Sources: IMO resolutions MEPC.352(78) and MEPC.353(78) (G1, G2), MEPC.338(76) as amended by MEPC.400(83) (G3), MEPC.354(78) (G4).</p>
 <script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/ntchart.js"></script>
 <script src="{{P}}assets/js/cii.js"></script>
 <script>(function(){const s=document.getElementById('f_lfo');if(s&&!location.hash){s.value=5000;document.getElementById('f_mgo').value=300;document.getElementById('calc').click();}})();</script>

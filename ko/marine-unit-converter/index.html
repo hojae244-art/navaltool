@@ -46,22 +46,68 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <li><b>배럴</b>(석유): 42 미국 갤런 = 0.158987 m³. 연료 무게는 m³에 밀도를 곱합니다(15°C 기준 HFO 약 0.99 t/m³, MGO 약 0.89 t/m³).</li>
 <li><b>총톤수(GT)</b>는 1969 톤수측정협약에 따른 무차원 용적 지수이지 무게가 아니어서 DWT나 톤으로 환산할 수 없습니다.</li>
 </ul>
+<script src="../../assets/js/ntchart.js"></script>
+<style>
+.uc-ref{margin-top:14px;border-top:1px solid var(--line-2);padding-top:6px}
+.uc-ref h3{margin:.6em 0 .3em;font-size:.98rem}
+.uc-ref table td,.uc-ref table th{white-space:nowrap}
+@media (min-width:900px){.uc-ref.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}}
+.uc-ref .ntc-row{grid-template-columns:minmax(120px,48%) 1fr auto}
+.uc-card.on{border-color:var(--sea)}
+</style>
 <script>
+(function(){
+const ko=document.documentElement.lang==='ko';
+const T=ko?{ref:'빠른 환산표',you:'입력값',scale:'익숙한 속력과 비교',scaleL:'익숙한 길이와 비교',approx:'참고용 대략값이에요.'}
+ :{ref:'Quick reference',you:'Your value',scale:'Compared with familiar speeds',scaleL:'Compared with familiar lengths',approx:'Rough typical values, for a feel only.'};
+// [name en, name ko, units [en, ko, factor to SI], reference columns, reference values (in first column unit), scale]
 const G=[
- ['속력',[['노트',0.514444],['km/h',1/3.6],['m/s',1],['mph',0.44704]]],
- ['거리',[['해리 (nm)',1852],['킬로미터',1000],['법정 마일',1609.344],['케이블 (0.1 nm)',185.2],['미터',1]]],
- ['질량',[['메트릭 톤',1000],['롱톤',1016.0469],['쇼트톤',907.18474],['킬로그램',1],['파운드',0.45359237]]],
- ['동력',[['kW',1000],['미터 마력 (PS)',735.49875],['영국 마력 (hp)',745.69987],['MW',1e6]]],
- ['부피',[['m³',1],['배럴 (석유)',0.158987295],['미국 갤런',0.003785411784],['리터',0.001],['세제곱피트',0.0283168466]]],
- ['길이',[['미터',1],['피트',0.3048],['인치',0.0254],['패덤',1.8288]]],
+ ['Speed','속력',[['knots','노트',0.514444],['km/h','km/h',1/3.6],['m/s','m/s',1],['mph','mph',0.44704]],[0,1,3,2],[1,5,10,12,14,16,20,25,30,35,40],
+  {u:0,unit:'kn',title:'scale',refs:[[2.7,'Walking pace','걷기'],[10.8,'Cycling','자전거'],[16,'Container ship, typical','컨테이너선 (보통)'],[35,'Fast ferry','고속 페리']]}],
+ ['Distance','거리',[['nautical miles','해리 (nm)',1852],['kilometres','킬로미터',1000],['statute miles','법정 마일',1609.344],['cables (0.1 nm)','케이블 (0.1 nm)',185.2],['metres','미터',1]],[0,1,2],[0.1,0.5,1,5,10,50,100,500,1000,5000]],
+ ['Mass','질량',[['metric tonnes','메트릭 톤',1000],['long tons','롱톤',1016.0469],['short tons','쇼트톤',907.18474],['kilograms','킬로그램',1],['pounds','파운드',0.45359237]],[0,1,2],[1,10,100,1000,10000,50000,100000,200000]],
+ ['Power','동력',[['kW','kW',1000],['metric hp (PS)','미터 마력 (PS)',735.49875],['imperial hp','영국 마력 (hp)',745.69987],['MW','MW',1e6]],[0,1,2],[100,500,1000,2000,5000,10000,20000,50000,80000]],
+ ['Volume','부피',[['m³','m³',1],['barrels (oil)','배럴 (석유)',0.158987295],['US gallons','미국 갤런',0.003785411784],['litres','리터',0.001],['cubic feet','세제곱피트',0.0283168466]],[0,1,2,3],[0.1,1,10,100,1000,10000]],
+ ['Length','길이',[['metres','미터',1],['feet','피트',0.3048],['inches','인치',0.0254],['fathoms','패덤',1.8288]],[0,1,3],[1,2,5,10,20,50,100,200,300,400],
+  {u:0,unit:'m',title:'scaleL',refs:[[12,'City bus','시내버스'],[50,'Olympic pool','올림픽 수영장'],[105,'Football pitch','축구장'],[294,'Panamax max. length','파나맥스 최대 길이'],[400,'Largest container ships','최대 컨테이너선']]}],
 ];
+const nf=x=>{if(!isFinite(x))return'–';const a=Math.abs(x);return x.toLocaleString(ko?'ko-KR':'en-US',a>=1000?{maximumFractionDigits:0}:{maximumSignificantDigits:a>=1?5:4});};
 const root=document.getElementById('groups');
-for(const [name,u] of G){const c=document.createElement('div');c.className='card';
- c.innerHTML=`<h2 style="margin-top:0">${name}</h2><div class="grid">`+u.map(([n],i)=>`<div><label>${n}</label><input type="number" data-i="${i}"></div>`).join('')+'</div>';
- const ins=[...c.querySelectorAll('input')];
- ins.forEach(inp=>inp.addEventListener('input',()=>{const x=parseFloat(inp.value);const base=x*u[inp.dataset.i][1];
-  ins.forEach(o=>{if(o!==inp)o.value=isNaN(x)?'':+(base/u[o.dataset.i][1]).toPrecision(8)})}));
- root.appendChild(c);ins[0].value=1;ins[0].dispatchEvent(new Event('input'));}
+const cards=[];
+function scaleBars(el,sc,valU){
+ const items=sc.refs.map(([x,en,k])=>({label:ko?k:en,value:x,color:'#9fb3c8'}));
+ items.push({label:T.you,value:valU,color:NTChart.C[0],hl:true});
+ items.sort((a,b)=>a.value-b.value);
+ NTChart.bars(el,{items,unit:sc.unit,fmt:nf});
+}
+function renderRef(gi){
+ cards.forEach((c,i)=>{c.el.classList.toggle('on',i===gi);if(i!==gi)c.ref.innerHTML='';});
+ const c=cards[gi],[en,k,u,cols,vals,sc]=G[gi],x0=parseFloat(c.ins[cols[0]].value);
+ const nm=i=>ko?u[i][1]:u[i][0],conv=(val,from,to)=>val*u[from][2]/u[to][2];
+ let rows=vals.map(v=>({v,me:false}));
+ if(isFinite(x0)&&x0>0){const hit=rows.find(r=>Math.abs(r.v-x0)<=Math.abs(x0)*1e-9);if(hit)hit.me=true;else{rows.push({v:x0,me:true});rows.sort((a,b)=>a.v-b.v);}}
+ let h=`<div><h3>${T.ref}</h3><div class="tablewrap"><table><tr>${cols.map((ci,j)=>`<th${j?' class="num"':''}>${nm(ci)}</th>`).join('')}</tr>`;
+ rows.forEach(r=>{h+=`<tr${r.me?' class="best"':''}>`+cols.map((ci,j)=>`<td${j?' class="num"':''}>${nf(conv(r.v,cols[0],ci))}${!j&&r.me?` <span class="hint">(${T.you.toLowerCase()})</span>`:''}</td>`).join('')+'</tr>';});
+ h+='</table></div></div>';
+ const xs=sc?parseFloat(c.ins[sc.u].value):NaN,sh=sc&&isFinite(xs)&&xs>=0&&window.NTChart;
+ if(sh)h+=`<div><h3>${T[sc.title]}</h3><div class="uc-bars"></div><p class="hint">${T.approx}</p></div>`;
+ c.ref.classList.toggle('two',!!sh);c.ref.innerHTML=h;
+ if(sh)scaleBars(c.ref.querySelector('.uc-bars'),sc,xs);
+}
+let active=0;
+G.forEach(([en,k,u],gi)=>{const c=document.createElement('div');c.className='card uc-card';
+ c.innerHTML=`<h2 style="margin-top:0">${ko?k:en}</h2><div class="grid">`+u.map((n,i)=>`<div><label for="uc${gi}_${i}">${ko?n[1]:n[0]}</label><input id="uc${gi}_${i}" type="number" data-i="${i}"></div>`).join('')+'</div><div class="uc-ref" aria-live="polite"></div>';
+ const ins=[...c.querySelectorAll('input')],ref=c.querySelector('.uc-ref');
+ cards.push({el:c,ins,ref});
+ ins.forEach(inp=>{
+  inp.addEventListener('input',()=>{const x=parseFloat(inp.value);const base=x*u[inp.dataset.i][2];
+   ins.forEach(o=>{if(o!==inp)o.value=isNaN(x)?'':+(base/u[o.dataset.i][2]).toPrecision(8)});active=gi;renderRef(gi);});
+  inp.addEventListener('focus',()=>{if(active!==gi){active=gi;renderRef(gi);}});
+ });
+ root.appendChild(c);ins[0].value=gi===0?14:1;
+ const x=parseFloat(ins[0].value);ins.forEach((o,i)=>{if(i)o.value=+(x*u[0][2]/u[i][2]).toPrecision(8)});});
+renderRef(0);
+})();
 </script>
 <section class="related"><h2>관련 도구</h2><div class="tools"><a href="../../ko/ship-globe/" data-cat="util" data-k="ship globe 3d 세계 일주 항해 3d globe earth 3d world map shipping routes traffic voyage sail around the world game fun 지구본 세계 지도 항로 항해 3d 게임 재미 세계일주"><span class="tag new">New<span class="tc"> · 유틸리티·알아보기</span></span><span class="ticon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg></span><b>세계 일주 항해 3D</b><span class="d">실제 무역 항로 위로 배들이 오가는 로우폴리 3D 지구본. 내 배에 이름을 붙이고 항로를 골라 항해시켜 보세요.</span><span class="go">도구 열기 →</span></a><a href="../../ko/ship-personality/" data-cat="util" data-k="which ship are you? 나는 어떤 배일까? mbti personality test quiz type fun share which ship am i 16 types 성격 테스트 심리 유형 엠비티아이 재미 공유 나는 어떤 배"><span class="tag new">New<span class="tc"> · 유틸리티·알아보기</span></span><span class="ticon s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M10.3 7.6a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1"/><path d="M12 12.2v.1"/><path d="M3 18c2 1.6 4 1.6 6 0s4-1.6 6 0 4 1.6 6 0"/></svg></span><b>나는 어떤 배일까?</b><span class="d">질문 12개로 알아보는 선박 성격 테스트. 나는 항공모함일까, 예인선일까, 잠수함일까? 결과 카드를 공유해 보세요.</span><span class="go">도구 열기 →</span></a><a href="../../ko/ship-on-map/" data-cat="util" data-k="ship on your map 우리 동네에 배 올려보기 map city street overlay compare real size how big titanic carrier cruise container fun share 지도 동네 실제 크기 얼마나 큰지 타이타닉 항공모함 크루즈 재미 공유"><span class="tag new">New<span class="tc"> · 유틸리티·알아보기</span></span><span class="ticon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/><path d="M5.5 12.5l3-1.2 7 0 3 1.2-3 1.2h-7z" fill="currentColor" stroke="none"/></svg></span><b>우리 동네에 배 올려보기</b><span class="d">실제 크기의 컨테이너선, 항공모함, 타이타닉을 우리 동네 지도 위에 올리고 돌려 보고 사진으로 공유.</span><span class="go">도구 열기 →</span></a></div></section>
 </div>

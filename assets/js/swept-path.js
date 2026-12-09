@@ -7,6 +7,10 @@
     noObs: '장애물 없음 (도면을 불러오면 간섭을 검사합니다)', grade: '램프 구배', need: '최대 구배를 지키려면 필요한 램프 길이',
     layers: '레이어 (체크 = 장애물)', units: '도면 단위', loaded: '불러옴', clickHint: '도면을 클릭하면 시작 위치가 그곳으로 옮겨집니다.',
     copied: '링크를 복사했습니다', ss: '연속 선회 정상상태', never: '정상상태 없음 (R ≤ L2)', at: '위치',
+    artT: '이동 거리별 굴절각', clrT: '이동 거리별 여유거리', dist: '이동 거리 (m)', artY: '굴절각 (°)', clrY: '여유거리 (m)', limit: '굴절각 한계',
+    belowM: '필요 여유거리 미만', minLbl: '최소', maxLbl: '최대', hitBand: '충돌', pos: '현재 위치',
+    chartHint: (cap) => `20 cm 간격으로 계산한 값이에요. ${cap} m보다 큰 여유거리는 ${cap} m로 표시해요. 충돌 구간은 0 m로 표시해요. 슬라이더를 움직이면 위치 표시가 따라가요.`,
+    chartHint0: '20 cm 간격으로 계산한 값이에요. 슬라이더를 움직이면 위치 표시가 따라가요.',
     presets: { custom: '직접 입력', eu: 'EU 세미트레일러 (16.5 m)', us: '미국 53 ft 트레일러', terminal: '터미널 트랙터 + 40 ft 로로 트레일러', chassis: '트랙터 + 40 ft 컨테이너 섀시' },
   } : {
     turn: 'Turn', R: 'Rear-axle R', Ro: 'Outer radius', Ri: 'Inner radius', sw: 'Swept width', hitch: 'Max articulation', clr: 'Min clearance',
@@ -14,6 +18,10 @@
     noObs: 'No obstacles (load a drawing to check clearances)', grade: 'Ramp grade', need: 'Ramp length needed for the max grade',
     layers: 'Layers (ticked = obstacle)', units: 'Drawing units', loaded: 'Loaded', clickHint: 'Click the drawing to move the start position there.',
     copied: 'Link copied', ss: 'Steady-state circle', never: 'no steady state (R ≤ L2)', at: 'at',
+    artT: 'Articulation angle along the path', clrT: 'Clearance along the path', dist: 'Distance travelled (m)', artY: 'Articulation (°)', clrY: 'Clearance (m)', limit: 'articulation limit',
+    belowM: 'below required clearance', minLbl: 'min', maxLbl: 'max', hitBand: 'collision', pos: 'position',
+    chartHint: (cap) => `Sampled every 20 cm. Clearances above ${cap} m are shown as ${cap} m; collisions are shown as 0 m. Move the slider to follow the position.`,
+    chartHint0: 'Sampled every 20 cm. Move the slider to follow the position.',
     presets: { custom: 'Custom', eu: 'EU semitrailer (16.5 m)', us: 'US 53 ft trailer', terminal: 'Terminal tractor + 40 ft Ro-Ro trailer', chassis: 'Tractor + 40 ft container chassis' },
   };
   // L1 wheelbase; c kingpin ahead of rear axle; tf/tb tractor front/rear from rear axle; L2 kingpin to trailer axle group; rf/rb trailer front/rear from kingpin
@@ -210,7 +218,7 @@
     states.forEach((s, i) => { if (i % 8 === 0) { const b = bodies(s, p); b.tr.concat(b.tl).forEach((q) => { xs.push(q[0]); ys.push(q[1]); }); } });
     if (dwg) { dwg.segs.forEach((s) => { xs.push(s.a[0], s.b[0]); ys.push(s.a[1], s.b[1]); }); dwg.circles.forEach((c) => { xs.push(c.c[0]); ys.push(c.c[1]); }); }
     const pad = 3, bb = [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) + pad, Math.max(...ys) + pad];
-    sim = { p, states, bb, clr, worst: hasObs && minC < v('margin') ? worst : null };
+    sim = { p, states, bb, clr, worst: hasObs && minC < v('margin') ? worst : null, hasObs, minC, minAt: worst ? worst.i : null };
 
     const st = (val, lab, cls) => `<div class="stat"${cls ? ` style="background:${cls}"` : ''}><b>${val}</b><span>${lab}</span></div>`;
     let h = '<div class="grid">';
@@ -228,16 +236,60 @@
     out.innerHTML = h;
     const sl = $('slider'); sl.max = states.length - 1; sl.value = states.length - 1;
     draw(states.length - 1);
+    charts(null);
+  }
+
+  // ---------- charts along the path (NTChart) ----------
+  const CAP = 3;
+  function charts(idx) {
+    if (!window.NTChart || !sim) return;
+    let box = $('spCharts');
+    if (!box) {
+      box = document.createElement('div'); box.id = 'spCharts';
+      box.innerHTML = `<h3>${T.artT}</h3><div id="spArt"></div><h3 id="spClrH">${T.clrT}</h3><div id="spClr"></div><p class="hint" id="spChartHint"></p>`;
+      $('out').parentNode.appendChild(box);
+    }
+    const { states, p, clr, hasObs } = sim, DS = 0.05, n = states.length;
+    const mk = idx != null ? [{ x: idx * DS, label: T.pos }] : [];
+    const art = []; let mi = 0, mv = 0;
+    for (let i = 0; i < n; i += 4) { const a = Math.abs(states[i].t1 - states[i].t2) / D2R; art.push([i * DS, a]); if (a > mv) { mv = a; mi = i; } }
+    const lim = p.hitchMax / D2R, showLim = mv > 0.7 * lim;
+    const xMax = Math.max((n - 1) * DS, 0.1);
+    NTChart.line($('spArt'), {
+      series: [{ name: T.artY, points: art }], xLabel: T.dist, yLabel: T.artY, xMin: 0, xMax, height: 200,
+      yMax: showLim ? Math.max(mv, lim) * 1.12 : undefined, yFmt: (y) => (+y.toFixed(1)).toString(), xFmt: (x) => (+x.toFixed(1)).toString(),
+      bands: showLim ? [{ y0: lim, y1: 1e9, color: '#d9484a', label: T.limit + ' ' + lim.toFixed(0) + '°' }] : [],
+      dots: [{ x: mi * DS, y: mv, label: `${T.maxLbl} ${mv.toFixed(1)}°` }], markers: mk,
+    });
+    $('spClrH').hidden = $('spClr').hidden = !hasObs;
+    if (hasObs) {
+      const pts = [], hits = []; let h0 = null;
+      for (let i = 0; i < n; i += 4) {
+        const c = clr[i]; if (c === undefined) continue;
+        pts.push([i * DS, Math.max(0, Math.min(CAP, c))]);
+        if (c < 0 && h0 === null) h0 = i * DS; if (c >= 0 && h0 !== null) { hits.push({ x0: h0, x1: i * DS, color: '#d9484a' }); h0 = null; }
+      }
+      if (h0 !== null) hits.push({ x0: h0, x1: xMax, color: '#d9484a' });
+      if (hits.length) hits[0].label = T.hitBand;
+      const mg = v('margin'), mc = Math.max(0, Math.min(CAP, sim.minC));
+      NTChart.line($('spClr'), {
+        series: [{ name: T.clrY, points: pts, color: NTChart.C[2] }], xLabel: T.dist, yLabel: T.clrY, xMin: 0, xMax, yMin: 0, yMax: CAP * 1.05, height: 200,
+        yFmt: (y) => (+y.toFixed(2)).toString(), xFmt: (x) => (+x.toFixed(1)).toString(),
+        bands: mg > 0 ? [{ y0: 0, y1: mg, color: '#f08c2e', label: `${T.belowM} (< ${mg} m)` }] : [], xbands: hits, markers: mk,
+        dots: sim.minAt != null ? [{ x: sim.minAt * DS, y: mc, label: `${T.minLbl} ${sim.minC < 0 ? T.hitBand : sim.minC.toFixed(2) + ' m'}` }] : [],
+      });
+    }
+    $('spChartHint').textContent = hasObs ? T.chartHint(CAP) : T.chartHint0;
   }
 
   document.querySelectorAll('#spForm input, #spForm select').forEach((el) => { if (el.id !== 'dxf') el.addEventListener('change', calc); });
   $('calc').addEventListener('click', calc);
-  $('slider').addEventListener('input', (e) => draw(+e.target.value));
+  $('slider').addEventListener('input', (e) => { draw(+e.target.value); charts(+e.target.value); });
   let timer = null;
   $('play').addEventListener('click', () => {
     if (timer) { clearInterval(timer); timer = null; return; }
     const sl = $('slider'), n = +sl.max; let i = 0;
-    timer = setInterval(() => { i += Math.max(1, Math.round(n / 200)); if (i >= n) { i = n; clearInterval(timer); timer = null; } sl.value = i; draw(i); }, 30);
+    timer = setInterval(() => { i += Math.max(1, Math.round(n / 200)); if (i >= n) { i = n; clearInterval(timer); timer = null; charts(null); } sl.value = i; draw(i); }, 30);
   });
   $('dxf').addEventListener('change', (e) => {
     const f = e.target.files[0]; if (!f) return;

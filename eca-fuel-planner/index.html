@@ -53,7 +53,7 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <div><label for="pcons">Port consumption (t/day)</label><input id="pcons" type="number" step="0.1" value="3"></div>
 </div>
 <label><input id="peca" type="checkbox" checked style="width:auto"> Port fuel is MGO <span class="hint">(EU ports require 0.10% S at berth; most ECA ports too)</span></label>
-<div class="grid"><div><label for="margin">Safety margin (%)<span class="tip" tabindex="0" data-tip="Minimum gap you want between the vehicle body and any wall or pillar.">?</span></label><input id="margin" type="number" value="5"></div></div>
+<div class="grid"><div><label for="margin">Safety margin (%)<span class="tip" tabindex="0" data-tip="Extra fuel added on top of the estimate for weather, currents and other uncertainty.">?</span></label><input id="margin" type="number" value="5"></div></div>
 <div class="step"><i>3</i><span>Voyage legs</span></div>
 <div class="tablewrap"><table class="legs"><thead><tr><th>Leg</th><th>Distance (nm)</th><th>Speed (kn)</th><th>In ECA</th><th></th></tr></thead><tbody id="legs"></tbody></table></div>
 <button class="ghost" id="add">+ Add leg</button> <button id="calc" hidden>Calculate</button>
@@ -75,31 +75,73 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 </ul>
 <p class="hint">Estimates only. Not a substitute for bunker planning by the vessel's chief engineer.</p>
 <script src="../assets/js/navaltool-data.js"></script>
+<script src="../assets/js/ntchart.js"></script>
+<style>
+.eca-share .ntc-row b{display:none}
+.eca-legs .ntc-track{gap:0}
+.eca-share .ntc-row{grid-template-columns:minmax(90px,40%) 1fr}
+.eca-what td,.eca-what th,.eca-det td.num,.eca-det th.num{white-space:nowrap}
+</style>
 <script>
 const $=id=>document.getElementById(id), v=id=>parseFloat($(id).value)||0;
+const ko=document.documentElement.lang==='ko';
+const L=ko?{legs:[['로테르담 - 도버 해협',200,12,true],['도버 - 지브롤터',1150,14,false],['지브롤터 - 포트사이드',1950,14,true]],leg:'구간 ',need:'기준 속력과 소모량을 입력하세요.',
+ th:['구간','일수','t/일','MGO (t)','주 연료 (t)'],port:d=>`정박 (${d}일)`,s:['MGO (여유 포함)','주 연료 (여유 포함)','벙커 비용','CO2','총 항해 일수'],
+ mgo:'MGO (ECA 안)',main:'주 연료 (ECA 밖)',legT:'구간별 연료',legNote:'여유율 적용 전 값이에요.',shareT:'MGO와 주 연료의 비중',
+ fuel:'연료량',cost:'비용',co2:'CO2',spdT:'속력을 바꾸면?',spdX:'평균 해상 속력 (kn)',spdY:'벙커 비용 (천 USD)',now:'현재',
+ spdNote:'모든 구간 속력을 같은 비율로 바꾼 추정치예요(속력 지수 n 적용, 정박·여유율 포함).',spdCol:['속력 변화 (평균)','항해 일수','연료 (t)','비용 (USD)','CO2 (t)'],t:'t',d:'일',tblT:'구간별 상세'}
+:{legs:[['Rotterdam - Dover Strait',200,12,true],['Dover - Gibraltar',1150,14,false],['Gibraltar - Port Said',1950,14,true]],leg:'Leg ',need:'Enter reference speed and consumption.',
+ th:['Leg','Days','t/day','MGO (t)','Main fuel (t)'],port:d=>`Port (${d} days)`,s:['MGO incl. margin','Main fuel incl. margin','Bunker cost','CO2','Voyage days'],
+ mgo:'MGO (inside ECA)',main:'Main fuel (outside ECA)',legT:'Fuel by leg',legNote:'Before the safety margin.',shareT:'MGO vs main fuel share',
+ fuel:'Fuel',cost:'Cost',co2:'CO2',spdT:'What if the speed changes?',spdX:'Average sea speed (kn)',spdY:'Bunker cost (k USD)',now:'Now',
+ spdNote:'Estimate: every leg speed scaled by the same factor (speed exponent n applied; port time and margin included).',spdCol:['Speed change (avg)','Voyage days','Fuel (t)','Cost (USD)','CO2 (t)'],t:'t',d:'d',tblT:'Leg details'};
 const legs=$('legs');
 $('pm').value=NAVALTOOL_DATA.prices.vlsfo;$('pe').value=NAVALTOOL_DATA.prices.mgo;
 function addLeg(n,d,s,e){const tr=document.createElement('tr');
  tr.innerHTML=`<td><input value="${n}"></td><td><input type="number" value="${d}"></td><td><input type="number" step="0.1" value="${s}"></td><td style="text-align:center"><input type="checkbox" ${e?'checked':''}></td><td><button class="ghost" style="margin:0;padding:4px 9px">×</button></td>`;
- tr.querySelector('button').onclick=()=>tr.remove();legs.appendChild(tr);}
-addLeg('Rotterdam - Dover Strait',200,12,true);addLeg('Dover - Gibraltar',1150,14,false);addLeg('Gibraltar - Port Said',1950,14,true);
-$('add').onclick=()=>addLeg('Leg '+(legs.children.length+1),500,14,false);
+ tr.querySelector('button').onclick=()=>{tr.remove();$('calc').click();};legs.appendChild(tr);}
+L.legs.forEach(a=>addLeg(...a));
+$('add').onclick=()=>{addLeg(L.leg+(legs.children.length+1),500,14,false);$('calc').click();};
 const f=(x,d=1)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+// whole voyage for a speed factor k (k=1: as planned)
+function voyage(k){
+ const vref=v('vref'),fref=v('fref'),aux=v('aux'),n=v('exp')||3,rows=[];let mgo=0,main=0,days=0,dist=0;
+ for(const tr of legs.children){const i=tr.querySelectorAll('input');const d=parseFloat(i[1].value)||0,s=(parseFloat(i[2].value)||0)*k,eca=i[3].checked;
+  if(!d||!s)continue;const t=d/(s*24),cpd=fref*Math.pow(s/vref,n)+aux,fu=cpd*t;days+=t;dist+=d;
+  if(eca)mgo+=fu;else main+=fu;rows.push({name:i[0].value,t,cpd,fu,eca});}
+ const pd=v('pdays'),pf=pd*v('pcons'),pe=$('peca').checked;if(pe)mgo+=pf;else main+=pf;
+ const m=1+v('margin')/100,M=mgo*m,H=main*m;
+ return{rows,pf,pe,raw:{mgo,main},mgo:M,main:H,cost:M*v('pe')+H*v('pm'),co2:M*3.206+H*3.114,days:days+pd,sea:days,avg:days?dist/(days*24):0};
+}
 $('calc').onclick=()=>{
- const vref=v('vref'),fref=v('fref'),aux=v('aux'),n=v('exp')||3;
- if(!vref||!fref){$('out').textContent='Enter reference speed and consumption.';return}
- let h='<div class="tablewrap"><table><tr><th>Leg</th><th class="num">Days</th><th class="num">t/day</th><th class="num">MGO (t)</th><th class="num">Main fuel (t)</th></tr>';
- let mgo=0,main=0,days=0;
- for(const tr of legs.children){const i=tr.querySelectorAll('input');const d=parseFloat(i[1].value)||0,s=parseFloat(i[2].value)||0,eca=i[3].checked;
-  if(!d||!s)continue;const t=d/(s*24),cpd=fref*Math.pow(s/vref,n)+aux,fu=cpd*t;days+=t;
-  if(eca)mgo+=fu;else main+=fu;
-  h+=`<tr><td>${i[0].value.replace(/</g,'&lt;')}</td><td class="num">${f(t,2)}</td><td class="num">${f(cpd)}</td><td class="num">${eca?f(fu):'-'}</td><td class="num">${eca?'-':f(fu)}</td></tr>`;}
- const pf=v('pdays')*v('pcons');if($('peca').checked)mgo+=pf;else main+=pf;
- h+=`<tr><td>Port (${f(v('pdays'))} days)</td><td></td><td class="num">${f(v('pcons'))}</td><td class="num">${$('peca').checked?f(pf):'-'}</td><td class="num">${$('peca').checked?'-':f(pf)}</td></tr></table></div>`;
- const m=1+v('margin')/100;mgo*=m;main*=m;
- const cost=mgo*v('pe')+main*v('pm'),co2=mgo*3.206+main*3.114;
- h+=`<div class="grid" style="margin-top:12px"><div class="stat"><b>${f(mgo)} t</b><span>MGO incl. margin</span></div><div class="stat"><b>${f(main)} t</b><span>Main fuel incl. margin</span></div><div class="stat"><b>$${f(cost,0)}</b><span>Bunker cost</span></div><div class="stat"><b>${f(co2,0)} t</b><span>CO2</span></div><div class="stat"><b>${f(days+v('pdays'),1)}</b><span>Voyage days</span></div></div>`;
- $('out').innerHTML=h;};
+ const vref=v('vref'),fref=v('fref');
+ if(!vref||!fref){$('out').textContent=L.need;return}
+ const V=voyage(1);
+ let tb=`<div class="tablewrap"><table class="eca-det"><tr><th>${L.th[0]}</th><th class="num">${L.th[1]}</th><th class="num">${L.th[2]}</th><th class="num">${L.th[3]}</th><th class="num">${L.th[4]}</th></tr>`;
+ V.rows.forEach(r=>{tb+=`<tr><td>${esc(r.name)}</td><td class="num">${f(r.t,2)}</td><td class="num">${f(r.cpd)}</td><td class="num">${r.eca?f(r.fu):'-'}</td><td class="num">${r.eca?'-':f(r.fu)}</td></tr>`;});
+ tb+=`<tr><td>${L.port(f(v('pdays')))}</td><td></td><td class="num">${f(v('pcons'))}</td><td class="num">${V.pe?f(V.pf):'-'}</td><td class="num">${V.pe?'-':f(V.pf)}</td></tr></table></div>`;
+ let h='';
+ h+=`<div class="grid"><div class="stat"><b>${f(V.mgo)} t</b><span>${L.s[0]}</span></div><div class="stat"><b>${f(V.main)} t</b><span>${L.s[1]}</span></div><div class="stat"><b>$${f(V.cost,0)}</b><span>${L.s[2]}</span></div><div class="stat"><b>${f(V.co2,0)} t</b><span>${L.s[3]}</span></div><div class="stat"><b>${f(V.days,1)}</b><span>${L.s[4]}</span></div></div>`;
+ h+=`<h3>${L.legT}</h3><div id="ecaLegs" class="eca-legs"></div><p class="hint">${L.legNote}</p>`;
+ h+=`<h3>${L.shareT}</h3><div id="ecaShare" class="eca-share"></div>`;
+ if(V.avg>0)h+=`<h3>${L.spdT}</h3><div id="ecaSpd"></div><div class="tablewrap"><table class="eca-what"><tr>${L.spdCol.map((c,i)=>`<th${i?' class="num"':''}>${c}</th>`).join('')}</tr><tbody id="ecaWhat"></tbody></table></div><p class="hint">${L.spdNote}</p>`;
+ h+=`<h3>${L.tblT}</h3>`+tb;
+ $('out').innerHTML=h;
+ if(!window.NTChart)return;
+ const items=V.rows.map(r=>({label:r.name,parts:r.eca?[r.fu,0]:[0,r.fu],note:f(r.t,2)+' '+L.d}));
+ if(V.pf>0)items.push({label:L.port(f(v('pdays'))),parts:V.pe?[V.pf,0]:[0,V.pf]});
+ if(items.length)NTChart.bars($('ecaLegs'),{items,parts:[L.mgo,L.main],unit:L.t,fmt:x=>f(x,0)});
+ const tm=V.mgo+V.main,cm=V.mgo*v('pe'),ch=V.main*v('pm'),em=V.mgo*3.206,eh=V.main*3.114,pc=(a,b)=>a+b>0?[a/(a+b)*100,b/(a+b)*100]:[0,0];
+ const sh=[[`${L.fuel} · ${f(tm,0)} t`,pc(V.mgo,V.main)],[`${L.cost} · $${f(cm+ch,0)}`,pc(cm,ch)],[`${L.co2} · ${f(em+eh,0)} t`,pc(em,eh)]];
+ NTChart.bars($('ecaShare'),{items:sh.map(([label,parts])=>({label,parts})),parts:[L.mgo,L.main],max:100,fmt:x=>f(x,0)+'%'});
+ if(V.avg>0){
+  const pts=[];for(let k=0.7;k<=1.2001;k+=0.01){const W=voyage(k);pts.push([W.avg,W.cost/1000]);}
+  NTChart.line($('ecaSpd'),{series:[{name:L.spdY,points:pts}],xLabel:L.spdX,yLabel:L.spdY,height:230,
+   xFmt:x=>f(x,x%1?1:0),yFmt:y=>f(y,0),dots:[{x:V.avg,y:V.cost/1000,label:`${L.now} ${f(V.avg,1)} kn · $${f(V.cost/1000,0)}k`}]});
+  $('ecaWhat').innerHTML=[0.9,0.95,1,1.05,1.1].map(k=>{const W=voyage(k);return `<tr${k===1?' class="best"':''}><td>${k===1?L.now:(k>1?'+':'−')+Math.round(Math.abs(k-1)*100)+'%'} <span class="hint">(${f(W.avg,1)} kn)</span></td><td class="num">${f(W.days,1)}</td><td class="num">${f(W.mgo+W.main,0)}</td><td class="num">$${f(W.cost,0)}</td><td class="num">${f(W.co2,0)}</td></tr>`}).join('');
+ }
+};
 $('calc').click();
 </script>
 <div class="callout"><b>Read the guide:</b> <a href="../guides/eca-fuel-changeover/">Planning ECA Fuel Changeover and MGO Quantities</a></div><section class="related"><h2>Related tools</h2><div class="tools"><a href="../sea-distance/" data-cat="reg" data-k="sea distance 해상 거리 port route voyage nm nautical miles eta days suez panama cape 항구 거리 항로 항해 도착 수에즈 파나마"><span class="tag new">New<span class="tc"> · Voyage & shipping</span></span><span class="ticon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M7 7.5c6 1 1 7 10 9.2" stroke-dasharray="2.5 2.5"/></svg></span><b>Sea Distance</b><span class="d">Distance between ports in nautical miles, sailing days at any speed and ETA. Compare Suez, Panama and the Cape.</span><span class="go">Open tool →</span></a><a href="../cii-calculator/" data-cat="reg" data-k="cii rating cii 등급 carbon intensity imo emissions co2 rating aer 탄소 배출 등급 imo"><span class="tag new">New<span class="tc"> · Voyage & shipping</span></span><span class="ticon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 19l8-8"/></svg></span><b>CII Rating</b><span class="d">Attained and required CII, A to E rating for 2023-2030 and the CO2 or speed cut needed to stay at C.</span><span class="go">Open tool →</span></a><a href="../laytime-calculator/" data-cat="reg" data-k="laytime & demurrage 정박 기간·체선료 charter party demurrage despatch nor shinc shex voyage charter 용선 체선료 조출료 정박"><span class="tag new">New<span class="tc"> · Voyage & shipping</span></span><span class="ticon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M17 3.5l2.5 2.5"/></svg></span><b>Laytime & Demurrage</b><span class="d">Laytime used, demurrage or despatch with SHINC/SHEX terms, turn time and stoppages.</span><span class="go">Open tool →</span></a></div></section>

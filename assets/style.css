@@ -588,3 +588,19 @@ label.ck input{width:auto;margin:0}
 .bc-bar{position:relative;height:22px;border-radius:11px;background:#e6ecf3;overflow:hidden;margin:6px 0 12px}
 .bc-bar i{display:block;height:100%}
 .bc-bar span{position:absolute;right:10px;top:2px;font-size:.82rem;font-weight:700;color:#0b2545}
+/* NTChart (assets/js/ntchart.js) */
+.ntc-host{position:relative}
+.ntc{width:100%;height:auto;display:block;margin:6px 0;font-family:inherit;touch-action:pan-y}
+.ntc-tip{position:absolute;z-index:5;pointer-events:none;background:#fff;border:1px solid #d6dfea;border-radius:8px;box-shadow:0 6px 18px rgba(11,37,69,.14);padding:7px 10px;font-size:.8rem;line-height:1.45;color:var(--navy);min-width:110px;max-width:240px}
+.ntc-tip .ntc-th{color:#5b6b7f;font-size:.74rem;margin-bottom:2px}
+.ntc-tip i,.ntc-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.ntc-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:#5b6b7f;margin:2px 0 8px}
+.ntc-bars{display:grid;gap:7px;margin:6px 0 10px}
+.ntc-row{display:grid;grid-template-columns:minmax(90px,34%) 1fr auto;align-items:center;gap:10px;font-size:.86rem}
+.ntc-row.hl .ntc-lab{font-weight:700;color:var(--navy)}
+.ntc-lab{color:#334155;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ntc-track{display:flex;gap:2px;height:14px;background:#f1f5f9;border-radius:4px;overflow:hidden}
+.ntc-track i{display:block;height:100%;border-radius:0 4px 4px 0}
+.ntc-track i+i{border-radius:0}
+.ntc-track i:last-child{border-radius:0 4px 4px 0}
+.ntc-row b{font-size:.84rem;color:var(--navy);white-space:nowrap}

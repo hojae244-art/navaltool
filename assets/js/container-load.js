@@ -28,14 +28,24 @@
       tooBig: 'Too large for this container', over: 'Over max payload', cog: 'Cargo centre of gravity', fromFront: 'from front wall',
       cogWarn: 'Cargo is concentrated at one end. Spread the weight or block and brace it; check your carrier\'s rules.', units: 'units',
       empty: 'Add at least one item with dimensions and quantity.', add: 'Add', remove: 'Remove', of: 'of', door: 'door',
-      typical: 'Inside dimensions and payloads are typical values. Check the actual container and carrier limits.' },
+      typical: 'Inside dimensions and payloads are typical values. Check the actual container and carrier limits.',
+      utilT: 'Utilisation per container', vol: 'Volume', wgt: 'Weight', pract: 'typical practical fill ≈ 85%', limit: 'limit',
+      utilH: 'Bars show how full each container is by volume and by weight. 100% is the inside volume or the max payload; in practice about 85% of the volume can be filled.',
+      cmpT: 'Which containers are best?', opt: 'Option', boxes: 'Containers', teu: 'TEU', vfill: 'Volume fill', wfill: 'Weight fill', left: 'Not loaded', all20: "All 20'", all40: "All 40'", all40h: "All 40' HC", all45: "All 45' HC", mix: 'Mix', yours: 'Your choice', bestL: 'Best',
+      cmpH: 'Each option is packed with the same method as the 3D plan. "Best" loads all cargo in the fewest containers, then the smallest ones. Freight rates and 45\' availability vary; check with your forwarder. Tap a row to view that option in 3D.',
+      fillBar: 'Average volume fill', quickS: 'Quick estimate by volume and weight only' },
     ko: { name: '품목', l: '길이', w: '폭', h: '높이', kg: '개당 무게', qty: '수량', stack: '적층 가능', up: '세워서만',
       cbm: '총 부피', wt: '총 무게', need: '필요한 컨테이너', loaded: '적재', notFit: '적재 불가', util: '부피 사용률',
       wutil: '적재중량 사용률', ldm: '사용 길이', cont: '컨테이너', quick: '컨테이너 종류별 간단 추정', byVol: '부피 기준 (85% 적재)', byWt: '무게 기준',
       tooBig: '이 컨테이너에 비해 너무 큼', over: '최대 적재중량 초과', cog: '화물 무게중심', fromFront: '앞벽에서',
       cogWarn: '화물 무게가 한쪽에 몰려 있습니다. 무게를 분산하거나 고박하고 선사 규정을 확인하세요.', units: '개',
       empty: '치수와 수량이 있는 품목을 하나 이상 넣으세요.', add: '추가', remove: '삭제', of: '/', door: '문',
-      typical: '내부 치수와 적재중량은 대표값입니다. 실제 컨테이너와 선사 제한을 확인하세요.' },
+      typical: '내부 치수와 적재중량은 대표값입니다. 실제 컨테이너와 선사 제한을 확인하세요.',
+      utilT: '컨테이너별 사용률', vol: '부피', wgt: '무게', pract: '실무 적재 한계 ≈ 85%', limit: '한계',
+      utilH: '컨테이너마다 부피와 무게가 얼마나 찼는지 보여 줘요. 100%는 내부 부피나 최대 적재중량이고, 실제로는 부피의 85% 정도까지 채울 수 있어요.',
+      cmpT: '어떤 컨테이너가 가장 좋을까요?', opt: '선택지', boxes: '컨테이너 수', teu: 'TEU', vfill: '부피 적재율', wfill: '무게 적재율', left: '적재 불가', all20: "모두 20'", all40: "모두 40'", all40h: "모두 40' 하이큐브", all45: "모두 45' 하이큐브", mix: '혼합', yours: '현재 선택', bestL: '추천',
+      cmpH: '모든 선택지를 3D 계획과 같은 방법으로 적재했어요. "추천"은 화물을 모두 싣는 것 중 컨테이너 수가 가장 적고, 같으면 더 작은 쪽이에요. 운임과 45\' 컨테이너 수급은 다르니 포워더에게 확인하세요. 행을 누르면 그 선택지를 3D로 볼 수 있어요.',
+      fillBar: '평균 부피 적재율', quickS: '부피·무게만으로 본 간단 추정' },
   }[LANG];
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -200,12 +210,75 @@
     const { C, res } = last, k = res.conts[shown];
     $('viz').innerHTML = view3D(C, k.boxes);
     $('vizLabel').textContent = `${T.cont} ${shown + 1} ${T.of} ${res.conts.length}`;
+    if ($('clUtil')) utilChart($('clUtil'), res, C);
     $('prevC').disabled = shown === 0; $('nextC').disabled = shown >= res.conts.length - 1;
   }
   $('rotL').onclick = () => { az -= 30; render(); };
   $('rotR').onclick = () => { az += 30; render(); };
   $('prevC').onclick = () => { shown = Math.max(0, shown - 1); render(); };
   $('nextC').onclick = () => { if (last) shown = Math.min(last.res.conts.length - 1, shown + 1); render(); };
+
+  // ---------- utilisation chart ----------
+  function utilChart(el, res, C) {
+    const vC = C.L * C.W * C.H, rows = res.conts.map((k) => [k.vol / vC * 100, C.pay > 0 ? k.kg / C.pay * 100 : 0]);
+    const W = Math.round(Math.max(320, Math.min(760, el.clientWidth || 560))), lw = 44, r = 40, rh = 30, top = 26, n = rows.length, H = top + n * rh + 24;
+    const xMax = Math.max(100, ...rows.flat()) , pw = W - lw - r, X = (v) => lw + v / xMax * pw;
+    const COLV = window.NTChart ? NTChart.C[0] : '#257de0', COLW = window.NTChart ? NTChart.C[1] : '#f47230';
+    let g = `<svg viewBox="0 0 ${W} ${H}" class="ntc" role="img" aria-label="${T.utilT}">`;
+    [0, 25, 50, 75, 100].forEach((v) => (g += `<line x1="${X(v)}" x2="${X(v)}" y1="${top - 4}" y2="${top + n * rh}" stroke="#e6ecf3"/><text x="${X(v)}" y="${top + n * rh + 15}" text-anchor="middle" font-size="11" fill="#5b6b7f">${v}%</text>`));
+    rows.forEach(([v, w], i) => {
+      const y = top + i * rh;
+      const hl = i === shown;
+      g += `<text x="${lw - 8}" y="${y + rh / 2 + 4}" text-anchor="end" font-size="12" fill="#0b2545"${hl ? ' font-weight="700"' : ''}>#${i + 1}</text>`;
+      g += `<rect x="${lw}" y="${y + 4}" width="${Math.max(1, X(v) - lw)}" height="10" rx="2" fill="${COLV}"><title>${T.vol}: ${f0(v)}%</title></rect>`;
+      g += `<rect x="${lw}" y="${y + 15}" width="${Math.max(1, X(w) - lw)}" height="10" rx="2" fill="${COLW}"><title>${T.wgt}: ${f0(w)}%</title></rect>`;
+      g += `<text x="${Math.min(X(Math.max(v, w)) + 5, W - r + 4)}" y="${y + rh / 2 + 4}" font-size="11" fill="#5b6b7f">${f0(v)}% · ${f0(w)}%</text>`;
+    });
+    g += `<line x1="${X(85)}" x2="${X(85)}" y1="${top - 4}" y2="${top + n * rh}" stroke="#0b2545" stroke-dasharray="4 3" opacity=".6"/><text x="${X(85) - 4}" y="${top - 9}" text-anchor="end" font-size="11" fill="#0b2545">${T.pract}</text>`;
+    g += `<line x1="${X(100)}" x2="${X(100)}" y1="${top - 4}" y2="${top + n * rh}" stroke="#c62828" stroke-width="1.4"/><text x="${X(100) + 4}" y="${top - 9}" font-size="11" fill="#0b2545">${T.limit}</text></svg>`;
+    el.innerHTML = g + `<div class="ntc-legend"><span><i style="background:${COLV}"></i>${T.vol}</span><span><i style="background:${COLW}"></i>${T.wgt}</span></div>`;
+  }
+  // ---------- compare container options (same packing method) ----------
+  const TEU = { '20GP': 1, '40GP': 2, '40HC': 2, '45HC': 2.25 }, SHORT = { '20GP': "20'", '40GP': "40'", '40HC': "40' HC", '45HC': "45' HC" };
+  function compare(items, totV, totW) {
+    const run = (key) => { const b = BOX[key], r = pack(items, b, true); return { r, b, left: r.items.reduce((a, it) => a + it.left, 0) }; };
+    const mk = (name, short, desc, parts, key) => {
+      const cap = parts.reduce((a, [b, n]) => a + n * b.L * b.W * b.H, 0), pay = parts.reduce((a, [b, n]) => a + n * b.pay, 0);
+      const n = parts.reduce((a, p) => a + p[1], 0), teu = parts.reduce((a, [b, nn, k]) => a + nn * (TEU[k] || 0), 0);
+      const placedV = parts.reduce((a, p) => a + p[3].v, 0), placedW = parts.reduce((a, p) => a + p[3].w, 0);
+      return { name, short, desc, n, teu, vf: cap ? placedV / cap : 0, wf: pay ? placedW / pay : 0, key, cap };
+    };
+    const sum = (conts) => ({ v: conts.reduce((a, k) => a + k.vol, 0), w: conts.reduce((a, k) => a + k.kg, 0) });
+    const out = [];
+    [['20GP', T.all20], ['40GP', T.all40], ['40HC', T.all40h], ['45HC', T.all45]].forEach(([k, nm]) => {
+      const x = run(k), n = x.r.conts.length;
+      const o = mk(nm, BOX[k][LANG], `${n} × ${BOX[k][LANG]}`, [[x.b, n, k, sum(x.r.conts)]], k);
+      o.left = x.left; o.lab = `${n} × ${SHORT[k]}`; out.push(o);
+    });
+    // mix: big boxes, and the cargo of the last big box moved into one 20'
+    let bestMix = null;
+    ['40HC', '40GP'].forEach((k) => {
+      const x = run(k), n = x.r.conts.length; if (n < 2 || x.left) return;
+      const lastK = x.r.conts[n - 1], cnt = {};
+      lastK.boxes.forEach((b) => (cnt[b.name + '|' + b.c] = (cnt[b.name + '|' + b.c] || 0) + 1));
+      const sub = items.map((it) => ({ ...it, qty: cnt[it.name + '|' + it.color] || 0 })).filter((it) => it.qty > 0);
+      const y = pack(sub, BOX['20GP'], false);
+      if (y.items.some((it) => it.left > 0)) return;
+      const o = mk(T.mix, `${BOX[k][LANG]} + 20'`, `${n - 1} × ${BOX[k][LANG]} + 1 × ${BOX['20GP'][LANG]}`, [[x.b, n - 1, k, sum(x.r.conts.slice(0, -1))], [BOX['20GP'], 1, '20GP', sum(y.conts)]]);
+      o.left = 0; o.lab = `${n - 1} × ${SHORT[k]} + 1 × 20'`;
+      if (!bestMix || o.cap < bestMix.cap) bestMix = o;
+    });
+    if (bestMix) out.push(bestMix);
+    const cur = $('ctype').value;
+    if (!TEU[cur]) {
+      const C = container(), x = pack(items, C, $('multi').checked), n = x.conts.length;
+      const o = mk(T.yours, C[LANG], `${n} × ${C[LANG]}`, [[C, n, cur, sum(x.conts)]], cur); o.left = x.items.reduce((a, it) => a + it.left, 0); o.teu = 0; o.lab = `${n} × ${C[LANG]}`; out.push(o);
+    }
+    out.forEach((o) => (o.yours = o.key === cur));
+    const rank = out.filter((o) => !o.left && (TEU[o.key] !== undefined || o.name === T.mix)).sort((a, b) => a.n - b.n || a.cap - b.cap);
+    if (rank[0]) rank[0].best = true;
+    return out;
+  }
 
   const stat = (v, l, hl) => `<div class="stat${hl ? ' hl' : ''}"><b>${v}</b><span>${l}</span></div>`;
   function calc() {
@@ -224,11 +297,19 @@
         return `<tr><td>#${i + 1}</td><td class="num">${f0(k.boxes.length)} ${T.units}</td><td class="num">${f0(k.vol / vC * 100)}%</td><td class="num">${f0(k.kg / C.pay * 100)}%</td><td class="num">${f2(k.x)} m</td><td class="num">${f2(cog)} m ${T.fromFront}${off > 0.15 && k.kg > C.pay * 0.3 ? ' ⚠️' : ''}</td></tr>`;
       }).join('') + '</table></div>';
     if (res.conts.some((k) => k.kg > C.pay * 0.3 && Math.abs(k.boxes.reduce((a, b) => a + b.kg * (b.x + b.l / 2), 0) / k.kg - C.L / 2) / C.L > 0.15)) h += `<p class="hint">⚠️ ${T.cogWarn}</p>`;
-    // quick estimate for all types
-    h += `<h3>${T.quick}</h3><div class="tablewrap"><table><tr><th>${T.cont}</th><th class="num">m³</th><th class="num">${T.byVol}</th><th class="num">${T.byWt}</th></tr>` +
-      Object.entries(BOX).map(([key, b]) => { const v = b.L * b.W * b.H; return `<tr${key === $('ctype').value ? ' class="best"' : ''}><td>${b[LANG]}</td><td class="num">${f1(v)}</td><td class="num">${Math.max(1, Math.ceil(totV / (v * 0.85)))}</td><td class="num">${Math.max(1, Math.ceil(totW / b.pay))}</td></tr>`; }).join('') + '</table></div>';
+    // utilisation per container (custom SVG: volume and weight % vs limits)
+    h += `<h3>${T.utilT}</h3><div id="clUtil"></div><p class="hint">${T.utilH}</p>`;
+    // comparison of container options
+    const opts = compare(items, totV, totW);
+    h += `<h3>${T.cmpT}</h3><div id="clCmp"></div><div class="tablewrap"><table class="cl-cmp"><tr><th>${T.opt}</th><th class="num">${T.boxes}</th><th class="num">${T.teu}</th><th class="num">${T.vfill}</th><th class="num">${T.wfill}</th><th class="num">${T.left}</th></tr>` +
+      opts.map((o, i) => `<tr data-i="${i}"${o.best ? ' class="best"' : ''}${o.key ? ' style="cursor:pointer"' : ''}><td>${esc(o.name)}${o.best ? ` <span class="cl-tag">${T.bestL}</span>` : ''}${o.yours ? ` <span class="cl-tag cl-you">${T.yours}</span>` : ''}<br><small class="hint">${esc(o.desc)}</small></td><td class="num">${o.n}</td><td class="num">${o.teu ? f1(o.teu).replace(/\.0$/, '') : '–'}</td><td class="num">${f0(o.vf * 100)}%</td><td class="num">${f0(o.wf * 100)}%</td><td class="num">${o.left ? f0(o.left) + ' ' + T.units : '–'}</td></tr>`).join('') + '</table></div>';
+    h += `<p class="hint">${T.cmpH}</p>`;
+    h += `<details class="adv"><summary>${T.quickS}</summary><div class="body"><div class="tablewrap"><table><tr><th>${T.cont}</th><th class="num">m³</th><th class="num">${T.byVol}</th><th class="num">${T.byWt}</th></tr>` +
+      Object.entries(BOX).map(([key, b]) => { const v = b.L * b.W * b.H; return `<tr${key === $('ctype').value ? ' class="best"' : ''}><td>${b[LANG]}</td><td class="num">${f1(v)}</td><td class="num">${Math.max(1, Math.ceil(totV / (v * 0.85)))}</td><td class="num">${Math.max(1, Math.ceil(totW / b.pay))}</td></tr>`; }).join('') + '</table></div></div></details>';
     h += `<p class="hint">${T.typical}</p>`;
     out.innerHTML = h;
+    if (window.NTChart) NTChart.bars($('clCmp'), { items: opts.map((o) => ({ label: o.lab, value: o.vf * 100, color: o.best ? NTChart.C[2] : NTChart.C[0], hl: o.best || o.yours, note: o.left ? `${T.left}: ${f0(o.left)} ${T.units}` : '' })), max: 100, fmt: (v) => f0(v), unit: '%' });
+    out.querySelectorAll('.cl-cmp tr[data-i]').forEach((tr) => { const o = opts[+tr.dataset.i]; if (o.key) tr.onclick = () => { $('ctype').value = o.key; $('customBox').hidden = true; shown = 0; calc(); $('viz').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }; });
     last = { C, res }; shown = Math.min(shown, res.conts.length - 1); render();
     writeHash();
   }

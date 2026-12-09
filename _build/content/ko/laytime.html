@@ -48,5 +48,6 @@
 <h2>한계</h2>
 <p>결과는 용선계약 문구가 정합니다. 가역 정박 기간(reversible), 기상 작업일(WWD), 이동 시간, 선석 대기 조항에 따라 달라질 수 있으니 정박 기간 계산서 검토용으로 쓰고 계약서를 대신하지는 마세요.</p>
 <script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/ntchart.js"></script>
 <script src="{{P}}assets/js/laytime.js"></script>
 <script>document.getElementById('form').addEventListener('change',()=>document.getElementById('calc').click());document.getElementById('form').addEventListener('input',e=>{if(e.target.type!=='datetime-local')clearTimeout(window._lt),window._lt=setTimeout(()=>document.getElementById('calc').click(),350)});</script>
