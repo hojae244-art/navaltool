@@ -3,6 +3,7 @@
 import os, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "navaltool.com"
+GA_ID = "G-J9FYN22C56"  # Google Analytics 4 measurement ID
 NAV = {"en": [("eca-route-planner/", "ECA Route Planner"), ("hull-coefficients/", "Hull Coefficients"),
               ("swept-path/", "Swept Path"), ("admiralty-coefficient/", "Speed & Power"), ("marine-unit-converter/", "Units")],
        "ko": [("eca-route-planner/", "ECA 항로 계획"), ("hull-coefficients/", "선형 계수"),
@@ -22,11 +23,11 @@ LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32
 # category label and breadcrumb section for each tool page (English path -> key)
 CATS = {"eca-route-planner/": "reg", "eca-fuel-planner/": "reg", "hull-coefficients/": "design",
         "admiralty-coefficient/": "design", "swept-path/": "roro", "marine-unit-converter/": "util"}
-T = {"en": {"menu": "Menu", "tools": "Tools", "home": "Home", "site": "Site",
+T = {"en": {"menu": "Menu", "cookies": "Cookie settings", "tools": "Tools", "home": "Home", "site": "Site",
             "cats": {"reg": "Voyage & regulations", "design": "Ship design", "roro": "Ro-Ro & cargo", "util": "Utilities"},
             "badges": ["Free, no sign-up", "Runs in your browser", "Formulas shown"],
             "data": "Regulation & price data as of", "blurb": "Free calculators for naval architects, marine engineers and ship operators. Built and checked by a naval architect."},
-     "ko": {"menu": "메뉴", "tools": "도구", "home": "홈", "site": "사이트",
+     "ko": {"menu": "메뉴", "cookies": "쿠키 설정", "tools": "도구", "home": "홈", "site": "사이트",
             "cats": {"reg": "항해·규정", "design": "선박 설계", "roro": "로로·화물", "util": "유틸리티"},
             "badges": ["무료, 가입 없음", "브라우저에서 계산", "공식 공개"],
             "data": "규정·가격 데이터 기준", "blurb": "조선 설계자, 기관사, 선박 운항자를 위한 무료 계산기. 조선공학 전공자가 만들고 검토합니다."}}
@@ -81,6 +82,14 @@ def page(path, title, desc, body, lang="en"):
 <meta property="og:url" content="{url_of(out)}">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="{p}assets/style.css">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
+gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'}});
+gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500}});
+try{{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{{analytics_storage:c}});}}catch(e){{}}
+gtag('js',new Date());gtag('config','{GA_ID}');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <!-- AdSense: paste the AdSense <script> here after approval -->
 </head>
 <body>
@@ -96,7 +105,7 @@ def page(path, title, desc, body, lang="en"):
 <div class="fgrid">
 <div><a class="logo" href="{home}index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem">{LOGO.replace('<svg ', '<svg width="26" height="26" ')}<span>NavalTool</span></a><p>{t["blurb"]}</p><p class="small">{note}</p></div>
 <div><h4>{t["tools"]}</h4>{toollinks}</div>
-<div><h4>{t["site"]}</h4><a href="{home}about.html">{a}</a><a href="{home}privacy.html">{pr}</a><a href="{home}contact.html">{c}</a></div>
+<div><h4>{t["site"]}</h4><a href="{home}about.html">{a}</a><a href="{home}privacy.html">{pr}</a><a href="{home}contact.html">{c}</a><a href="#" class="cookie-link">{t["cookies"]}</a></div>
 </div>
 <div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>{t["data"]} {AS_OF}</span></div>
 </div></footer>
