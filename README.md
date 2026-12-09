@@ -12,6 +12,7 @@
 
 ## 수정하는 법
 페이지 HTML은 `_build/build.py`가 만듭니다. 본문은 `_build/content/`(영어)와 `_build/content/ko/`(한국어)에 있고,
+규정 시행일과 기준 연료 가격은 `assets/js/navaltool-data.js` 한 곳에 있습니다(asOf 날짜도 함께 갱신).
 고친 뒤 저장소 루트에서 `python3 _build/build.py`를 실행하세요. `_build` 폴더는 사이트에 공개되지 않습니다.
 
 ## 배포

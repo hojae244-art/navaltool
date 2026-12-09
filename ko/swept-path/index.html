@@ -19,53 +19,65 @@
 </div></header>
 <main class="wrap">
 <h1>트레일러 회전 궤적 시뮬레이터</h1>
-<p class="lead">트랙터·트레일러가 로로선 데크, 램프 진입부, 부두에서 회전할 수 있는지 검토합니다. 차량 치수와 조향각을 넣으면 회전 반경, 오프트래킹, 스웹트 패스 폭과 전체 궤적을 보여 줍니다.</p>
+<p class="lead">트랙터와 세미트레일러가 로로선 데크, 램프 진입부, 터미널에서 경로를 지나갈 수 있는지 검토합니다. 데크 도면(DXF)이나 샘플 데크를 불러오고 경로를 입력하면 궤적, 벽·기둥과의 여유거리, 회전 반경, 굴절각을 보여 줍니다.</p>
 <div class="card" id="spForm">
-<h2 style="margin-top:0">차량 <span class="hint">(기본값: 트랙터 + 40ft 트레일러)</span></h2>
+<h2 style="margin-top:0">1. 도면</h2>
+<p><button class="ghost" id="sample" data-src="../../assets/samples/roro-deck-sample.dxf" style="margin-top:0">샘플 로로 데크 불러오기</button>
+<label style="display:inline-block;margin:0 0 0 8px" for="dxf">또는 DXF 업로드</label> <input id="dxf" type="file" accept=".dxf" style="width:auto">
+<select id="units" style="width:auto"><option value="auto">단위: 자동</option><option value="0.001">mm</option><option value="1">m</option></select></p>
+<p class="hint">파일은 브라우저 안에서만 처리됩니다. 지원: LINE, POLYLINE/LWPOLYLINE(곡선 포함), CIRCLE, ARC, 블록(INSERT). <a href="../../assets/samples/roro-deck-sample.dxf" download>샘플 DXF 다운로드</a> (가상의 데크).</p>
+<div id="layers" class="small"></div>
+<h2>2. 차량</h2>
 <div class="grid">
-<div><label for="L1">트랙터 축거 L1 (m) <span class="hint">전축~킹핀</span></label><input id="L1" type="number" step="0.01" value="4.0"></div>
-<div><label for="tf">트랙터 전방 길이, 킹핀 기준 (m)</label><input id="tf" type="number" step="0.01" value="5.0"></div>
-<div><label for="tb">트랙터 후방 길이, 킹핀 기준 (m)</label><input id="tb" type="number" step="0.01" value="1.0"></div>
-<div><label for="tw">트랙터 폭 (m)</label><input id="tw" type="number" step="0.01" value="2.5"></div>
-<div><label for="L2">트레일러 축거 L2 (m) <span class="hint">킹핀~축군 중심</span></label><input id="L2" type="number" step="0.01" value="8.23"></div>
-<div><label for="rf">트레일러 전방 길이, 킹핀 기준 (m)</label><input id="rf" type="number" step="0.01" value="1.0"></div>
-<div><label for="rb">트레일러 후방 길이, 킹핀 기준 (m)</label><input id="rb" type="number" step="0.01" value="11.2"></div>
-<div><label for="rw">트레일러 폭 (m)</label><input id="rw" type="number" step="0.01" value="2.6"></div>
-<div><label for="steer">조향각 (°)</label><input id="steer" type="number" step="0.5" value="32"></div>
+<div style="grid-column:1/-1"><label for="preset">프리셋</label><select id="preset"></select></div>
+<div><label for="L1">트랙터 축거 L1 (m)</label><input id="L1" type="number" step="0.01"></div>
+<div><label for="c">킹핀 전방 오프셋, 후축 기준 (m)</label><input id="c" type="number" step="0.01"></div>
+<div><label for="tf">트랙터 전방 길이, 후축 기준 (m)</label><input id="tf" type="number" step="0.01"></div>
+<div><label for="tb">트랙터 후방 길이, 후축 기준 (m)</label><input id="tb" type="number" step="0.01"></div>
+<div><label for="tw">트랙터 폭 (m)</label><input id="tw" type="number" step="0.01"></div>
+<div><label for="L2">트레일러 축거 L2 (m) <span class="hint">킹핀~축군 중심</span></label><input id="L2" type="number" step="0.01"></div>
+<div><label for="rf">트레일러 전방 길이, 킹핀 기준 (m)</label><input id="rf" type="number" step="0.01"></div>
+<div><label for="rb">트레일러 후방 길이, 킹핀 기준 (m)</label><input id="rb" type="number" step="0.01"></div>
+<div><label for="rw">트레일러 폭 (m)</label><input id="rw" type="number" step="0.01"></div>
+<div><label for="steer">최대 조향각 (°)</label><input id="steer" type="number" step="0.5"></div>
 <div><label for="hitchMax">최대 굴절각 (°)</label><input id="hitchMax" type="number" value="75"></div>
+<div><label for="margin">필요 여유거리 (m)</label><input id="margin" type="number" step="0.05" value="0.5"></div>
 </div>
-<h2>주행 조건</h2>
+<h2>3. 경로</h2>
 <div class="grid">
-<div><label for="turn">회전 각도 (°)</label><input id="turn" type="number" value="90"></div>
-<div><label for="entry">회전 전 직진 (m)</label><input id="entry" type="number" value="15"></div>
-<div><label for="exit">회전 후 직진 (m)</label><input id="exit" type="number" value="20"></div>
-<div><label for="lane">가용 차로 폭 (m) <span class="hint">(선택)</span></label><input id="lane" type="number" step="0.1" value="9"></div>
+<div><label for="sx">시작 x (m)</label><input id="sx" type="number" step="0.1" value="0"></div>
+<div><label for="sy">시작 y (m)</label><input id="sy" type="number" step="0.1" value="0"></div>
+<div><label for="sh">시작 방향 (°) <span class="hint">0 = +x, 90 = +y</span></label><input id="sh" type="number" value="90"></div>
+<div style="grid-column:1/-1"><label for="script">경로 명령</label><input id="script" value="S15 L90 S20" style="font-family:ui-monospace,Menlo,Consolas,monospace"></div>
 </div>
+<p class="hint">S12 = 12 m 전진 · B5 = 5 m 후진 · L90 / R45 = 트랙터가 그 각도만큼 돌 때까지 좌/우회전 · @25를 붙이면 더 작은 조향각 사용 (예: L90@25)</p>
 <h2>램프 구배 <span class="hint">(선택)</span></h2>
 <div class="grid">
 <div><label for="rise">데크 높이 차 (m)</label><input id="rise" type="number" step="0.01" value="2.2"></div>
 <div><label for="rlen">램프 길이 (m)</label><input id="rlen" type="number" step="0.1" value="20"></div>
 <div><label for="gmax">허용 최대 구배 (%)</label><input id="gmax" type="number" step="0.5" value="12"></div>
 </div>
-<button id="calc">시뮬레이션</button>
+<button id="calc">시뮬레이션</button> <button class="ghost" id="png">PNG 저장</button> <button class="ghost" id="share">링크 복사</button>
 </div>
 <div class="card">
 <div id="out"></div>
 <div id="svg" style="margin-top:12px"></div>
 <div style="display:flex;gap:10px;align-items:center;margin-top:8px"><button class="ghost" id="play" style="margin:0">▶ 재생</button><input id="slider" type="range" min="0" max="100" value="0" style="flex:1"></div>
-<p class="hint">주황: 트랙터, 파랑: 트레일러, 빨간 선: 트랙터 앞 모서리 궤적, 진한 파란 선: 트레일러 뒤 모서리 궤적. 격자 5 m.</p>
+<p class="hint">주황: 트랙터, 파랑: 트레일러, 빨간 면: 충돌, 빨간 선: 트랙터 앞 모서리, 파란 선: 트레일러 뒤 모서리. 격자 5 m. 도면을 클릭하면 시작점이 옮겨집니다.</p>
 </div>
 <div class="ad-slot"></div>
 <h2>계산 모델</h2>
-<p>타이어 미끄럼이 없고 킹핀이 트랙터 후축 위에 있는 트랙터-세미트레일러의 표준 저속 기구학 모델을 씁니다. 트랙터 후축은 반경 <span class="f">R = L1 / tan δ</span>인 원을 따라가고, 트레일러 방향각은 <span class="f">dθ₂/ds = sin(θ₁ − θ₂) / L2</span>로 바뀝니다. 5 cm 간격으로 4차 룽게-쿠타 적분을 합니다.</p>
-<p>회전이 충분히 길면 트레일러 축은 더 작은 원 <span class="f">R<sub>t</sub> = √(R² − L2²)</span>에 수렴하며, <span class="f">R − R<sub>t</sub></span>가 오프트래킹입니다. 궤적의 바깥 경계는 트랙터 바깥 앞 모서리 <span class="f">R<sub>o</sub> = √((R + w/2)² + f²)</span>, 안쪽 경계는 트레일러 안쪽 측면 <span class="f">R<sub>i</sub> = R<sub>t</sub> − w<sub>t</sub>/2</span>가 만듭니다.</p>
+<p>타이어 미끄럼이 없는 트랙터-세미트레일러의 저속 기구학 모델을 씁니다. 킹핀은 트랙터 후축보다 앞에 둘 수 있습니다(5륜 오프셋). 트랙터 후축은 반경 <span class="f">R = L1 / tan δ</span>인 원을 따라가고, 트레일러 방향각은 <span class="f">dθ₂/ds = [sin(θ₁ − θ₂) − (c/L1)·tan δ·cos(θ₁ − θ₂)] / L2</span>로 바뀝니다(c는 킹핀 오프셋). 5 cm 간격으로 4차 룽게-쿠타 적분을 합니다.</p>
+<p>회전이 충분히 길면 트레일러 축은 <span class="f">R<sub>t</sub> = √(R² + c² − L2²)</span>인 원에 수렴하며, R − R<sub>t</sub>가 오프트래킹입니다.</p>
+<h2>간섭 검사</h2>
+<p>경로를 따라 20 cm마다 트랙터와 트레일러 외곽을 체크한 레이어의 모든 선, 호, 원과 비교합니다. 가장 가까운 거리가 최소 여유거리이고, 겹치면 충돌로 빨갛게 표시합니다. 차선 표시, 글자, 램프 외곽 같은 레이어는 체크를 풀어 벽으로 취급하지 않게 하세요.</p>
 <h2>로로선·터미널 설계에 쓰는 요령</h2>
 <ul>
-<li>일반 도로 트랙터의 최대 조향각은 30~35°, 터미널 트랙터(Mafi 형식)는 40~45°까지 됩니다.</li>
-<li>스웹트 폭에 더해 격벽, 기둥, 고박점과 약 0.5 m 여유를 두세요.</li>
+<li>일반 도로 트랙터의 최대 조향각은 30~35°, 터미널 트랙터는 40~45°까지 됩니다.</li>
 <li>로로선 램프 구배는 적재 트레일러 기준 보통 1:8~1:10(10~12.5%)으로 제한합니다. 선박의 화물고박지침서와 선급 규칙을 확인하세요.</li>
-<li>짧은 회전에서는 정상상태 값이 보수적입니다. 90° 회전에서는 트레일러가 R<sub>t</sub>에 다 도달하지 않을 수 있으니 시뮬레이션 궤적을 기준으로 보세요.</li>
+<li>프리셋 치수는 일반적인 값입니다. 실제 검토에는 사용 차량의 제원으로 바꾸세요.</li>
 </ul>
+<script src="../../assets/js/dxf-lite.js"></script>
 <script src="../../assets/js/swept-path.js"></script>
 
 </main>

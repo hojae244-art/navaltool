@@ -21,32 +21,39 @@
 <h1>ECA Route Planner</h1>
 <p class="lead">Pick a load and discharge port. NavalTool finds the sea route, measures how many nautical miles fall inside SOx and NOx Emission Control Areas on your voyage date, and turns that into MGO and VLSFO tonnes, fuel cost, CO2 and a scrubber payback.</p>
 <div class="card" id="ecaForm">
+<datalist id="portlist"></datalist>
 <h2 style="margin-top:0">Voyage</h2>
 <div class="grid">
-<div><label for="from">From</label><select id="from"></select></div>
-<div><label for="to">To</label><select id="to"></select></div>
-<div><label for="via1">Via port 1 <span class="hint">(optional)</span></label><select id="via1"></select></div>
-<div><label for="via2">Via port 2 <span class="hint">(optional)</span></label><select id="via2"></select></div>
+<div><label for="from">From</label><input id="from" list="portlist" autocomplete="off" placeholder="Port name or lat, lon"></div>
+<div><label for="to">To</label><input id="to" list="portlist" autocomplete="off" placeholder="Port name or lat, lon"></div>
+<div><label for="via1">Via port 1 <span class="hint">(optional)</span></label><input id="via1" list="portlist" autocomplete="off" placeholder="Port name or lat, lon"></div>
+<div><label for="via2">Via port 2 <span class="hint">(optional)</span></label><input id="via2" list="portlist" autocomplete="off" placeholder="Port name or lat, lon"></div>
 <div><label for="pass">Passage</label><select id="pass"><option value="auto">Auto (shortest)</option><option value="suez">Suez, avoid Panama</option><option value="panama">Panama, avoid Suez</option><option value="cape">Cape of Good Hope</option></select></div>
 <div><label for="date">Voyage date</label><input id="date" type="date"></div>
 <div><label for="keel">Ship keel-laying year <span class="hint">(NOx Tier III)</span></label><input id="keel" type="number" value="2022"></div>
 </div>
 <h2>Ship &amp; consumption</h2>
 <div class="grid">
+<div><label for="preset">Ship type preset <span class="hint">(indicative)</span></label><select id="preset"></select></div>
 <div><label for="speed">Service speed (kn)</label><input id="speed" type="number" step="0.1" value="15"></div>
 <div><label for="vref">Reference speed (kn)</label><input id="vref" type="number" step="0.1" value="15"></div>
 <div><label for="cref">ME fuel at ref. speed (t/day)</label><input id="cref" type="number" step="0.1" value="35"></div>
 <div><label for="aux">Aux. engines at sea (t/day)</label><input id="aux" type="number" step="0.1" value="3"></div>
 <div><label for="kmgo">MGO factor <span class="hint">(LCV ratio)</span></label><input id="kmgo" type="number" step="0.01" value="0.96"></div>
 <div><label for="voy">Voyages per year <span class="hint">(one-way)</span></label><input id="voy" type="number" value="8"></div>
+<div><label for="hire">Hire / daily cost (USD/day)</label><input id="hire" type="number" value="25000"></div>
 </div>
 <h2>Prices</h2>
 <div class="grid">
-<div><label for="pv">VLSFO (USD/t)</label><input id="pv" type="number" value="580"></div>
-<div><label for="pm">MGO (USD/t)</label><input id="pm" type="number" value="780"></div>
-<div><label for="ph">HSFO (USD/t)</label><input id="ph" type="number" value="470"></div>
-<div><label for="pu">Urea solution (USD/t)</label><input id="pu" type="number" value="350"></div>
+<div><label for="pv">VLSFO (USD/t)</label><input id="pv" type="number"></div>
+<div><label for="pm">MGO (USD/t)</label><input id="pm" type="number"></div>
+<div><label for="ph">HSFO (USD/t)</label><input id="ph" type="number"></div>
+<div><label for="pu">Urea solution (USD/t)</label><input id="pu" type="number"></div>
 <div><label for="ureapct">Urea use <span class="hint">(% of fuel in NOx ECA)</span></label><input id="ureapct" type="number" step="0.5" value="6"></div>
+<div><label for="eua">EU ETS allowance (EUR/t CO2)</label><input id="eua" type="number" step="0.5"></div>
+<div><label for="eurusd">EUR → USD</label><input id="eurusd" type="number" step="0.01"></div>
+<div><label for="tsuez">Suez Canal toll (USD) <span class="hint">(your estimate)</span></label><input id="tsuez" type="number" value="0"></div>
+<div><label for="tpan">Panama Canal toll (USD)</label><input id="tpan" type="number" value="0"></div>
 </div>
 <h2>Scrubber option</h2>
 <div class="grid">
@@ -62,13 +69,17 @@
 <div><label for="beam">Beam (m)</label><input id="beam" type="number" step="0.1" value="32.26"></div>
 <div><label for="draft">Draught (m)</label><input id="draft" type="number" step="0.1" value="12.2"></div>
 </div>
-<button id="calc">Calculate</button> <button class="ghost" id="share">Copy link to this voyage</button>
+<button id="calc">Calculate</button> <button class="ghost" id="share">Copy link to this voyage</button> <button class="ghost" id="csv">Download CSV</button> <button class="ghost" id="print">Print / PDF</button>
 </div>
 <div class="card"><div id="out"></div></div>
 <div class="ad-slot"></div>
 <h2>How it works</h2>
 <p>The route is the shortest path through a network of about 150 ports and 60 ocean waypoints (straits, canals, capes), with each leg drawn as a great circle. The track is sampled every 5 nautical miles and each point is tested against simplified outlines of the MARPOL Annex VI Emission Control Areas. Whether an area counts depends on your voyage date: the 0.10% sulphur limit only applies once it is in force, and NOx Tier III only applies if the area is in force <em>and</em> your ship's keel was laid after the area's cut-off date.</p>
 <p>Fuel per day is <span class="f">F = F<sub>ref</sub> × (V/V<sub>ref</sub>)³ + aux</span>. Inside SOx ECAs the ship burns MGO, scaled by the MGO factor (MGO has a higher calorific value, about 42.7 MJ/kg versus 41 MJ/kg for VLSFO, so fewer tonnes are needed). Option B assumes an exhaust gas cleaning system and HSFO everywhere; the HSFO factor covers its lower calorific value and the scrubber's power draw. CO2 uses IMO factors of 3.114 t/t for fuel oil and 3.206 t/t for MGO.</p>
+<h2>Suez, Panama or the Cape?</h2>
+<p>When more than one passage is possible, the planner prices each one: fuel, hire for the extra days, the canal toll you enter and EU ETS. Since Red Sea diversions began, many Asia-Europe services go round the Cape of Good Hope; the table shows what that costs for your ship and speed.</p>
+<h2>EU ETS for shipping</h2>
+<p>Ships of 5,000 GT and above pay for CO2 on voyages to, from and between EU/EEA ports: 100% of emissions between two EU/EEA ports and 50% when one end is outside the EU/EEA. Companies surrendered allowances for 40% of 2024 emissions and 70% of 2025 emissions, and for 100% from 2026; methane and nitrous oxide are also covered from 2026. Enter the current allowance (EUA) price for an up-to-date figure.</p>
 <h2>ECA dates used</h2>
 <table class="small">
 <tr><th>Area</th><th>0.10% sulphur</th><th>NOx Tier III</th></tr>
@@ -84,6 +95,7 @@
 <p><b>Why is my distance different from a commercial distance table?</b><br>Commercial tables follow traffic separation schemes and coastal routing in detail. This tool uses a simplified waypoint network, so expect differences of a few percent. It is built for comparing ECA exposure and fuel strategy, not for passage planning.</p>
 <p><b>Can I share a calculation?</b><br>Yes. Every input is stored in the page address. Use "Copy link to this voyage" and send it to a colleague.</p>
 <p><b>Need simple manual legs instead?</b><br>Use the <a href="../eca-fuel-planner/">ECA Fuel Planner</a> to type in your own leg distances.</p>
+<script src="../assets/js/navaltool-data.js"></script>
 <script src="../assets/js/eca-route-data.js"></script>
 <script src="../assets/js/eca-route.js"></script>
 
