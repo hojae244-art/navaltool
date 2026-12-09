@@ -35,9 +35,11 @@
 <li>ECA 진입 전 연료 전환(MGO로 계통 플러싱)에 드는 몇 시간 분량을 더하세요.</li>
 </ul>
 <p class="hint">추정치입니다. 실제 벙커 계획은 기관장의 판단을 따르세요.</p>
+<script src="{{P}}assets/js/navaltool-data.js"></script>
 <script>
 const $=id=>document.getElementById(id), v=id=>parseFloat($(id).value)||0;
 const legs=$('legs');
+$('pm').value=NAVALTOOL_DATA.prices.vlsfo;$('pe').value=NAVALTOOL_DATA.prices.mgo;
 function addLeg(n,d,s,e){const tr=document.createElement('tr');
  tr.innerHTML=`<td><input value="${n}"></td><td><input type="number" value="${d}"></td><td><input type="number" step="0.1" value="${s}"></td><td style="text-align:center"><input type="checkbox" ${e?'checked':''}></td><td><button class="ghost" style="margin:0;padding:4px 9px">×</button></td>`;
  tr.querySelector('button').onclick=()=>tr.remove();legs.appendChild(tr);}

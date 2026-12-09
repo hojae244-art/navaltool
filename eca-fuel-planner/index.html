@@ -55,9 +55,11 @@
 <li>Add the fuel needed for changeover (flushing the system to MGO before ECA entry), typically a few hours of consumption.</li>
 </ul>
 <p class="hint">Estimates only. Not a substitute for bunker planning by the vessel's chief engineer.</p>
+<script src="../assets/js/navaltool-data.js"></script>
 <script>
 const $=id=>document.getElementById(id), v=id=>parseFloat($(id).value)||0;
 const legs=$('legs');
+$('pm').value=NAVALTOOL_DATA.prices.vlsfo;$('pe').value=NAVALTOOL_DATA.prices.mgo;
 function addLeg(n,d,s,e){const tr=document.createElement('tr');
  tr.innerHTML=`<td><input value="${n}"></td><td><input type="number" value="${d}"></td><td><input type="number" step="0.1" value="${s}"></td><td style="text-align:center"><input type="checkbox" ${e?'checked':''}></td><td><button class="ghost" style="margin:0;padding:4px 9px">×</button></td>`;
  tr.querySelector('button').onclick=()=>tr.remove();legs.appendChild(tr);}
