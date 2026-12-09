@@ -6,6 +6,7 @@ SITE = "navaltool.com"
 GA_ID = "G-J9FYN22C56"  # Google Analytics 4 measurement ID
 ADSENSE_ID = "ca-pub-5115778350829365"  # Google AdSense publisher ID (also in /ads.txt)
 ICONS = {
+ 'globe': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg>',
  'quiz': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M10.3 7.6a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1"/><path d="M12 12.2v.1"/><path d="M3 18c2 1.6 4 1.6 6 0s4-1.6 6 0 4 1.6 6 0"/></svg>',
  'shipmap': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/><path d="M5.5 12.5l3-1.2 7 0 3 1.2-3 1.2h-7z" fill="currentColor" stroke="none"/></svg>',
  'distance': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M7 7.5c6 1 1 7 10 9.2" stroke-dasharray="2.5 2.5"/></svg>',
@@ -25,6 +26,11 @@ ICONS = {
 }
 # path, content file, category, icon, tint, new?, en=(menu name, card desc, <title>, meta description), ko=(...)
 TOOLS = [
+ ("ship-globe/", "ship-globe.html", "util", "globe", "", True,
+  ("Ship Globe 3D", "A low-poly 3D world with ships on real trade routes. Name your ship, pick a voyage and watch it sail.",
+   "Ship Globe 3D - Sail Your Ship Around the World (Free)", "Spin a cheerful low-poly 3D globe with ships moving on real trade routes. Pick a ship, name it, choose a voyage such as Busan to Rotterdam and watch it sail, with distance and days at sea."),
+  ("세계 일주 항해 3D", "실제 무역 항로 위로 배들이 오가는 로우폴리 3D 지구본. 내 배에 이름을 붙이고 항로를 골라 항해시켜 보세요.",
+   "세계 일주 항해 3D - 내 배를 지구본에 띄워 보기 (무료)", "실제 무역 항로를 따라 배들이 오가는 아기자기한 로우폴리 3D 지구본. 배를 고르고 이름을 붙여 부산~로테르담 같은 항로로 항해시키고, 거리와 항해 일수도 확인하세요.")),
  ("ship-personality/", "ship-personality.html", "util", "quiz", "s", True,
   ("Which Ship Are You?", "A fun 12-question personality test: are you an aircraft carrier, a tugboat, a submarine or a cruise ship? Share your result card.",
    "Which Ship Are You? Ship Personality Test (16 Types, Free)", "Take the free ship personality test: 12 quick questions match you to one of 16 ships, from aircraft carrier to tugboat, with your best match and a shareable result card. Works with MBTI types."),
@@ -120,6 +126,7 @@ KEYS = {
  "cii-calculator/": "carbon intensity imo emissions co2 rating aer 탄소 배출 등급 imo",
  "laytime-calculator/": "charter party demurrage despatch nor shinc shex voyage charter 용선 체선료 조출료 정박",
  "rest-hours/": "seafarer crew watch work hours fatigue mlc stcw 선원 당직 근무 휴식 피로",
+ "ship-globe/": "globe earth 3d world map shipping routes traffic voyage sail around the world game fun 지구본 세계 지도 항로 항해 3d 게임 재미 세계일주",
  "ship-personality/": "mbti personality test quiz type fun share which ship am i 16 types 성격 테스트 심리 유형 엠비티아이 재미 공유 나는 어떤 배",
  "ship-on-map/": "map city street overlay compare real size how big titanic carrier cruise container fun share 지도 동네 실제 크기 얼마나 큰지 타이타닉 항공모함 크루즈 재미 공유",
  "ship-size-comparison/": "panamax suezmax capesize vlcc ulcv titanic aircraft carrier length size 파나막스 크기 길이 타이타닉 항공모함",

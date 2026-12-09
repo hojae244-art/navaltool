@@ -496,9 +496,9 @@ label.ck input{width:auto;margin:0}
 @media (max-width:600px){ .sm-view{margin:0 -16px} .sm-acts button{padding:7px 10px;font-size:.8rem} .sm-search button{padding:0 10px} }
 .sm-panel .grid{grid-template-columns:1fr 1fr;gap:8px}.sm-panel .stat{padding:10px 12px}
 @media (max-width:900px){
-  .sm-panel .card{display:flex;flex-direction:column}
-  .sm-panel .card>:nth-child(4){order:-2;margin-top:0}
-  .sm-panel .card>:nth-child(5){order:-1;margin-bottom:6px}
+  .sm-wrap:not(.gl-wrap) .sm-panel .card{display:flex;flex-direction:column}
+  .sm-wrap:not(.gl-wrap) .sm-panel .card>:nth-child(4){order:-2;margin-top:0}
+  .sm-wrap:not(.gl-wrap) .sm-panel .card>:nth-child(5){order:-1;margin-bottom:6px}
   .sm-panel .stat b{font-size:1.05rem}
 }
 /* ---------- Ship personality test ---------- */
@@ -535,6 +535,7 @@ label.ck input{width:auto;margin:0}
 .sp-match i{font-style:normal;font-size:.78rem;color:var(--muted)}
 .sp-fact{background:var(--sea-soft);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:.93rem}
 .sp-res .actions{margin-top:16px}
+.sp-map2{background:var(--sea-soft)!important;color:var(--navy)!important;margin-top:-14px!important}
 .sp-map{display:block;text-align:center;background:var(--navy);color:#fff!important;text-decoration:none;font-weight:700;padding:14px;border-radius:12px;margin:14px 24px 24px!important}
 .sp-all{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
 .sp-all a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 6px;text-decoration:none;color:var(--text);box-shadow:var(--shadow)}
@@ -546,3 +547,24 @@ label.ck input{width:auto;margin:0}
   .sp-two{grid-template-columns:1fr;gap:10px}
   .sp-grid,.sp-all{grid-template-columns:repeat(2,1fr)}
 }
+/* ---------- Ship Globe ---------- */
+.gl-view{background:radial-gradient(ellipse at 50% 40%,#bfe9ff 0%,#7cc4ef 55%,#3a8ccf 100%)}
+.gl-canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none;cursor:grab}
+.gl-top{position:absolute;top:10px;left:10px;display:flex;gap:6px;z-index:2}
+.gl-top button{margin:0;padding:8px 14px;font-size:.88rem;font-weight:700;background:rgba(11,37,69,.85);color:#fff;border:0;border-radius:10px}
+.gl-top button.on{background:#fff;color:var(--navy)}
+.gl-bar{position:absolute;left:10px;right:10px;bottom:76px;display:flex;align-items:center;gap:10px;z-index:2;pointer-events:none}
+.gl-prog{flex:1;height:8px;background:rgba(255,255,255,.45);border-radius:99px;overflow:hidden}
+.gl-prog span{display:block;height:100%;background:#ffd166;border-radius:99px}
+.gl-bar b{background:rgba(11,37,69,.85);color:#fff;font-size:.82rem;padding:4px 10px;border-radius:8px;white-space:nowrap}
+.gl-label{position:absolute;left:0;top:0;z-index:2;pointer-events:none;background:rgba(11,37,69,.9);color:#fff;border-radius:10px;padding:5px 10px;font-size:.8rem;line-height:1.25;text-align:center;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.25);border:2px solid #ffd166}
+.gl-label span{display:block;color:#ffd166;font-weight:600;font-size:.74rem}
+.gl-port{position:absolute;left:0;top:0;z-index:1;pointer-events:none;background:#fff;color:var(--navy);border-radius:6px;padding:2px 7px;font-size:.74rem;font-weight:700;white-space:nowrap;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.gl-tip{display:none;position:absolute;z-index:3;transform:translate(-50%,calc(-100% - 12px));background:#fff;border-radius:10px;padding:7px 10px;font-size:.8rem;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap;pointer-events:none}
+.gl-tip b,.gl-tip span{display:block}.gl-tip i{font-style:normal;color:var(--muted);font-size:.72rem}
+.gl-nogl{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding:20px;font-weight:600}
+.gl-view.nogl .gl-nogl{display:flex}
+.gl-types button{min-height:38px}
+.gl-types button.on{background:var(--navy-3);border-color:var(--navy-3);color:#fff}
+.gl-view:fullscreen{height:100vh;max-height:none;border-radius:0}
+@media (max-width:900px){ .gl-bar{bottom:70px} }

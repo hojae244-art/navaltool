@@ -1,0 +1,30 @@
+<h1>Ship Globe: Sail Your Ship Around the World</h1>
+<p class="lead">A cheerful low-poly 3D world with ships moving along real trade routes. Pick your ship, name it, choose a voyage and watch it sail from port to port.</p>
+<div class="sm-wrap gl-wrap">
+<div class="sm-view gl-view" id="glView">
+<div class="gl-top"><button type="button" id="glPlay"></button><button type="button" id="glFollow"></button></div>
+<div class="sm-acts"><button type="button" id="glPng">📷 Save picture</button><button type="button" id="glShare">Share</button><button type="button" id="glFull" class="sm-ic" aria-label="Full screen">⛶</button></div>
+<div class="gl-bar"><div class="gl-prog"><span id="glProg"></span></div><b id="glDay"></b></div>
+<div class="gl-nogl">3D needs WebGL, which this browser does not offer.</div>
+</div>
+<div class="sm-panel">
+<div class="card">
+<div class="sm-h">Your ship</div>
+<div class="chips gl-types" id="glTypes"></div>
+<label for="glName" style="margin-top:10px">Ship name</label><input id="glName" maxlength="24">
+<div class="sm-h">Voyage</div>
+<select id="glRoute" aria-label="Voyage"></select>
+<label for="glKn" style="margin-top:10px">Speed <b id="glKnOut"></b> knots</label><input type="range" id="glKn" min="8" max="30" step="1">
+<div class="grid kpis" id="glStats" style="margin-top:10px"></div>
+<p class="hint" id="glSim"></p>
+<p class="hint">Tip: drag to spin the globe, pinch or scroll to zoom, tap a ship to see where it is going.</p>
+</div>
+</div>
+</div>
+<div class="ad-slot"></div>
+<h2>What you are looking at</h2>
+<p>The coastlines come from Natural Earth map data, turned into a low-poly globe of about 65,000 triangles. The white lines are major container, tanker and bulk trade routes, such as Shanghai to Rotterdam through the Suez Canal or Busan to Los Angeles across the Pacific. The distances are the same ones used in our <a href="{{P}}sea-distance/">sea distance calculator</a>.</p>
+<p>The moving ships are a simulation, not live positions: they show what typical traffic on these lanes looks like. Real-time ship positions come from AIS signals and are sold by commercial providers.</p>
+<p>Want to know which ship matches your personality? Take the <a href="{{P}}ship-personality/">Which Ship Are You?</a> test, or see how big these ships really are with <a href="{{P}}ship-on-map/">Ship on Your Map</a>.</p>
+<p class="hint">Map data: Natural Earth (public domain). 3D: three.js.</p>
+<script src="{{P}}assets/js/globe.bundle.js" defer></script>

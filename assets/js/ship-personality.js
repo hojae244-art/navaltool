@@ -75,8 +75,9 @@
   const best = (t) => flip[t[0]] + t[1] + t[2] + flip[t[3]];
   const worst = (t) => t.split('').map((c) => flip[c]).join('');
   const nm = (t) => S[t][ko ? 3 : 2][0];
-  const TX = ko ? { q: '질문', of: '/', back: '← 이전', res: '나는', you: '당신의 배는', good: '강점', watch: '조심할 점', bm: '찰떡궁합 배', wm: '정반대 배', fact: '진짜 배 이야기', save: '📷 결과 이미지 저장', share: '공유하기', again: '다시 하기', copied: '링크 복사됨 ✓', map: '내 배를 우리 동네 지도에 올려 보기 →', know: '내 유형을 이미 알아요', all: '16가지 배 모두 보기' }
-    : { q: 'Question', of: 'of', back: '← Back', res: 'I am a', you: 'Your ship is', good: 'Strengths', watch: 'Watch out for', bm: 'Best match', wm: 'Opposite', fact: 'Real ship fact', save: '📷 Save result image', share: 'Share', again: 'Take it again', copied: 'Link copied ✓', map: 'Put your ship on a map of your street →', know: 'I already know my type', all: 'See all 16 ships' };
+  const TX = ko ? { q: '질문', of: '/', back: '← 이전', res: '나는', you: '당신의 배는', good: '강점', watch: '조심할 점', bm: '찰떡궁합 배', wm: '정반대 배', fact: '진짜 배 이야기', save: '📷 결과 이미지 저장', share: '공유하기', again: '다시 하기', copied: '링크 복사됨 ✓', map: '내 배를 우리 동네 지도에 올려 보기 →', globe: '내 배로 세계 일주 항해하기 →', know: '내 유형을 이미 알아요', all: '16가지 배 모두 보기' }
+    : { q: 'Question', of: 'of', back: '← Back', res: 'I am a', you: 'Your ship is', good: 'Strengths', watch: 'Watch out for', bm: 'Best match', wm: 'Opposite', fact: 'Real ship fact', save: '📷 Save result image', share: 'Share', again: 'Take it again', copied: 'Link copied ✓', map: 'Put your ship on a map of your street →', globe: 'Sail your ship around the world →', know: 'I already know my type', all: 'See all 16 ships' };
+  const GLOBE_ID = { ISTJ: 'bulk', ISFJ: 'tug', INFJ: 'cruise', INTJ: 'frigate', ISTP: 'tug', ISFP: 'cruise', INFP: 'cruise', INTP: 'lng', ESTP: 'frigate', ESFP: 'cruise', ENFP: 'cruise', ENTP: 'lng', ESTJ: 'container', ESFJ: 'tanker', ENFJ: 'lng', ENTJ: 'carrier' };
   const MAP_ID = { ISTJ: 'vloc', ISFJ: 'tug', INFJ: 'cruise', INTJ: 'ddg', ISTP: 'tug', ISFP: 'yacht', INFP: 'titanic', INTP: 'yacht', ESTP: 'ddg', ESFP: 'cruise', ENFP: 'pctc', ENTP: 'yacht', ESTJ: 'ulcv', ESFJ: 'vlcc', ENFJ: 'qmax', ENTJ: 'cvn' };
 
   let i = 0, ans = [];
@@ -118,7 +119,8 @@
       <div class="sp-match"><a href="#t=${best(t)}" data-t="${best(t)}"><span>${TX.bm}</span><b>${S[best(t)][0]} ${esc(nm(best(t)))}</b><i>${best(t)}</i></a><a href="#t=${worst(t)}" data-t="${worst(t)}"><span>${TX.wm}</span><b>${S[worst(t)][0]} ${esc(nm(worst(t)))}</b><i>${worst(t)}</i></a></div>
       <div class="sp-fact"><b>⚓ ${TX.fact}</b> ${esc(fact)}</div>
       <div class="actions"><button type="button" id="spSave">${TX.save}</button><button type="button" class="ghost" id="spShare">${TX.share}</button><button type="button" class="ghost" id="spAgain">${TX.again}</button></div>
-      <a class="sp-map" href="${root.dataset.map}#s=${MAP_ID[t]}">${TX.map}</a></div>`;
+      <a class="sp-map" href="${root.dataset.globe}#t=${GLOBE_ID[t]}&n=${encodeURIComponent(d[0])}">${TX.globe}</a>
+      <a class="sp-map sp-map2" href="${root.dataset.map}#s=${MAP_ID[t]}">${TX.map}</a></div>`;
     root.querySelectorAll('.sp-match a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); result(a.dataset.t, true); root.scrollIntoView({ behavior: 'smooth' }); }));
     $('spAgain').addEventListener('click', start);
     $('spSave').addEventListener('click', () => { const a = document.createElement('a'); a.href = card(t).toDataURL('image/png'); a.download = 'my-ship-' + t + '.png'; a.click(); if (window.ntTrack) window.ntTrack('export_png', { type: t }); });
