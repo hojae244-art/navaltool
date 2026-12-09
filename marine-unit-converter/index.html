@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marine Unit Converter - Knots, Nautical Miles, Long Tons, kW to HP</title>
+<meta name="description" content="Convert maritime units: knots, km/h, m/s, nautical miles, long tons, metric tonnes, kW, metric and imperial horsepower, barrels and cubic metres.">
+<link rel="canonical" href="https://navaltool.com/marine-unit-converter/">
+<link rel="alternate" hreflang="en" href="https://navaltool.com/marine-unit-converter/">
+<link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/marine-unit-converter/">
+<link rel="alternate" hreflang="x-default" href="https://navaltool.com/marine-unit-converter/">
+<link rel="stylesheet" href="../assets/style.css">
+<!-- AdSense: paste the AdSense <script> here after approval -->
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html">NavalTool</a>
+<nav><a href="../eca-fuel-planner/">ECA Fuel Planner</a><a href="../hull-coefficients/">Hull Coefficients</a><a href="../admiralty-coefficient/">Speed & Power</a><a href="../marine-unit-converter/">Unit Converter</a><a class="lang" href="../ko/marine-unit-converter/" hreflang="ko">한국어</a></nav>
+</div></header>
+<main class="wrap">
+<h1>Marine Unit Converter</h1>
+<p class="lead">Convert the units that show up in ship specs, charter parties and engine data. Type in any box and the rest update.</p>
+<div id="groups"></div>
+<div class="ad-slot"></div>
+<h2>Notes on the definitions</h2>
+<ul>
+<li><b>Nautical mile</b>: exactly 1,852 m (international definition since 1929). A <b>knot</b> is one nautical mile per hour, so 1 kn = 0.514444 m/s.</li>
+<li><b>Long ton</b> (imperial ton): 2,240 lb = 1,016.047 kg. Older deadweight figures and some charter parties still use it. A <b>short ton</b> (US) is 2,000 lb.</li>
+<li><b>Horsepower</b>: metric horsepower (PS, CV, hk) is 735.499 W and is used by most engine makers in Europe and Asia; mechanical/imperial horsepower (hp, bhp) is 745.700 W.</li>
+<li><b>Barrel</b> (oil): 42 US gallons = 0.158987 m³. For fuel mass, multiply m³ by density (e.g. about 0.99 t/m³ for HFO, 0.89 t/m³ for MGO at 15°C).</li>
+<li><b>Gross tonnage (GT)</b> is a dimensionless volume index from the 1969 Tonnage Convention, not a weight, so it cannot be converted to DWT or tonnes.</li>
+</ul>
+<script>
+const G=[
+ ['Speed',[['knots',0.514444],['km/h',1/3.6],['m/s',1],['mph',0.44704]]],
+ ['Distance',[['nautical miles',1852],['kilometres',1000],['statute miles',1609.344],['cables (0.1 nm)',185.2],['metres',1]]],
+ ['Mass',[['metric tonnes',1000],['long tons',1016.0469],['short tons',907.18474],['kilograms',1],['pounds',0.45359237]]],
+ ['Power',[['kW',1000],['metric hp (PS)',735.49875],['imperial hp',745.69987],['MW',1e6]]],
+ ['Volume',[['m³',1],['barrels (oil)',0.158987295],['US gallons',0.003785411784],['litres',0.001],['cubic feet',0.0283168466]]],
+ ['Length',[['metres',1],['feet',0.3048],['inches',0.0254],['fathoms',1.8288]]],
+];
+const root=document.getElementById('groups');
+for(const [name,u] of G){const c=document.createElement('div');c.className='card';
+ c.innerHTML=`<h2 style="margin-top:0">${name}</h2><div class="grid">`+u.map(([n],i)=>`<div><label>${n}</label><input type="number" data-i="${i}"></div>`).join('')+'</div>';
+ const ins=[...c.querySelectorAll('input')];
+ ins.forEach(inp=>inp.addEventListener('input',()=>{const x=parseFloat(inp.value);const base=x*u[inp.dataset.i][1];
+  ins.forEach(o=>{if(o!==inp)o.value=isNaN(x)?'':+(base/u[o.dataset.i][1]).toPrecision(8)})}));
+ root.appendChild(c);ins[0].value=1;ins[0].dispatchEvent(new Event('input'));}
+</script>
+
+</main>
+<footer class="site"><div class="wrap">
+<a href="../about.html">About</a><a href="../privacy.html">Privacy Policy</a><a href="../contact.html">Contact</a>
+<p>All calculations run in your browser; nothing you enter is sent to a server. Results are estimates for preliminary design and planning only. Always verify against approved stability booklets, sea trial data and class rules.</p>
+</div></footer>
+</body>
+</html>

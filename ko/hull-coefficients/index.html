@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>선형 계수 계산기 - 방형계수 Cb, 주형계수 Cp, 중앙단면계수 Cm, 배수량</title>
+<meta name="description" content="주요 치수로 방형계수, 주형계수, 중앙단면계수, 수선면계수, 배수량, TPC를 계산합니다.">
+<link rel="canonical" href="https://navaltool.com/ko/hull-coefficients/">
+<link rel="alternate" hreflang="en" href="https://navaltool.com/hull-coefficients/">
+<link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/hull-coefficients/">
+<link rel="alternate" hreflang="x-default" href="https://navaltool.com/hull-coefficients/">
+<link rel="stylesheet" href="../../assets/style.css">
+<!-- AdSense: paste the AdSense <script> here after approval -->
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../../ko/index.html">NavalTool</a>
+<nav><a href="../../ko/eca-fuel-planner/">ECA 연료 계획</a><a href="../../ko/hull-coefficients/">선형 계수</a><a href="../../ko/admiralty-coefficient/">속력·마력</a><a href="../../ko/marine-unit-converter/">단위 변환</a><a class="lang" href="../../hull-coefficients/" hreflang="en">English</a></nav>
+</div></header>
+<main class="wrap">
+<h1>선형 계수 계산기</h1>
+<p class="lead">방형계수, 중앙단면계수, 주형계수, 수선면계수, 연직주형계수를 계산하거나 주요 치수와 C<sub>B</sub>로 배수량을 추정합니다.</p>
+<div class="card">
+<h2 style="margin-top:0">주요 치수</h2>
+<div class="grid">
+<div><label for="L">길이 L (m) <span class="hint">LBP 또는 LWL</span></label><input id="L" type="number" step="0.01" value="180"></div>
+<div><label for="B">폭 B (m)</label><input id="B" type="number" step="0.01" value="32"></div>
+<div><label for="T">흘수 T (m)</label><input id="T" type="number" step="0.01" value="11"></div>
+<div><label for="rho">해수 밀도 (t/m³)</label><input id="rho" type="number" step="0.001" value="1.025"></div>
+</div>
+<h2>방법 A: 배수 용적과 면적으로 계산</h2>
+<div class="grid">
+<div><label for="vol">배수 용적 ∇ (m³)</label><input id="vol" type="number" value="50000"></div>
+<div><label for="am">중앙횡단면적 A<sub>M</sub> (m²)</label><input id="am" type="number" value="345"></div>
+<div><label for="awp">수선면적 A<sub>WP</sub> (m²)</label><input id="awp" type="number" value="4900"></div>
+</div>
+<button id="calcA">계수 계산</button>
+<div id="outA" style="margin-top:14px"></div>
+<h2>방법 B: C<sub>B</sub>로 배수량 계산</h2>
+<div class="grid">
+<div><label for="cb">방형계수 C<sub>B</sub></label><input id="cb" type="number" step="0.001" value="0.78"></div>
+<div><label for="cwp">수선면계수 C<sub>WP</sub> <span class="hint">(TPC 계산용)</span></label><input id="cwp" type="number" step="0.001" value="0.86"></div>
+</div>
+<button id="calcB">배수량 계산</button>
+<div id="outB" style="margin-top:14px"></div>
+</div>
+<div class="ad-slot"></div>
+<h2>공식</h2>
+<table class="small">
+<tr><th>계수</th><th>공식</th><th>의미</th></tr>
+<tr><td>방형계수 C<sub>B</sub></td><td><span class="f">∇ / (L·B·T)</span></td><td>수면 아래 선체가 직육면체에 비해 얼마나 뚱뚱한지</td></tr>
+<tr><td>중앙단면계수 C<sub>M</sub></td><td><span class="f">A<sub>M</sub> / (B·T)</span></td><td>중앙 단면의 비만도</td></tr>
+<tr><td>주형계수 C<sub>P</sub></td><td><span class="f">∇ / (A<sub>M</sub>·L) = C<sub>B</sub> / C<sub>M</sub></span></td><td>길이 방향 배수 용적 분포, 조파저항에 중요</td></tr>
+<tr><td>수선면계수 C<sub>WP</sub></td><td><span class="f">A<sub>WP</sub> / (L·B)</span></td><td>수선면의 비만도, 횡복원성에 영향</td></tr>
+<tr><td>연직주형계수 C<sub>VP</sub></td><td><span class="f">∇ / (A<sub>WP</sub>·T) = C<sub>B</sub> / C<sub>WP</sub></span></td><td>깊이 방향 배수 용적 분포</td></tr>
+</table>
+<p>배수량은 <span class="f">Δ = ρ · ∇</span>, 매 cm 배수톤수는 <span class="f">TPC = ρ · A<sub>WP</sub> / 100</span>입니다.</p>
+<h2>선종별 대표 방형계수</h2>
+<table class="small">
+<tr><th>선종</th><th>대표 C<sub>B</sub></th><th>대표 프루드 수</th></tr>
+<tr><td>VLCC / 대형 유조선</td><td>0.80 - 0.85</td><td>0.12 - 0.15</td></tr>
+<tr><td>벌크선</td><td>0.78 - 0.86</td><td>0.13 - 0.16</td></tr>
+<tr><td>일반 화물선</td><td>0.65 - 0.75</td><td>0.18 - 0.22</td></tr>
+<tr><td>컨테이너선</td><td>0.60 - 0.70</td><td>0.20 - 0.27</td></tr>
+<tr><td>로로선 / 자동차운반선</td><td>0.55 - 0.65</td><td>0.22 - 0.28</td></tr>
+<tr><td>호위함 / 구축함</td><td>0.45 - 0.52</td><td>0.35 - 0.45</td></tr>
+</table>
+<p class="hint">조선공학 교재의 일반적인 범위이며 설계마다 다릅니다. 검산용으로만 쓰세요.</p>
+<h2>자주 묻는 질문</h2>
+<p><b>LBP와 LWL 중 무엇을 써야 하나요?</b><br>일관되게 쓰면 어느 쪽이든 됩니다. 선급과 많은 경험식은 LBP를, Holtrop-Mennen 같은 저항 추정법은 LWL을 씁니다. LWL 기준 계수가 조금 더 작게 나옵니다.</p>
+<p><b>C<sub>P</sub>가 왜 C<sub>B</sub>보다 큰가요?</b><br>C<sub>P</sub> = C<sub>B</sub> / C<sub>M</sub>이고 C<sub>M</sub>이 1보다 작기 때문에 항상 그렇습니다.</p>
+<script>
+const $=id=>document.getElementById(id), v=id=>parseFloat($(id).value)||0;
+const f=(x,d=3)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const st=(val,lab)=>`<div class="stat"><b>${val}</b><span>${lab}</span></div>`;
+$('calcA').onclick=()=>{const L=v('L'),B=v('B'),T=v('T'),V=v('vol'),Am=v('am'),Aw=v('awp'),r=v('rho');
+ if(!L||!B||!T||!V){$('outA').textContent='L, B, T와 배수 용적을 입력하세요.';return}
+ const cb=V/(L*B*T);let h=st(f(cb),'C<sub>B</sub>');
+ if(Am){const cm=Am/(B*T);h+=st(f(cm),'C<sub>M</sub>')+st(f(V/(Am*L)),'C<sub>P</sub>')}
+ if(Aw){h+=st(f(Aw/(L*B)),'C<sub>WP</sub>')+st(f(V/(Aw*T)),'C<sub>VP</sub>')+st(f(r*Aw/100,1),'TPC (t/cm)')}
+ h+=st(f(r*V,0)+' t','배수량 Δ');$('outA').innerHTML='<div class="grid">'+h+'</div>';};
+$('calcB').onclick=()=>{const L=v('L'),B=v('B'),T=v('T'),cb=v('cb'),cw=v('cwp'),r=v('rho');
+ if(!L||!B||!T||!cb){$('outB').textContent='L, B, T와 방형계수를 입력하세요.';return}
+ const V=cb*L*B*T;let h=st(f(V,0)+' m³','배수 용적 ∇')+st(f(r*V,0)+' t','배수량 Δ');
+ if(cw)h+=st(f(r*cw*L*B/100,1),'TPC (t/cm)');$('outB').innerHTML='<div class="grid">'+h+'</div>';};
+$('calcA').click();$('calcB').click();
+</script>
+
+</main>
+<footer class="site"><div class="wrap">
+<a href="../../ko/about.html">소개</a><a href="../../ko/privacy.html">개인정보처리방침</a><a href="../../ko/contact.html">문의</a>
+<p>모든 계산은 브라우저 안에서만 이루어지며 입력값은 서버로 전송되지 않습니다. 결과는 초기 설계와 계획용 추정치입니다. 승인된 복원성 자료, 시운전 결과, 선급 규칙으로 반드시 확인하세요.</p>
+</div></footer>
+</body>
+</html>

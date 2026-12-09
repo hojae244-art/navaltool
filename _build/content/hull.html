@@ -1,0 +1,67 @@
+<h1>Hull Form Coefficients Calculator</h1>
+<p class="lead">Calculate the block, midship, prismatic, waterplane and vertical prismatic coefficients, or estimate displacement from main dimensions and C<sub>B</sub>.</p>
+<div class="card">
+<h2 style="margin-top:0">Main dimensions</h2>
+<div class="grid">
+<div><label for="L">Length L (m) <span class="hint">LBP or LWL</span></label><input id="L" type="number" step="0.01" value="180"></div>
+<div><label for="B">Breadth B (m)</label><input id="B" type="number" step="0.01" value="32"></div>
+<div><label for="T">Draught T (m)</label><input id="T" type="number" step="0.01" value="11"></div>
+<div><label for="rho">Water density (t/m³)</label><input id="rho" type="number" step="0.001" value="1.025"></div>
+</div>
+<h2>Option A: from volume and areas</h2>
+<div class="grid">
+<div><label for="vol">Displacement volume ∇ (m³)</label><input id="vol" type="number" value="50000"></div>
+<div><label for="am">Midship section area A<sub>M</sub> (m²)</label><input id="am" type="number" value="345"></div>
+<div><label for="awp">Waterplane area A<sub>WP</sub> (m²)</label><input id="awp" type="number" value="4900"></div>
+</div>
+<button id="calcA">Calculate coefficients</button>
+<div id="outA" style="margin-top:14px"></div>
+<h2>Option B: displacement from C<sub>B</sub></h2>
+<div class="grid">
+<div><label for="cb">Block coefficient C<sub>B</sub></label><input id="cb" type="number" step="0.001" value="0.78"></div>
+<div><label for="cwp">Waterplane coefficient C<sub>WP</sub> <span class="hint">(for TPC)</span></label><input id="cwp" type="number" step="0.001" value="0.86"></div>
+</div>
+<button id="calcB">Calculate displacement</button>
+<div id="outB" style="margin-top:14px"></div>
+</div>
+<div class="ad-slot"></div>
+<h2>Formulas</h2>
+<table class="small">
+<tr><th>Coefficient</th><th>Formula</th><th>Meaning</th></tr>
+<tr><td>Block C<sub>B</sub></td><td><span class="f">∇ / (L·B·T)</span></td><td>Fullness of the underwater body compared with a box</td></tr>
+<tr><td>Midship C<sub>M</sub></td><td><span class="f">A<sub>M</sub> / (B·T)</span></td><td>Fullness of the midship section</td></tr>
+<tr><td>Prismatic C<sub>P</sub></td><td><span class="f">∇ / (A<sub>M</sub>·L) = C<sub>B</sub> / C<sub>M</sub></span></td><td>Distribution of volume along the length, key for wave resistance</td></tr>
+<tr><td>Waterplane C<sub>WP</sub></td><td><span class="f">A<sub>WP</sub> / (L·B)</span></td><td>Fullness of the waterplane, affects transverse stability</td></tr>
+<tr><td>Vertical prismatic C<sub>VP</sub></td><td><span class="f">∇ / (A<sub>WP</sub>·T) = C<sub>B</sub> / C<sub>WP</sub></span></td><td>Distribution of volume over the depth</td></tr>
+</table>
+<p>Displacement mass is <span class="f">Δ = ρ · ∇</span>. Tonnes per centimetre immersion is <span class="f">TPC = ρ · A<sub>WP</sub> / 100</span>.</p>
+<h2>Typical block coefficients</h2>
+<table class="small">
+<tr><th>Ship type</th><th>Typical C<sub>B</sub></th><th>Typical Froude number</th></tr>
+<tr><td>VLCC / large tanker</td><td>0.80 - 0.85</td><td>0.12 - 0.15</td></tr>
+<tr><td>Bulk carrier</td><td>0.78 - 0.86</td><td>0.13 - 0.16</td></tr>
+<tr><td>General cargo</td><td>0.65 - 0.75</td><td>0.18 - 0.22</td></tr>
+<tr><td>Container ship</td><td>0.60 - 0.70</td><td>0.20 - 0.27</td></tr>
+<tr><td>Ro-Ro / car carrier</td><td>0.55 - 0.65</td><td>0.22 - 0.28</td></tr>
+<tr><td>Frigate / destroyer</td><td>0.45 - 0.52</td><td>0.35 - 0.45</td></tr>
+</table>
+<p class="hint">Ranges are typical values from naval architecture textbooks and vary with design. Use them for sanity checks only.</p>
+<h2>FAQ</h2>
+<p><b>Should I use LBP or LWL?</b><br>Either, as long as you are consistent. Classification and many empirical methods use LBP; resistance methods such as Holtrop-Mennen use LWL. Coefficients based on LWL are slightly lower.</p>
+<p><b>Why is my C<sub>P</sub> higher than C<sub>B</sub>?</b><br>Always, because C<sub>P</sub> = C<sub>B</sub> / C<sub>M</sub> and C<sub>M</sub> is below 1.</p>
+<script>
+const $=id=>document.getElementById(id), v=id=>parseFloat($(id).value)||0;
+const f=(x,d=3)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const st=(val,lab)=>`<div class="stat"><b>${val}</b><span>${lab}</span></div>`;
+$('calcA').onclick=()=>{const L=v('L'),B=v('B'),T=v('T'),V=v('vol'),Am=v('am'),Aw=v('awp'),r=v('rho');
+ if(!L||!B||!T||!V){$('outA').textContent='Enter L, B, T and volume.';return}
+ const cb=V/(L*B*T);let h=st(f(cb),'C<sub>B</sub>');
+ if(Am){const cm=Am/(B*T);h+=st(f(cm),'C<sub>M</sub>')+st(f(V/(Am*L)),'C<sub>P</sub>')}
+ if(Aw){h+=st(f(Aw/(L*B)),'C<sub>WP</sub>')+st(f(V/(Aw*T)),'C<sub>VP</sub>')+st(f(r*Aw/100,1),'TPC (t/cm)')}
+ h+=st(f(r*V,0)+' t','Displacement Δ');$('outA').innerHTML='<div class="grid">'+h+'</div>';};
+$('calcB').onclick=()=>{const L=v('L'),B=v('B'),T=v('T'),cb=v('cb'),cw=v('cwp'),r=v('rho');
+ if(!L||!B||!T||!cb){$('outB').textContent='Enter L, B, T and C_B.';return}
+ const V=cb*L*B*T;let h=st(f(V,0)+' m³','Volume ∇')+st(f(r*V,0)+' t','Displacement Δ');
+ if(cw)h+=st(f(r*cw*L*B/100,1),'TPC (t/cm)');$('outB').innerHTML='<div class="grid">'+h+'</div>';};
+$('calcA').click();$('calcB').click();
+</script>

@@ -1,0 +1,45 @@
+<h1>어드미럴티 계수 계산기</h1>
+<p class="lead">알고 있는 운항 조건 하나로 새 속력이나 배수량에서 필요한 마력과 연료량을 추정하고, 감속 운항으로 얼마나 절약되는지 확인합니다.</p>
+<div class="card">
+<h2 style="margin-top:0">기준 조건</h2>
+<div class="grid">
+<div><label for="d1">배수량 Δ₁ (t)</label><input id="d1" type="number" value="60000"></div>
+<div><label for="v1">속력 V₁ (kn)</label><input id="v1" type="number" step="0.1" value="14.5"></div>
+<div><label for="p1">축마력 P₁ (kW)</label><input id="p1" type="number" value="9000"></div>
+<div><label for="sfoc">연료소비율 SFOC (g/kWh)</label><input id="sfoc" type="number" value="175"></div>
+</div>
+<h2>새 조건</h2>
+<div class="grid">
+<div><label for="d2">배수량 Δ₂ (t)</label><input id="d2" type="number" value="60000"></div>
+<div><label for="v2">속력 V₂ (kn)</label><input id="v2" type="number" step="0.1" value="12"></div>
+</div>
+<button id="calc">계산하기</button>
+<div id="out" style="margin-top:14px"></div>
+</div>
+<div class="ad-slot"></div>
+<div id="tbl"></div>
+<h2>어드미럴티 계수란</h2>
+<p>어드미럴티 계수는 비슷한 선박끼리, 또는 한 선박의 서로 다른 조건 사이에서 마력, 속력, 배수량을 연결하는 고전적인 방법입니다.</p>
+<p><span class="f">C<sub>adm</sub> = Δ<sup>2/3</sup> · V<sup>3</sup> / P</span></p>
+<p>C<sub>adm</sub>이 일정하다고 보면 새 조건의 마력은 <span class="f">P₂ = P₁ · (Δ₂/Δ₁)<sup>2/3</sup> · (V₂/V₁)<sup>3</sup></span>입니다. Δ<sup>2/3</sup> 항은 침수표면적을 나타내므로, 마찰저항처럼 변한다고 가정한 방법입니다.</p>
+<p>일일 연료량은 <span class="f">P × SFOC × 24 / 10⁶</span>톤입니다. 속력이 오르면 항해 시간이 줄기 때문에 <b>해리당</b> 연료는 대략 V²에 비례합니다. 그래서 정해진 거리를 갈 때 속력을 줄이면 연료가 크게 절약됩니다.</p>
+<h2>적용 한계</h2>
+<ul>
+<li>속력 변화 ±10~15%, 흘수 변화가 크지 않을 때 믿을 만합니다. 그 이상에서는 조파저항 때문에 높은 프루드 수에서 마력을 과소평가합니다.</li>
+<li>SFOC는 일정하지 않고 저부하에서 올라갑니다. MCR 40% 이하에서는 저부하 튜닝 엔진이 아니라면 표보다 소모량이 많을 수 있습니다.</li>
+<li>선체 오손, 기상, 트림이 계수를 바꿉니다. 최근 정오 보고로 보정하세요.</li>
+</ul>
+<script>
+const $=id=>document.getElementById(id), v=id=>parseFloat($(id).value)||0;
+const f=(x,d=0)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const st=(val,lab)=>`<div class="stat"><b>${val}</b><span>${lab}</span></div>`;
+$('calc').onclick=()=>{const d1=v('d1'),v1=v('v1'),p1=v('p1'),d2=v('d2')||d1,v2=v('v2'),s=v('sfoc');
+ if(!d1||!v1||!p1||!v2){$('out').textContent='기준 조건과 새 속력을 입력하세요.';return}
+ const C=Math.pow(d1,2/3)*v1**3/p1,P=x=>Math.pow(d2,2/3)*x**3/C,day=p=>p*s*24/1e6;
+ const p2=P(v2),f1=day(p1),f2=day(p2);
+ $('out').innerHTML='<div class="grid">'+st(f(C),'어드미럴티 계수')+st(f(p2)+' kW','필요 마력 P₂')+st(f(f2,1)+' t','일일 연료량')+st(f(f2/(v2*24)*1000,1)+' t','1000해리당 연료')+st((f2/(v2*24)/(f1/(v1*24))*100-100).toFixed(0)+'%','해리당 연료 변화')+'</div>';
+ let h='<h2>Δ₂에서 속력별 표</h2><div class="tablewrap"><table><tr><th>속력 (kn)</th><th class="num">마력 (kW)</th><th class="num">연료 (t/일)</th><th class="num">1000해리당 연료 (t)</th><th class="num">1000해리 소요일</th></tr>';
+ for(let x=Math.max(1,Math.round(v1-4));x<=Math.round(v1+2);x++){const p=P(x),fd=day(p);h+=`<tr><td>${x}</td><td class="num">${f(p)}</td><td class="num">${f(fd,1)}</td><td class="num">${f(fd/(x*24)*1000,1)}</td><td class="num">${f(1000/(x*24),2)}</td></tr>`}
+ $('tbl').innerHTML=h+'</table></div>';};
+$('calc').click();
+</script>

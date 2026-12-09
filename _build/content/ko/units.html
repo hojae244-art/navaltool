@@ -1,0 +1,29 @@
+<h1>해양 단위 변환기</h1>
+<p class="lead">선박 제원, 용선 계약서, 엔진 자료에 나오는 단위를 변환합니다. 아무 칸에나 입력하면 나머지가 바로 바뀝니다.</p>
+<div id="groups"></div>
+<div class="ad-slot"></div>
+<h2>단위 정의 참고</h2>
+<ul>
+<li><b>해리</b>: 정확히 1,852 m(1929년 국제 정의). <b>노트</b>는 시간당 1해리이므로 1 kn = 0.514444 m/s입니다.</li>
+<li><b>롱톤</b>(영국 톤): 2,240 lb = 1,016.047 kg. 옛 재화중량이나 일부 용선 계약서에 아직 쓰입니다. <b>쇼트톤</b>(미국 톤)은 2,000 lb입니다.</li>
+<li><b>마력</b>: 미터 마력(PS)은 735.499 W로 유럽·아시아 엔진 제작사가 주로 씁니다. 영국 마력(hp, bhp)은 745.700 W입니다.</li>
+<li><b>배럴</b>(석유): 42 미국 갤런 = 0.158987 m³. 연료 무게는 m³에 밀도를 곱합니다(15°C 기준 HFO 약 0.99 t/m³, MGO 약 0.89 t/m³).</li>
+<li><b>총톤수(GT)</b>는 1969 톤수측정협약에 따른 무차원 용적 지수이지 무게가 아니어서 DWT나 톤으로 환산할 수 없습니다.</li>
+</ul>
+<script>
+const G=[
+ ['속력',[['노트',0.514444],['km/h',1/3.6],['m/s',1],['mph',0.44704]]],
+ ['거리',[['해리 (nm)',1852],['킬로미터',1000],['법정 마일',1609.344],['케이블 (0.1 nm)',185.2],['미터',1]]],
+ ['질량',[['메트릭 톤',1000],['롱톤',1016.0469],['쇼트톤',907.18474],['킬로그램',1],['파운드',0.45359237]]],
+ ['동력',[['kW',1000],['미터 마력 (PS)',735.49875],['영국 마력 (hp)',745.69987],['MW',1e6]]],
+ ['부피',[['m³',1],['배럴 (석유)',0.158987295],['미국 갤런',0.003785411784],['리터',0.001],['세제곱피트',0.0283168466]]],
+ ['길이',[['미터',1],['피트',0.3048],['인치',0.0254],['패덤',1.8288]]],
+];
+const root=document.getElementById('groups');
+for(const [name,u] of G){const c=document.createElement('div');c.className='card';
+ c.innerHTML=`<h2 style="margin-top:0">${name}</h2><div class="grid">`+u.map(([n],i)=>`<div><label>${n}</label><input type="number" data-i="${i}"></div>`).join('')+'</div>';
+ const ins=[...c.querySelectorAll('input')];
+ ins.forEach(inp=>inp.addEventListener('input',()=>{const x=parseFloat(inp.value);const base=x*u[inp.dataset.i][1];
+  ins.forEach(o=>{if(o!==inp)o.value=isNaN(x)?'':+(base/u[o.dataset.i][1]).toPrecision(8)})}));
+ root.appendChild(c);ins[0].value=1;ins[0].dispatchEvent(new Event('input'));}
+</script>

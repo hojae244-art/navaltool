@@ -1,0 +1,36 @@
+# NavalTool (navaltool.com)
+
+조선·해양 공학 무료 계산기 사이트. 영어 기본, `/ko/`에 한국어판. GitHub Pages로 배포하는 정적 사이트입니다.
+
+## 도구
+- `eca-fuel-planner/` ECA 구간별 MGO/HFO 연료·비용·CO2
+- `hull-coefficients/` 선형 계수(Cb, Cp, Cm, Cwp, Cvp), 배수량, TPC
+- `admiralty-coefficient/` 어드미럴티 계수로 속력·마력·연료
+- `marine-unit-converter/` 해양 단위 변환
+
+## 수정하는 법
+페이지 HTML은 `_build/build.py`가 만듭니다. 본문은 `_build/content/`(영어)와 `_build/content/ko/`(한국어)에 있고,
+고친 뒤 저장소 루트에서 `python3 _build/build.py`를 실행하세요. `_build` 폴더는 사이트에 공개되지 않습니다.
+
+## 배포
+1. PR 병합 후 Settings → Pages → Source: Deploy from a branch, `main` / `(root)`
+2. 같은 화면 Custom domain에 `navaltool.com` 입력 → DNS 확인 후 "Enforce HTTPS" 체크
+3. 가비아 DNS 설정 (아래)
+
+### 가비아 DNS 설정
+My가비아 → 도메인 → navaltool.com "관리" → DNS 정보의 "도메인 연결 설정" 또는 DNS 관리툴 → "레코드 수정"에서 아래를 추가하고 저장.
+
+| 타입 | 호스트 | 값 |
+|---|---|---|
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+| CNAME | www | hojae244-art.github.io. |
+
+기존에 @ 나 www 로 된 가비아 기본 레코드(주차 페이지 등)가 있으면 지웁니다. 반영까지 몇 분~최대 하루.
+IP 목록 출처: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
+
+## 애드센스
+도구가 10개 안팎이 되고 검색 유입이 생긴 뒤 신청. 승인 후 각 페이지 `<head>`의 주석 자리에 코드, 루트에 `ads.txt` 추가.
+`contact.html`과 `ko/contact.html`의 `CONTACT_EMAIL`은 공개용 이메일로 바꿔 주세요.

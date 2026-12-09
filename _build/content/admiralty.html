@@ -1,0 +1,45 @@
+<h1>Admiralty Coefficient Calculator</h1>
+<p class="lead">Estimate the engine power and fuel needed at a new speed or displacement from one known operating point, and see how much slow steaming saves.</p>
+<div class="card">
+<h2 style="margin-top:0">Known condition</h2>
+<div class="grid">
+<div><label for="d1">Displacement Δ₁ (t)</label><input id="d1" type="number" value="60000"></div>
+<div><label for="v1">Speed V₁ (kn)</label><input id="v1" type="number" step="0.1" value="14.5"></div>
+<div><label for="p1">Shaft power P₁ (kW)</label><input id="p1" type="number" value="9000"></div>
+<div><label for="sfoc">SFOC (g/kWh)</label><input id="sfoc" type="number" value="175"></div>
+</div>
+<h2>New condition</h2>
+<div class="grid">
+<div><label for="d2">Displacement Δ₂ (t)</label><input id="d2" type="number" value="60000"></div>
+<div><label for="v2">Speed V₂ (kn)</label><input id="v2" type="number" step="0.1" value="12"></div>
+</div>
+<button id="calc">Calculate</button>
+<div id="out" style="margin-top:14px"></div>
+</div>
+<div class="ad-slot"></div>
+<div id="tbl"></div>
+<h2>The Admiralty coefficient</h2>
+<p>The Admiralty coefficient is a classic way to relate power, speed and displacement for similar ships or for one ship in different conditions:</p>
+<p><span class="f">C<sub>adm</sub> = Δ<sup>2/3</sup> · V<sup>3</sup> / P</span></p>
+<p>If C<sub>adm</sub> stays constant, the power at a new condition is <span class="f">P₂ = P₁ · (Δ₂/Δ₁)<sup>2/3</sup> · (V₂/V₁)<sup>3</sup></span>. The Δ<sup>2/3</sup> term represents wetted surface, so the method assumes frictional-type resistance scaling.</p>
+<p>Fuel per day is <span class="f">P × SFOC × 24 / 10⁶</span> tonnes. Because time at sea falls as speed rises, fuel <b>per nautical mile</b> scales with roughly V², which is why slowing down saves so much fuel on a fixed distance.</p>
+<h2>Limits</h2>
+<ul>
+<li>Reliable for speed changes of about ±10-15% and moderate draught changes. Beyond that, wave resistance makes the cubic law underestimate power at high Froude numbers.</li>
+<li>SFOC is not constant: it rises at low engine load. Below about 40% MCR, expect higher consumption than shown unless the engine is tuned for low load.</li>
+<li>Hull fouling, weather and trim change the coefficient. Calibrate with recent noon reports.</li>
+</ul>
+<script>
+const $=id=>document.getElementById(id), v=id=>parseFloat($(id).value)||0;
+const f=(x,d=0)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const st=(val,lab)=>`<div class="stat"><b>${val}</b><span>${lab}</span></div>`;
+$('calc').onclick=()=>{const d1=v('d1'),v1=v('v1'),p1=v('p1'),d2=v('d2')||d1,v2=v('v2'),s=v('sfoc');
+ if(!d1||!v1||!p1||!v2){$('out').textContent='Fill in the known condition and new speed.';return}
+ const C=Math.pow(d1,2/3)*v1**3/p1,P=x=>Math.pow(d2,2/3)*x**3/C,day=p=>p*s*24/1e6;
+ const p2=P(v2),f1=day(p1),f2=day(p2);
+ $('out').innerHTML='<div class="grid">'+st(f(C),'Admiralty coeff.')+st(f(p2)+' kW','Power P₂')+st(f(f2,1)+' t','Fuel per day')+st(f(f2/(v2*24)*1000,1)+' t','Fuel per 1000 nm')+st((f2/(v2*24)/(f1/(v1*24))*100-100).toFixed(0)+'%','Fuel/nm vs known')+'</div>';
+ let h='<h2>Speed table at Δ₂</h2><div class="tablewrap"><table><tr><th>Speed (kn)</th><th class="num">Power (kW)</th><th class="num">Fuel (t/day)</th><th class="num">Fuel per 1000 nm (t)</th><th class="num">Days per 1000 nm</th></tr>';
+ for(let x=Math.max(1,Math.round(v1-4));x<=Math.round(v1+2);x++){const p=P(x),fd=day(p);h+=`<tr><td>${x}</td><td class="num">${f(p)}</td><td class="num">${f(fd,1)}</td><td class="num">${f(fd/(x*24)*1000,1)}</td><td class="num">${f(1000/(x*24),2)}</td></tr>`}
+ $('tbl').innerHTML=h+'</table></div>';};
+$('calc').click();
+</script>

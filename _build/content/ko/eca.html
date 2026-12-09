@@ -1,0 +1,63 @@
+<h1>ECA 연료 계획 (MGO / HFO)</h1>
+<p class="lead">항해 구간별로 연료량을 추정합니다. 배출규제해역(ECA) 안에서는 황 함량 0.10% 이하 연료(MGO)를, 밖에서는 주 연료(스크러버 장착 시 HFO, 또는 VLSFO)를 쓴다고 봅니다. 주기관 소모량은 속력의 세제곱 법칙으로 환산합니다.</p>
+<div class="card">
+<h2 style="margin-top:0">선박 정보</h2>
+<div class="grid">
+<div><label for="vref">기준 속력 (kn)</label><input id="vref" type="number" step="0.1" value="14"></div>
+<div><label for="fref">기준 속력에서 주기관 소모량 (t/일)</label><input id="fref" type="number" step="0.1" value="30"></div>
+<div><label for="aux">항해 중 발전기 소모량 (t/일)</label><input id="aux" type="number" step="0.1" value="2"></div>
+<div><label for="exp">속력 지수 <span class="hint">(3 = 세제곱)</span></label><input id="exp" type="number" step="0.1" value="3"></div>
+</div>
+<h2>연료 단가와 정박</h2>
+<div class="grid">
+<div><label for="pm">주 연료 단가 (USD/t)</label><input id="pm" type="number" value="450"></div>
+<div><label for="pe">MGO 단가 (USD/t)</label><input id="pe" type="number" value="700"></div>
+<div><label for="pdays">정박 일수</label><input id="pdays" type="number" step="0.1" value="2"></div>
+<div><label for="pcons">정박 중 소모량 (t/일)</label><input id="pcons" type="number" step="0.1" value="3"></div>
+</div>
+<label><input id="peca" type="checkbox" checked style="width:auto"> 정박 중 MGO 사용 <span class="hint">(EU 항만은 접안 중 0.10% S 의무, 대부분의 ECA 항만도 동일)</span></label>
+<div class="grid"><div><label for="margin">여유율 (%)</label><input id="margin" type="number" value="5"></div></div>
+<h2>항해 구간</h2>
+<div class="tablewrap"><table class="legs"><thead><tr><th>구간</th><th>거리 (nm)</th><th>속력 (kn)</th><th>ECA</th><th></th></tr></thead><tbody id="legs"></tbody></table></div>
+<button class="ghost" id="add">+ 구간 추가</button> <button id="calc">계산하기</button>
+<div id="out" style="margin-top:16px"></div>
+</div>
+<div class="ad-slot"></div>
+<h2>계산 방법</h2>
+<p>구간별 항해 일수는 <span class="f">일수 = 거리 / (속력 × 24)</span>입니다. 주기관 일일 소모량은 <span class="f">F = F<sub>ref</sub> × (V / V<sub>ref</sub>)<sup>n</sup></span>으로 환산하며, n은 보통 3(마력이 속력의 세제곱에 비례)을 씁니다. 구간 연료량은 일일 소모량 × 일수에 발전기 소모량을 더한 값입니다. "ECA"에 체크한 구간은 MGO로, 나머지는 주 연료로 집계하고, 마지막에 정박 소모량과 여유율을 더합니다.</p>
+<p>CO2는 IMO EEDI/CII 지침의 탄소 환산계수를 씁니다. <b>HFO 1톤당 CO2 3.114톤</b>, <b>MGO/MDO 1톤당 3.206톤</b>입니다. VLSFO는 보통 HFO 계수로 보고합니다.</p>
+<h2>배출규제해역(ECA)은 어디인가요?</h2>
+<p>MARPOL 부속서 VI에 따른 황산화물 ECA는 발트해, 북해(영국 해협 포함), 북미 ECA(미국·캐나다 연안 200해리), 미국 카리브해 ECA, 그리고 2025년 5월 1일 발효된 지중해 ECA입니다. 캐나다 북극해와 노르웨이해 ECA도 채택되어 이후 발효될 예정입니다. ECA 안의 연료 황 함량 기준은 0.10%로, 전 세계 기준 0.50%보다 엄격합니다. 중국 국내 배출규제구역과 미국 캘리포니아 CARB 24해리 구역도 비슷한 지역 규제를 둡니다. 항로의 최신 IMO·항만국 규정을 꼭 확인하세요.</p>
+<h2>더 정확하게 쓰는 요령</h2>
+<ul>
+<li>기준 소모량은 시운전 값보다 비슷한 흘수·기상에서의 최근 정오 보고(noon report) 값을 쓰세요.</li>
+<li>세제곱 법칙은 기준 속력 ±15% 정도에서 잘 맞습니다. 그 이상은 속력-마력 곡선을 쓰세요.</li>
+<li>ECA 진입 전 연료 전환(MGO로 계통 플러싱)에 드는 몇 시간 분량을 더하세요.</li>
+</ul>
+<p class="hint">추정치입니다. 실제 벙커 계획은 기관장의 판단을 따르세요.</p>
+<script>
+const $=id=>document.getElementById(id), v=id=>parseFloat($(id).value)||0;
+const legs=$('legs');
+function addLeg(n,d,s,e){const tr=document.createElement('tr');
+ tr.innerHTML=`<td><input value="${n}"></td><td><input type="number" value="${d}"></td><td><input type="number" step="0.1" value="${s}"></td><td style="text-align:center"><input type="checkbox" ${e?'checked':''}></td><td><button class="ghost" style="margin:0;padding:4px 9px">×</button></td>`;
+ tr.querySelector('button').onclick=()=>tr.remove();legs.appendChild(tr);}
+addLeg('로테르담 - 도버 해협',200,12,true);addLeg('도버 - 지브롤터',1150,14,false);addLeg('지브롤터 - 포트사이드',1950,14,true);
+$('add').onclick=()=>addLeg('구간 '+(legs.children.length+1),500,14,false);
+const f=(x,d=1)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+$('calc').onclick=()=>{
+ const vref=v('vref'),fref=v('fref'),aux=v('aux'),n=v('exp')||3;
+ if(!vref||!fref){$('out').textContent='기준 속력과 소모량을 입력하세요.';return}
+ let h='<div class="tablewrap"><table><tr><th>구간</th><th class="num">일수</th><th class="num">t/일</th><th class="num">MGO (t)</th><th class="num">주 연료 (t)</th></tr>';
+ let mgo=0,main=0,days=0;
+ for(const tr of legs.children){const i=tr.querySelectorAll('input');const d=parseFloat(i[1].value)||0,s=parseFloat(i[2].value)||0,eca=i[3].checked;
+  if(!d||!s)continue;const t=d/(s*24),cpd=fref*Math.pow(s/vref,n)+aux,fu=cpd*t;days+=t;
+  if(eca)mgo+=fu;else main+=fu;
+  h+=`<tr><td>${i[0].value.replace(/</g,'&lt;')}</td><td class="num">${f(t,2)}</td><td class="num">${f(cpd)}</td><td class="num">${eca?f(fu):'-'}</td><td class="num">${eca?'-':f(fu)}</td></tr>`;}
+ const pf=v('pdays')*v('pcons');if($('peca').checked)mgo+=pf;else main+=pf;
+ h+=`<tr><td>정박 (${f(v('pdays'))}일)</td><td></td><td class="num">${f(v('pcons'))}</td><td class="num">${$('peca').checked?f(pf):'-'}</td><td class="num">${$('peca').checked?'-':f(pf)}</td></tr></table></div>`;
+ const m=1+v('margin')/100;mgo*=m;main*=m;
+ const cost=mgo*v('pe')+main*v('pm'),co2=mgo*3.206+main*3.114;
+ h+=`<div class="grid" style="margin-top:12px"><div class="stat"><b>${f(mgo)} t</b><span>MGO (여유 포함)</span></div><div class="stat"><b>${f(main)} t</b><span>주 연료 (여유 포함)</span></div><div class="stat"><b>$${f(cost,0)}</b><span>벙커 비용</span></div><div class="stat"><b>${f(co2,0)} t</b><span>CO2</span></div><div class="stat"><b>${f(days+v('pdays'),1)}</b><span>총 항해 일수</span></div></div>`;
+ $('out').innerHTML=h;};
+$('calc').click();
+</script>
