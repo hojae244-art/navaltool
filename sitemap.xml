@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://navaltool.com/</loc></url>
+<url><loc>https://navaltool.com/warship-builder/</loc></url>
+<url><loc>https://navaltool.com/ko/warship-builder/</loc></url>
 <url><loc>https://navaltool.com/sea-distance/</loc></url>
 <url><loc>https://navaltool.com/ko/sea-distance/</loc></url>
 <url><loc>https://navaltool.com/container-load/</loc></url>
@@ -33,6 +35,7 @@
 <url><loc>https://navaltool.com/privacy.html</loc></url>
 <url><loc>https://navaltool.com/contact.html</loc></url>
 <url><loc>https://navaltool.com/guides/</loc></url>
+<url><loc>https://navaltool.com/guides/warship-design-basics/</loc></url>
 <url><loc>https://navaltool.com/guides/cii-rating-explained/</loc></url>
 <url><loc>https://navaltool.com/guides/laytime-demurrage-basics/</loc></url>
 <url><loc>https://navaltool.com/guides/seafarer-rest-hours/</loc></url>
@@ -49,6 +52,7 @@
 <url><loc>https://navaltool.com/guides/admiralty-slow-steaming/</loc></url>
 <url><loc>https://navaltool.com/guides/swept-path-basics/</loc></url>
 <url><loc>https://navaltool.com/ko/guides/</loc></url>
+<url><loc>https://navaltool.com/ko/guides/warship-design-basics/</loc></url>
 <url><loc>https://navaltool.com/ko/guides/cii-rating-explained/</loc></url>
 <url><loc>https://navaltool.com/ko/guides/laytime-demurrage-basics/</loc></url>
 <url><loc>https://navaltool.com/ko/guides/seafarer-rest-hours/</loc></url>

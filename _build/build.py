@@ -18,9 +18,15 @@ ICONS = {
  'clock': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M17 3.5l2.5 2.5"/></svg>',
  'rest': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16M13 13h5M13 16h3"/></svg>',
  'size': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h14l-2 3H4z"/><path d="M2 17h20l-2.5 3H4.5z"/><path d="M5 6v3M9 4v5"/></svg>',
+ 'ship3d': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15h20l-2.5 4H5z"/><path d="M6 15v-3h9v3M9 12V8h4v4M11 8V4M15 13l4-2"/></svg>',
 }
 # path, content file, category, icon, tint, new?, en=(menu name, card desc, <title>, meta description), ko=(...)
 TOOLS = [
+ ("warship-builder/", "warship-builder.html", "design", "ship3d", "", True,
+  ("Warship Builder 3D", "Design your own naval ship in 3D: hull, guns, missiles, radar, helicopter deck, with displacement, power and stability.",
+   "Warship Builder - Design Your Own Naval Ship in 3D (Free)", "Free 3D warship designer: shape a hull, fit guns, missiles, radars and a helicopter deck on a realistic ocean, and see displacement, draught, power, GM stability and range."),
+  ("나만의 함정 만들기", "선체, 함포, 미사일, 레이더, 헬기 갑판을 골라 3D로 함정을 만들고 배수량·마력·복원성을 확인.",
+   "나만의 함정 만들기 - 3D 군함 설계 도구 (무료)", "무료 3D 함정 설계 도구: 선체를 만들고 함포, 미사일, 레이더, 헬기 갑판을 달아 실감 나는 바다 위에서 배수량, 흘수, 마력, GM, 항속 거리를 확인합니다.")),
  ("sea-distance/", "sea-distance.html", "reg", "distance", "", True,
   ("Sea Distance", "Distance between ports in nautical miles, sailing days at any speed and ETA. Compare Suez, Panama and the Cape.",
    "Sea Distance Calculator - Port to Port Distance, Sailing Time & ETA", "Free sea distance calculator: nautical miles between ports, sailing time at any speed, ETA, Suez vs Panama vs Cape of Good Hope, multi-stop voyages and route map."),
@@ -89,7 +95,7 @@ TOOLS = [
 ]
 TOOL_BY = {t[0]: t for t in TOOLS}
 CATS = {t[0]: t[2] for t in TOOLS}
-TOPNAV = ["sea-distance/", "container-load/", "eca-route-planner/"]
+TOPNAV = ["sea-distance/", "container-load/", "warship-builder/"]
 NAV = {lang: [(h, TOOL_BY[h][6 if lang == "en" else 7][0]) for h in TOPNAV] + [("tools/", "All tools" if lang == "en" else "전체 도구"), ("guides/", "Guides" if lang == "en" else "가이드")] for lang in ("en", "ko")}
 
 def tool_cards(lang, paths=None, feature=None):
@@ -240,6 +246,8 @@ def load(name):
     return (ROOT / "_build" / "content" / name).read_text()
 
 GUIDES = [  # slug, tool path, (en title, en desc), (ko title, ko desc)
+ ("warship-design-basics", "warship-builder/", ("How a Warship Is Designed: Weight, Stability and Speed in Plain Language", "Weight groups, slender hulls and the Froude hump, GM stability, freeboard, helicopters and multihulls: the first trade-offs of warship design."),
+  ("군함은 어떻게 설계할까: 무게, 복원성, 속력", "중량 그룹, 날씬한 선체와 프루드 수, GM 복원성, 건현, 헬기, 다동선: 군함 설계의 첫 균형.")),
  ("cii-rating-explained", "cii-calculator/", ("CII Rating Explained: How the A-E Carbon Intensity Grade Works (2023-2030)", "Attained vs required CII, the 2027-2030 reduction factors, rating boundaries, and what ships do when they slip to D or E."),
   ("CII 등급 쉽게 이해하기: A~E 탄소집약도 등급의 원리", "달성·요구 CII, 2027~2030 감축률, 등급 경계, D·E 등급일 때 할 수 있는 일.")),
  ("laytime-demurrage-basics", "laytime-calculator/", ("Laytime and Demurrage Basics: NOR, SHINC, SHEX and Despatch Explained", "How laytime is counted in a voyage charter, what the abbreviations mean, and how to check a laytime statement step by step."),

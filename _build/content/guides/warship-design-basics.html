@@ -1,0 +1,40 @@
+<h1>How a Warship Is Designed: Weight, Stability and Speed in Plain Language</h1>
+<p class="lead">Why a frigate is long and narrow, why a big radar is a stability problem, and why the last few knots cost so much power. The basic trade-offs naval architects juggle in the first week of a new design.</p>
+<p class="meta">Updated December 2026</p>
+<h2>Start with weight, because the sea is honest</h2>
+<p>A ship floats when it pushes aside its own weight in water. Every tonne you add, from a gun to a sailor's bunk, sinks the hull a little deeper. Designers therefore keep a <b>weight estimate</b> from day one, grouped roughly like this for a frigate:</p>
+<div class="tablewrap"><table>
+<tr><th>Group</th><th class="num">Typical share of full load</th></tr>
+<tr><td>Hull structure (steel)</td><td class="num">30-40%</td></tr>
+<tr><td>Outfit and auxiliary systems (piping, HVAC, fittings)</td><td class="num">15-25%</td></tr>
+<tr><td>Propulsion machinery</td><td class="num">8-15%</td></tr>
+<tr><td>Electrical plant</td><td class="num">3-6%</td></tr>
+<tr><td>Weapons and sensors</td><td class="num">5-10%</td></tr>
+<tr><td>Fuel, crew, stores and margins</td><td class="num">15-25%</td></tr>
+</table></div>
+<p>The surprise for most people is how little of a warship is weapons. Most of the weight is the ship that carries them.</p>
+<h2>Shape: long and slender for speed</h2>
+<p>At high speed most of the resistance comes from the waves the hull makes. A long, slender hull makes smaller waves for the same displacement, so frigates and destroyers typically have a length 7.5 to 9 times their beam. The block coefficient, how "boxy" the underwater hull is, is around 0.45 to 0.50, compared with 0.80 or more for a tanker.</p>
+<p>The key number is the <b>Froude number</b>, <span class="f">Fn = V / √(g × L)</span>. Below about 0.3, friction dominates and power rises roughly with speed cubed. Around 0.4 to 0.5, wave-making resistance builds up to a "hump" and every extra knot becomes very expensive. That is why a 130 m frigate needs roughly ten times more power for 28 knots than for 16 knots.</p>
+<h2>Stability: the GM number</h2>
+<p>When a ship heels, the centre of buoyancy moves to the low side and pushes it back upright. How strongly depends on the <b>metacentric height</b>:</p>
+<p><span class="f">GM = KB + BM − KG</span></p>
+<ul>
+<li><b>KB</b> is the height of the centre of buoyancy, about half the draught.</li>
+<li><b>BM</b> depends on the waterplane: it grows with the beam cubed, so a little extra beam adds a lot of stability.</li>
+<li><b>KG</b> is the height of the ship's centre of gravity. Every heavy item high up raises it.</li>
+</ul>
+<p>A big multi-face radar on a tall mast can weigh 20-30 t, high above the waterline. Designers fight to keep it low, use lightweight composite masts, or add beam. Too much GM is also a problem: the ship snaps back so quickly that rolling becomes violent, which is hard on crew and on helicopter operations.</p>
+<h2>Freeboard and seakeeping</h2>
+<p>The height of the deck above the water, the <b>freeboard</b>, keeps the deck dry and adds reserve buoyancy if the hull is damaged. Warships have high bows with flare to throw spray aside, and generous freeboard amidships.</p>
+<h2>The helicopter changes everything</h2>
+<p>A medium helicopter needs a flight deck about 20-26 m long, a hangar about 15 m long, fuel, workshops and around 20 extra people. In practice that pushes a ship to about 90 m or more. It is one of the clearest dividing lines between corvettes and frigates.</p>
+<h2>Multihulls</h2>
+<p>Catamarans and trimarans spread their buoyancy across two or three slender hulls. Each hull makes small waves, so they can go faster on the same power, and the wide deck gives space and huge stability. The trade-offs are more wetted surface (more friction at low speed), complex structure and less space low in the hull for heavy machinery.</p>
+<div class="callout"><b>Build one yourself.</b> The <a href="{{P}}warship-builder/">Warship Builder</a> lets you shape a hull, fit weapons and sensors and see displacement, draught, power, GM and range react in real time on a 3D ocean.</div>
+<h2>Sources</h2>
+<ul class="sources">
+<li>K. J. Rawson and E. C. Tupper, <i>Basic Ship Theory</i>, Butterworth-Heinemann.</li>
+<li>Society of Naval Architects and Marine Engineers, <i>Principles of Naval Architecture</i>.</li>
+<li>ITTC Recommended Procedures: 1957 model-ship correlation line.</li>
+</ul>

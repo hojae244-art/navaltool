@@ -1,0 +1,12 @@
+{
+  "name": "navaltool-warship-builder",
+  "private": true,
+  "description": "Source for /warship-builder/. Run `npm install` then `npm run build`; the bundle is written to assets/js/warship.bundle.js.",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2019 --legal-comments=eof --outfile=../../assets/js/warship.bundle.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2",
+    "three": "0.187.0"
+  }
+}

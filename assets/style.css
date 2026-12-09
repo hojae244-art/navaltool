@@ -301,3 +301,53 @@ table.items .x{margin:0;padding:6px 10px}
 #grid.n .rh-row i{height:24px}
 #grid.n .rh-row.pm i{border-bottom-width:8px}
 .nw td,.nw th{white-space:nowrap}
+/* warship builder */
+.wb-view{position:relative;height:min(68vh,640px);min-height:380px;border-radius:16px;overflow:hidden;background:linear-gradient(#a9c3d6,#2d5670);margin:4px 0 22px;box-shadow:var(--shadow)}
+.wb-view:fullscreen{height:100vh;border-radius:0}
+.wb-canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none;cursor:grab}
+.wb-top,.wb-bottom{position:absolute;left:0;right:0;display:flex;justify-content:space-between;gap:10px;padding:12px;pointer-events:none;flex-wrap:wrap}
+.wb-top{top:0}.wb-bottom{bottom:0;align-items:flex-end}
+.wb-top>*,.wb-bottom>*{pointer-events:auto}
+.wb-views,.wb-acts{display:flex;gap:6px;flex-wrap:wrap}
+.wb-view button{margin:0;padding:6px 11px;font-size:.82rem;background:rgba(11,37,69,.62);color:#fff;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);border-radius:9px}
+.wb-view button:hover{background:rgba(11,37,69,.85)}
+.wb-badge{background:rgba(11,37,69,.62);backdrop-filter:blur(6px);color:#fff;border-radius:10px;padding:8px 12px;display:flex;flex-direction:column;line-height:1.3}
+.wb-badge b{font-size:1rem}.wb-badge span{font-size:.78rem;color:#cfe0ee}
+.wb-sliders{display:flex;gap:10px;flex-wrap:wrap;background:rgba(11,37,69,.55);backdrop-filter:blur(6px);border-radius:10px;padding:7px 10px}
+.wb-sliders label{color:#fff;font-size:.78rem;font-weight:600;display:flex;align-items:center;gap:6px;margin:0}
+.wb-sliders input[type=range]{width:90px;padding:0;margin:0}
+.wb-sliders select{width:auto;padding:2px 6px;font-size:.78rem;margin:0}
+.wb-view.photo .wb-views,.wb-view.photo .wb-sliders{display:none}
+.wb-view.photo .wb-badge{background:rgba(0,0,0,.25)}
+.wb-nogl{display:none;position:absolute;inset:0;align-items:center;justify-content:center;color:#fff;font-weight:600;text-align:center;padding:20px}
+.wb-view.nogl .wb-nogl{display:flex}.wb-view.nogl .wb-top,.wb-view.nogl .wb-bottom{display:none}
+input[type=range]{accent-color:var(--sea);padding:0;height:28px}
+.wb-slots{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.wb-slot label{font-size:.88rem}
+.wb-checks{display:flex;flex-wrap:wrap;gap:4px 14px}
+label.ck{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:.9rem;cursor:pointer}
+label.ck input{width:auto;margin:0}
+.wb-checklist{list-style:none;padding:0;margin:6px 0 0}
+.wb-checklist li{padding:6px 0 6px 26px;position:relative;border-bottom:1px solid var(--line-2);font-size:.92rem}
+.wb-checklist li::before{position:absolute;left:2px;top:6px;font-weight:800}
+.wb-checklist li.ok::before{content:"✓";color:var(--ok)}
+.wb-checklist li.warn::before{content:"!";color:var(--warn);left:7px}
+.wb-checklist li.bad::before{content:"✕";color:var(--bad)}
+.wb-ok{color:var(--ok)}.wb-bad{color:var(--bad);font-size:.9rem}
+.wb-bar{display:flex;height:16px;border-radius:6px;overflow:hidden;margin:6px 0}
+.wb-bar span{display:block;height:100%}
+.wb-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--muted)}
+.wb-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.wb-legend b{color:var(--text);font-weight:600}
+@media (max-width:700px){.wb-view{height:62vh;min-height:340px}.wb-slots{grid-template-columns:1fr}.wb-sliders input[type=range]{width:70px}.wb-view button{padding:5px 8px;font-size:.76rem}}
+.wb-badge em{font-style:normal;font-weight:700}.wb-badge em.ok{color:#7ee2a8}.wb-badge em.bad{color:#ffb4a8}
+.wb-optbtn{display:none}
+@media (max-width:700px){
+.wb-view{position:sticky;top:62px;z-index:5;height:40vh;min-height:250px;margin-left:-6px;margin-right:-6px}
+.wb-optbtn{display:inline-block}
+.wb-sliders{display:none}
+.wb-view.opts .wb-sliders{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.wb-view.opts .wb-badge{display:none}
+.wb-views button:nth-child(n+5){display:none}
+.wb-badge{padding:5px 9px}.wb-badge b{font-size:.86rem}
+}
