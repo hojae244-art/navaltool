@@ -40,4 +40,6 @@ IP 목록 출처: https://docs.github.com/en/pages/configuring-a-custom-domain-f
 
 ## Credits
 
+- Ship Globe uses three.js and land outlines from [Natural Earth](https://www.naturalearthdata.com/) (public domain) via the `world-atlas` package; `npm run globe-data` in `_build/warship/` regenerates the land mask and routes.
+- Ship on Your Map uses [MapLibre GL JS](https://maplibre.org/) (BSD-3-Clause, copy in `assets/vendor/maplibre/`), map tiles from [OpenFreeMap](https://openfreemap.org/) with [OpenStreetMap](https://www.openstreetmap.org/copyright) data, and place search from [Nominatim](https://nominatim.org/).
 - 3D rendering in the Warship Builder uses [three.js](https://threejs.org/) (MIT licence), including its Water and Sky examples and the `waternormals.jpg` texture. Source for the builder is in `_build/warship/` (`npm install && npm run build`).

@@ -1,12 +1,17 @@
 {
   "name": "navaltool-warship-builder",
   "private": true,
-  "description": "Source for /warship-builder/. Run `npm install` then `npm run build`; the bundle is written to assets/js/warship.bundle.js.",
+  "description": "Source for /warship-builder/ and /ship-globe/. Run `npm install`, then `npm run build` (bundles into assets/js/). `npm run globe-data` regenerates src/globe-data.js.",
   "scripts": {
-    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2019 --legal-comments=eof --outfile=../../assets/js/warship.bundle.js"
+    "build": "npm run build:warship && npm run build:globe",
+    "build:warship": "esbuild src/main.js --bundle --minify --format=iife --target=es2019 --legal-comments=eof --outfile=../../assets/js/warship.bundle.js",
+    "build:globe": "esbuild src/globe.js --bundle --minify --format=iife --target=es2019 --legal-comments=eof --outfile=../../assets/js/globe.bundle.js",
+    "globe-data": "node globe-data.mjs"
   },
   "devDependencies": {
     "esbuild": "0.24.2",
-    "three": "0.187.0"
+    "three": "0.187.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   }
 }

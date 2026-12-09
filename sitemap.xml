@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://navaltool.com/</loc></url>
+<url><loc>https://navaltool.com/ship-globe/</loc></url>
+<url><loc>https://navaltool.com/ko/ship-globe/</loc></url>
+<url><loc>https://navaltool.com/ship-personality/</loc></url>
+<url><loc>https://navaltool.com/ko/ship-personality/</loc></url>
+<url><loc>https://navaltool.com/ship-on-map/</loc></url>
+<url><loc>https://navaltool.com/ko/ship-on-map/</loc></url>
 <url><loc>https://navaltool.com/warship-builder/</loc></url>
 <url><loc>https://navaltool.com/ko/warship-builder/</loc></url>
 <url><loc>https://navaltool.com/sea-distance/</loc></url>

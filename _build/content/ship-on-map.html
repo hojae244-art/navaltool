@@ -1,0 +1,41 @@
+<h1>Ship on Your Map: How Big Is a Ship, Really?</h1>
+<p class="lead">Drop a real-size container ship, cruise ship, aircraft carrier or the Titanic on your street, school or city. Drag it, turn it, and save a picture to share.</p>
+<link rel="stylesheet" href="{{P}}assets/vendor/maplibre/maplibre-gl.css">
+<div class="sm-wrap">
+<div class="sm-view">
+<div id="smMap" class="sm-map"></div>
+<div class="sm-top">
+<form id="smSearch" class="sm-search" role="search"><input id="smQ" type="search" placeholder="Search a place: street, school, city…" aria-label="Search a place" autocomplete="off"><button type="submit">Go</button></form>
+<button type="button" id="smLoc" class="sm-ic" aria-label="My location" title="My location">◎</button>
+</div>
+<div class="sm-acts"><button type="button" id="smPng">📷 Save picture</button><button type="button" id="smShare">Share</button><button type="button" id="smFull" class="sm-ic" aria-label="Full screen">⛶</button></div>
+<p class="sm-msg" id="smMsg" aria-live="polite"></p>
+<div class="sm-nogl">The map needs WebGL, which this browser does not offer.</div>
+</div>
+<div class="sm-panel">
+<div class="card">
+<div class="sm-h">Selected ship</div>
+<div id="smSel"></div>
+<p class="hint" id="smHint"></p>
+<div class="sm-h">Add a ship <span>(up to 4)</span></div>
+<div class="sm-ships" id="smShips"></div>
+
+<div class="sm-h">Jump to a famous place</div>
+<div class="chips" id="smPlaces"></div>
+</div>
+</div>
+</div>
+<div class="ad-slot"></div>
+<h2>How big are the biggest ships?</h2>
+<p>The largest container ships are about 400 m long and 61 m wide: longer than four football pitches end to end and wider than a 16-lane road. The longest ship ever built, the tanker Seawise Giant, was 458 m. A Nimitz-class aircraft carrier is 333 m long, and its flight deck sticks out to about 77 m wide. The Titanic, the giant of 1912, was 269 m, which today would make it a mid-size ship.</p>
+<h2>How to use it</h2>
+<ul>
+<li><b>Find your place:</b> type a street, school, stadium or city and press Go, use ◎ for your location, or tap a famous place.</li>
+<li><b>Add ships:</b> tap any ship in the list. Up to four can sit side by side to compare.</li>
+<li><b>Move and turn:</b> drag the label in the middle of a ship to move it, and drag the round ↻ handle at its bow to turn it. The heading slider does the same.</li>
+<li><b>Share:</b> "Save picture" downloads an image with the ship names; "Share" copies a link that opens exactly what you see.</li>
+</ul>
+<p>Ship outlines are drawn from typical public length and beam figures and are approximate. For side-by-side profiles and canal limits, see the <a href="{{P}}ship-size-comparison/">ship size comparison</a> and the <a href="{{P}}guides/ship-sizes-explained/">guide to ship sizes</a>.</p>
+<p class="hint">Map data © OpenStreetMap contributors, tiles by OpenFreeMap, place search by Nominatim. Searches go directly from your browser to Nominatim; NavalTool does not store them.</p>
+<script src="{{P}}assets/vendor/maplibre/maplibre-gl.js" defer></script>
+<script src="{{P}}assets/js/ship-on-map.js" defer></script>

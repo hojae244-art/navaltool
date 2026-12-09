@@ -1,0 +1,41 @@
+<h1>우리 동네에 배 올려보기: 배는 실제로 얼마나 클까?</h1>
+<p class="lead">실제 크기의 컨테이너선, 크루즈선, 항공모함, 타이타닉을 우리 집 앞, 학교, 도시 위에 올려 보세요. 끌어서 옮기고 돌려 보고, 사진으로 저장해 공유할 수 있어요.</p>
+<link rel="stylesheet" href="{{P}}assets/vendor/maplibre/maplibre-gl.css">
+<div class="sm-wrap">
+<div class="sm-view">
+<div id="smMap" class="sm-map"></div>
+<div class="sm-top">
+<form id="smSearch" class="sm-search" role="search"><input id="smQ" type="search" placeholder="장소 검색: 동네, 학교, 도시…" aria-label="장소 검색" autocomplete="off"><button type="submit">찾기</button></form>
+<button type="button" id="smLoc" class="sm-ic" aria-label="내 위치" title="내 위치">◎</button>
+</div>
+<div class="sm-acts"><button type="button" id="smPng">📷 사진 저장</button><button type="button" id="smShare">공유</button><button type="button" id="smFull" class="sm-ic" aria-label="전체 화면">⛶</button></div>
+<p class="sm-msg" id="smMsg" aria-live="polite"></p>
+<div class="sm-nogl">이 브라우저는 지도에 필요한 WebGL을 지원하지 않아요.</div>
+</div>
+<div class="sm-panel">
+<div class="card">
+<div class="sm-h">선택한 배</div>
+<div id="smSel"></div>
+<p class="hint" id="smHint"></p>
+<div class="sm-h">배 추가 <span>(최대 4척)</span></div>
+<div class="sm-ships" id="smShips"></div>
+
+<div class="sm-h">유명한 장소로 이동</div>
+<div class="chips" id="smPlaces"></div>
+</div>
+</div>
+</div>
+<div class="ad-slot"></div>
+<h2>가장 큰 배는 얼마나 클까?</h2>
+<p>가장 큰 컨테이너선은 길이 약 400 m, 폭 61 m입니다. 축구장 네 개를 이어 붙인 것보다 길고, 16차선 도로보다 넓어요. 역대 가장 긴 배였던 유조선 시와이즈 자이언트는 458 m였습니다. 니미츠급 항공모함은 길이 333 m이고 비행갑판은 폭 77 m까지 튀어나와 있어요. 1912년의 거인 타이타닉은 269 m로, 지금 기준으로는 중간 크기 배입니다.</p>
+<h2>사용법</h2>
+<ul>
+<li><b>장소 찾기:</b> 동네, 학교, 경기장, 도시 이름을 넣고 찾기를 누르거나, ◎로 내 위치를 쓰거나, 유명한 장소를 누르세요.</li>
+<li><b>배 추가:</b> 목록에서 배를 누르면 지도에 올라가요. 최대 4척까지 나란히 비교할 수 있어요.</li>
+<li><b>옮기기와 돌리기:</b> 배 가운데 이름표를 끌면 옮겨지고, 뱃머리의 둥근 ↻ 손잡이를 끌면 방향이 바뀌어요. 방향 슬라이더로도 돌릴 수 있어요.</li>
+<li><b>공유:</b> "사진 저장"은 배 이름이 들어간 이미지를 내려받고, "공유"는 지금 화면 그대로 열리는 링크를 복사해요.</li>
+</ul>
+<p>배 윤곽은 공개된 대표 길이·폭으로 그린 근삿값입니다. 측면 비교와 운하 통과 여부는 <a href="{{P}}ko/ship-size-comparison/">선박 크기 비교</a>와 <a href="{{P}}ko/guides/ship-sizes-explained/">선박 크기 가이드</a>를 보세요.</p>
+<p class="hint">지도 데이터 © OpenStreetMap 기여자, 타일 OpenFreeMap, 장소 검색 Nominatim. 검색어는 브라우저에서 Nominatim으로 바로 전송되며 NavalTool은 저장하지 않습니다.</p>
+<script src="{{P}}assets/vendor/maplibre/maplibre-gl.js" defer></script>
+<script src="{{P}}assets/js/ship-on-map.js" defer></script>

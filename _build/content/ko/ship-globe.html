@@ -1,0 +1,30 @@
+<h1>세계 일주 항해: 내 배를 지구본에 띄워 보기</h1>
+<p class="lead">실제 무역 항로를 따라 배들이 오가는 아기자기한 로우폴리 3D 지구본이에요. 내 배를 고르고 이름을 붙인 뒤 항로를 정해 항구에서 항구로 항해하는 모습을 보세요.</p>
+<div class="sm-wrap gl-wrap">
+<div class="sm-view gl-view" id="glView">
+<div class="gl-top"><button type="button" id="glPlay"></button><button type="button" id="glFollow"></button></div>
+<div class="sm-acts"><button type="button" id="glPng">📷 사진 저장</button><button type="button" id="glShare">공유</button><button type="button" id="glFull" class="sm-ic" aria-label="전체 화면">⛶</button></div>
+<div class="gl-bar"><div class="gl-prog"><span id="glProg"></span></div><b id="glDay"></b></div>
+<div class="gl-nogl">이 브라우저는 3D(WebGL)를 지원하지 않아요.</div>
+</div>
+<div class="sm-panel">
+<div class="card">
+<div class="sm-h">내 배</div>
+<div class="chips gl-types" id="glTypes"></div>
+<label for="glName" style="margin-top:10px">배 이름</label><input id="glName" maxlength="24">
+<div class="sm-h">항로</div>
+<select id="glRoute" aria-label="항로"></select>
+<label for="glKn" style="margin-top:10px">속력 <b id="glKnOut"></b> 노트</label><input type="range" id="glKn" min="8" max="30" step="1">
+<div class="grid kpis" id="glStats" style="margin-top:10px"></div>
+<p class="hint" id="glSim"></p>
+<p class="hint">팁: 끌어서 지구본을 돌리고, 두 손가락이나 휠로 확대하고, 배를 누르면 어디로 가는지 보여요.</p>
+</div>
+</div>
+</div>
+<div class="ad-slot"></div>
+<h2>무엇을 보고 있나요?</h2>
+<p>해안선은 Natural Earth 지도 데이터를 약 65,000개 삼각형의 로우폴리 지구본으로 만든 거예요. 하얀 선은 상하이~로테르담(수에즈 운하 경유), 부산~로스앤젤레스(태평양 횡단) 같은 주요 컨테이너·유조선·벌크선 항로이고, 거리는 <a href="{{P}}ko/sea-distance/">해상 거리 계산기</a>와 같은 값을 써요.</p>
+<p>움직이는 배들은 실제 실시간 위치가 아니라, 이 항로들의 평소 교통을 흉내 낸 시뮬레이션이에요. 실시간 선박 위치는 AIS 신호로 수집되며 상용 업체가 판매해요.</p>
+<p>나와 닮은 배가 궁금하다면 <a href="{{P}}ko/ship-personality/">나는 어떤 배일까?</a> 테스트를, 배가 실제로 얼마나 큰지는 <a href="{{P}}ko/ship-on-map/">우리 동네에 배 올려보기</a>를 해 보세요.</p>
+<p class="hint">지도 데이터: Natural Earth(퍼블릭 도메인). 3D: three.js.</p>
+<script src="{{P}}assets/js/globe.bundle.js" defer></script>

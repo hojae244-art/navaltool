@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 동네에 배 올려보기 - 배는 실제로 얼마나 클까? (무료)</title>
+<meta name="description" content="실제 크기의 배를 지도 위 어디든 올려 보세요. 초대형 컨테이너선, 크루즈선, 항공모함, 타이타닉을 우리 집, 학교, 도시 위에 겹쳐 보고 사진으로 저장·공유.">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://navaltool.com/ko/ship-on-map/">
+<link rel="alternate" hreflang="en" href="https://navaltool.com/ship-on-map/">
+<link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/ship-on-map/">
+<link rel="alternate" hreflang="x-default" href="https://navaltool.com/ship-on-map/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="우리 동네에 배 올려보기 - 배는 실제로 얼마나 클까? (무료)">
+<meta property="og:description" content="실제 크기의 배를 지도 위 어디든 올려 보세요. 초대형 컨테이너선, 크루즈선, 항공모함, 타이타닉을 우리 집, 학교, 도시 위에 겹쳐 보고 사진으로 저장·공유.">
+<meta property="og:url" content="https://navaltool.com/ko/ship-on-map/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c,ad_storage:c,ad_user_data:c,ad_personalization:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-J9FYN22C56');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5115778350829365" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../../ko/index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>Naval<b>Tool</b></span></a>
+<button class="menu-btn" aria-label="메뉴" aria-expanded="false">&#9776;</button>
+<nav><a href="../../ko/ship-on-map/" class="on">우리 동네에 배 올려보기</a><a href="../../ko/sea-distance/">해상 거리</a><a href="../../ko/container-load/">컨테이너 적재</a><a href="../../ko/warship-builder/">나만의 함정 만들기</a><a href="../../ko/tools/">전체 도구</a><a href="../../ko/guides/">가이드</a><a class="lang" href="../../ship-on-map/" hreflang="en">English</a></nav>
+</div></header>
+<main>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../../ko/index.html">NavalTool</a> / 유틸리티·알아보기</div><h1>우리 동네에 배 올려보기: 배는 실제로 얼마나 클까?</h1><p class="lead">실제 크기의 컨테이너선, 크루즈선, 항공모함, 타이타닉을 우리 집 앞, 학교, 도시 위에 올려 보세요. 끌어서 옮기고 돌려 보고, 사진으로 저장해 공유할 수 있어요.</p><div class="badges"><span class="badge cat">유틸리티·알아보기</span><span class="badge">무료, 가입 없음</span><span class="badge">브라우저에서 계산</span><span class="badge">공식 공개</span></div></div></section>
+<div class="wrap">
+
+<link rel="stylesheet" href="../../assets/vendor/maplibre/maplibre-gl.css">
+<div class="sm-wrap">
+<div class="sm-view">
+<div id="smMap" class="sm-map"></div>
+<div class="sm-top">
+<form id="smSearch" class="sm-search" role="search"><input id="smQ" type="search" placeholder="장소 검색: 동네, 학교, 도시…" aria-label="장소 검색" autocomplete="off"><button type="submit">찾기</button></form>
+<button type="button" id="smLoc" class="sm-ic" aria-label="내 위치" title="내 위치">◎</button>
+</div>
+<div class="sm-acts"><button type="button" id="smPng">📷 사진 저장</button><button type="button" id="smShare">공유</button><button type="button" id="smFull" class="sm-ic" aria-label="전체 화면">⛶</button></div>
+<p class="sm-msg" id="smMsg" aria-live="polite"></p>
+<div class="sm-nogl">이 브라우저는 지도에 필요한 WebGL을 지원하지 않아요.</div>
+</div>
+<div class="sm-panel">
+<div class="card">
+<div class="sm-h">선택한 배</div>
+<div id="smSel"></div>
+<p class="hint" id="smHint"></p>
+<div class="sm-h">배 추가 <span>(최대 4척)</span></div>
+<div class="sm-ships" id="smShips"></div>
+
+<div class="sm-h">유명한 장소로 이동</div>
+<div class="chips" id="smPlaces"></div>
+</div>
+</div>
+</div>
+<div class="ad-slot"></div>
+<h2>가장 큰 배는 얼마나 클까?</h2>
+<p>가장 큰 컨테이너선은 길이 약 400 m, 폭 61 m입니다. 축구장 네 개를 이어 붙인 것보다 길고, 16차선 도로보다 넓어요. 역대 가장 긴 배였던 유조선 시와이즈 자이언트는 458 m였습니다. 니미츠급 항공모함은 길이 333 m이고 비행갑판은 폭 77 m까지 튀어나와 있어요. 1912년의 거인 타이타닉은 269 m로, 지금 기준으로는 중간 크기 배입니다.</p>
+<h2>사용법</h2>
+<ul>
+<li><b>장소 찾기:</b> 동네, 학교, 경기장, 도시 이름을 넣고 찾기를 누르거나, ◎로 내 위치를 쓰거나, 유명한 장소를 누르세요.</li>
+<li><b>배 추가:</b> 목록에서 배를 누르면 지도에 올라가요. 최대 4척까지 나란히 비교할 수 있어요.</li>
+<li><b>옮기기와 돌리기:</b> 배 가운데 이름표를 끌면 옮겨지고, 뱃머리의 둥근 ↻ 손잡이를 끌면 방향이 바뀌어요. 방향 슬라이더로도 돌릴 수 있어요.</li>
+<li><b>공유:</b> "사진 저장"은 배 이름이 들어간 이미지를 내려받고, "공유"는 지금 화면 그대로 열리는 링크를 복사해요.</li>
+</ul>
+<p>배 윤곽은 공개된 대표 길이·폭으로 그린 근삿값입니다. 측면 비교와 운하 통과 여부는 <a href="../../ko/ship-size-comparison/">선박 크기 비교</a>와 <a href="../../ko/guides/ship-sizes-explained/">선박 크기 가이드</a>를 보세요.</p>
+<p class="hint">지도 데이터 © OpenStreetMap 기여자, 타일 OpenFreeMap, 장소 검색 Nominatim. 검색어는 브라우저에서 Nominatim으로 바로 전송되며 NavalTool은 저장하지 않습니다.</p>
+<script src="../../assets/vendor/maplibre/maplibre-gl.js" defer></script>
+<script src="../../assets/js/ship-on-map.js" defer></script>
+<section class="related"><h2>관련 도구</h2><div class="tools"><a href="../../ko/ship-globe/" data-cat="util" data-k="ship globe 3d 세계 일주 항해 3d globe earth 3d world map shipping routes traffic voyage sail around the world game fun 지구본 세계 지도 항로 항해 3d 게임 재미 세계일주"><span class="tag new">New<span class="tc"> · 유틸리티·알아보기</span></span><span class="ticon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg></span><b>세계 일주 항해 3D</b><span class="d">실제 무역 항로 위로 배들이 오가는 로우폴리 3D 지구본. 내 배에 이름을 붙이고 항로를 골라 항해시켜 보세요.</span><span class="go">도구 열기 →</span></a><a href="../../ko/ship-personality/" data-cat="util" data-k="which ship are you? 나는 어떤 배일까? mbti personality test quiz type fun share which ship am i 16 types 성격 테스트 심리 유형 엠비티아이 재미 공유 나는 어떤 배"><span class="tag new">New<span class="tc"> · 유틸리티·알아보기</span></span><span class="ticon s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M10.3 7.6a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1"/><path d="M12 12.2v.1"/><path d="M3 18c2 1.6 4 1.6 6 0s4-1.6 6 0 4 1.6 6 0"/></svg></span><b>나는 어떤 배일까?</b><span class="d">질문 12개로 알아보는 선박 성격 테스트. 나는 항공모함일까, 예인선일까, 잠수함일까? 결과 카드를 공유해 보세요.</span><span class="go">도구 열기 →</span></a><a href="../../ko/ship-size-comparison/" data-cat="util" data-k="ship size comparison 선박 크기 비교 panamax suezmax capesize vlcc ulcv titanic aircraft carrier length size 파나막스 크기 길이 타이타닉 항공모함"><span class="tag new">New<span class="tc"> · 유틸리티·알아보기</span></span><span class="ticon n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h14l-2 3H4z"/><path d="M2 17h20l-2.5 3H4.5z"/><path d="M5 6v3M9 4v5"/></svg></span><b>선박 크기 비교</b><span class="d">컨테이너선, 탱커, 항공모함, 타이타닉을 같은 축척으로 나란히, 운하 통과 여부까지.</span><span class="go">도구 열기 →</span></a></div></section>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="../../ko/index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>NavalTool</span></a><p>해운, 화물, 선박 설계를 위한 무료 도구. 조선공학 전공자가 만들고 검토합니다.</p><p class="small">모든 계산은 브라우저 안에서만 이루어지며 입력값은 서버로 전송되지 않습니다. 결과는 초기 설계와 계획용 추정치입니다. 승인된 복원성 자료, 시운전 결과, 선급 규칙으로 반드시 확인하세요.</p></div>
+<div><h4>도구</h4><a href="../../ko/ship-globe/">세계 일주 항해 3D</a><a href="../../ko/ship-personality/">나는 어떤 배일까?</a><a href="../../ko/ship-on-map/">우리 동네에 배 올려보기</a><a href="../../ko/warship-builder/">나만의 함정 만들기</a><a href="../../ko/sea-distance/">해상 거리</a><a href="../../ko/container-load/">컨테이너 적재</a><a href="../../ko/boat-fuel/">보트 연료·항속</a><a href="../../ko/cii-calculator/">CII 등급</a><a href="../../ko/laytime-calculator/">정박 기간·체선료</a><a href="../../ko/rest-hours/">선원 휴식시간</a><a href="../../ko/ship-size-comparison/">선박 크기 비교</a><a href="../../ko/eca-route-planner/">ECA 항로 계획</a><a href="../../ko/eca-fuel-planner/">ECA 연료 계획</a><a href="../../ko/swept-path/">회전 궤적</a><a href="../../ko/hull-coefficients/">선형 계수</a><a href="../../ko/admiralty-coefficient/">속력·마력</a><a href="../../ko/marine-unit-converter/">단위 변환</a></div>
+<div><h4>사이트</h4><a href="../../ko/about.html">소개</a><a href="../../ko/privacy.html">개인정보처리방침</a><a href="../../ko/contact.html">문의</a><a href="#" class="cookie-link">쿠키 설정</a></div>
+</div>
+<div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>규정·가격 데이터 기준 2026-12</span></div>
+</div></footer>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>
