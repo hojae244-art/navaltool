@@ -313,7 +313,7 @@ gtag('js',new Date());gtag('config','{GA_ID}');
 <div class="fgrid">
 <div><a class="logo" href="{home}index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem">{LOGO.replace('<svg ', '<svg width="26" height="26" ')}<span>NavalTool</span></a><p>{t["blurb"]}</p><p class="small">{note}</p></div>
 <div><h4>{t["tools"]}</h4>{toollinks}</div>
-<div><h4>{t["site"]}</h4><a href="{home}about.html">{a}</a><a href="{home}privacy.html">{pr}</a><a href="{home}contact.html">{c}</a><a href="#" class="cookie-link">{t["cookies"]}</a></div>
+<div><h4>{t["site"]}</h4><a href="{home}about.html">{a}</a><a href="{home}privacy.html">{pr}</a><a href="{home}contact.html">{c}</a><a href="#" class="cookie-link">{t["cookies"]}</a><a href="/korea/">Korea this week</a></div>
 </div>
 <div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>{t["data"]} {AS_OF}</span></div>
 </div></footer>
@@ -426,6 +426,8 @@ for path, html in PAGES.items():
     f.write_text(html)
 
 urls = ["https://%s/%s" % (SITE, p[:-10] if p.endswith("index.html") else p) for p in PAGES]
+# Korea this week (/korea/) is hand-written static HTML, not generated here
+urls += ["https://%s/korea/%s" % (SITE, f.name.replace("index.html", "")) for f in sorted((ROOT / "korea").glob("*.html"))]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 print("built", len(PAGES), "pages")

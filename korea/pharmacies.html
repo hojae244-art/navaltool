@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pharmacies open now in Seoul (night, weekend, holiday)</title>
+<meta name="description" content="Find a pharmacy open right now in Seoul, including late night, weekends and public holidays, on a map in English. Plus what to say to the pharmacist and English-friendly hospitals.">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111418);--ink:light-dark(#16181d,#eceef2);--mut:light-dark(#5d6470,#9aa3b0);--soft:light-dark(#f3f1ea,#1b2027);--red:#d7263d;--jade:light-dark(#0f8a6a,#3fc29b);--line:light-dark(#e3e1da,#2a313a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans KR",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:clamp(18px,4vw,44px) 18px}
+a{color:var(--red)}h1{font:400 clamp(30px,6vw,46px)/1.1 "Black Han Sans",sans-serif;margin:8px 0 10px}
+h2{font-size:21px;margin:30px 0 6px}.mut{color:var(--mut);font-size:15px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:500}.ok{color:var(--jade);font-weight:700}.warn{color:var(--red);font-weight:700}
+.box{background:var(--soft);border-radius:14px;padding:14px 16px;margin:14px 0}
+@media(max-width:600px){thead{display:none}tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}td{border:0;padding:2px 0}
+#map{height:55vh;border-radius:14px;border:1px solid var(--line);margin:12px 0}.row{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px "Noto Sans KR",sans-serif;cursor:pointer}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}.ph{padding:10px 0;border-bottom:1px solid var(--line)}.ph b{display:block}.ph small{color:var(--mut)}.open{color:var(--jade);font-weight:700}.dot{width:14px;height:14px;border-radius:50%;background:var(--jade);border:2px solid #fff;box-shadow:0 1px 3px #0006}.dot.shut{background:#9aa3b0}</style><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c,ad_storage:c,ad_user_data:c,ad_personalization:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-J9FYN22C56');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5115778350829365" crossorigin="anonymous"></script>
+</head><body><main>
+<p class="mut"><a href="./">← Korea this week map</a> · <a href="booking-guide.html">Booking</a> · <a href="transport-guide.html">Getting around</a> · <a href="scams-guide.html">Don't overpay</a> · <a href="pharmacies.html">Pharmacies open now</a> · <a href="phrases.html">Korean phrase cards</a></p>
+<h1>Pharmacies open now in Seoul</h1>
+<p class="mut" id="st">Loading…</p>
+<div class="row"><button class="chip" id="near">Near me</button><button class="chip" id="all" aria-pressed="false">Show closed too</button></div>
+<div id="map"></div>
+<div id="list"></div>
+<div class="box"><b>Emergency:</b> call <b>119</b> and say "English, please". Tourist help line <b>1330</b> can interpret with doctors and pharmacists.<br>Not sure what to say? Use the <a href="phrases.html#pharmacy">pharmacy phrase cards</a>.</div>
+<h2>English-friendly hospitals</h2>
+<p>Big university hospitals run international clinics with English-speaking staff, usually on weekdays by appointment. At night, go to their emergency rooms.</p>
+<ul><li>Severance Hospital, Sinchon: International Health Care Center</li><li>Seoul National University Hospital, Hyehwa: International Healthcare Center</li><li>Asan Medical Center, Jamsil: International Healthcare Center</li><li>Seoul St. Mary's Hospital, Banpo: International Healthcare Center</li></ul>
+<p class="mut">Pharmacy hours: National Medical Center open data, updated weekly. Hours can change, so call ahead if you can. Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+</main>
+<script src="vendor/leaflet.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kst=()=>new Date(Date.now()+(new Date().getTimezoneOffset()+540)*6e4);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+let P=[],H=new Set(),showAll=false,me=null;
+const map=L.map('map').setView([37.5600,126.9850],14);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
+const layer=L.layerGroup().addTo(map);
+const idx=d=>H.has(iso(d))?7:(d.getDay()+6)%7; // 0=Mon..6=Sun, 7=holiday
+const mins=s=>parseInt(s.slice(0,2),10)*60+parseInt(s.slice(2),10);
+const fmt=s=>s.slice(0,2)+':'+s.slice(2);
+function openInfo(p,now){const t=now.getHours()*60+now.getMinutes(),h=p.h[idx(now)];
+ if(h){const a=mins(h[0]),b=mins(h[1]);if(b>a?(t>=a&&t<b):(t>=a||t<b))return{open:1,until:fmt(h[1])}}
+ const y=new Date(now.getTime()-864e5),hy=p.h[idx(y)];if(hy){const a=mins(hy[0]),b=mins(hy[1]);if(b<=a&&t<b)return{open:1,until:fmt(hy[1])}}
+ return{open:0,today:h?fmt(h[0])+'–'+fmt(h[1]):'closed today'}}
+const dist=p=>{const c=me||map.getCenter();const dx=(p.lng-c.lng)*88,dy=(p.lat-c.lat)*111;return Math.hypot(dx,dy)};
+function render(){const now=kst(),b=map.getBounds();
+ const v=P.map(p=>({p,o:openInfo(p,now)})).filter(x=>(showAll||x.o.open)&&b.contains([x.p.lat,x.p.lng]));
+ v.sort((a,c)=>dist(a.p)-dist(c.p));
+ $('st').textContent=`${P.filter(p=>openInfo(p,now).open).length} pharmacies open now (${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} Seoul time${H.has(iso(now))?', public holiday hours':''}). Showing ${Math.min(v.length,60)} in this map area.`;
+ layer.clearLayers();for(const x of v.slice(0,300))L.marker([x.p.lat,x.p.lng],{icon:L.divIcon({className:'',html:`<div class="dot${x.o.open?'':' shut'}"></div>`,iconSize:[14,14]})}).bindPopup(`<b>${esc(x.p.n)}</b><br>${x.o.open?'Open until '+x.o.until:'Today: '+esc(x.o.today)}<br>${esc(x.p.t)}`).addTo(layer);
+ $('list').innerHTML=v.slice(0,60).map(x=>`<div class="ph"><b>${esc(x.p.n)}</b>${x.o.open?`<span class="open">Open until ${x.o.until}</span>`:`<small>Today: ${esc(x.o.today)}</small>`}<br><small>${esc(x.p.a)} · ${esc(x.p.t)} · <a href="https://www.google.com/maps/search/?api=1&query=${x.p.lat},${x.p.lng}" target="_blank" rel="noopener">Map</a></small></div>`).join('')||'<p class="mut">No open pharmacy in this area. Zoom out or move the map.</p>';}
+map.on('moveend',render);
+$('all').onclick=e=>{showAll=!showAll;e.target.setAttribute('aria-pressed',showAll);render()};
+$('near').onclick=()=>navigator.geolocation&&navigator.geolocation.getCurrentPosition(pos=>{me={lat:pos.coords.latitude,lng:pos.coords.longitude};map.setView([me.lat,me.lng],15)},()=>{$('st').textContent='Location not available. Move the map instead.'});
+fetch('data/pharmacies.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{P=d.pharmacies||[];H=new Set(d.holidays||[]);render()}).catch(()=>$('st').textContent='Pharmacy data is not available yet.');
+}
+</script><p class="nt-foot" style="text-align:center;font-size:13px;color:#7a8594;margin:28px 0 18px">Korea this week is part of <a href="/">NavalTool</a>, free marine and travel tools · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></p>
+</body></html>

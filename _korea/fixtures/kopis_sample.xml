@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dbs>
+<db><mt20id>PF000001</mt20id><prfnm>샘플 대학로 연극</prfnm><prfpdfrom>2026.12.01</prfpdfrom><prfpdto>2027.01.31</prfpdto><fcltynm>대학로 샘플극장</fcltynm><genrenm>연극</genrenm><area>서울특별시</area></db>
+<db><mt20id>PF000002</mt20id><prfnm>좌표 없는 공연</prfnm><prfpdfrom>2026.12.10</prfpdfrom><prfpdto>2026.12.20</prfpdto><fcltynm>어딘가</fcltynm><genrenm>뮤지컬</genrenm></db>
+<detail><mt20id>PF000001</mt20id><mt10id>FC000001</mt10id><pcseguidance>전석 40,000원</pcseguidance><dtguidance>화요일 ~ 금요일(19:30), 토요일 ~ 일요일(15:00,18:00)</dtguidance></detail>
+<detail><mt20id>PF000002</mt20id><mt10id>FC999999</mt10id><pcseguidance>전석무료</pcseguidance></detail>
+</dbs>

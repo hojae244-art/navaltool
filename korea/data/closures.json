@@ -1,0 +1,14 @@
+{
+ "note": "Regular closing days. If the closing day is a public holiday, palaces open and close the next weekday instead. Checked Dec 2026; confirm on official sites.",
+ "places": [
+  {"name": "Gyeongbokgung Palace", "closed": [2], "lat": 37.5796, "lng": 126.9770, "link": "https://royal.khs.go.kr/ROYAL/contents/menuInfo-gbg.do"},
+  {"name": "Changdeokgung Palace", "closed": [1], "lat": 37.5794, "lng": 126.9910, "link": "https://royal.khs.go.kr/ROYAL/contents/menuInfo-cdg.do"},
+  {"name": "Changgyeonggung Palace", "closed": [1], "lat": 37.5787, "lng": 126.9949, "link": "https://royal.khs.go.kr/ROYAL/contents/menuInfo-cgg.do"},
+  {"name": "Deoksugung Palace", "closed": [1], "lat": 37.5658, "lng": 126.9751, "link": "https://royal.khs.go.kr/ROYAL/contents/menuInfo-dsg.do"},
+  {"name": "Gyeonghuigung Palace", "closed": [1], "lat": 37.5714, "lng": 126.9681, "link": ""},
+  {"name": "Jongmyo Shrine", "closed": [2], "lat": 37.5744, "lng": 126.9941, "link": "https://royal.khs.go.kr/ROYAL/contents/menuInfo-jm.do"},
+  {"name": "Seoul Museum of Art", "closed": [1], "lat": 37.5640, "lng": 126.9738, "link": "https://sema.seoul.go.kr"},
+  {"name": "War Memorial of Korea", "closed": [1], "lat": 37.5365, "lng": 126.9770, "link": "https://www.warmemo.or.kr"},
+  {"name": "National Museum of Korea", "closed": [], "note": "Open daily except 1 Jan, Seollal and Chuseok days", "lat": 37.5240, "lng": 126.9803, "link": "https://www.museum.go.kr"}
+ ]
+}
