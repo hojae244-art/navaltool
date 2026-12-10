@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Seoul this week: festivals, lights and events on a map</title>
-<meta name="description" content="What's on in Seoul this week for visitors: festivals, winter lights, markets, free exhibitions and shows on one map, with whether you need to book and if you can book without a Korean phone. Updated daily.">
+<title>Korea this week: festivals, lights and events on a map</title>
+<meta name="description" content="What's on in Korea this week for visitors: festivals, winter lights, markets, free exhibitions and shows on one map, with whether you need to book and if you can book without a Korean phone. Updated daily.">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -54,16 +54,19 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5115778350829365" crossorigin="anonymous"></script>
 </head><body>
 <main class="band">
-<h1>Seoul this week</h1>
-<p class="sub">Festivals, winter lights, markets and free shows on one map, with the part guides skip: do you need to book, and can you book without a Korean phone.</p>
+<h1>Korea this week</h1>
+<p class="sub">Festivals, winter lights, markets and free shows in Seoul, Busan, Jeju and across Korea on one map, with the part guides skip: do you need to book, and can you book without a Korean phone.</p>
 <p class="sub">Visitor guides: <a href="booking-guide.html" style="color:var(--red);font-weight:500">Booking without a Korean phone</a> · <a href="transport-guide.html" style="color:var(--red);font-weight:500">Getting around</a> · <a href="scams-guide.html" style="color:var(--red);font-weight:500">Don't overpay</a></p>
+<div class="row" id="where" role="group" aria-label="Where">
+<button class="chip" data-r="seoul" aria-pressed="true">Seoul</button><button class="chip" data-r="busan">Busan</button><button class="chip" data-r="jeju">Jeju</button><button class="chip" data-r="all">All Korea</button>
+</div>
 <div class="row" id="when" role="group" aria-label="When">
 <button class="chip" data-f="tonight">Tonight</button><button class="chip" data-f="today">Today</button><button class="chip" data-f="weekend">Weekend</button><button class="chip" data-f="week" aria-pressed="true">7 days</button><button class="chip" data-f="all">Next 2 months</button>
 </div>
 <div class="row" id="what" role="group" aria-label="Filters">
 <button class="chip s" data-c="picks">Our picks</button><button class="chip s" data-c="free">Free only</button><button class="chip s" data-c="Festival">Festivals</button><button class="chip s" data-c="Exhibition">Exhibitions</button><button class="chip s" data-c="show">Shows</button>
 </div>
-<section id="today" aria-label="Today in Seoul"><div id="tw"><h2>Weather and air today</h2><p class="mut" style="margin:0">Loading…</p></div><div id="tc"><h2>Closed today</h2><p class="mut" style="margin:0">Loading…</p></div><div><h2>Need help?</h2><a href="pharmacies.html">Pharmacies open now</a><br><a href="phrases.html">Korean phrase cards to show</a><br>Emergency 119 · Tourist help 1330</div></section>
+<section id="today" aria-label="Today in Seoul"><div id="tw"><h2>Seoul weather and air today</h2><p class="mut" style="margin:0">Loading…</p></div><div id="tc"><h2>Closed today</h2><p class="mut" style="margin:0">Loading…</p></div><div><h2>Need help?</h2><a href="pharmacies.html">Pharmacies open now</a><br><a href="phrases.html">Korean phrase cards to show</a><br>Emergency 119 · Tourist help 1330</div></section>
 <section id="talk" hidden aria-label="What Korea is talking about today"></section>
 <div class="wrap">
 <div id="map" role="region" aria-label="Map"></div>
@@ -88,6 +91,8 @@ const isNight=o=>o.night===true||/(1[89]|2[0-3]):\d\d/.test(o.times_ko||'');
 const KDAY={'월요일':'Mon','화요일':'Tue','수요일':'Wed','목요일':'Thu','금요일':'Fri','토요일':'Sat','일요일':'Sun','공휴일':'holidays','HOL':'holidays'};
 const times=t=>t.replace(/월요일|화요일|수요일|목요일|금요일|토요일|일요일|공휴일|HOL/g,m=>KDAY[m]);
 const SHOW=['Circus / magic','Concert','Classical','Korean traditional music','Musical / opera','Theatre','Dance','Recital','Film'];
+const REG={seoul:[[37.40,126.75],[37.72,127.20]],busan:[[34.95,128.75],[35.40,129.35]],jeju:[[33.1,126.1],[33.6,127.0]],all:[[33.0,124.5],[38.7,131.0]]};let reg='seoul';
+const inReg=o=>{const[[a,b],[c,d]]=REG[reg];return o.lat>=a&&o.lat<=c&&o.lng>=b&&o.lng<=d};
 let E=[],when=(new Date().getHours()>=15?'tonight':'week'),flt=new Set(),sel=null;const marks={};
 const map=L.map('map',{zoomControl:true}).setView([37.555,126.99],12);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
@@ -97,7 +102,7 @@ function win(){const a=t0,w=a.getDay();
  if(when==='weekend'){if(w===0)return[a,a];const sat=add(a,6-w);return[w===6?a:sat,add(sat,1)]}
  if(when==='week')return[a,add(a,6)];return[a,add(a,60)]}
 function status(o){const s=D(o.start),e=D(o.end);if(t0<s){const n=Math.round((s-t0)/DAY);return{open:0,t:n===1?'Starts tomorrow':`Starts in ${n} days`}}const n=Math.round((e-t0)/DAY);return{open:1,t:n===0?'Last day':n<=7?`Ends in ${n} days`:'On now'}}
-function shown(){const[a,z]=win();return E.filter(o=>D(o.start)<=z&&D(o.end)>=a&&(when!=='tonight'||isNight(o))&&(!flt.has('picks')||o.src==='curated')&&(!flt.has('free')||o.free===true)&&(!flt.has('Festival')||o.cat==='Festival')&&(!flt.has('Exhibition')||o.cat==='Exhibition')&&(!flt.has('show')||SHOW.includes(o.cat)))}
+function shown(){const[a,z]=win();return E.filter(o=>inReg(o)&&D(o.start)<=z&&D(o.end)>=a&&(when!=='tonight'||isNight(o))&&(!flt.has('picks')||o.src==='curated')&&(!flt.has('free')||o.free===true)&&(!flt.has('Festival')||o.cat==='Festival')&&(!flt.has('Exhibition')||o.cat==='Exhibition')&&(!flt.has('show')||SHOW.includes(o.cat)))}
 function card(o){const s=status(o),title=o.title||o.title_ko,place=o.place||o.place_ko;
  const tags=[`<span class="tag${s.open?' open':''}">${s.t}</span>`];
  if(o.book)tags.push(`<span class="tag${o.book!=='walk'?' book':''}">${BOOK[o.book]||esc(o.book)}</span>`);
@@ -111,6 +116,7 @@ function render(){const v=shown();
  layer.clearLayers();for(const k in marks)delete marks[k];
  for(const o of v){const m=L.marker([o.lat,o.lng],{icon:L.divIcon({className:'',html:`<div class="dot${o.src==='curated'?' cur':''}${o.id===sel?' on':''}"></div>`,iconSize:[18,18]}),title:o.title||o.title_ko});m.on('click',()=>pick(o.id,false));m.addTo(layer);marks[o.id]=m}}
 function pick(id,fly){sel=sel===id?null:id;render();if(!sel)return;const o=E.find(x=>x.id===id);if(fly)map.flyTo([o.lat,o.lng],15,{duration:.6});const c=document.getElementById('c-'+id);c&&c.scrollIntoView({block:'nearest',behavior:'smooth'})}
+$('where').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;reg=b.dataset.r;for(const c of $('where').children)c.setAttribute('aria-pressed',c===b);sel=null;map.fitBounds(REG[reg]);render()});
 $('when').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;when=b.dataset.f;for(const c of $('when').children)c.setAttribute('aria-pressed',c===b);sel=null;render()});
 $('what').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.c;flt.has(k)?flt.delete(k):flt.add(k);b.setAttribute('aria-pressed',flt.has(k));sel=null;render()});
 $('list').addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('.card');if(c)pick(c.dataset.id,true)});
@@ -118,7 +124,7 @@ for(const c of $('when').children)c.setAttribute('aria-pressed',c.dataset.f===wh
 const kst=()=>new Date(Date.now()+(new Date().getTimezoneOffset()+540)*6e4);
 const isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 fetch('data/today.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(t=>{if(!t||!t.weather)return $('tw').remove();const w=t.weather,a=t.air||{};
- $('tw').innerHTML=`<h2>Weather and air today</h2><div class="big">${w.low!=null?Math.round(w.low)+'° / ':''}${w.high!=null?Math.round(w.high)+'°C':''}</div>${a.pm25_grade?`<div>Fine dust: <b>${esc(a.pm25_grade)}</b> (PM2.5 ${esc(a.pm25)} µg/m³)</div>`:''}<ul>${(t.tips||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="meta" style="font-size:12px">KMA forecast · AirKorea ${esc(a.station||'')} ${esc(a.time||'')}</div>`}).catch(()=>$('tw').remove());
+ $('tw').innerHTML=`<h2>Seoul weather and air today</h2><div class="big">${w.low!=null?Math.round(w.low)+'° / ':''}${w.high!=null?Math.round(w.high)+'°C':''}</div>${a.pm25_grade?`<div>Fine dust: <b>${esc(a.pm25_grade)}</b> (PM2.5 ${esc(a.pm25)} µg/m³)</div>`:''}<ul>${(t.tips||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="meta" style="font-size:12px">KMA forecast · AirKorea ${esc(a.station||'')} ${esc(a.time||'')}</div>`}).catch(()=>$('tw').remove());
 Promise.all([fetch('data/closures.json').then(r=>r.json()),fetch('data/pharmacies.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([c,ph])=>{const H=new Set(ph.holidays||[]),n=kst(),y=new Date(n.getTime()-864e5);
  const closed=c.places.filter(p=>{if(H.has(isoD(n)))return false;if(p.closed.includes(n.getDay()))return true;return H.has(isoD(y))&&p.closed.includes(y.getDay())});
  $('tc').innerHTML=`<h2>Closed today</h2>${closed.length?`<ul>${closed.map(p=>`<li>${esc(p.name)}</li>`).join('')}</ul>`:'<div>All major palaces and museums are open today.</div>'}<div class="meta" style="font-size:12px">Regular closing days. Confirm on official sites.</div>`}).catch(()=>$('tc').remove());
@@ -127,5 +133,5 @@ fetch('data/trends.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(t=
 fetch('data/events.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{E=d.events||[];$('upd').textContent=d.updated?` (last update ${d.updated})`:'';render()}).catch(()=>{$('count').textContent='Could not load events. Please refresh.'});
 }
 </script>
-<p class="nt-foot" style="text-align:center;font-size:13px;color:#7a8594;margin:28px 0 18px">Seoul this week is part of <a href="/">NavalTool</a>, free marine and travel tools · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></p>
+<p class="nt-foot" style="text-align:center;font-size:13px;color:#7a8594;margin:28px 0 18px">Korea this week is part of <a href="/">NavalTool</a>, free marine and travel tools · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></p>
 </body></html>

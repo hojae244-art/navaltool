@@ -1,4 +1,4 @@
-name: Seoul this week - daily Korea trends draft
+name: Korea this week - daily Korea trends draft
 
 # Every morning: fetch Google Trends (Korea), draft English explanations, and open a pull request.
 # Review it on your phone (edit or delete items in site/data/trends.json), then merge to publish.
@@ -22,7 +22,7 @@ jobs:
       - name: Fetch trends and draft explanations
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python _seoul/fetch_trends.py
+        run: python _korea/fetch_trends.py
       - name: Open review pull request
         env:
           GH_TOKEN: ${{ github.token }}
@@ -32,10 +32,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BR"
-          git add seoul/data/trends.json
+          git add korea/data/trends.json
           git diff --cached --quiet && echo "no change" && exit 0
           git commit -m "Korea trends $DAY (draft for review)"
           git push -f origin "$BR"
           gh pr create --base main --head "$BR" \
             --title "Korea trends $DAY: review and merge to publish" \
-            --body "Edit or delete items in seoul/data/trends.json if needed, then merge. Items with an empty \"why\" are not shown on the site." || true
+            --body "Edit or delete items in korea/data/trends.json if needed, then merge. Items with an empty \"why\" are not shown on the site." || true

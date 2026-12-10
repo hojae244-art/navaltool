@@ -1,4 +1,4 @@
-name: Seoul this week - daily data refresh
+name: Korea this week - daily data refresh
 
 on:
   schedule:
@@ -31,13 +31,13 @@ jobs:
           KOPIS_API_KEY: ${{ secrets.KOPIS_API_KEY }}
           TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python _seoul/fetch_data.py
+        run: python _korea/fetch_data.py
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          for f in seoul/data/events.json _seoul/data/translations.json _seoul/data/kopis_places.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in korea/data/events.json _korea/data/translations.json _korea/data/kopis_places.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet && echo "no change" && exit 0
-          git commit -m "Seoul this week: daily data refresh"
+          git commit -m "Korea this week: daily data refresh"
           git pull --rebase origin main
           git push

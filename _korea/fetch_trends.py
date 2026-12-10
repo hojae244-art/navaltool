@@ -18,7 +18,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT.parent / "seoul" / "data" / "trends.json"
+OUT = ROOT.parent / "korea" / "data" / "trends.json"
 RSS = "https://trends.google.com/trending/rss?geo=KR"
 KST = dt.timezone(dt.timedelta(hours=9))
 MAX_ITEMS = 5
@@ -126,7 +126,7 @@ def main():
     if "--sample" in sys.argv:
         data = (ROOT / "fixtures" / "trends_sample.xml").read_bytes()
     else:
-        req = urllib.request.Request(RSS, headers={"User-Agent": "Mozilla/5.0 (seoul-this-week)"})
+        req = urllib.request.Request(RSS, headers={"User-Agent": "Mozilla/5.0 (korea-this-week)"})
         with urllib.request.urlopen(req, timeout=30) as r:
             data = r.read()
     items = [i for i in parse(data) if i["term"]][:MAX_ITEMS * 3]

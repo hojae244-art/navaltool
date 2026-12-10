@@ -1,4 +1,4 @@
-name: Seoul this week - today strip and pharmacies
+name: Korea this week - today strip and pharmacies
 
 on:
   schedule:
@@ -25,21 +25,21 @@ jobs:
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
-        run: python _seoul/fetch_today.py
+        run: python _korea/fetch_today.py
       - name: Pharmacy hours (weekly run, manual run, or first time)
-        if: github.event.schedule == '30 19 * * 1' || github.event_name == 'workflow_dispatch' || hashFiles('seoul/data/pharmacies.json') == ''
+        if: github.event.schedule == '30 19 * * 1' || github.event_name == 'workflow_dispatch' || hashFiles('korea/data/pharmacies.json') == ''
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
         run: |
           pip install holidays
-          python _seoul/fetch_pharmacies.py
+          python _korea/fetch_pharmacies.py
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          for f in seoul/data/today.json seoul/data/pharmacies.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in korea/data/today.json korea/data/pharmacies.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet && echo "no change" && exit 0
-          git commit -m "Seoul this week: today strip refresh"
+          git commit -m "Korea this week: today strip refresh"
           git pull --rebase origin main
           git push

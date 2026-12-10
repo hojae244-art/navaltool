@@ -12,13 +12,13 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT.parent / "seoul" / "data" / "pharmacies.json"
+OUT = ROOT.parent / "korea" / "data" / "pharmacies.json"
 URL = "https://apis.data.go.kr/B552657/ErmctInsttInfoInqireService/getParmacyListInfoInqire"
 
 
 def page(key, n, rows=1000):
     q = urllib.parse.urlencode({"serviceKey": key, "Q0": "서울특별시", "pageNo": n, "numOfRows": rows})
-    with urllib.request.urlopen(urllib.request.Request(f"{URL}?{q}", headers={"User-Agent": "seoul-this-week/1.0"}), timeout=60) as r:
+    with urllib.request.urlopen(urllib.request.Request(f"{URL}?{q}", headers={"User-Agent": "korea-this-week/1.0"}), timeout=60) as r:
         return ET.fromstring(r.read())
 
 

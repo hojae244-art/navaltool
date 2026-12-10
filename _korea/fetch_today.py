@@ -12,7 +12,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT.parent / "seoul" / "data" / "today.json"
+OUT = ROOT.parent / "korea" / "data" / "today.json"
 KST = dt.timezone(dt.timedelta(hours=9))
 NX, NY = 60, 127          # KMA grid cell for central Seoul
 STATION = "중구"          # AirKorea station in central Seoul
@@ -20,7 +20,7 @@ STATION = "중구"          # AirKorea station in central Seoul
 
 def get(url, params):
     q = urllib.parse.urlencode(params)
-    req = urllib.request.Request(f"{url}?{q}", headers={"User-Agent": "seoul-this-week/1.0"})
+    req = urllib.request.Request(f"{url}?{q}", headers={"User-Agent": "korea-this-week/1.0"})
     with urllib.request.urlopen(req, timeout=40) as r:
         return json.loads(r.read().decode("utf-8"))
 

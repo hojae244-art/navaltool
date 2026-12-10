@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Seoul this week: fetch public event data and write site/data/events.json.
+"""Korea this week: fetch public event data and write site/data/events.json.
 
 Sources (both free, need a key):
   - Seoul Open Data Plaza "문화행사 정보" (culturalEventInfo), KOGL Type 1
@@ -22,12 +22,12 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT.parent / "seoul" / "data" / "events.json"
+OUT = ROOT.parent / "korea" / "data" / "events.json"
 CURATED = ROOT / "data" / "curated.json"
 TRANS = ROOT / "data" / "translations.json"
 PLACES = ROOT / "data" / "kopis_places.json"
 KST = dt.timezone(dt.timedelta(hours=9))
-SEOUL_BOX = (37.40, 37.72, 126.75, 127.20)  # lat min/max, lng min/max
+KOREA_BOX = (33.0, 38.7, 124.5, 131.0)  # South Korea: lat min/max, lng min/max
 
 CAT = {  # Seoul CODENAME -> English
     "전시/미술": "Exhibition", "콘서트": "Concert", "클래식": "Classical", "국악": "Korean traditional music",
@@ -44,7 +44,7 @@ GU = {"종로구": "Jongno", "중구": "Jung", "용산구": "Yongsan", "성동�
 
 
 def get_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "seoul-this-week/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "korea-this-week/1.0"})
     with urllib.request.urlopen(req, timeout=40) as r:
         return json.loads(r.read().decode("utf-8"))
 
@@ -56,7 +56,7 @@ def latlng(a, b):
     except (TypeError, ValueError):
         return None, None
     lat, lng = (a, b) if a < 90 else (b, a)
-    if not (SEOUL_BOX[0] <= lat <= SEOUL_BOX[1] and SEOUL_BOX[2] <= lng <= SEOUL_BOX[3]):
+    if not (KOREA_BOX[0] <= lat <= KOREA_BOX[1] and KOREA_BOX[2] <= lng <= KOREA_BOX[3]):
         return None, None
     return round(lat, 5), round(lng, 5)
 
@@ -143,7 +143,7 @@ KOPIS_BASE = "http://www.kopis.or.kr/openApi/restful"
 
 
 def get_xml(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "seoul-this-week/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "korea-this-week/1.0"})
     with urllib.request.urlopen(req, timeout=40) as r:
         return ET.fromstring(r.read())
 
