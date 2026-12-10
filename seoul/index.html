@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seoul this week: festivals, lights and events on a map</title>
+<meta name="description" content="What's on in Seoul this week for visitors: festivals, winter lights, markets, free exhibitions and shows on one map, with whether you need to book and if you can book without a Korean phone. Updated daily.">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111418);--ink:light-dark(#16181d,#eceef2);--mut:light-dark(#5d6470,#9aa3b0);--soft:light-dark(#f3f1ea,#1b2027);--red:#d7263d;--jade:light-dark(#0f8a6a,#3fc29b);--line:light-dark(#e3e1da,#2a313a);--card:light-dark(#fff,#171b21)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,4vw,44px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font:400 clamp(34px,7vw,52px)/1.05 "Black Han Sans",sans-serif;margin:0}
+.sub{color:var(--mut);margin:8px 0 0;max-width:62ch}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font:500 15px "Noto Sans KR",sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.s{min-height:38px;font-size:14px}
+.chip:focus-visible,.card:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:16px}
+#map{height:min(70vh,640px);border-radius:18px;border:1px solid var(--line);z-index:0}
+@media(min-width:900px){#map{position:sticky;top:16px}}
+@media(max-width:899px){.wrap{grid-template-columns:minmax(0,1fr)}#map{height:58vh}}
+.count{color:var(--mut);font-size:14px;margin:0 0 8px}
+.list{display:grid;gap:10px}
+.card{display:block;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
+.card.on{box-shadow:0 0 0 2px var(--red) inset}
+.card h3{margin:0;font-size:17px;line-height:1.3}
+.ko{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.meta{color:var(--mut);font-size:14px;margin:3px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:13px;padding:3px 9px;border-radius:12px;background:var(--soft);white-space:nowrap}
+.tag.open{color:var(--jade);font-weight:700}
+.tag.book{background:light-dark(#fde8eb,#3a1d22);color:light-dark(#9c1528,#ff9aa8)}
+.more{display:none;margin-top:8px;font-size:14px}.card.on .more{display:block}
+.more a{color:var(--red);font-weight:500}
+#today{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}#today>div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}#today h2{font-size:15px;margin:0 0 4px;color:var(--mut);font-weight:500}#today .big{font-size:22px;font-weight:700}#today ul{margin:4px 0 0;padding-left:18px;font-size:14px}#today a{color:var(--red);font-weight:500}
+#talk{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
+#talk h2{font-size:17px;margin:0 0 6px}#talk ol{margin:0;padding-left:20px}#talk li{margin:6px 0}#talk .ko{display:inline;margin-left:6px}#talk .src{font-size:13px;color:var(--mut)}#talk .src a{color:inherit}
+.empty{color:var(--mut);padding:20px;border:1px dashed var(--line);border-radius:14px}
+footer{font-size:13px;color:var(--mut);border-top:1px solid var(--line);margin-top:28px;padding-top:14px}
+footer a{color:inherit}
+.dot{width:18px;height:18px;border-radius:50%;background:var(--red);border:2px solid #fff;box-shadow:0 1px 4px #0006}
+.dot.cur{background:#0a5cff}.dot.on{transform:scale(1.4)}
+</style><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c,ad_storage:c,ad_user_data:c,ad_personalization:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-J9FYN22C56');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5115778350829365" crossorigin="anonymous"></script>
+</head><body>
+<main class="band">
+<h1>Seoul this week</h1>
+<p class="sub">Festivals, winter lights, markets and free shows on one map, with the part guides skip: do you need to book, and can you book without a Korean phone.</p>
+<p class="sub">Visitor guides: <a href="booking-guide.html" style="color:var(--red);font-weight:500">Booking without a Korean phone</a> · <a href="transport-guide.html" style="color:var(--red);font-weight:500">Getting around</a> · <a href="scams-guide.html" style="color:var(--red);font-weight:500">Don't overpay</a></p>
+<div class="row" id="when" role="group" aria-label="When">
+<button class="chip" data-f="tonight">Tonight</button><button class="chip" data-f="today">Today</button><button class="chip" data-f="weekend">Weekend</button><button class="chip" data-f="week" aria-pressed="true">7 days</button><button class="chip" data-f="all">Next 2 months</button>
+</div>
+<div class="row" id="what" role="group" aria-label="Filters">
+<button class="chip s" data-c="picks">Our picks</button><button class="chip s" data-c="free">Free only</button><button class="chip s" data-c="Festival">Festivals</button><button class="chip s" data-c="Exhibition">Exhibitions</button><button class="chip s" data-c="show">Shows</button>
+</div>
+<section id="today" aria-label="Today in Seoul"><div id="tw"><h2>Weather and air today</h2><p class="mut" style="margin:0">Loading…</p></div><div id="tc"><h2>Closed today</h2><p class="mut" style="margin:0">Loading…</p></div><div><h2>Need help?</h2><a href="pharmacies.html">Pharmacies open now</a><br><a href="phrases.html">Korean phrase cards to show</a><br>Emergency 119 · Tourist help 1330</div></section>
+<section id="talk" hidden aria-label="What Korea is talking about today"></section>
+<div class="wrap">
+<div id="map" role="region" aria-label="Map"></div>
+<div><p class="count" id="count">Loading events…</p><div class="list" id="list"></div></div>
+</div>
+<footer>
+<p><b>Blue pins</b> are places we checked ourselves. Red pins come from public data (city events, festivals and theatre listings), refreshed daily<span id="upd"></span>.</p>
+<p>Sources: Seoul Metropolitan Government, Seoul Culture Portal event data (KOGL Type 1); Korea Tourism Organization, TourAPI; KOPIS (Korea Performing Arts Box Office Information System). Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Always confirm dates with the organiser before you go.</p>
+</footer>
+</main>
+<script src="vendor/leaflet.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const t0=new Date();t0.setHours(0,0,0,0);const DAY=864e5;
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const fmt=x=>x.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const BOOK={walk:'Walk in',naver:'Book: Naver (passport OK)',app:'Book: Korean app',catch:'Book: Catchtable'};
+const isNight=o=>o.night===true||/(1[89]|2[0-3]):\d\d/.test(o.times_ko||'');
+const KDAY={'월요일':'Mon','화요일':'Tue','수요일':'Wed','목요일':'Thu','금요일':'Fri','토요일':'Sat','일요일':'Sun','공휴일':'holidays','HOL':'holidays'};
+const times=t=>t.replace(/월요일|화요일|수요일|목요일|금요일|토요일|일요일|공휴일|HOL/g,m=>KDAY[m]);
+const SHOW=['Circus / magic','Concert','Classical','Korean traditional music','Musical / opera','Theatre','Dance','Recital','Film'];
+let E=[],when=(new Date().getHours()>=15?'tonight':'week'),flt=new Set(),sel=null;const marks={};
+const map=L.map('map',{zoomControl:true}).setView([37.555,126.99],12);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
+const layer=L.layerGroup().addTo(map);
+function win(){const a=t0,w=a.getDay();
+ if(when==='today'||when==='tonight')return[a,a];
+ if(when==='weekend'){if(w===0)return[a,a];const sat=add(a,6-w);return[w===6?a:sat,add(sat,1)]}
+ if(when==='week')return[a,add(a,6)];return[a,add(a,60)]}
+function status(o){const s=D(o.start),e=D(o.end);if(t0<s){const n=Math.round((s-t0)/DAY);return{open:0,t:n===1?'Starts tomorrow':`Starts in ${n} days`}}const n=Math.round((e-t0)/DAY);return{open:1,t:n===0?'Last day':n<=7?`Ends in ${n} days`:'On now'}}
+function shown(){const[a,z]=win();return E.filter(o=>D(o.start)<=z&&D(o.end)>=a&&(when!=='tonight'||isNight(o))&&(!flt.has('picks')||o.src==='curated')&&(!flt.has('free')||o.free===true)&&(!flt.has('Festival')||o.cat==='Festival')&&(!flt.has('Exhibition')||o.cat==='Exhibition')&&(!flt.has('show')||SHOW.includes(o.cat)))}
+function card(o){const s=status(o),title=o.title||o.title_ko,place=o.place||o.place_ko;
+ const tags=[`<span class="tag${s.open?' open':''}">${s.t}</span>`];
+ if(o.book)tags.push(`<span class="tag${o.book!=='walk'?' book':''}">${BOOK[o.book]||esc(o.book)}</span>`);
+ if(isNight(o))tags.push('<span class="tag">After dark</span>');if(o.free===true)tags.push('<span class="tag">Free</span>');else if(o.fee_ko)tags.push('<span class="tag">Paid</span>');
+ tags.push(`<span class="tag">${esc(o.cat)}</span>`);if(!o.title&&o.title_ko)tags.push('<span class="tag">Korean listing</span>');
+ const gm=`https://www.google.com/maps/search/?api=1&query=${o.lat},${o.lng}`;
+ return `<button class="card${o.id===sel?' on':''}" data-id="${esc(o.id)}" id="c-${esc(o.id)}"><h3>${esc(title)}${o.title&&o.title_ko?`<span class="ko">${esc(o.title_ko)}</span>`:''}</h3><p class="meta">${esc(place)}${o.area?' · '+esc(o.area):''} · ${fmt(D(o.start))}${o.end!==o.start?' to '+fmt(D(o.end)):''}</p><span class="tags">${tags.join('')}</span><span class="more">${o.tip?esc(o.tip)+'<br>':''}${o.station?'Subway: '+esc(o.station)+'<br>':''}${o.times_ko?'Times: '+esc(times(o.times_ko))+'<br>':''}${o.fee_ko?'Fee (Korean): '+esc(o.fee_ko)+'<br>':''}${o.book&&o.book!=='walk'?'<a href="booking-guide.html">How to book without a Korean phone</a><br>':''}<a href="${gm}" target="_blank" rel="noopener">Open in Google Maps</a>${/^https?:\/\//.test(o.link||'')?` · <a href="${esc(o.link)}" target="_blank" rel="noopener">Official page</a>`:''}</span></button>`}
+function render(){const v=shown();
+ $('count').textContent=`${v.length} event${v.length===1?'':'s'}`;
+ $('list').innerHTML=v.length?v.slice(0,200).map(card).join(''):'<p class="empty">Nothing matches. Try a longer date range or fewer filters.</p>';
+ layer.clearLayers();for(const k in marks)delete marks[k];
+ for(const o of v){const m=L.marker([o.lat,o.lng],{icon:L.divIcon({className:'',html:`<div class="dot${o.src==='curated'?' cur':''}${o.id===sel?' on':''}"></div>`,iconSize:[18,18]}),title:o.title||o.title_ko});m.on('click',()=>pick(o.id,false));m.addTo(layer);marks[o.id]=m}}
+function pick(id,fly){sel=sel===id?null:id;render();if(!sel)return;const o=E.find(x=>x.id===id);if(fly)map.flyTo([o.lat,o.lng],15,{duration:.6});const c=document.getElementById('c-'+id);c&&c.scrollIntoView({block:'nearest',behavior:'smooth'})}
+$('when').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;when=b.dataset.f;for(const c of $('when').children)c.setAttribute('aria-pressed',c===b);sel=null;render()});
+$('what').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.c;flt.has(k)?flt.delete(k):flt.add(k);b.setAttribute('aria-pressed',flt.has(k));sel=null;render()});
+$('list').addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('.card');if(c)pick(c.dataset.id,true)});
+for(const c of $('when').children)c.setAttribute('aria-pressed',c.dataset.f===when);
+const kst=()=>new Date(Date.now()+(new Date().getTimezoneOffset()+540)*6e4);
+const isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+fetch('data/today.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(t=>{if(!t||!t.weather)return $('tw').remove();const w=t.weather,a=t.air||{};
+ $('tw').innerHTML=`<h2>Weather and air today</h2><div class="big">${w.low!=null?Math.round(w.low)+'° / ':''}${w.high!=null?Math.round(w.high)+'°C':''}</div>${a.pm25_grade?`<div>Fine dust: <b>${esc(a.pm25_grade)}</b> (PM2.5 ${esc(a.pm25)} µg/m³)</div>`:''}<ul>${(t.tips||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="meta" style="font-size:12px">KMA forecast · AirKorea ${esc(a.station||'')} ${esc(a.time||'')}</div>`}).catch(()=>$('tw').remove());
+Promise.all([fetch('data/closures.json').then(r=>r.json()),fetch('data/pharmacies.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([c,ph])=>{const H=new Set(ph.holidays||[]),n=kst(),y=new Date(n.getTime()-864e5);
+ const closed=c.places.filter(p=>{if(H.has(isoD(n)))return false;if(p.closed.includes(n.getDay()))return true;return H.has(isoD(y))&&p.closed.includes(y.getDay())});
+ $('tc').innerHTML=`<h2>Closed today</h2>${closed.length?`<ul>${closed.map(p=>`<li>${esc(p.name)}</li>`).join('')}</ul>`:'<div>All major palaces and museums are open today.</div>'}<div class="meta" style="font-size:12px">Regular closing days. Confirm on official sites.</div>`}).catch(()=>$('tc').remove());
+fetch('data/trends.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(t=>{const it=(t&&t.items||[]).filter(i=>i.why);if(!it.length)return;const el=$('talk');
+ el.innerHTML=`<h2>What Korea is talking about today</h2><ol>${it.map(i=>`<li><b>${esc(i.title_en||i.term)}</b>${i.title_en?`<span class="ko">${esc(i.term)}</span>`:''}<br>${esc(i.why)}${i.news&&i.news[0]&&/^https?:\/\//.test(i.news[0].url)?`<br><span class="src">Korean news: <a href="${esc(i.news[0].url)}" target="_blank" rel="noopener">${esc(i.news[0].source||'link')}</a></span>`:''}</li>`).join('')}</ol><p class="src">Based on Google Trends searches in Korea, ${esc(t.date)}. Explained by our editors.</p>`;el.hidden=false}).catch(()=>{});
+fetch('data/events.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{E=d.events||[];$('upd').textContent=d.updated?` (last update ${d.updated})`:'';render()}).catch(()=>{$('count').textContent='Could not load events. Please refresh.'});
+}
+</script>
+<p class="nt-foot" style="text-align:center;font-size:13px;color:#7a8594;margin:28px 0 18px">Seoul this week is part of <a href="/">NavalTool</a>, free marine and travel tools · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></p>
+</body></html>

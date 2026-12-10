@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:ht="https://trends.google.com/trending/rss" version="2.0">
+<channel><title>Daily Search Trends</title>
+<item><title>샘플 드라마 결말</title><ht:approx_traffic>200000+</ht:approx_traffic>
+<ht:news_item><ht:news_item_title>샘플 기사 제목 1</ht:news_item_title><ht:news_item_url>https://example.com/a</ht:news_item_url><ht:news_item_source>Sample News</ht:news_item_source></ht:news_item>
+<ht:news_item><ht:news_item_title>샘플 기사 제목 2</ht:news_item_title><ht:news_item_url>https://example.com/b</ht:news_item_url><ht:news_item_source>Sample Daily</ht:news_item_source></ht:news_item></item>
+<item><title>첫눈</title><ht:approx_traffic>50000+</ht:approx_traffic></item>
+</channel></rss>

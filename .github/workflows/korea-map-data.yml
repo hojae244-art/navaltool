@@ -1,0 +1,43 @@
+name: Seoul this week - daily data refresh
+
+on:
+  schedule:
+    - cron: "0 20 * * *"   # 05:00 KST every day
+  workflow_dispatch: {}    # "Run workflow" button for a manual refresh
+
+permissions:
+  contents: write
+
+concurrency:
+  group: korea-map-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install translation client (used only if ANTHROPIC_API_KEY is set)
+        if: env.ANTHROPIC_API_KEY != ''
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: pip install anthropic
+      - name: Fetch public event data
+        env:
+          SEOUL_API_KEY: ${{ secrets.SEOUL_API_KEY }}
+          KOPIS_API_KEY: ${{ secrets.KOPIS_API_KEY }}
+          TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python _seoul/fetch_data.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          for f in seoul/data/events.json _seoul/data/translations.json _seoul/data/kopis_places.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          git diff --cached --quiet && echo "no change" && exit 0
+          git commit -m "Seoul this week: daily data refresh"
+          git pull --rebase origin main
+          git push

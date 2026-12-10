@@ -1,0 +1,32 @@
+{
+ "response": {
+  "header": {
+   "resultCode": "0000"
+  },
+  "body": {
+   "items": {
+    "item": [
+     {
+      "contentid": "999001",
+      "title": "Sample Winter Night Market",
+      "addr1": "Seongsu-dong, Seongdong-gu, Seoul",
+      "eventstartdate": "20261205",
+      "eventenddate": "20261221",
+      "mapx": "127.0560",
+      "mapy": "37.5446"
+     },
+     {
+      "contentid": "999002",
+      "title": "Sample festival outside Seoul (filtered out)",
+      "addr1": "Busan",
+      "eventstartdate": "20261201",
+      "eventenddate": "20261231",
+      "mapx": "129.07",
+      "mapy": "35.18"
+     }
+    ]
+   },
+   "totalCount": 2
+  }
+ }
+}

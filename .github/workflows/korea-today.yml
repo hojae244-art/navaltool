@@ -1,0 +1,45 @@
+name: Seoul this week - today strip and pharmacies
+
+on:
+  schedule:
+    - cron: "0 21,3,9 * * *"   # 06:00, 12:00, 18:00 KST: weather and fine dust
+    - cron: "30 19 * * 1"      # Tuesday 04:30 KST: pharmacy hours (weekly)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: korea-map-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Weather and fine dust
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
+        run: python _seoul/fetch_today.py
+      - name: Pharmacy hours (weekly run, manual run, or first time)
+        if: github.event.schedule == '30 19 * * 1' || github.event_name == 'workflow_dispatch' || hashFiles('seoul/data/pharmacies.json') == ''
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
+        run: |
+          pip install holidays
+          python _seoul/fetch_pharmacies.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          for f in seoul/data/today.json seoul/data/pharmacies.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          git diff --cached --quiet && echo "no change" && exit 0
+          git commit -m "Seoul this week: today strip refresh"
+          git pull --rebase origin main
+          git push
