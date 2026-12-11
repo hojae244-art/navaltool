@@ -795,4 +795,5 @@ tr.is-cx td{background:#fdf1f1}
 .is-more{margin-top:6px}
 .is-grid td:first-child{white-space:nowrap;width:1%}
 @media(max-width:600px){.is-grid td .hint{display:block}.is-grid td,.is-grid th{padding-left:6px;padding-right:6px}}
-.is-grid td{word-break:keep-all}.is-grid .ph-tag{white-space:nowrap}
+.is-grid td{word-break:keep-all;overflow-wrap:anywhere}.is-grid .ph-tag{white-space:nowrap}
+.is-ko{display:block;font-size:.74rem;color:var(--muted);font-weight:400}
