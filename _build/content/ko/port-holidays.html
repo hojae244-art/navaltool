@@ -2,21 +2,27 @@
 <p class="lead">나라마다 공휴일과 주말에 항구·관공서가 쉬는 날을 확인하세요. 항로의 나라와 기간을 고르면 모든 공휴일을 한 차트로 보여 주고, 나라를 누르면 2026~2028년 전체 목록이 나옵니다.</p>
 <div class="card ph-plan" id="phPlan" data-hroot="{{P}}assets/holidays/">
 <div class="step"><i>1</i><span>항로의 나라</span></div>
-<div class="chips" id="phSel" aria-live="polite"></div>
+<div class="ph-find"><input id="phAdd" type="search" placeholder="나라·항구 검색: 중국, UAE, 부산, 로테르담…" autocomplete="off" aria-label="나라·항구 검색: 중국, UAE, 부산, 로테르담…"></div>
+<div class="chips ph-selc" id="phSel" aria-live="polite"></div>
+<div class="chips"><span class="hint">빠른 선택:</span><button type="button" data-set="CN,KR,JP,SG,US">아시아~미주</button><button type="button" data-set="CN,SG,AE,NL,DE">아시아~유럽</button><button type="button" data-set="SA,AE,QA,IN,EG">중동</button><button type="button" data-set="BR,US,NL,ES,ZA">대서양</button><button type="button" data-set="">비우기</button></div>
 <div class="grid ph-ctl">
-<div><label for="phAdd">나라 추가</label><input id="phAdd" list="phList" placeholder="나라 이름 입력, 예: 중국" autocomplete="off"><datalist id="phList"></datalist></div>
 <div><label for="phFrom">시작일</label><input id="phFrom" type="date"></div>
 <div><label for="phDays">기간</label><select id="phDays"><option value="14">2주</option><option value="30" selected>30일</option><option value="60">60일</option><option value="90">90일</option></select></div>
 </div>
-<div class="chips"><span class="hint">빠른 선택:</span>
-<button type="button" data-set="CN,KR,JP,SG,US">아시아~미주</button>
-<button type="button" data-set="CN,SG,AE,NL,DE">아시아~유럽</button>
-<button type="button" data-set="SA,AE,QA,IN,EG">중동</button>
-<button type="button" data-set="BR,US,NL,ES,ZA">대서양</button>
-<button type="button" data-set="">비우기</button>
-</div>
-<div class="step"><i>2</i><span>이 기간의 공휴일과 주말</span></div>
+<div class="step"><i>2</i><span>누가 쉬는지 보기</span></div>
+<div class="ph-sum" id="phSum"></div>
+<div class="chips ph-view" role="tablist"><button type="button" data-v="cal" class="on">달력</button><button type="button" data-v="line">타임라인</button></div>
 <div id="phOut"><div class="msg">공휴일 자료를 불러오는 중…</div></div>
+<div class="ph-daybox" id="phDay" aria-live="polite"></div>
+<div id="phBreaks"></div>
+<div class="step"><i>3</i><span>작업일 더하기</span></div>
+<div class="grid ph-ctl">
+<div><label for="phWs">시작일</label><input id="phWs" type="date"></div>
+<div><label for="phWn">더할 작업일 수</label><input id="phWn" type="number" value="10" min="1" max="250"></div>
+</div>
+<p class="hint">시작일 다음 날부터 나라별 주말과 공휴일을 빼고 셉니다.</p>
+<div id="phWork"></div>
+<details class="ph-listd"><summary>이 기간의 공휴일 전체</summary><div id="phList2"></div></details>
 </div>
 <div class="callout"><b>대리점에 꼭 확인하세요.</b> 이 달력은 나라 전체의 법정 공휴일과 주말만 보여 줍니다. 항구에 따라 지역 공휴일에 쉬기도 하고, 일부 공휴일에는 할증 근무로 작업하기도 하며, 주말이 다를 수도 있습니다. "estimated"(추정)로 표시된 이슬람 공휴일은 달 관측에 따라 하루 이틀 바뀝니다. 정박 기간 제외일은 항상 대리점과 용선 계약서로 확인하세요.</div>
 <h2>전체 나라</h2>

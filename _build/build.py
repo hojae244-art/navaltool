@@ -482,7 +482,10 @@ def hol_dir(lang):
     for c in hol_sorted(lang):
         k = (HOLC[c]["en"] + " " + HOLC[c]["ko"] + " " + c).lower()
         out += f'<a href="{pre}port-holidays/{HOLC[c]["slug"]}/" data-k="{k}">{hname(c, lang)}</a>'
-    return out + '</div>' + hol_names_js(lang)
+    return out + '</div>'
+for _l in ("en", "ko"):  # names for the smart search (fetched by port-holidays.js)
+    (ROOT / "assets" / "holidays" / f"names-{_l}.json").write_text(_json.dumps(
+        {c: [hname(c, _l), HOLC[c]["slug"], HOLC[c]["weekend"], hname(c, "ko" if _l == "en" else "en")] for c in HOLC}, ensure_ascii=False, separators=(",", ":")))
 def hol_opts(lang):
     return "".join(f'<option value="{c}">{hname(c, lang)}</option>' for c in hol_sorted(lang))
 def hol_page(cc, lang):
@@ -507,10 +510,11 @@ def hol_page(cc, lang):
          if en else ("주말", y0 + "년 공휴일", "다음 공휴일", "달력 파일 받기 (.ics)", "정박 기간 계산기에서 쓰기 →", "날짜", "요일", "공휴일", "주말", "연간 달력", "공휴일", "주말"))
     b = f'<h1>{h1}</h1>\n<p class="lead">{lead}</p>\n'
     b += f'<div class="card ph-country" id="phCountry" data-cc="{cc}" data-hroot="{{{{P}}}}assets/holidays/">'
+    b += f'<div class="ph-find"><input type="search" id="phJump" placeholder="{"Find another country or port, e.g. Rotterdam" if en else "다른 나라·항구 찾기, 예: 로테르담"}" autocomplete="off" aria-label="{"Find a country" if en else "나라 찾기"}"></div>'
     b += f'<div class="ph-stats">{"".join(f"<div class=stat><b{x}>{v}</b><span>{l}</span></div>" for v, l, x in ((wk, L[0], ""), (n0, L[1], ""), ("…", L[2], " id=phNext")))}</div>'
-    b += f'<div class="ph-act"><button type="button" class="ghost" id="phIcs">{L[3]}</button><a class="btn sea" href="{pre}laytime-calculator/?hc={cc}">{L[4]}</a></div>'
+    b += f'<div class="ph-act"><button type="button" class="ghost" id="phIcs">{L[3]}</button><a class="btn sea" href="{pre}laytime-calculator/?hc={cc}">{L[4]}</a><a class="btn ghost" href="{pre}port-holidays/#c={",".join([cc] + [c for c in ("CN", "SG", "US", "NL", "KR") if c != cc][:3])}">{"Compare with other countries" if en else "다른 나라와 겹쳐 보기"}</a></div>'
     b += '<div class="chips ph-tabs" role="tablist">' + "".join(f'<button type="button" data-y="{y}"{" class=on" if y == y0 else ""}>{y}</button>' for y in ys) + '</div>'
-    b += f'<h3>{L[9]}</h3><div class="ph-cal" id="phCal" aria-hidden="true"></div><div class="ph-leg"><span class="ho"></span>{L[10]} <span class="we"></span>{L[11]}</div>'
+    b += f'<h3>{L[9]}</h3><div class="ph-cal" id="phCal" aria-hidden="true"></div><div class="ph-leg"><span class="ho"></span>{L[10]} <span class="we"></span>{L[11]}</div><div class="ph-daybox" id="phCalDay" aria-live="polite"></div><div id="phBreaks"></div>'
     for y in ys:
         rows = ""
         for r in data["years"][y]:

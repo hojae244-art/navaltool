@@ -2,21 +2,27 @@
 <p class="lead">Check which days ports and offices in each country close for public holidays and weekends. Pick the countries on your route and a date window to see every holiday on one chart, then open any country for its full 2026-2028 list.</p>
 <div class="card ph-plan" id="phPlan" data-hroot="{{P}}assets/holidays/">
 <div class="step"><i>1</i><span>Countries on your route</span></div>
-<div class="chips" id="phSel" aria-live="polite"></div>
+<div class="ph-find"><input id="phAdd" type="search" placeholder="Search a country or port: China, UAE, Busan, Rotterdam…" autocomplete="off" aria-label="Search a country or port: China, UAE, Busan, Rotterdam…"></div>
+<div class="chips ph-selc" id="phSel" aria-live="polite"></div>
+<div class="chips"><span class="hint">Quick picks:</span><button type="button" data-set="CN,KR,JP,SG,US">Asia-US</button><button type="button" data-set="CN,SG,AE,NL,DE">Asia-Europe</button><button type="button" data-set="SA,AE,QA,IN,EG">Middle East</button><button type="button" data-set="BR,US,NL,ES,ZA">Atlantic</button><button type="button" data-set="">Clear</button></div>
 <div class="grid ph-ctl">
-<div><label for="phAdd">Add a country</label><input id="phAdd" list="phList" placeholder="Type a country, e.g. China" autocomplete="off"><datalist id="phList"></datalist></div>
 <div><label for="phFrom">From</label><input id="phFrom" type="date"></div>
 <div><label for="phDays">Window</label><select id="phDays"><option value="14">2 weeks</option><option value="30" selected>30 days</option><option value="60">60 days</option><option value="90">90 days</option></select></div>
 </div>
-<div class="chips"><span class="hint">Quick picks:</span>
-<button type="button" data-set="CN,KR,JP,SG,US">Asia-US</button>
-<button type="button" data-set="CN,SG,AE,NL,DE">Asia-Europe</button>
-<button type="button" data-set="SA,AE,QA,IN,EG">Middle East</button>
-<button type="button" data-set="BR,US,NL,ES,ZA">Atlantic</button>
-<button type="button" data-set="">Clear</button>
-</div>
-<div class="step"><i>2</i><span>Holidays and weekends in this window</span></div>
+<div class="step"><i>2</i><span>See who is closed</span></div>
+<div class="ph-sum" id="phSum"></div>
+<div class="chips ph-view" role="tablist"><button type="button" data-v="cal" class="on">Calendar</button><button type="button" data-v="line">Timeline</button></div>
 <div id="phOut"><div class="msg">Loading holiday data…</div></div>
+<div class="ph-daybox" id="phDay" aria-live="polite"></div>
+<div id="phBreaks"></div>
+<div class="step"><i>3</i><span>Add working days</span></div>
+<div class="grid ph-ctl">
+<div><label for="phWs">Start date</label><input id="phWs" type="date"></div>
+<div><label for="phWn">Working days to add</label><input id="phWn" type="number" value="10" min="1" max="250"></div>
+</div>
+<p class="hint">Counts forward from the start date, skipping each country's weekends and public holidays.</p>
+<div id="phWork"></div>
+<details class="ph-listd"><summary>All holidays in this window</summary><div id="phList2"></div></details>
 </div>
 <div class="callout"><b>Check with your port agent.</b> This calendar lists national public holidays, plus weekend days. Some ports also close for local or regional holidays, work through some national ones on overtime, or follow a different weekend. Islamic holidays marked "estimated" move by a day or two once the moon is sighted. Always confirm laytime exceptions with the agent and the charter party.</div>
 <h2>All countries</h2>
