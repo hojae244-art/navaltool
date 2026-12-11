@@ -261,7 +261,7 @@ def main():
     ev.sort(key=lambda e: (e["src"] != "curated", e["start"]))
     OUT.write_text(json.dumps({"updated": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
                                "count": len(ev), "events": ev}, ensure_ascii=False, separators=(",", ":")), "utf-8")
-    print(f"wrote {len(ev)} events -> {OUT.relative_to(ROOT)}")
+    print(f"wrote {len(ev)} events -> {OUT.relative_to(ROOT.parent)}")
 
 
 if __name__ == "__main__":
