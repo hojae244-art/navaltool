@@ -50,14 +50,25 @@
   const BY = {}; S.forEach((s) => (BY[s[0]] = { id: s[0], n: ko ? s[2] : s[1], L: s[3], B: s[4], T: s[5], g: s[6], note: ko ? s[8] : s[7] }));
   L.forEach((l) => (BY[l[0]] = { id: l[0], n: ko ? l[2] : l[1], L: l[3], B: l[4], g: 'land', kind: l[5] }));
   let sel = ['ulcv', 'titanic', 'cvn', 'pitch'];
+  // buildings for the "stand it up" view: en, ko, height m, base width m, style
+  const BLD = [
+    ['63 Building, Seoul', '63빌딩', 249, 40, 'box'], ['Eiffel Tower', '에펠탑', 330, 125, 'eiffel'],
+    ['Empire State Building', '엠파이어 스테이트 빌딩', 443, 57, 'step'], ['Lotte World Tower', '롯데월드타워', 555, 70, 'taper'],
+    ['Burj Khalifa', '부르즈 할리파', 828, 80, 'taper']
+  ];
+  const FUN = [ // en, ko, length m, emoji
+    ['city buses', '시내버스', 12, '🚌'], ['blue whales', '흰긴수염고래', 30, '🐋'], ['Boeing 747s', '보잉 747', 76.3, '✈️'], ['football pitches', '축구장', 105, '⚽']
+  ];
+  let view = /v=up/.test(location.hash) ? 'up' : 'top';
 
   // chips
   const box = $('pick'); let h = '';
   [...new Set(S.map((s) => s[6])), 'land'].forEach((g) => {
     h += `<div class="pick-g"><span class="hint">${GR[g]}</span><div class="chips">` + Object.values(BY).filter((o) => o.g === g).map((o) => `<button type="button" data-id="${o.id}">${o.n}</button>`).join('') + '</div></div>';
   });
-  box.innerHTML = h;
+  box.innerHTML = `<div class="chips vtog" role="group" aria-label="View"><button type="button" data-v="top">${ko ? '위에서 보기' : 'From above'}</button><button type="button" data-v="up">${ko ? '건물 옆에 세우기' : 'Stand it up next to buildings'}</button></div>` + h;
   box.addEventListener('click', (e) => {
+    const v = e.target.closest('button[data-v]'); if (v) { view = v.dataset.v; draw(); return; }
     const b = e.target.closest('button[data-id]'); if (!b) return;
     const id = b.dataset.id, i = sel.indexOf(id);
     if (i >= 0) sel.splice(i, 1); else { if (sel.length >= 8) { $('msg').textContent = T.max; return; } sel.push(id); }
@@ -81,8 +92,11 @@
   }
   function draw() {
     box.querySelectorAll('button[data-id]').forEach((b) => b.classList.toggle('on', sel.includes(b.dataset.id)));
+    box.querySelectorAll('button[data-v]').forEach((b) => b.classList.toggle('on', b.dataset.v === view));
+    document.querySelector('.out-title h2').textContent = view === 'up' ? (ko ? '배를 세우면 건물보다 클까?' : 'Stood on end, next to famous buildings') : (ko ? '같은 축척, 위에서 본 모습' : 'To scale, seen from above');
     const items = sel.map((id) => BY[id]).filter(Boolean);
     if (!items.length) { $('viz').innerHTML = ''; $('out').innerHTML = `<div class="msg">${T.pick}</div>`; history.replaceState(null, '', location.pathname); return; }
+    if (view === 'up') drawUp(items); else {
     const W = Math.max(320, ($('viz').clientWidth || 900) - 20), padL = 6, padR = 10, maxL = Math.max(...items.map((o) => o.L)), k = (W - padL - padR) / maxL;
     let y = 34, s = '';
     // ruler
@@ -98,6 +112,8 @@
     });
     s += `<line x1="${padL}" y1="30" x2="${padL}" y2="${y - 10}" stroke="#94a3b8" stroke-dasharray="3 3"/>`;
     $('viz').innerHTML = `<svg viewBox="0 0 ${W} ${y}" style="width:100%;display:block" role="img">${s}</svg>`;
+    }
+    funBox(items);
     // table
     const tit = BY.titanic.L;
     let t = `<div class="tablewrap"><table><tr><th>${T.name}</th><th class="num">${T.L}</th><th class="num">${T.B}</th><th class="num">${T.T}</th><th class="num">${T.x}</th><th>${T.fit}</th></tr>`;
@@ -106,7 +122,42 @@
       t += `<tr><td>${o.n}${o.note ? `<br><span class="hint">${o.note}</span>` : ''}</td><td class="num">${f(o.L, 1)} m</td><td class="num">${f(o.B, 1)} m</td><td class="num">${o.T ? f(o.T, 1) + ' m' : '–'}</td><td class="num">× ${f(o.L / tit, 2)}</td><td style="font-size:.85rem">${fit}</td></tr>`;
     });
     $('out').innerHTML = t + `</table></div><p class="hint">${T.note}</p>`;
-    history.replaceState(null, '', '#s=' + sel.join(','));
+    history.replaceState(null, '', '#s=' + sel.join(',') + (view === 'up' ? '&v=up' : ''));
+  }
+  function drawUp(items) {
+    const ships = items.filter((o) => o.g !== 'land');
+    const all = [...ships.map((o) => ({ n: o.n, h: o.L, w: Math.max(o.B, 8), ship: o })), ...BLD.map((b) => ({ n: ko ? b[1] : b[0], h: b[2], w: b[3], st: b[4] }))].sort((a, b) => a.h - b.h);
+    const W = Math.max(320, ($('viz').clientWidth || 900) - 20), H = W < 600 ? 380 : 460, top = 30, base = H - 46;
+    const maxH = Math.max(...all.map((o) => o.h)), k = (base - top) / maxH, slot = W / all.length;
+    let s = `<rect x="0" y="${base}" width="${W}" height="${H - base}" fill="#cbd5c0"/>`;
+    for (let m = 100; m < maxH; m += maxH > 600 ? 200 : 100) { const y = base - m * k; s += `<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#94a3b8" stroke-dasharray="2 4"/><text x="2" y="${y - 3}" font-size="10" fill="#5a6a80">${m} m</text>`; }
+    let ci = 0;
+    all.forEach((o, i) => {
+      const cx = slot * i + slot / 2, h = o.h * k, w = Math.min(slot * 0.7, Math.max(o.w * k, 6)), x = cx - w / 2, y = base - h;
+      if (o.ship) {
+        const col = COLS[ci++ % COLS.length];
+        s += `<path d="M${x},${base} L${x},${y + w * 0.6} Q${cx},${y - w * 0.2} ${x + w},${y + w * 0.6} L${x + w},${base} Z" fill="${col}" fill-opacity=".9" stroke="#0b2545"/>`;
+      } else if (o.st === 'eiffel') {
+        s += `<path d="M${x},${base} Q${cx - w * 0.12},${base - h * 0.45} ${cx - 1.5},${y} L${cx + 1.5},${y} Q${cx + w * 0.12},${base - h * 0.45} ${x + w},${base} L${cx + w * 0.18},${base} Q${cx},${base - h * 0.2} ${cx - w * 0.18},${base} Z" fill="#8a6d4b" stroke="#5b4630"/>`;
+      } else if (o.st === 'taper') {
+        s += `<path d="M${x},${base} L${cx - w * 0.12},${y + h * 0.08} L${cx},${y} L${cx + w * 0.12},${y + h * 0.08} L${x + w},${base} Z" fill="#a7b4c2" stroke="#475569"/>`;
+      } else if (o.st === 'step') {
+        s += `<path d="M${x},${base} L${x},${base - h * 0.55} L${x + w * 0.15},${base - h * 0.55} L${x + w * 0.15},${base - h * 0.8} L${cx - w * 0.15},${base - h * 0.8} L${cx - 1},${y} L${cx + 1},${y} L${cx + w * 0.15},${base - h * 0.8} L${x + w * 0.85},${base - h * 0.8} L${x + w * 0.85},${base - h * 0.55} L${x + w},${base - h * 0.55} L${x + w},${base} Z" fill="#b8a98f" stroke="#6b5d45"/>`;
+      } else s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#d4a017" stroke="#8a6a0a"/>`;
+      s += `<text x="${cx}" y="${y - 6}" font-size="11" font-weight="700" text-anchor="middle" fill="#0b2545">${f(o.h, 0)} m</text>`;
+      const words = o.n.split(' '), lines = []; let ln = '';
+      words.forEach((wd) => { if ((ln + ' ' + wd).trim().length > Math.max(7, slot / (slot < 60 ? 5.2 : 6.5))) { lines.push(ln.trim()); ln = wd; } else ln += ' ' + wd; }); lines.push(ln.trim());
+      lines.slice(0, 3).forEach((t, j) => (s += `<text x="${cx}" y="${base + 14 + j * 12}" font-size="${slot < 60 ? 8.5 : 10.5}" text-anchor="middle" fill="${o.ship ? '#0b2545' : '#334155'}" font-weight="${o.ship ? 700 : 400}">${t}</text>`));
+    });
+    if (!ships.length) s += `<text x="${W / 2}" y="${top + 10}" text-anchor="middle" font-size="13" fill="#5a6a80">${ko ? '배를 하나 고르세요' : 'Pick a ship to stand it up'}</text>`;
+    $('viz').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block" role="img">${s}</svg>`;
+  }
+  function funBox(items) {
+    const o = items.find((x) => x.g !== 'land'); let el = $('fun');
+    if (!el) { el = document.createElement('div'); el.id = 'fun'; el.className = 'funbox'; $('viz').after(el); }
+    if (!o) { el.innerHTML = ''; return; }
+    const walk = o.L / (5000 / 60);
+    el.innerHTML = `<b>${o.n}</b> ${ko ? '길이는' : 'is as long as'} ` + FUN.map(([en, kn, l, e]) => `<span>${e} <b>${f(o.L / l, o.L / l < 10 ? 1 : 0)}</b> ${ko ? kn : en}</span>`).join('') + `<span>🚶 ${ko ? '갑판 끝까지 걸어서' : 'walk bow to stern in'} <b>${f(walk, 1)}</b> ${ko ? '분' : 'min'}</span>`;
   }
   const m = location.hash.match(/s=([a-z0-9,]+)/); if (m) sel = m[1].split(',').filter((x) => BY[x]).slice(0, 8);
   NT.share($('share'));
