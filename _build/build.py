@@ -242,6 +242,45 @@ HEAD_RE = re.compile(r'^\s*<h1>(.*?)</h1>\s*(?:<p class="lead">(.*?)</p>)?', re.
 def url_of(path):
     return "https://" + SITE + "/" + (path[:-10] if path.endswith("index.html") else path)
 
+import json as _json
+def og_image(sect, lang):
+    """Share-preview image: per tool/guide-tool if generated (assets/og, made by _build/make-og.js), else the site card."""
+    key = sect.strip("/")
+    if sect.startswith("guides/") and sect != "guides/":
+        g = next((g for g in GUIDES if "guides/" + g[0] + "/" == sect), None)
+        key = g[1].strip("/") if g else ""
+    for k in (key, "default"):
+        f = f"assets/og/{k}-{lang}.jpg"
+        if k and (ROOT / f).exists():
+            return f
+    return "assets/og/default-en.jpg"
+
+def ld_json(out, path, sect, title, desc, lang):
+    url = url_of(out)
+    home = url_of("index.html" if lang == "en" else "ko/index.html")
+    crumbs = [{"@type": "ListItem", "position": 1, "name": "NavalTool", "item": home}]
+    if sect in TOOL_BY:
+        name = TOOL_BY[sect][6 if lang == "en" else 7][0]
+        crumbs.append({"@type": "ListItem", "position": 2, "name": name, "item": url})
+        main = {"@type": "WebApplication", "name": name, "url": url, "description": desc, "inLanguage": lang,
+                "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": True,
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                "publisher": {"@type": "Organization", "name": "NavalTool", "url": "https://" + SITE + "/"}}
+    elif sect.startswith("guides/") and sect != "guides/":
+        gl = url_of("guides/index.html" if lang == "en" else "ko/guides/index.html")
+        crumbs += [{"@type": "ListItem", "position": 2, "name": "Guides" if lang == "en" else "가이드", "item": gl},
+                   {"@type": "ListItem", "position": 3, "name": title.replace(" | NavalTool", ""), "item": url}]
+        main = {"@type": "Article", "headline": title.replace(" | NavalTool", "")[:110], "description": desc, "url": url, "inLanguage": lang,
+                "image": "https://" + SITE + "/" + og_image(sect, lang),
+                "author": {"@type": "Organization", "name": "NavalTool", "url": "https://" + SITE + "/"},
+                "publisher": {"@type": "Organization", "name": "NavalTool", "url": "https://" + SITE + "/"}}
+    elif sect in ("", "index.html"):
+        main = {"@type": "WebSite", "name": "NavalTool", "url": home, "description": desc, "inLanguage": lang}
+    else:
+        main = {"@type": "WebPage", "name": title, "url": url, "description": desc, "inLanguage": lang}
+    items = [main] + ([{"@type": "BreadcrumbList", "itemListElement": crumbs}] if len(crumbs) > 1 else [])
+    return _json.dumps({"@context": "https://schema.org", "@graph": items}, ensure_ascii=False).replace("</", "<\\/")
+
 def page(path, title, desc, body, lang="en"):
     """path is the English path; Korean pages live under ko/."""
     out = path if lang == "en" else "ko/" + path
@@ -277,6 +316,8 @@ def page(path, title, desc, body, lang="en"):
                     + (f'<p class="lead">{m.group(2)}</p>' if m.group(2) else "")
                     + (f'<div class="badges">{badges}</div>' if badges else "") + '</div></section>\n')
         main = head + f'<div class="wrap">\n{body}\n</div>'
+    og_img = og_image(sect, lang)
+    ld = ld_json(out, path, sect, title, desc, lang)
     toollinks = "".join(f'<a href="{home}{tl[0]}">{tl[6 if lang == "en" else 7][0]}</a>' for tl in TOOLS)
     PAGES[out] = f'''<!DOCTYPE html>
 <html lang="{lang}">
@@ -294,7 +335,17 @@ def page(path, title, desc, body, lang="en"):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url_of(out)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{"article" if sect.startswith("guides/") and sect != "guides/" else "website"}">
+<meta property="og:site_name" content="NavalTool">
+<meta property="og:locale" content="{"ko_KR" if lang == "ko" else "en_US"}">
+<meta property="og:image" content="https://{SITE}/{og_img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="https://{SITE}/{og_img}">
+<script type="application/ld+json">{ld}</script>
 <link rel="stylesheet" href="{p}assets/style.css">
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
@@ -436,4 +487,6 @@ urls = ["https://%s/%s" % (SITE, p[:-10] if p.endswith("index.html") else p) for
 urls += ["https://%s/korea/%s" % (SITE, f.name.replace("index.html", "")) for f in sorted((ROOT / "korea").glob("*.html"))]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+(ROOT / "_build" / "og-tools.json").write_text(_json.dumps(
+    [{"path": t[0], "icon": ICONS.get(t[3], ""), "en": t[6][:2], "ko": t[7][:2]} for t in TOOLS], ensure_ascii=False))
 print("built", len(PAGES), "pages")
