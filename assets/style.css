@@ -864,3 +864,13 @@ tr.is-cx td{background:#fdf1f1}
 .ct-d em{position:absolute;left:0;right:0;bottom:-15px;font-style:normal;font-size:.62rem;font-weight:800;color:#0b2545}
 .ct-leg{display:flex;gap:6px;align-items:center;font-size:.82rem;color:#5b6b7f;margin:20px 0 6px}.ct-leg .ct-d{display:inline-block;width:14px;height:14px;padding:0;margin-left:8px}
 .ct-hl{margin:6px 0 10px;padding-left:18px}
+/* Ko-fi support */
+.kofi-btn{display:inline-flex!important;align-items:center;gap:8px;background:#72a4f2;color:#fff!important;font-weight:700;font-size:.9rem;line-height:1;padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(11,37,69,.18);white-space:nowrap;min-height:44px}
+.kofi-btn:hover{background:#5b93ea;color:#fff!important}
+.kofi-btn .cup{width:22px;height:22px;flex:none}
+footer.site .kofi-btn{margin:10px 0 0}
+.support{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:34px 0 10px;padding:16px 18px;border:1px dashed #b9cdea;border-radius:14px;background:#f5f9ff}
+.support b{color:var(--navy)}
+.support p{margin:4px 0 0;color:#4a5a70;font-size:.9rem;max-width:60ch}
+@media (max-width:560px){.support{padding:14px}.support .kofi-btn{width:100%;justify-content:center}}
+@media print{.support,.kofi-btn{display:none!important}}
