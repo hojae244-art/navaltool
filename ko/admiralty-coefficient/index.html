@@ -144,6 +144,8 @@ $('calc').onclick=()=>{const d1=v('d1'),v1=v('v1'),p1=v('p1'),d2=v('d2')||d1,v2=
  let h=`<h2>${T.tblH}</h2><div class="tablewrap"><table><tr><th>${T.spd}</th><th class="num">${T.pw}</th>${mcr?`<th class="num">${T.mcrC}</th>`:''}<th class="num">${T.fd}</th><th class="num">${T.fn}</th><th class="num">${T.days}</th></tr>`;
  for(let x=Math.max(1,Math.round(v1-4));x<=Math.round(v1+2);x++){const p=P(x),fd=day(p);h+=`<tr${x===Math.round(v2)?' class="best"':''}><td>${x}</td><td class="num">${f(p)}</td>${mcr?`<td class="num">${f(p/mcr*100)}%</td>`:''}<td class="num">${f(fd,1)}</td><td class="num">${f(nm(fd,x),1)}</td><td class="num">${f(1000/(x*24),2)}</td></tr>`}
  $('tbl').innerHTML=h+'</table></div>';};
+// values handed over in the link, e.g. from the CII calculator: #v1=12.5&v2=11.8
+(function(){const q=new URLSearchParams(location.hash.slice(1));['d1','v1','p1','sfoc','d2','v2','mcr'].forEach(k=>{const x=q.get(k);if(x&&$(k)&&isFinite(+x))$(k).value=x;});})();
 $('calc').click();
 })();
 </script>

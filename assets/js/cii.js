@@ -1,6 +1,7 @@
 /* CII (Carbon Intensity Indicator) attained vs required and A-E rating.
    Reference lines: MEPC.353(78) (G2). Reduction factors: MEPC.338(76) as amended by MEPC.400(83) (G3).
-   Rating boundaries: MEPC.354(78) (G4). CO2 factors: MEPC.364(79) (EEDI/CII Cf). */
+   Rating boundaries: MEPC.354(78) (G4). CO2 factors and lower calorific values: MEPC.364(79).
+   Hand-off: other tools can open this page with #type=..&cap=..&dist=..&f_lfo=.. (any form field id) and src=eca&voy=N. */
 (function () {
   const { ko, $, num, f, stat } = NT;
   // type: [label en, label ko, capacity unit, fn(cap) -> {a, c, capUsed}, dd fn(cap)]
@@ -12,14 +13,18 @@
     general: ['General cargo ship', '일반 화물선', 'DWT', (x) => (x >= 20000 ? { a: 31948, c: 0.792, cap: x } : { a: 588, c: 0.3885, cap: x }), () => [0.83, 0.94, 1.06, 1.19]],
     reefer: ['Refrigerated cargo carrier', '냉동 화물선', 'DWT', (x) => ({ a: 4600, c: 0.557, cap: x }), () => [0.78, 0.91, 1.07, 1.20]],
     combo: ['Combination carrier', '겸용선', 'DWT', (x) => ({ a: 5119, c: 0.622, cap: x }), () => [0.87, 0.96, 1.06, 1.14]],
-    lng: ['LNG carrier', 'LNG 운반선', 'DWT', (x) => (x >= 100000 ? { a: 9.827, c: 0, cap: x } : { a: 14479e10, c: 2.673, cap: Math.max(x, 65000) }), (x) => (x >= 100000 ? [0.89, 0.98, 1.06, 1.13] : [0.78, 0.92, 1.10, 1.37])],
+    // MEPC.353(78) prints a = 14479E10 for 65,000-100,000 DWT and 14779E10 (capacity fixed at 65,000) below 65,000 DWT
+    lng: ['LNG carrier', 'LNG 운반선', 'DWT', (x) => (x >= 100000 ? { a: 9.827, c: 0, cap: x } : x >= 65000 ? { a: 14479e10, c: 2.673, cap: x } : { a: 14779e10, c: 2.673, cap: 65000 }), (x) => (x >= 100000 ? [0.89, 0.98, 1.06, 1.13] : [0.78, 0.92, 1.10, 1.37])],
     pctc: ['Ro-ro cargo ship (vehicle carrier)', '자동차 운반선 (PCTC)', 'GT', (x) => (x >= 30000 ? { a: 3627, c: 0.59, cap: Math.min(x, 57700) } : { a: 330, c: 0.329, cap: x }), () => [0.86, 0.94, 1.06, 1.16]],
-    roro: ['Ro-ro cargo ship', '로로 화물선', 'DWT', (x) => ({ a: 1967, c: 0.485, cap: x }), () => [0.66, 0.90, 1.11, 1.37]],
-    ropax: ['Ro-ro passenger ship', '로로 여객선 (카페리)', 'GT', (x) => ({ a: 2023, c: 0.46, cap: x }), () => [0.72, 0.90, 1.12, 1.41]],
+    roro: ['Ro-ro cargo ship', '로로 화물선', 'GT', (x) => ({ a: 1967, c: 0.485, cap: x }), () => [0.76, 0.89, 1.08, 1.27]],
+    ropax: ['Ro-ro passenger ship', '로로 여객선 (카페리)', 'GT', (x) => ({ a: 2023, c: 0.46, cap: x }), () => [0.76, 0.92, 1.14, 1.30]],
+    hsc: ['High-speed passenger craft (SOLAS ch. X)', '고속 여객선 (SOLAS 제X장)', 'GT', (x) => ({ a: 4196, c: 0.46, cap: x }), () => [0.76, 0.92, 1.14, 1.30]],
     cruise: ['Cruise passenger ship', '크루즈선', 'GT', (x) => ({ a: 930, c: 0.383, cap: x }), () => [0.87, 0.95, 1.06, 1.16]]
   };
   const Z = { 2023: 5, 2024: 7, 2025: 9, 2026: 11, 2027: 13.625, 2028: 16.25, 2029: 18.875, 2030: 21.5 };
-  const FUELS = [['hfo', 'HFO', 3.114], ['lfo', 'LFO / VLSFO', 3.151], ['mgo', 'MGO / MDO', 3.206], ['lng', 'LNG', 2.75], ['lpg', 'LPG (propane)', 3.0], ['meoh', 'Methanol', 1.375]];
+  // [id, label, Cf (t CO2 / t fuel), lower calorific value (MJ/kg)]
+  const FUELS = [['hfo', 'HFO', 3.114, 40.2], ['lfo', 'LFO / VLSFO', 3.151, 41.2], ['mgo', 'MGO / MDO', 3.206, 42.7], ['lng', 'LNG', 2.75, 48.0], ['lpg', 'LPG (propane)', 3.0, 46.3], ['meoh', ko ? '메탄올' : 'Methanol', 1.375, 19.9]];
+  const FB = Object.fromEntries(FUELS.map((x) => [x[0], x]));
   const COL = { A: '#15803d', B: '#65a30d', C: '#ca8a04', D: '#ea580c', E: '#c62828' };
   const GR = ['A', 'B', 'C', 'D', 'E'];
   // percentages: at most one decimal, no trailing ".0"
@@ -41,7 +46,15 @@
     safe: ' 지금처럼 운항해도 2030년까지 C 이상이에요.', last: ' C 이상이에요.',
     speedAlt: (p) => `속력만 줄인다면 약 ${p}`,
     excl: (ft, ct, nm) => `G1 보정·항해 조정으로 제외: 연료 ${ft} t (CO2 약 ${ct} t)${nm ? `, 거리 ${nm} 해리` : ''}`,
-    exclBad: '제외 값이 전체 연료나 거리보다 커요. 확인해 주세요.'
+    exclBad: '제외 값이 전체 연료나 거리보다 커요. 확인해 주세요.',
+    scT: '이렇게 바꾸면', today: '지금', okUntil: 'C 이상 유지 기간', thru: '2030년까지', untilY: (y) => `${y}년까지`, below: (y) => `${y}년부터 C 미만`,
+    scHero: (a, d, g, y) => `바꾸면 달성 CII <b>${a}</b> (${d}), ${y}년 <b>${g}</b> 등급`, scWhat: (s) => `가정: ${s}`,
+    scSpd: (p) => `속력 ${p}`, scSave: (p) => `연료 ${p} 절감`, scSw: (p, fu) => `에너지 ${p}를 ${fu}로`, scGain: (n) => `C 이상을 ${n}년 더 지켜요`, scSame: 'C 이상 유지 기간은 같아요',
+    capT: '시정 조치 계획', capNeed: (y, w) => `${y}년 등급 뒤 SEEMP에 넣어야 해요 (${w}).`, w3d: 'D 3년 연속', wE: 'E 등급',
+    capNone: '지금처럼 운항하면 2030년까지 대상이 아니에요.', capSc: (t) => ` 바꾸면: ${t}`, capScNone: '2030년까지 대상 아님',
+    nextT: '다음 단계', nReg: '이 배에 적용되는 IMO·EU 규제, 기한, EU 탄소 비용 보기', nRegGt: '(총톤수는 그 화면에서 넣어 주세요)', nAdm: (a, b) => `${a}노트 대신 ${b}노트로 갈 때 마력과 연료 계산`, nAdmP: (p) => `속력을 ${p} 줄일 때 마력과 연료 계산`, nEca: '한 항차의 연료비, ECA 구간, EU ETS 비용 계산',
+    est: (nm, t, p) => `연간 약 ${nm}해리, 항해 중 연료 ${t} t + 항구 MGO ${p} t`, estDone: '위 칸을 채웠어요 ✓',
+    fromEca: (n) => `ECA 항로 계획에서 가져온 값이에요: 연 ${n}항차, 항해 중 연료만 포함. 선종과 크기를 확인하고, 항구에서 쓴 연료를 더하면 더 정확해요.`
   } : {
     fill: 'Enter ship type, deadweight (or GT), annual distance and fuel burned.', att: 'Attained CII', req: 'Required CII',
     ratio: 'vs required', co2: 'Annual CO2', unit: 'gCO2 per capacity-nm', ys: 'Rating outlook by year (same operation)', yr: 'Year', z: 'Reduction',
@@ -59,7 +72,15 @@
     safe: ' – stays at C or better through 2030 at this operation.', last: ' (C or better).',
     speedAlt: (p) => `or about ${p} lower speed`,
     excl: (ft, ct, nm) => `Excluded under G1 corrections / voyage adjustments: ${ft} t fuel (≈${ct} t CO2)${nm ? `, ${nm} nm` : ''}`,
-    exclBad: 'The excluded amounts are larger than the totals. Please check them.'
+    exclBad: 'The excluded amounts are larger than the totals. Please check them.',
+    scT: 'What if', today: 'Today', okUntil: 'years at C or better', thru: 'through 2030', untilY: (y) => `until ${y}`, below: (y) => `below C from ${y}`,
+    scHero: (a, d, g, y) => `What if: attained <b>${a}</b> (${d}), rated <b>${g}</b> in ${y}`, scWhat: (s) => `Assumes ${s}`,
+    scSpd: (p) => `speed ${p}`, scSave: (p) => `${p} less fuel`, scSw: (p, fu) => `${p} of energy from ${fu}`, scGain: (n) => `${n} more year${n > 1 ? 's' : ''} at C or better`, scSame: 'same years at C or better',
+    capT: 'Corrective action plan', capNeed: (y, w) => `needed in the SEEMP after the ${y} rating (${w}).`, w3d: 'third D in a row', wE: 'rated E',
+    capNone: 'not triggered through 2030 at this operation.', capSc: (t) => ` With the what-if: ${t}`, capScNone: 'not triggered through 2030.',
+    nextT: 'Next steps', nReg: 'All IMO and EU rules for this ship, deadlines and EU carbon cost', nRegGt: '(enter the GT there)', nAdm: (a, b) => `Power and fuel at ${b} kn instead of ${a} kn`, nAdmP: (p) => `Power and fuel at a ${p} lower speed`, nEca: 'Fuel, ECA and EU ETS cost of one voyage',
+    est: (nm, t, p) => `≈ ${nm} nm a year, ${t} t fuel at sea + ${p} t MGO in port`, estDone: 'Filled in above ✓',
+    fromEca: (n) => `Distance and fuel came from the ECA route planner: ${n} voyages a year, fuel at sea only. Check the ship type and size, and add the fuel burned in port for a fuller figure.`
   };
   // build fuel rows + type select
   const sel = $('type');
@@ -71,7 +92,7 @@
   sel.addEventListener('change', capLabel);
   const grade = (att, req, d) => { const r = att / req; return r <= d[0] ? 'A' : r <= d[1] ? 'B' : r <= d[2] ? 'C' : r <= d[3] ? 'D' : 'E'; };
   const pill = (g) => `<span style="display:inline-block;min-width:26px;text-align:center;padding:1px 7px;border-radius:6px;background:${COL[g]};color:#fff;font-weight:800">${g}</span>`;
-  const INK = '#0b2545', INK2 = '#5b6b7f', GRID = '#e6ecf3', BLUE = '#257de0';
+  const INK = '#0b2545', INK2 = '#5b6b7f', GRID = '#e6ecf3', BLUE = '#257de0', PURP = '#7c3aed';
   // charts are drawn at the container's real width (like NTChart) so 11-12 px text stays 11-12 px on phones
   const cw = (el) => Math.max(300, Math.min(720, el.clientWidth || (el.parentNode && el.parentNode.clientWidth) || 560));
   const yLab = (y, short) => (short ? '’' + String(y).slice(2) : String(y));
@@ -93,12 +114,13 @@
 
   // Year-by-year chart: shaded A-E bands (they step down every year), required CII line, attained CII line.
   // NTChart.line only supports constant horizontal bands, so this chart is drawn here in the same style.
-  function bandChart(el, yrs, att, year) {
-    const W = cw(el), H = Math.round(Math.min(300, Math.max(250, W * 0.55))), n = yrs.length;
-    let lo = Math.min(att, ...yrs.map((o) => o.b[0])) * 0.85, hi = Math.max(att, ...yrs.map((o) => o.b[3])) * 1.12;
+  function bandChart(el, yrs, att, year, att2) {
+    const sc = att2 > 0, W = cw(el), H = Math.round(Math.min(300, Math.max(250, W * 0.55))) + (sc ? 22 : 0), n = yrs.length;
+    const both = sc ? [att, att2] : [att];
+    let lo = Math.min(...both, ...yrs.map((o) => o.b[0])) * 0.85, hi = Math.max(...both, ...yrs.map((o) => o.b[3])) * 1.12;
     const tk = NTChart.ticks(lo, hi); lo = Math.max(0, tk[0]); hi = tk[tk.length - 1];
     const tl = (v) => f(v, v < 10 ? 1 : 0);
-    const m = { l: Math.max(...tk.map((v) => tl(v).length)) * 6.6 + 30, r: 30, t: 14, b: 48 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
+    const m = { l: Math.max(sc ? 52 : 0, Math.max(...tk.map((v) => tl(v).length)) * 6.6 + 30), r: 30, t: 14, b: sc ? 70 : 48 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
     const step = pw / n, short = step < 38, X = (i) => m.l + step * i, Y = (v) => m.t + ph - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * ph;
     let g = `<svg viewBox="0 0 ${W} ${H}" class="ntc" role="img" aria-label="${T.chartT}">`;
     yrs.forEach((o, i) => {
@@ -116,21 +138,28 @@
     g += `<path d="${dr}" fill="none" stroke="${INK}" stroke-width="1.6" stroke-dasharray="5 3"/>`;
     // attained CII (same every year if operation is unchanged)
     g += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(att)}" y2="${Y(att)}" stroke="${BLUE}" stroke-width="2.2"/>`;
+    if (sc) g += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(att2)}" y2="${Y(att2)}" stroke="${PURP}" stroke-width="2.2" stroke-dasharray="7 4"/>`;
     yrs.forEach((o, i) => {
       const cx = X(i) + step / 2, cur = o.y === year;
       g += `<circle cx="${cx}" cy="${Y(att)}" r="${cur ? 5.5 : 3.5}" fill="${cur ? INK : BLUE}" stroke="#fff" stroke-width="${cur ? 2 : 1.5}"/>`;
       g += `<text x="${cx}" y="${m.t + ph + 15}" text-anchor="middle" font-size="11.5" fill="${cur ? INK : INK2}"${cur ? ' font-weight="700"' : ''}>${yLab(o.y, short)}</text>`;
       g += `<rect x="${cx - 11}" y="${m.t + ph + 22}" width="22" height="18" rx="4" fill="${COL[o.g]}"/><text x="${cx}" y="${m.t + ph + 35}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${o.g}</text>`;
+      if (sc) {
+        g += `<circle cx="${cx}" cy="${Y(att2)}" r="${cur ? 5 : 3}" fill="${PURP}" stroke="#fff" stroke-width="1.5"/>`;
+        g += `<rect x="${cx - 11}" y="${m.t + ph + 44}" width="22" height="18" rx="4" fill="${COL[o.g2]}" stroke="${PURP}" stroke-width="1.5"/><text x="${cx}" y="${m.t + ph + 57}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${o.g2}</text>`;
+      }
     });
+    if (sc) [[T.today, 35, BLUE], [T.scT, 57, PURP]].forEach(([t, dy, c]) => (g += `<text x="${m.l - 6}" y="${m.t + ph + dy}" text-anchor="end" font-size="10.5" font-weight="700" fill="${c}">${t}</text>`));
     g += `<line x1="${m.l}" x2="${m.l + pw}" y1="${m.t + ph}" y2="${m.t + ph}" stroke="#c5d1df"/>`;
     g += `<text x="12" y="${m.t + ph / 2}" text-anchor="middle" font-size="12" fill="${INK2}" transform="rotate(-90 12 ${m.t + ph / 2})">${T.ax}</text>`;
     g += `<line class="ntc-x" x1="0" x2="0" y1="${m.t}" y2="${m.t + ph}" stroke="${INK2}" visibility="hidden"/>`;
-    g += `<rect class="ntc-hit" x="${m.l}" y="${m.t}" width="${pw}" height="${ph + 40}" fill="transparent"/></svg>`;
+    g += `<rect class="ntc-hit" x="${m.l}" y="${m.t}" width="${pw}" height="${ph + m.b - 8}" fill="transparent"/></svg>`;
     el.innerHTML = `<div class="ntc-host">${g}<div class="ntc-tip" hidden></div></div>` +
-      `<div class="ntc-legend"><span><i style="background:${BLUE}"></i>${T.att}</span><span><i style="height:3px;width:16px;vertical-align:3px;border-radius:0;background:repeating-linear-gradient(90deg,${INK} 0 5px,transparent 5px 8px)"></i>${T.req}</span><span><i style="background:linear-gradient(90deg,${COL.A},${COL.C},${COL.E})"></i>${T.bandsLeg}</span></div>`;
+      `<div class="ntc-legend"><span><i style="background:${BLUE}"></i>${T.att}${sc ? ' · ' + T.today : ''}</span>` + (sc ? `<span><i style="height:3px;width:16px;vertical-align:3px;border-radius:0;background:repeating-linear-gradient(90deg,${PURP} 0 7px,transparent 7px 11px)"></i>${T.att} · ${T.scT}</span>` : '') + `<span><i style="height:3px;width:16px;vertical-align:3px;border-radius:0;background:repeating-linear-gradient(90deg,${INK} 0 5px,transparent 5px 8px)"></i>${T.req}</span><span><i style="background:linear-gradient(90deg,${COL.A},${COL.C},${COL.E})"></i>${T.bandsLeg}</span></div>`;
     hover(el, W, m, step, n, (i) => {
       const o = yrs[i];
       return `<div class="ntc-th">${o.y} · ${T.z} ${pct(Z[o.y])}</div><div>${T.req}: <b>${f(o.r, 2)}</b></div><div>${T.att}: <b>${f(att, 2)}</b> → ${pill(o.g)}</div>` +
+        (sc ? `<div>${T.scT}: <b>${f(att2, 2)}</b> → ${pill(o.g2)}</div>` : '') +
         `<div style="margin-top:3px">${GR.slice(0, 4).map((k, j) => `${k} ≤ <b>${f(o.b[j], 2)}</b>`).join('<br>')}<br>E &gt; <b>${f(o.b[3], 2)}</b></div>`;
     });
   }
@@ -169,11 +198,36 @@
   let redraw = null, rw = window.innerWidth;
   window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - rw) < 40) return; rw = window.innerWidth; clearTimeout(redraw && redraw.t); if (redraw) redraw.t = setTimeout(redraw, 150); });
 
+  // ship type -> regulation timeline type (reg-timeline.js uses GT and its own type list)
+  const RT_TYPE = { bulk: 'bulk', gas: 'gas', lng: 'gas', tanker: 'tanker', container: 'container', general: 'general', reefer: 'general', combo: 'bulk', pctc: 'roro', roro: 'roro', ropax: 'ropax', hsc: 'ropax', cruise: 'cruise' };
+  const P = document.querySelector('script[src*="cii.js"]').src.replace(/assets\/js\/cii\.js.*$/, '') + (ko ? 'ko/' : '');
+  const GOOD = ['A', 'B', 'C'];
+  // last year (from the reporting year on) that keeps C or better before the first slip; null if the reporting year is already below C
+  function okUntil(yrs, year, key) {
+    let last = null;
+    for (const o of yrs) { if (o.y < year) continue; if (!GOOD.includes(o[key])) break; last = o.y; }
+    return last;
+  }
+  const untilTxt = (u, year) => (u === null ? T.below(year) : u >= 2030 ? T.thru : T.untilY(u));
+  // corrective action plan: three D ratings in a row, or one E (Reg. 28.8). Past ratings come from the form.
+  function capYear(yrs, year, key) {
+    let run = 0;
+    for (const o of yrs) {
+      const past = o.y < year ? ($('p' + o.y) ? $('p' + o.y).value : '') : null;
+      const g = o.y < year ? (past || (o.y >= 2026 ? o[key] : '')) : o[key];
+      if (g === 'E') return { y: o.y, w: T.wE };
+      run = g === 'D' ? run + 1 : 0;
+      if (run >= 3) return { y: o.y, w: T.w3d };
+    }
+    return null;
+  }
+
   $('calc').onclick = () => {
     capLabel();
     const t = TYPES[sel.value], capIn = num('cap'), dist0 = num('dist'), year = +$('year').value;
-    let co2a = 0, fuel = 0; FUELS.forEach(([id, , cf]) => { const q = num('f_' + id) || 0; co2a += q * cf; fuel += q; });
+    let co2a = 0, fuel = 0, energy = 0; FUELS.forEach(([id, , cf, lcv]) => { const q = num('f_' + id) || 0; co2a += q * cf; fuel += q; energy += q * lcv; });
     const out = $('out');
+    estPreview();
     if (!(capIn > 0 && dist0 > 0 && co2a > 0)) { out.innerHTML = `<div class="msg">${T.fill}</div>`; redraw = null; return; }
     // G1 corrections / voyage adjustments (MEPC.355(78)): excluded fuel at the average carbon factor of the mix, excluded distance
     const xf = Math.max(0, num('xfuel') || 0), xd = Math.max(0, num('xdist') || 0), cfAvg = co2a / fuel;
@@ -181,13 +235,19 @@
     const xco2 = bad ? 0 : xf * cfAvg, co2 = co2a - xco2, dist = bad ? dist0 : dist0 - xd;
     const ref = t[3](capIn), d = t[4](capIn);
     const att = co2 * 1e6 / (capIn * dist);
+    // what-if: switch a share of the energy (pro rata across the mix) to another fuel, then speed (fuel ∝ v², same distance) and saving
+    const sSpd = Math.max(-60, Math.min(50, num('s_spd') || 0)), sSave = Math.max(0, Math.min(90, num('s_save') || 0)), sSw = Math.max(0, Math.min(100, num('s_sw') || 0)), sTo = FB[$('s_to').value];
+    const scOn = sSpd !== 0 || sSave > 0 || sSw > 0;
+    const co2Sw = co2 * (1 - sSw / 100) + (co2 / co2a) * energy * (sSw / 100) * sTo[2] / sTo[3];
+    const co2Sc = co2Sw * Math.pow(1 + sSpd / 100, 2) * (1 - sSave / 100);
+    const att2 = scOn ? co2Sc * 1e6 / (capIn * dist) : 0;
     const refV = ref.a * Math.pow(ref.cap, -ref.c);
     const reqY = (y) => refV * (1 - Z[y] / 100);
     const req = reqY(year), g = grade(att, req, d);
     const years = Object.keys(Z).map(Number);
     const yrs = years.map((y) => {
       const r = reqY(y), b = d.map((x) => r * x), cut = Math.max(0, 1 - b[2] / att);
-      return { y, r, b, g: grade(att, r, d), cut, vcut: 1 - Math.sqrt(1 - cut) };
+      return { y, r, b, g: grade(att, r, d), g2: scOn ? grade(att2, r, d) : '', cut, vcut: 1 - Math.sqrt(1 - cut) };
     });
     // headline sentence
     const cur = yrs.find((o) => o.y === year);
@@ -198,8 +258,21 @@
       if (nx) s += (nx.y === year + 1 ? T.next(nx.y, pct(nx.cut * 100)) : T.later(nx.y, pct(nx.cut * 100)));
       else s += year === 2030 ? T.last : T.safe;
     }
-    let h = `<div class="cii-hero"><div class="cii-letter" style="background:${COL[g]}">${g}</div><div><p>${s}</p>` +
+    let h = '';
+    if (srcEca) h += `<p class="hint cii-src">${T.fromEca(srcEca)}</p>`;
+    h += `<div class="cii-hero"><div class="cii-letter" style="background:${COL[g]}">${g}</div><div><p>${s}</p>` +
       `<small>${T.att} ${f(att, 2)} · ${T.req} ${f(req, 2)} (${pct(att / req * 100)})</small></div></div>`;
+    if (scOn) {
+      const parts = [];
+      if (sSpd) parts.push(T.scSpd((sSpd > 0 ? '+' : '−') + pct(Math.abs(sSpd))));
+      if (sSave) parts.push(T.scSave(pct(sSave)));
+      if (sSw) parts.push(T.scSw(pct(sSw), sTo[1]));
+      const g2 = cur.g2, u1 = okUntil(yrs, year, 'g'), u2 = okUntil(yrs, year, 'g2');
+      const n1 = u1 === null ? 0 : u1 - year + 1, n2 = u2 === null ? 0 : u2 - year + 1, dlt = (att2 / att - 1) * 100;
+      h += `<div class="cii-sc"><div class="cii-letter sm" style="background:${COL[g2]}">${g2}</div><div><p>${T.scHero(f(att2, 2), (dlt > 0 ? '+' : '−') + pct(Math.abs(dlt)), g2, year)}</p>` +
+        `<small>${T.scWhat(parts.join(', '))}. ${n2 > n1 ? T.scGain(n2 - n1) : n2 === n1 ? T.scSame : ''}</small></div></div>`;
+      h += '<div class="grid kpis cii-two">' + stat(untilTxt(u1, year), `${T.today}: ${T.okUntil}`) + stat(untilTxt(u2, year), `${T.scT}: ${T.okUntil}`, true) + '</div>';
+    }
     h += '<div class="grid kpis">' + stat(f(att, 2), `${T.att} · ${T.unit}`) + stat(f(req, 2), `${T.req} ${year}`) +
       stat(pct(att / req * 100), T.ratio) + stat(f(co2) + ' t', T.co2) + '</div>';
     if (bad) h += `<div class="msg">${T.exclBad}</div>`;
@@ -208,16 +281,35 @@
     // boundaries
     const bnd = d.map((x) => req * x);
     h += `<p style="margin-top:12px">${T.band}: <b>${bnd.map((x) => f(x, 2)).join(' / ')}</b> <span class="hint">(${T.sup})</span></p>`;
-    if (!['A', 'B', 'C'].includes(g)) h += `<div class="msg">⚠️ ${T.cutCo2}: <b>${pct(cur.cut * 100)}</b> (${f(co2 * cur.cut)} t), ${T.speedAlt(pct(cur.vcut * 100))} (${T.speedNote}). ${T.plan}</div>`;
+    if (!GOOD.includes(g)) h += `<div class="msg">⚠️ ${T.cutCo2}: <b>${pct(cur.cut * 100)}</b> (${f(co2 * cur.cut)} t), ${T.speedAlt(pct(cur.vcut * 100))} (${T.speedNote}).</div>`;
+    // corrective action plan check
+    const cp = capYear(yrs, year, 'g'), cp2 = scOn ? capYear(yrs, year, 'g2') : null;
+    const capLine = cp ? T.capNeed(cp.y, cp.w) : T.capNone;
+    const capSc = scOn ? T.capSc(cp2 ? T.capNeed(cp2.y, cp2.w) : T.capScNone) : '';
+    h += `<p class="cii-cap${cp ? ' bad' : ''}"><b>${T.capT}:</b> ${capLine}${capSc}</p>`;
     let rows = '';
     yrs.forEach((o) => {
-      rows += `<tr${o.y === year ? ' class="best"' : ''}><td>${o.y}</td><td class="num">${f(o.r, 2)}</td><td class="num">${f(o.b[2], 2)}</td><td class="num">${pill(o.g)}</td>` +
+      rows += `<tr${o.y === year ? ' class="best"' : ''}><td>${o.y}</td><td class="num">${f(o.r, 2)}</td><td class="num">${f(o.b[2], 2)}</td><td class="num">${pill(o.g)}</td>` + (scOn ? `<td class="num">${pill(o.g2)}</td>` : '') +
         `<td class="num">${o.cut > 0 ? '−' + pct(o.cut * 100) + `<br><span class="hint">${T.speed} −${pct(o.vcut * 100)}</span>` : '–'}</td></tr>`;
     });
     h += `<h3>${T.chartT}</h3><div id="ciiBands"></div><p class="hint">${T.chartNote}</p>`;
     const anyCut = yrs.some((o) => o.cut > 0);
     h += `<h3>${T.cutT}</h3>` + (anyCut ? `<div id="ciiCut"></div><p class="hint">${T.cutNote}</p>` : `<p>✅ ${T.cutNone}</p>`);
-    h += `<h3>${T.ys}</h3><div class="tablewrap"><table class="cii-tbl"><tr><th>${T.yr}</th><th class="num">${T.req}</th><th class="num">${T.climit}</th><th class="num">${T.grade}</th><th class="num">${T.cutC}</th></tr>${rows}</table></div><p class="hint">${T.tblNote}</p>`;
+    h += `<h3>${T.ys}</h3><div class="tablewrap"><table class="cii-tbl"><tr><th>${T.yr}</th><th class="num">${T.req}</th><th class="num">${T.climit}</th><th class="num">${T.grade}</th>${scOn ? `<th class="num">${T.scT}</th>` : ''}<th class="num">${T.cutC}</th></tr>${rows}</table></div><p class="hint">${T.tblNote}</p>`;
+    // next steps: hand the ship to other tools
+    const rt = new URLSearchParams({ rtType: RT_TYPE[sel.value] || 'other', rtFuel: Math.round(fuel) });
+    if (t[2] === 'GT') rt.set('rtGt', Math.round(capIn));
+    const nx = [`<li><a href="${P}regulation-timeline/#${rt}">${T.nReg}</a>${t[2] === 'GT' ? '' : ` <span class="hint">${T.nRegGt}</span>`}</li>`];
+    const v1 = num('e_spd'), cutNow = cur.cut > 0 ? cur.vcut : (yrs.find((o) => o.y > year && o.cut > 0) || {}).vcut;
+    // the estimator's speed is only the user's own figure when they have opened it
+    if (cutNow > 0) {
+      if (v1 > 0 && $('estBox').open) {
+        const v2 = Math.round(v1 * (1 - cutNow) * 10) / 10;
+        nx.push(`<li><a href="${P}admiralty-coefficient/#${new URLSearchParams({ v1, v2 })}">${T.nAdm(f(v1, 1), f(v2, 1))}</a></li>`);
+      } else nx.push(`<li><a href="${P}admiralty-coefficient/">${T.nAdmP(pct(cutNow * 100))}</a></li>`);
+    }
+    nx.push(`<li><a href="${P}eca-route-planner/">${T.nEca}</a></li>`);
+    h += `<h3>${T.nextT}</h3><ul class="cii-next">${nx.join('')}</ul>`;
     // rating scale bar
     const lo = Math.min(att, bnd[0]) * 0.8, max = Math.max(att, bnd[3]) * 1.12, x = (v) => Math.max(0, Math.min(100, (v - lo) / (max - lo) * 100));
     let bar = '<div style="position:relative;height:30px;border-radius:8px;overflow:hidden;display:flex;margin:16px 0 4px">';
@@ -226,12 +318,46 @@
     const ax = x(att);
     bar += `<div style="position:relative;height:22px"><div style="position:absolute;${ax > 80 ? `right:calc(${100 - ax}% - 7px)` : `left:calc(${ax}% - 7px)`};top:0;font-size:.85rem;white-space:nowrap">${ax > 80 ? `<b>${f(att, 2)}</b> ▲` : `▲ <b>${f(att, 2)}</b>`}</div></div>`;
     out.innerHTML = h.replace('<h3>', bar + '<h3>');
-    redraw = () => { if (!$('ciiBands')) return; bandChart($('ciiBands'), yrs, att, year); if (anyCut) cutChart($('ciiCut'), yrs, year); };
+    redraw = () => { if (!$('ciiBands')) return; bandChart($('ciiBands'), yrs, att, year, att2); if (anyCut) cutChart($('ciiCut'), yrs, year); };
     redraw();
-    st.save();
+    st.save(srcEca ? { src: 'eca', voy: srcEca } : undefined);
   };
+
+  // estimate a year's distance and fuel from days at sea and daily consumption
+  function estVals() {
+    const days = Math.max(0, Math.min(366, num('e_days') || 0)), spd = num('e_spd') || 0, sea = num('e_sea') || 0, port = num('e_port') || 0;
+    return { dist: Math.round(days * spd * 24 / 100) * 100, seaT: Math.round(days * sea / 10) * 10, portT: Math.round(Math.max(0, 365 - days) * port / 10) * 10, fu: $('e_fuel').value };
+  }
+  function estPreview() { const e = estVals(); $('estOut').textContent = e.dist > 0 ? T.est(f(e.dist), f(e.seaT), f(e.portT)) : ''; }
+  $('estUse').addEventListener('click', () => {
+    const e = estVals(); if (!(e.dist > 0)) return;
+    $('dist').value = e.dist;
+    FUELS.forEach(([id]) => ($('f_' + id).value = ''));
+    $('f_' + e.fu).value = e.seaT; $('f_mgo').value = (e.fu === 'mgo' ? e.seaT : 0) + e.portT;
+    srcEca = 0; $('estOut').textContent = T.estDone; $('calc').click();
+  });
+  $('estBox').addEventListener('toggle', () => $('calc').click());
+  // example ships
+  document.querySelectorAll('[data-cp]').forEach((b) => b.addEventListener('click', () => {
+    const [ty, cap, dist, ...fu] = b.dataset.cp.split(',');
+    sel.value = ty; $('cap').value = cap; $('dist').value = dist;
+    FUELS.forEach(([id]) => ($('f_' + id).value = ''));
+    fu.forEach((x) => { const [k, v] = x.split(':'); $('f_' + k).value = v; });
+    $('xfuel').value = 0; $('xdist').value = 0; srcEca = 0;
+    $('calc').click();
+  }));
+  // what-if quick picks
+  document.querySelectorAll('[data-sc]').forEach((b) => b.addEventListener('click', () => {
+    const [sp, sv, sw, to] = b.dataset.sc.split(',');
+    $('s_spd').value = sp; $('s_save').value = sv; $('s_sw').value = sw; if (to) $('s_to').value = to;
+    $('calc').click();
+  }));
   const st = NT.state($('form'));
+  const hp = new URLSearchParams(location.hash.slice(1));
+  let srcEca = hp.get('src') === 'eca' ? Math.max(0, parseInt(hp.get('voy'), 10) || 0) || 0 : 0;
   st.load(); capLabel();
+  // the hand-off note only describes numbers that came from the route planner
+  $('form').addEventListener('input', (e) => { if (srcEca && (e.target.id === 'dist' || e.target.id.startsWith('f_'))) srcEca = 0; });
   NT.share($('share'));
   $('calc').click();
 })();

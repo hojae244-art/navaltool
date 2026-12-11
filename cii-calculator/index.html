@@ -48,6 +48,7 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 
 <div class="tool split">
 <div class="card" id="form" data-live="calc">
+<div class="chips cii-ex" style="margin:0 0 12px"><span class="hint">Example ships (rough figures):</span><button type="button" data-cp="bulk,58000,69000,lfo:6100,mgo:330">Supramax bulk</button><button type="button" data-cp="bulk,180000,69000,lfo:9000,mgo:350">Capesize</button><button type="button" data-cp="tanker,50000,68000,lfo:6300,mgo:580">MR tanker</button><button type="button" data-cp="tanker,300000,66000,lfo:12600,mgo:1080">VLCC</button><button type="button" data-cp="container,22000,84000,lfo:7300,mgo:360">Feeder 1,700 TEU</button><button type="button" data-cp="container,145000,100000,lfo:22400,mgo:520">Container 13,000 TEU</button><button type="button" data-cp="pctc,60000,90000,lfo:9250,mgo:460">Car carrier 7,000 CEU</button><button type="button" data-cp="lng,82000,106000,lng:20300,mgo:600">LNG carrier 174k m³</button></div>
 <div class="step"><i>1</i><span>Ship</span></div>
 <div class="grid">
 <div><label for="type">Ship type</label><select id="type"></select></div>
@@ -61,10 +62,31 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <p class="hint" style="margin:10px 0 4px">Fuel burned in the year (tonnes), any engines and boilers:</p>
 <div class="grid" id="fuels"></div>
 <p class="hint" style="margin:6px 0 0">VLSFO is counted as LFO (Cf 3.151). If your DCS data reports it as HFO, enter it under HFO (Cf 3.114) instead.</p>
-<details class="adv"><summary>More options <span class="hint">· G1 corrections and voyage adjustments</span></summary><div class="body"><div class="grid">
+<details class="adv" id="estBox"><summary>No yearly totals? <span class="hint">· estimate them from days at sea and daily fuel</span></summary><div class="body"><div class="grid">
+<div><label for="e_days">Days at sea per year</label><input id="e_days" type="number" min="0" max="366" value="230"></div>
+<div><label for="e_spd">Average sea speed (kn)</label><input id="e_spd" type="number" min="0" step="0.1" value="12.5"></div>
+<div><label for="e_sea">Fuel per day at sea (t)<span class="tip" tabindex="0" data-tip="Main engine plus generators and boilers, from noon reports if you have them.">?</span></label><input id="e_sea" type="number" min="0" step="0.1" value="26.5"></div>
+<div><label for="e_fuel">Fuel at sea</label><select id="e_fuel"><option value="lfo">VLSFO / LFO</option><option value="hfo">HFO</option><option value="mgo">MGO / MDO</option><option value="lng">LNG</option><option value="meoh">Methanol</option></select></div>
+<div><label for="e_port">Fuel per day in port (t, MGO)</label><input id="e_port" type="number" min="0" step="0.1" value="2.5"></div>
+</div><p id="estOut" class="hint" style="margin:10px 0 6px"></p><button type="button" class="ghost" id="estUse">Use these numbers</button> <span class="hint">Know the route? <a href="../sea-distance/">Find its distance</a> or <a href="../eca-route-planner/">plan a voyage</a>.</span></div></details>
+<details class="adv"><summary>More options <span class="hint">· G1 corrections, voyage adjustments, past ratings</span></summary><div class="body"><div class="grid">
 <div><label for="xfuel">Fuel excluded under correction factors / voyage adjustments (t)<span class="tip" tabindex="0" data-tip="Fuel your flag or class accepts to leave out of the attained CII under MEPC.355(78), e.g. navigation in ice, ship-to-ship transfer, cargo heating, reliquefaction or other allowed exclusions. It is subtracted at the average carbon factor of your fuel mix.">?</span></label><input id="xfuel" type="number" min="0" step="1" value="0"></div>
 <div><label for="xdist">Distance excluded (nm) <span class="hint">(optional)</span><span class="tip" tabindex="0" data-tip="For voyage adjustments that also remove the distance sailed in that period (for example sailing in ice). Leave 0 if only fuel is excluded.">?</span></label><input id="xdist" type="number" min="0" step="1" value="0"></div>
+</div>
+<p class="hint" style="margin:12px 0 4px">Ratings already received <span class="tip" tabindex="0" data-tip="Used to check the corrective action plan rule: three D ratings in a row, or one E. Leave blank if you do not know.">?</span></p>
+<div class="grid cii-past">
+<div><label for="p2023">2023</label><select id="p2023"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
+<div><label for="p2024">2024</label><select id="p2024"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
+<div><label for="p2025">2025</label><select id="p2025"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
 </div></div></details>
+<div class="step" style="margin-top:18px"><i>3</i><span>What if? <span class="hint" style="font-weight:400">optional, compared with today</span></span></div>
+<div class="chips" style="margin:0 0 8px"><span class="hint">Try:</span><button type="button" data-sc="-10,0,0">Slow down 10%</button><button type="button" data-sc="0,8,0">Hull clean + ESD 8%</button><button type="button" data-sc="0,0,30,lng">30% LNG</button><button type="button" data-sc="0,0,0">Reset</button></div>
+<div class="grid">
+<div><label for="s_spd">Speed change (%)<span class="tip" tabindex="0" data-tip="Same distance in the year, fuel taken as proportional to speed squared. −10 means 10% slower.">?</span></label><input id="s_spd" type="number" step="1" min="-50" max="30" value="0"></div>
+<div><label for="s_save">Fuel saving (%)<span class="tip" tabindex="0" data-tip="Hull cleaning, propeller polishing, energy saving devices, air lubrication, better trim or routing.">?</span></label><input id="s_save" type="number" step="1" min="0" max="60" value="0"></div>
+<div><label for="s_sw">Switch part of the fuel (% of energy)<span class="tip" tabindex="0" data-tip="Share of the year's fuel energy moved to the fuel on the right, using IMO lower calorific values. Tank-to-wake only, as CII counts it.">?</span></label><input id="s_sw" type="number" step="5" min="0" max="100" value="0"></div>
+<div><label for="s_to">…to</label><select id="s_to"><option value="lng">LNG</option><option value="meoh">Methanol</option><option value="lpg">LPG</option></select></div>
+</div>
 <div class="actions"><button id="calc" hidden>Calculate</button><button class="ghost" id="share" type="button">Copy link</button></div>
 </div>
 <div class="card out-card"><div class="out-title"><h2>Result</h2><span class="live">Updates as you type</span></div><div id="out"></div></div>
@@ -77,12 +99,16 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <p>The required CII is the 2019 reference line for the ship type, <span class="f">a × capacity<sup>−c</sup></span>, lowered by a reduction factor Z each year: 5% (2023), 7% (2024), 9% (2025), 11% (2026), then 13.625% (2027), 16.25% (2028), 18.875% (2029) and 21.5% (2030) under the 2025 amendment.</p>
 <h2>Rating boundaries</h2>
 <p>A, B, C, D and E bands are set by multiplying the required CII by four ship-type factors. For a bulk carrier these are 0.86, 0.94, 1.06 and 1.18: within 6% above the required value is still C. A ship rated D three years in a row, or E once, must add a corrective action plan to its SEEMP.</p>
+<h2>Plan ahead with the what-if panel</h2>
+<p>Step 3 compares today's operation with a change you are considering: slower steaming, a fuel saving from hull cleaning or an energy saving device, or moving part of the fuel to LNG, methanol or LPG. The chart then shows a second line and a second row of ratings, so you can see how many more years the ship stays at C. Under More options you can enter the ratings already received to see the year a corrective action plan would be needed.</p>
 <h2>Limits</h2>
 <ul>
 <li>This calculator gives the basic attained CII. Under More options you can subtract fuel (and distance) that is excluded under the correction factors and voyage adjustments of MEPC.355(78), but it does not work out those amounts for you (for example ice class, shuttle tankers, refrigerated containers, cargo heating, or ship-to-ship transfer).</li>
+<li>The what-if panel is a rough guide: it assumes fuel goes with speed squared over the same distance, and switches fuel by energy using IMO lower calorific values. Methane slip and well-to-wake effects are not part of CII and are left out.</li>
+<li>The example ships are rough figures for typical ships, not real vessels. Replace them with your own DCS data.</li>
 <li>For official reporting use the verified IMO DCS data and your flag or class society's tools.</li>
 </ul>
-<p class="hint">Sources: IMO resolutions MEPC.352(78) and MEPC.353(78) (G1, G2), MEPC.338(76) as amended by MEPC.400(83) (G3), MEPC.354(78) (G4).</p>
+<p class="hint">Sources: IMO resolutions MEPC.352(78) and MEPC.353(78) (G1, G2), MEPC.338(76) as amended by MEPC.400(83) (G3), MEPC.354(78) (G4), MEPC.364(79) (carbon factors and calorific values).</p>
 <style>
 .cii-hero{display:flex;gap:16px;align-items:center;background:var(--navy);color:#fff;border-radius:14px;padding:16px 18px;margin:0 0 12px}
 .cii-letter{flex:0 0 auto;width:76px;height:76px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:800;line-height:1;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
@@ -90,7 +116,16 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 .cii-hero small{color:#bcd0e6;font-size:.84rem}
 .cii-tbl td,.cii-tbl th{padding-left:6px;padding-right:6px}
 .cii-tbl td:first-child,.cii-tbl td.num{white-space:nowrap}.cii-tbl td .hint{font-size:.78rem}
-@media (max-width:480px){.cii-letter{width:64px;height:64px;font-size:44px}.cii-hero{padding:14px;gap:12px}.cii-hero p{font-size:.98rem}.cii-tbl{font-size:.84rem}}
+.cii-sc{display:flex;gap:14px;align-items:center;background:#f5f3ff;border:2px solid #7c3aed;border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.cii-sc p{margin:0 0 3px;line-height:1.4}.cii-sc small{color:#5b6b7f;font-size:.84rem}
+.cii-letter.sm{width:52px;height:52px;font-size:34px;border-radius:12px}
+.cii-two{margin-bottom:12px}.cii-two .stat b{font-size:1.15rem}
+.cii-cap{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#eef7ef;border:1px solid #cfe8d2;font-size:.93rem}
+.cii-cap.bad{background:#fff1f0;border-color:#f5c2c0}
+.cii-next{margin:6px 0 0;padding-left:20px}.cii-next li{margin:4px 0}
+.cii-past{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cii-ex button{white-space:nowrap}
+@media (max-width:480px){.cii-letter.sm{width:44px;height:44px;font-size:28px}.cii-sc{padding:10px 12px;gap:10px}.cii-letter{width:64px;height:64px;font-size:44px}.cii-hero{padding:14px;gap:12px}.cii-hero p{font-size:.98rem}.cii-tbl{font-size:.84rem}}
 </style>
 <script src="../assets/js/toolkit.js"></script>
 <script src="../assets/js/ntchart.js"></script>
