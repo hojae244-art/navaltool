@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiet days in Seoul: when sights are least crowded (30-day forecast)</title>
+<meta name="description" content="Pick a palace, market or sight in Seoul, Busan or Jeju and see which of the next 30 days is least crowded on a calendar, which days it is closed, how busy it is right now, and a day-by-day plan for your trip.">
+<link rel="canonical" href="https://navaltool.com/korea/quiet-days.html">
+<meta property="og:title" content="Quiet days in Korea: least crowded days for Seoul sights">
+<meta property="og:description" content="A 30-day crowd calendar for palaces, markets and sights in Seoul, Busan and Jeju, with closing days and live crowd levels.">
+<meta property="og:url" content="https://navaltool.com/korea/quiet-days.html">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Quiet days in Korea", "alternateName": "덜 붐비는 날 찾기", "url": "https://navaltool.com/korea/quiet-days.html", "description": "A 30-day crowd calendar for palaces, markets and sights in Seoul, Busan and Jeju, with closing days, live crowd levels and a trip planner.", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": ["en", "ko"], "isPartOf": {"@type": "WebSite", "name": "NavalTool", "url": "https://navaltool.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "NavalTool", "item": "https://navaltool.com/"}, {"@type": "ListItem", "position": 2, "name": "Korea this week", "item": "https://navaltool.com/korea/"}, {"@type": "ListItem", "position": 3, "name": "Quiet days", "item": "https://navaltool.com/korea/quiet-days.html"}]}]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111418);--ink:light-dark(#16181d,#eceef2);--mut:light-dark(#5d6470,#9aa3b0);--soft:light-dark(#f3f1ea,#1b2027);--red:#d7263d;--jade:light-dark(#0f8a6a,#3fc29b);--line:light-dark(#e3e1da,#2a313a);--card:light-dark(#fff,#171b21);
+/* crowd level ramp: one hue, light = quiet, dark = busy (validated, ordinal) */
+--l1:#84b9f3;--l2:#519ced;--l3:#257de0;--l4:#1b64be;--l5:#0e3d7e;--t1:#0b2240;--t2:#0b2240;--t3:#fff;--t4:#fff;--t5:#fff;--hatch:light-dark(#d9d6cd,#39414c)}
+@media (prefers-color-scheme:dark){:root{--l1:#1757ac;--l2:#2370cd;--l3:#338ced;--l4:#6aabf1;--l5:#b6d5f8;--t1:#fff;--t2:#fff;--t3:#06182e;--t4:#06182e;--t5:#06182e}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:clamp(14px,3vw,36px) max(4vw,14px)}
+a{color:var(--red)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.crumbs{color:var(--mut);font-size:14px;margin:0}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:20px;overflow:hidden}
+.lang button{border:0;background:var(--card);color:var(--ink);font:500 14px "Noto Sans KR",sans-serif;padding:6px 12px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+h1{font:400 clamp(30px,6vw,46px)/1.08 "Black Han Sans",sans-serif;margin:10px 0 4px}
+.sub{color:var(--mut);margin:0 0 12px;max-width:66ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:960px){.grid{grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:start}.left{position:sticky;top:12px}}
+.panel{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px}
+h2{font-size:18px;margin:0 0 8px}
+.sbox{position:relative}
+.sbox input{width:100%;font:16px "Noto Sans KR",sans-serif;padding:12px 14px 12px 40px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:48px}
+.sbox input:focus{outline:3px solid var(--red);outline-offset:1px}
+.sbox::before{content:"🔍";position:absolute;left:13px;top:12px;font-size:16px;opacity:.7}
+.dd{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #0003;max-height:330px;overflow-y:auto;padding:4px;margin:0;list-style:none}
+.dd li{padding:9px 10px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.dd li[aria-selected=true],.dd li:hover{background:var(--soft)}
+.dd small{color:var(--mut)}.dd .none{cursor:default;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font:500 14px "Noto Sans KR",sans-serif;min-height:38px;padding:0 12px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.cell:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.lbl{font-size:13px;color:var(--mut);margin:12px 0 0}
+.sel{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 6px 5px 12px;border-radius:18px;background:var(--soft);font-size:14px;border:1.5px solid transparent;cursor:pointer;color:var(--ink);font-family:inherit}
+.pill.on{border-color:var(--ink);font-weight:700}
+.pill .x{border:0;background:none;color:var(--mut);font-size:16px;cursor:pointer;min-width:28px;min-height:28px;border-radius:50%}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.tile{background:var(--soft);border-radius:12px;padding:9px 10px}
+.tile small{display:block;color:var(--mut);font-size:12px;line-height:1.3}
+.tile b{display:block;font-size:16px;line-height:1.25;margin-top:2px}
+.tile span{display:block;font-size:12px;color:var(--mut)}
+.banner{background:light-dark(#fff6df,#2d2614);border:1px solid light-dark(#f0d9a0,#5a4a1f);border-radius:12px;padding:9px 12px;font-size:14px;margin:0 0 12px}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;align-items:center}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow{font-size:12px;color:var(--mut);text-align:center;padding:2px 0}
+.cell{position:relative;border:0;border-radius:8px;min-height:54px;padding:4px 5px;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;color:var(--t1)}
+.cell .d{font-size:13px;font-weight:700;line-height:1.1}
+.cell .m{font-size:10.5px;line-height:1.15;opacity:.95}
+.cell.blank{background:none;cursor:default}
+.cell.past{opacity:.35}
+.cell.on{outline:3px solid var(--red);outline-offset:1px}
+.cell.typ{box-shadow:inset 0 0 0 2px light-dark(#ffffffaa,#00000066)}
+.cell.closed{background:repeating-linear-gradient(135deg,var(--hatch) 0 4px,transparent 4px 8px);color:var(--ink);border:1.5px solid var(--hatch)}
+.cell .hol{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px #fff}
+.cell .star{position:absolute;right:4px;bottom:3px;font-size:13px;line-height:1}
+.L1{background:var(--l1);color:var(--t1)}.L2{background:var(--l2);color:var(--t2)}.L3{background:var(--l3);color:var(--t3)}.L4{background:var(--l4);color:var(--t4)}.L5{background:var(--l5);color:var(--t5)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--mut);margin-top:10px;align-items:center}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+.legend .hc{background:repeating-linear-gradient(135deg,var(--hatch) 0 3px,transparent 3px 6px);border:1px solid var(--hatch)}
+.legend .hd{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.cmpw{overflow-x:auto;border-radius:10px;-webkit-overflow-scrolling:touch}
+table.cmp{border-collapse:separate;border-spacing:3px;font-size:12px}
+table.cmp th{font-weight:500;color:var(--mut);padding:0 2px;white-space:nowrap;text-align:center}
+table.cmp th.pl{position:sticky;left:0;background:var(--card);text-align:left;color:var(--ink);font-size:13px;min-width:118px;max-width:150px;white-space:normal;line-height:1.2;z-index:1;padding-right:6px}
+table.cmp td{padding:0}
+table.cmp .cell{min-height:34px;width:30px;min-width:30px;padding:2px;align-items:center;justify-content:center}
+table.cmp .cell .d{font-size:11px}
+table.cmp th.we{color:var(--ink)}
+.det{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.det h3{margin:0 0 6px;font-size:17px}
+.dl{display:grid;gap:6px;margin:8px 0}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px}
+.bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin-top:3px}.bar i{display:block;height:100%;border-radius:0 4px 4px 0}
+.badge{font-size:12.5px;padding:3px 8px;border-radius:10px;white-space:nowrap;font-weight:500}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.acts a,.acts button{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:0 12px;border-radius:19px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 14px "Noto Sans KR",sans-serif;text-decoration:none;cursor:pointer}
+.now{display:grid;gap:10px}
+.nr b{font-size:15px}
+.hours{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin-top:4px}
+.hours div{height:22px;border-radius:3px}
+.hl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;font-size:10px;color:var(--mut);text-align:center}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.plan label{font-size:13px;color:var(--mut);display:grid;gap:3px}
+.plan input{font:15px "Noto Sans KR",sans-serif;padding:8px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:42px;width:100%}
+table.pt{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+table.pt td,table.pt th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.pt th{font-size:12px;color:var(--mut);font-weight:500}
+.mut{color:var(--mut);font-size:13.5px}
+.sect{margin-top:16px}
+details.how{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--card)}
+details.how summary{cursor:pointer;font-weight:700}
+footer{color:var(--mut);font-size:13.5px;margin-top:20px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:20px;font-size:14px;z-index:50}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:420px){.cell{min-height:48px;padding:3px 4px}.cell .m{font-size:9.5px}.tile b{font-size:14.5px}.tile{padding:8px}}
+@media (forced-colors:active){.cell{border:1px solid CanvasText}}
+</style><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c,ad_storage:c,ad_user_data:c,ad_personalization:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-J9FYN22C56');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
+</head><body><main>
+<div class="top"><p class="crumbs"><a href="./" data-t="back">← Korea this week map</a> · <a href="pharmacies.html" data-t="nav_ph">Pharmacies open now</a> · <a href="transport-guide.html" data-t="nav_tr">Getting around</a></p>
+<div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ko" aria-pressed="false">한국어</button></div></div>
+<h1 data-t="h1">Quiet days</h1>
+<p class="sub" data-t="sub">Pick a sight and see which of the next 30 days is least crowded, which days it is closed, and how busy it is right now.</p>
+<p class="banner" id="banner" hidden></p>
+<div class="grid">
+<div class="left">
+<section class="panel" aria-labelledby="pk">
+<h2 id="pk" data-t="pick">Where do you want to go?</h2>
+<div class="sbox"><label class="sr" for="q" data-t="search">Search a place</label>
+<input id="q" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="dd" aria-autocomplete="list" placeholder="Gyeongbokgung, 명동, Haeundae…">
+<ul class="dd" id="dd" role="listbox" hidden></ul></div>
+<div class="row" id="regs" role="group" aria-label="Region"><button class="chip" data-r="seoul" aria-pressed="true" data-t="r_seoul">Seoul</button><button class="chip" data-r="busan" aria-pressed="false" data-t="r_busan">Busan</button><button class="chip" data-r="jeju" aria-pressed="false" data-t="r_jeju">Jeju</button><button class="chip" data-r="more" aria-pressed="false" data-t="r_more">More</button></div>
+<div class="row" id="pop" aria-label="Popular places"></div>
+<p class="lbl" data-t="chosen">Your places (up to 4). Tap one to see its calendar.</p>
+<div class="sel" id="sel"></div>
+<div class="tiles" id="tiles" aria-live="polite"></div>
+</section>
+<section class="panel sect" id="nowp" hidden aria-labelledby="nh"><h2 id="nh" data-t="now_h">Right now</h2><div class="now" id="now"></div><p class="mut" id="nowsrc"></p></section>
+</div>
+<div class="right">
+<section class="panel" aria-labelledby="ch">
+<div class="tabs"><h2 id="ch" style="margin:0 8px 0 0" data-t="cal_h">Crowd calendar</h2><span style="flex:1"></span><button class="chip" id="vcal" aria-pressed="true" data-t="v_cal">Calendar</button><button class="chip" id="vcmp" aria-pressed="false" data-t="v_cmp">Compare</button></div>
+<p class="mut" id="calfor" style="margin:0 0 8px"></p>
+<div id="view"></div>
+<div class="legend" id="legend"></div>
+<div class="det" id="det" aria-live="polite"></div>
+</section>
+<section class="panel sect" aria-labelledby="ph2">
+<h2 id="ph2" data-t="plan_h">Plan my days</h2>
+<p class="mut" style="margin:0 0 8px" data-t="plan_p">Enter your trip dates. Each of your places goes on its quietest open day.</p>
+<div class="plan"><label><span data-t="from">From</span><input type="date" id="pf"></label><label><span data-t="to">To</span><input type="date" id="pt"></label></div>
+<div id="planout"></div>
+</section>
+</div>
+</div>
+<details class="how"><summary data-t="how_h">How to read this</summary><div id="how"></div></details>
+<footer id="foot"></footer>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T={en:{back:'← Korea this week map',nav_ph:'Pharmacies open now',nav_tr:'Getting around',h1:'Quiet days',sub:'Pick a sight and see which of the next 30 days is least crowded, which days it is closed, and how busy it is right now.',pick:'Where do you want to go?',search:'Search a place',ph:'Gyeongbokgung, 명동, Haeundae…',r_seoul:'Seoul',r_busan:'Busan',r_jeju:'Jeju',r_more:'More',chosen:'Your places (up to 4). Tap one to see its calendar.',now_h:'Right now',cal_h:'Crowd calendar',v_cal:'Calendar',v_cmp:'Compare',plan_h:'Plan my days',plan_p:'Enter your trip dates. Each of your places goes on its quietest open day.',from:'From',to:'To',how_h:'How to read this',
+lv:['','Very quiet','Quiet','Moderate','Busy','Very busy'],now4:['','Relaxed','Normal','Getting busy','Crowded'],closed:'Closed',hol:'Public holiday',quiet3:'One of the 3 quietest open days',
+t_quiet:'Quietest day',t_busy:'Busiest day',t_now:'Right now',t_closed:'Closed on',t_none:'No closing day',t_open:'Open every day',typ:'usually',
+noplace:'Add a place above to see its calendar.',nomatch:'No place matches. Try the English or Korean name, or a district like Jongno.',max:'You can compare up to 4 places. Remove one first.',
+cal_for:p=>`Showing ${p}. Tap a day for details.`,cmp_for:'Each row is one place. Tap a square for that day.',cmp_need:'Add a second place to compare.',
+typ_banner:'The 30-day forecast is not connected yet, so the calendar shows the usual weekly pattern (weekends and holidays busiest) and real closing days.',
+sample_banner:'Test data: these numbers are made up for checking the page.',stale:d=>`Forecast from ${d}. It is a few days old.`,
+day_none:'Not in the forecast',nofc:'No forecast for this place yet. Showing the usual weekly pattern.',
+a_ics:'Add to calendar',a_ev:'Events near here',a_map:'Google Maps',a_nmap:'Naver Map',a_share:'Copy link',copied:'Link copied',
+now_src:t=>`Seoul real-time city data, ${t}. Bars show the next 12 hours.`,now_best:h=>`Calmest in the next 12 hours: around ${h}`,now_none:'Live levels cover about 120 busy spots in Seoul only.',
+pl_need:'Add places above, then pick your dates.',pl_dates:'Pick a start and end date (up to 30 days).',pl_day:'Day',pl_place:'Place',pl_lvl:'Crowd',pl_ics:'Add plan to calendar',pl_copy:'Copy plan',pl_closed:p=>`${p} is closed on all your dates.`,pl_out:'Some days are outside the 30-day forecast; they use the usual weekly pattern.',
+how:`<p><b>What the colours mean.</b> Light squares are quiet days, dark squares are busy days. ★ marks the 3 quietest days when the place is open. Hatched squares are closing days. A red dot is a public holiday.</p><p><b>Where the forecast comes from.</b> The Korea Tourism Organization predicts, for each tourist spot, how busy it will be on each of the next 30 days, from mobile phone movement data since 2018. 100 is the busiest that place usually gets. It is a model estimate, not a head count.</p><p><b>Compare days, not places.</b> The score is relative to each place. A "Quiet" day at Gyeongbokgung can still mean more people than a "Busy" day at a small street, so use the colours to pick the day for each place.</p><p><b>Right now</b> comes from Seoul's real-time city data for about 120 spots, updated during the day, with a forecast for the next 12 hours.</p><p><b>Closing days.</b> Palaces close one weekday a week. If that day is a public holiday they open and close the next weekday instead. Always check the official site before you go.</p>`,
+foot:`Sources: Korea Tourism Organization, tourist spot concentration rate forecast (data.go.kr, free to reuse); Seoul Metropolitan Government, real-time city data (population); closing days checked December 2026 on official sites. Forecasts are estimates and can be wrong, especially on festival days and in bad weather.`,
+ics_d:(p,l)=>`Crowd forecast: ${l}. From navaltool.com/korea/quiet-days.html`},
+ko:{back:'← 이번 주 한국 지도',nav_ph:'지금 문 연 약국',nav_tr:'교통 안내',h1:'덜 붐비는 날',sub:'가고 싶은 곳을 고르면 앞으로 30일 중 덜 붐비는 날, 쉬는 날, 지금 얼마나 붐비는지 바로 보여 줘요.',pick:'어디 가세요?',search:'장소 검색',ph:'경복궁, Myeongdong, 해운대…',r_seoul:'서울',r_busan:'부산',r_jeju:'제주',r_more:'그 밖',chosen:'고른 장소 (최대 4곳). 누르면 그 장소 달력이 나와요.',now_h:'지금 혼잡도',cal_h:'혼잡 달력',v_cal:'달력',v_cmp:'비교',plan_h:'여행 일정 짜기',plan_p:'여행 날짜를 넣으면 장소마다 문 여는 날 중 가장 한산한 날에 배치해요.',from:'시작',to:'끝',how_h:'보는 법',
+lv:['','매우 한산','한산','보통','붐빔','매우 붐빔'],now4:['','여유','보통','약간 붐빔','붐빔'],closed:'휴무',hol:'공휴일',quiet3:'문 여는 날 중 가장 한산한 3일',
+t_quiet:'가장 한산한 날',t_busy:'가장 붐비는 날',t_now:'지금',t_closed:'휴무일',t_none:'휴무 없음',t_open:'매일 개방',typ:'평소 기준',
+noplace:'위에서 장소를 고르면 달력이 나와요.',nomatch:'맞는 장소가 없어요. 한글·영문 이름이나 종로 같은 구 이름으로 찾아보세요.',max:'최대 4곳까지 비교할 수 있어요. 하나를 먼저 빼 주세요.',
+cal_for:p=>`${p} 달력이에요. 날짜를 누르면 자세히 나와요.`,cmp_for:'한 줄이 한 장소예요. 칸을 누르면 그날 정보가 나와요.',cmp_need:'비교하려면 장소를 하나 더 고르세요.',
+typ_banner:'30일 예측 데이터가 아직 연결되지 않아, 평소 요일 패턴(주말·공휴일이 가장 붐빔)과 실제 휴무일로 보여 드려요.',
+sample_banner:'시험용 데이터예요. 화면 점검을 위해 만든 숫자예요.',stale:d=>`${d} 기준 예측이에요. 며칠 지난 데이터예요.`,
+day_none:'예측 범위 밖',nofc:'이 장소는 아직 예측이 없어요. 평소 요일 패턴으로 보여 드려요.',
+a_ics:'캘린더에 추가',a_ev:'근처 행사 보기',a_map:'구글 지도',a_nmap:'네이버 지도',a_share:'링크 복사',copied:'링크를 복사했어요',
+now_src:t=>`서울 실시간 도시데이터, ${t} 기준. 막대는 앞으로 12시간이에요.`,now_best:h=>`앞으로 12시간 중 가장 여유: ${h}쯤`,now_none:'실시간 혼잡도는 서울 주요 120여 곳만 제공돼요.',
+pl_need:'위에서 장소를 고르고 날짜를 넣으세요.',pl_dates:'시작일과 종료일을 고르세요 (최대 30일).',pl_day:'날짜',pl_place:'장소',pl_lvl:'혼잡',pl_ics:'일정 캘린더에 추가',pl_copy:'일정 복사',pl_closed:p=>`${p}은(는) 고른 날짜에 모두 휴무예요.`,pl_out:'30일 예측 범위를 벗어난 날은 평소 요일 패턴으로 계산했어요.',
+how:`<p><b>색이 뜻하는 것.</b> 옅은 칸은 한산한 날, 진한 칸은 붐비는 날이에요. ★는 문 여는 날 중 가장 한산한 3일이에요. 빗금 칸은 휴무일, 빨간 점은 공휴일이에요.</p><p><b>예측 출처.</b> 한국관광공사가 2018년부터의 휴대폰 이동 데이터로 관광지마다 앞으로 30일의 집중률을 예측해요. 100은 그 장소가 가장 붐빌 때예요. 실제 인원수가 아니라 모델 추정치예요.</p><p><b>장소끼리가 아니라 날짜끼리 비교하세요.</b> 점수는 장소마다 상대값이라, 경복궁의 '한산'한 날이 작은 거리의 '붐빔'보다 사람이 더 많을 수 있어요. 장소별로 언제 갈지 고르는 데 쓰세요.</p><p><b>지금 혼잡도</b>는 서울시 실시간 도시데이터(주요 120여 곳)이며, 낮 동안 갱신되고 앞으로 12시간 예측이 함께 나와요.</p><p><b>휴무일.</b> 궁궐은 매주 하루 쉬어요. 휴무일이 공휴일이면 문을 열고 다음 평일에 쉬어요. 가기 전에 공식 사이트를 꼭 확인하세요.</p>`,
+foot:`출처: 한국관광공사 관광지 집중률 방문자 추이 예측 정보(공공데이터포털, 이용 제한 없음), 서울특별시 실시간 도시데이터(인구), 휴무일은 2026년 12월 공식 사이트에서 확인. 예측은 추정치라 축제일이나 날씨가 나쁠 때 크게 다를 수 있어요.`,
+ics_d:(p,l)=>`혼잡 예측: ${l}. navaltool.com/korea/quiet-days.html`}};
+const kst=()=>new Date(Date.now()+(new Date().getTimezoneOffset()+540)*6e4);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const today=D(iso(kst()));
+let lang=(()=>{const h=/[#&]lang=(en|ko)/.exec(location.hash);if(h)return h[1];try{const s=localStorage.getItem('nt_qd_lang');if(s)return s}catch(e){}return /^ko/i.test(navigator.language||'')?'ko':'en'})();
+const t=k=>T[lang][k];
+let P=[],byId={},F={source:'none',days:0},NOW=null,CL={},H=new Set();
+let sel=[],focus=null,view='cal',day=null,reg='seoul',ddI=-1,ddList=[];
+// ---- names and search
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const cho=s=>[...String(s)].map(c=>{const k=c.charCodeAt(0)-0xAC00;return k>=0&&k<11172?CHO[Math.floor(k/588)]:c}).join('');
+const nrm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').toLowerCase().replace(/[^0-9a-z\uac00-\ud7a3\u3131-\u314e]/g,'');
+const nm=p=>lang==='ko'?p.ko:p.en, nm2=p=>lang==='ko'?p.en:p.ko;
+const area=p=>{const a=String(p.area||'').split(' / ');return a.length>1?(lang==='ko'?a[1]:a[0]):a[0]};
+function score(p,q){const qq=nrm(q);if(!qq)return 0;const isCho=/^[ㄱ-ㅎ]+$/.test(qq);
+ const keys=isCho?[cho(nrm(p.ko))]:[p.en,p.ko,...(p.al||[]),p.area||'',p.kto||''].map(nrm);let best=0;
+ keys.forEach((k,j)=>{if(!k)return;const w=j<2?10:0;let s=0;if(k===qq)s=100;else if(k.startsWith(qq))s=80;else if(k.includes(qq))s=60;
+  else if(qq.length>=3){let i=0;for(const c of k){if(c===qq[i])i++;if(i===qq.length)break}if(i===qq.length)s=30}if(s)best=Math.max(best,s+w)});
+ return best?best+(p.top?5:0)+(p.f?2:0):0}
+function search(q){return P.map(p=>[p,score(p,q)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||(a[0].en>b[0].en?1:-1)).slice(0,12).map(x=>x[0])}
+function showDD(){const q=$('q').value.trim(),dd=$('dd');if(!q){dd.hidden=true;$('q').setAttribute('aria-expanded','false');return}
+ ddList=search(q);ddI=ddList.length?0:-1;
+ dd.innerHTML=ddList.length?ddList.map((p,i)=>`<li role="option" id="o${i}" data-id="${esc(p.id)}" aria-selected="${i===ddI}"><span>${esc(nm(p))}<br><small>${esc(nm2(p))}${p.area?' · '+esc(area(p)):''}</small></span><small>${sel.includes(p.id)?'✓':'+'}</small></li>`).join(''):`<li class="none">${esc(t('nomatch'))}</li>`;
+ dd.hidden=false;$('q').setAttribute('aria-expanded','true')}
+function moveDD(n){if(!ddList.length)return;ddI=(ddI+n+ddList.length)%ddList.length;[...$('dd').children].forEach((li,i)=>li.setAttribute('aria-selected',i===ddI));$('q').setAttribute('aria-activedescendant','o'+ddI);$('o'+ddI)?.scrollIntoView({block:'nearest'})}
+function choose(id){if(!id)return;if(!sel.includes(id)){if(sel.length>=4){toast(t('max'));return}sel.push(id)}focus=id;$('q').value='';$('dd').hidden=true;$('q').setAttribute('aria-expanded','false');day=null;update()}
+// ---- crowd values
+const isHol=d=>H.has(iso(d));
+function closedOn(p,d){const c=CL[p.cl];if(!c||!c.closed.length)return false;if(isHol(d))return false;
+ if(c.closed.includes(d.getDay()))return true;let y=add(d,-1);while(isHol(y)){if(c.closed.includes(y.getDay()))return true;y=add(y,-1)}return false}
+function typical(d){if(isHol(d))return 88;const w=d.getDay();let v=[72,40,35,35,40,55,85][w];if(isHol(add(d,1))&&w!==6)v+=10;return v}
+const fStart=()=>F.start?D(F.start):null;
+function val(p,d){const s=fStart();if(s&&p.f){const i=Math.round((d-s)/864e5);if(i>=0&&i<p.f.length&&p.f[i]!=null)return{v:p.f[i],typ:false}}return{v:typical(d),typ:true}}
+const lvl=v=>v<=20?1:v<=40?2:v<=60?3:v<=80?4:5;
+function days(){const s=fStart();let a=today;if(s&&s>a)a=s;const n=s&&F.days?Math.max(1,F.days-Math.round((a-s)/864e5)):30;return Array.from({length:Math.min(n,30)},(_,i)=>add(a,i))}
+function info(p,d){const c=closedOn(p,d),x=val(p,d);return{closed:c,v:x.v,typ:x.typ,l:lvl(x.v)}}
+function quiet3(p,ds){return new Set(ds.map(d=>[d,info(p,d)]).filter(x=>!x[1].closed).sort((a,b)=>a[1].v-b[1].v||a[0]-b[0]).slice(0,3).map(x=>iso(x[0])))}
+const fmtD=(d,o)=>d.toLocaleDateString(lang==='ko'?'ko-KR':'en-GB',o||{weekday:'short',day:'numeric',month:'short'});
+// ---- render
+function renderPop(){const L=P.filter(p=>p.top&&p.reg===reg);$('pop').innerHTML=L.map(p=>`<button class="chip" data-id="${esc(p.id)}" aria-pressed="${sel.includes(p.id)}">${esc(nm(p))}</button>`).join('')}
+function renderSel(){$('sel').innerHTML=sel.length?sel.map(id=>{const p=byId[id];return `<span class="pill${id===focus?' on':''}" data-id="${esc(id)}" role="button" tabindex="0" aria-pressed="${id===focus}">${esc(nm(p))}<button class="x" data-x="${esc(id)}" aria-label="Remove ${esc(p.en)}">×</button></span>`}).join(''):`<span class="mut">${esc(t('noplace'))}</span>`}
+function renderTiles(){const p=byId[focus];if(!p){$('tiles').innerHTML='';return}const ds=days(),open=ds.filter(d=>!closedOn(p,d));
+ const best=open.slice().sort((a,b)=>info(p,a).v-info(p,b).v||a-b)[0],worst=open.slice().sort((a,b)=>info(p,b).v-info(p,a).v||a-b)[0];
+ const tp=info(p,best||today).typ?` <span>(${esc(t('typ'))})</span>`:'';
+ let third;const n=NOW&&NOW.places[p.id];
+ if(n)third=`<div class="tile"><small>${esc(t('t_now'))}</small><b>${esc(t('now4')[n.lvl])}</b><span>${esc(n.t.slice(11))}</span></div>`;
+ else{const c=CL[p.cl];const wd=c&&c.closed.length?c.closed.map(w=>new Date(2026,10,1+((w-0+7)%7)).toLocaleDateString(lang==='ko'?'ko-KR':'en-GB',{weekday:lang==='ko'?'short':'long'})).join(', '):'';
+  third=`<div class="tile"><small>${esc(t('t_closed'))}</small><b>${esc(wd||(c?t('t_none'):t('t_open')))}</b></div>`}
+ $('tiles').innerHTML=(best?`<div class="tile"><small>${esc(t('t_quiet'))}</small><b>${esc(fmtD(best))}</b><span>${esc(t('lv')[info(p,best).l])}${tp}</span></div>`:'')+(worst?`<div class="tile"><small>${esc(t('t_busy'))}</small><b>${esc(fmtD(worst))}</b><span>${esc(t('lv')[info(p,worst).l])}${tp}</span></div>`:'')+third}
+function cellHTML(p,d,q3,small){const x=info(p,d),k=iso(d),on=day===k;
+ const cls=x.closed?'closed':'L'+x.l;const tip=`${fmtD(d)}: ${x.closed?t('closed'):t('lv')[x.l]}${isHol(d)?' · '+t('hol'):''}`;
+ const lab=small?`<span class="d">${d.getDate()}</span>`:`<span class="d">${d.getDate()}${d.getDate()===1||d===days()[0]?' '+esc(d.toLocaleDateString(lang==='ko'?'ko-KR':'en-GB',{month:'short'})):''}</span><span class="m">${x.closed?esc(t('closed')):esc(t('lv')[x.l])}</span>`;
+ return `<button class="cell ${cls}${x.typ&&!x.closed?' typ':''}${on?' on':''}" data-d="${k}" data-id="${esc(p.id)}" title="${esc(tip)}" aria-label="${esc(nm(p)+', '+tip)}">${lab}${isHol(d)?'<i class="hol"></i>':''}${q3.has(k)?'<span class="star" aria-hidden="true">★</span>':''}</button>`}
+function renderView(){const ds=days();$('vcal').setAttribute('aria-pressed',view==='cal');$('vcmp').setAttribute('aria-pressed',view==='cmp');
+ if(!sel.length){$('view').innerHTML=`<p class="mut">${esc(t('noplace'))}</p>`;$('calfor').textContent='';return}
+ if(view==='cmp'&&sel.length<2){view='cal';return renderView()}
+ if(view==='cal'){const p=byId[focus],q3=quiet3(p,ds);$('calfor').textContent=t('cal_for')(nm(p))+(p.f||F.source==='none'?'':' '+t('nofc'));
+  const lead=(ds[0].getDay()+6)%7,dow=[...Array(7)].map((_,i)=>add(new Date(2026,10,30),i).toLocaleDateString(lang==='ko'?'ko-KR':'en-GB',{weekday:'short'}));
+  $('view').innerHTML=`<div class="cal">${dow.map(w=>`<div class="dow">${esc(w)}</div>`).join('')}${'<span class="cell blank"></span>'.repeat(lead)}${ds.map(d=>cellHTML(p,d,q3,false)).join('')}</div>`}
+ else{$('calfor').textContent=t('cmp_for');
+  $('view').innerHTML=`<div class="cmpw"><table class="cmp"><thead><tr><th class="pl"></th>${ds.map(d=>`<th class="${d.getDay()%6===0?'we':''}">${esc(d.toLocaleDateString(lang==='ko'?'ko-KR':'en-GB',{weekday:'narrow'}))}</th>`).join('')}</tr></thead><tbody>${sel.map(id=>{const p=byId[id],q3=quiet3(p,ds);return `<tr><th class="pl" scope="row">${esc(nm(p))}</th>${ds.map(d=>`<td>${cellHTML(p,d,q3,true)}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>`}
+ $('legend').innerHTML=[1,2,3,4,5].map(l=>`<span><i class="L${l}"></i>${esc(t('lv')[l])}</span>`).join('')+`<span><i class="hc"></i>${esc(t('closed'))}</span><span><i class="hd"></i>${esc(t('hol'))}</span><span>★ ${esc(t('quiet3'))}</span>`}
+function renderDet(){if(!day||!sel.length){$('det').innerHTML='';return}const d=D(day),p=byId[focus];
+ const rows=sel.map(id=>{const q=byId[id],x=info(q,d);return `<div class="dr"><div><b style="font-weight:${id===focus?700:500}">${esc(nm(q))}</b><div class="bar"><i class="${x.closed?'':'L'+x.l}" style="width:${x.closed?0:Math.max(6,x.v)}%"></i></div></div><span class="badge ${x.closed?'':'L'+x.l}" ${x.closed?'style="border:1.5px solid var(--hatch)"':''}>${esc(x.closed?t('closed'):t('lv')[x.l])}${x.typ&&!x.closed?' ('+esc(t('typ'))+')':''}</span></div>`}).join('');
+ const near=p.lat?`<a href="./#near=${p.lat},${p.lng}">🎉 ${esc(t('a_ev'))}</a>`:'';
+ const q=encodeURIComponent(p.ko);const maps=p.lat?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.en)}&query_place_id=" target="_blank" rel="noopener">🗺 ${esc(t('a_map'))}</a><a href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener">🧭 ${esc(t('a_nmap'))}</a>`:`<a href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener">🧭 ${esc(t('a_nmap'))}</a>`;
+ $('det').innerHTML=`<h3>${esc(fmtD(d,{weekday:'long',day:'numeric',month:'long'}))}${isHol(d)?` · <span style="color:var(--red)">${esc(t('hol'))}</span>`:''}</h3><div class="dl">${rows}</div><div class="acts"><button id="ics1">📅 ${esc(t('a_ics'))}</button>${near}${maps}<button id="share">🔗 ${esc(t('a_share'))}</button></div>`}
+function renderNow(){const L=sel.map(id=>[byId[id],NOW&&NOW.places[id]]).filter(x=>x[1]);
+ if(!NOW||!sel.length){$('nowp').hidden=true;return}$('nowp').hidden=false;
+ if(!L.length){$('now').innerHTML=`<p class="mut" style="margin:0">${esc(t('now_none'))}</p>`;$('nowsrc').textContent='';return}
+ const lv4=[0,1,2,4,5];
+ $('now').innerHTML=L.map(([p,n])=>{const fc=n.fc||[];let best=null;fc.forEach(f=>{if(!best||f[1]<best[1])best=f});
+  return `<div class="nr"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>${esc(nm(p))}</b><span class="badge L${lv4[n.lvl]}">${esc(t('now4')[n.lvl])}</span></div>${fc.length?`<div class="hours" aria-label="${esc(nm(p))} next 12 hours">${fc.map(f=>`<div class="L${lv4[f[1]]}" title="${esc(f[0].slice(11)+' '+t('now4')[f[1]])}"></div>`).join('')}</div><div class="hl">${fc.map((f,i)=>`<span>${i%3===0?esc(f[0].slice(11,13)):''}</span>`).join('')}</div>${best?`<p class="mut" style="margin:2px 0 0">${esc(t('now_best')(best[0].slice(11)))}</p>`:''}`:''}</div>`}).join('');
+ $('nowsrc').textContent=t('now_src')(NOW.updated||'')}
+function plan(){const a=$('pf').value,b=$('pt').value,out=$('planout');if(!sel.length){out.innerHTML=`<p class="mut">${esc(t('pl_need'))}</p>`;return null}
+ if(!a||!b||b<a){out.innerHTML=`<p class="mut">${esc(t('pl_dates'))}</p>`;return null}
+ const ds=[];for(let d=D(a);d<=D(b)&&ds.length<30;d=add(d,1))ds.push(d);
+ const ps=sel.map(id=>byId[id]),cap=Math.ceil(ps.length/ds.length),cnt={},res=[],bad=[];let outside=false;
+ ps.map(p=>[p,ds.filter(d=>!closedOn(p,d))]).sort((x,y)=>x[1].length-y[1].length).forEach(([p,open])=>{
+  const c=open.slice().sort((x,y)=>info(p,x).v-info(p,y).v||x-y);const pick=c.find(d=>(cnt[iso(d)]||0)<cap)||c[0];
+  if(!pick){bad.push(p);return}cnt[iso(pick)]=(cnt[iso(pick)]||0)+1;const x=info(p,pick);if(x.typ)outside=true;res.push({p,d:pick,x})});
+ res.sort((x,y)=>x.d-y.d);
+ out.innerHTML=(res.length?`<table class="pt"><thead><tr><th>${esc(t('pl_day'))}</th><th>${esc(t('pl_place'))}</th><th>${esc(t('pl_lvl'))}</th></tr></thead><tbody>${res.map(r=>`<tr><td>${esc(fmtD(r.d))}</td><td>${esc(nm(r.p))}</td><td><span class="badge L${r.x.l}">${esc(t('lv')[r.x.l])}</span></td></tr>`).join('')}</tbody></table>`:'')+
+  bad.map(p=>`<p class="mut">${esc(t('pl_closed')(nm(p)))}</p>`).join('')+(outside&&F.source!=='none'?`<p class="mut">${esc(t('pl_out'))}</p>`:'')+
+  (res.length?`<div class="acts"><button id="icsAll">📅 ${esc(t('pl_ics'))}</button><button id="copyPlan">📋 ${esc(t('pl_copy'))}</button><button id="share2">🔗 ${esc(t('a_share'))}</button></div>`:'');
+ return res}
+let lastPlan=null;
+function i18n(){document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(typeof v==='string')e.textContent=v});
+ $('q').placeholder=t('ph');document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+ $('how').innerHTML=t('how');$('foot').innerHTML=esc(t('foot'))+` · <a href="/korea/">Korea this week</a> · <a href="/privacy.html">Privacy</a>`;
+ const bn=$('banner');bn.hidden=true;if(F.source==='none'){bn.textContent=t('typ_banner');bn.hidden=false}else if(F.source==='sample'){bn.textContent=t('sample_banner');bn.hidden=false}
+ else if(F.updated&&(today-D(F.updated.slice(0,10)))/864e5>3){bn.textContent=t('stale')(F.updated.slice(0,10));bn.hidden=false}}
+function hash(){const h=[];if(sel.length)h.push('p='+sel.join(','));if(focus&&focus!==sel[0])h.push('f='+focus);if(day)h.push('d='+day);if($('pf').value&&$('pt').value)h.push('trip='+$('pf').value+'_'+$('pt').value);h.push('lang='+lang);history.replaceState(null,'','#'+h.join('&'))}
+function update(){if(focus&&!sel.includes(focus))focus=sel[0]||null;if(!focus&&sel.length)focus=sel[0];renderPop();renderSel();renderTiles();renderView();renderDet();renderNow();lastPlan=plan();hash()}
+// ---- exports
+function ics(evts){const st=s=>s.replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+ const body=evts.map((e,i)=>`BEGIN:VEVENT\r\nUID:qd-${iso(e.d)}-${e.p.id}-${i}@navaltool.com\r\nDTSTAMP:${stamp}\r\nDTSTART;VALUE=DATE:${iso(e.d).replace(/-/g,'')}\r\nDTEND;VALUE=DATE:${iso(add(e.d,1)).replace(/-/g,'')}\r\nSUMMARY:${st(nm(e.p))}\r\nDESCRIPTION:${st(t('ics_d')(nm(e.p),e.x.closed?t('closed'):t('lv')[e.x.l]))}\r\n${e.p.lat?`GEO:${e.p.lat};${e.p.lng}\r\n`:''}END:VEVENT`).join('\r\n');
+ const blob=new Blob([`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//NavalTool//Quiet days//EN\r\nCALSCALE:GREGORIAN\r\n${body}\r\nEND:VCALENDAR\r\n`],{type:'text/calendar'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='quiet-days.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);gtag('event','qd_ics')}
+function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;e.setAttribute('role','status');document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
+function copy(txt){(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast(t('copied')),()=>prompt('',txt))}
+// ---- events
+$('q').addEventListener('input',showDD);$('q').addEventListener('focus',showDD);
+$('q').addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();moveDD(1)}else if(e.key==='ArrowUp'){e.preventDefault();moveDD(-1)}else if(e.key==='Enter'){e.preventDefault();if(ddList[ddI])choose(ddList[ddI].id)}else if(e.key==='Escape'){$('dd').hidden=true}});
+$('dd').addEventListener('mousedown',e=>e.preventDefault());$('dd').addEventListener('click',e=>{const li=e.target.closest('li[data-id]');if(li)choose(li.dataset.id)});
+document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))$('dd').hidden=true});
+$('regs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;reg=b.dataset.r;[...$('regs').children].forEach(c=>c.setAttribute('aria-pressed',c===b));renderPop()});
+$('pop').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const id=b.dataset.id;if(sel.includes(id)&&focus===id){sel=sel.filter(x=>x!==id);update()}else choose(id)});
+$('sel').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(x){sel=sel.filter(i=>i!==x.dataset.x);update();return}const p=e.target.closest('.pill');if(p){focus=p.dataset.id;view='cal';update()}});
+$('sel').addEventListener('keydown',e=>{const p=e.target.closest('.pill');if(p&&(e.key==='Enter'||e.key===' ')&&e.target===p){e.preventDefault();focus=p.dataset.id;view='cal';update()}});
+$('vcal').onclick=()=>{view='cal';update()};$('vcmp').onclick=()=>{if(sel.length<2){toast(t('cmp_need'));return}view='cmp';update()};
+$('view').addEventListener('click',e=>{const c=e.target.closest('.cell[data-d]');if(!c)return;day=day===c.dataset.d&&focus===c.dataset.id?null:c.dataset.d;focus=c.dataset.id;renderSel();renderTiles();renderView();renderDet();hash();if(day&&matchMedia('(max-width:959px)').matches)$('det').scrollIntoView({block:'nearest',behavior:'smooth'})});
+$('det').addEventListener('click',e=>{if(e.target.closest('#ics1')){const d=D(day);ics(sel.map(id=>({p:byId[id],d,x:info(byId[id],d)})).filter(o=>o.p.id===focus))}if(e.target.closest('#share'))copy(location.href)});
+$('planout').addEventListener('click',e=>{if(e.target.closest('#icsAll')&&lastPlan)ics(lastPlan);if(e.target.closest('#share2'))copy(location.href);
+ if(e.target.closest('#copyPlan')&&lastPlan)copy(lastPlan.map(r=>`${fmtD(r.d)}  ${nm(r.p)} (${t('lv')[r.x.l]})`).join('\n')+'\n'+location.href)});
+['pf','pt'].forEach(id=>$(id).addEventListener('change',()=>{if(id==='pf'&&$('pf').value&&(!$('pt').value||$('pt').value<$('pf').value))$('pt').value=iso(add(D($('pf').value),3));lastPlan=plan();hash()}));
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('nt_qd_lang',lang)}catch(_){}i18n();update()});
+// ---- load
+const J=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+Promise.all([J('data/crowd.json'),J('data/crowd-now.json'),J('data/closures.json'),J('data/pharmacies.json')]).then(([c,n,cl,ph])=>{
+ if(c)F=c;P=(c&&c.places)||[];P.forEach(p=>byId[p.id]=p);NOW=n&&n.places&&Object.keys(n.places).length?n:null;
+ (cl&&cl.places||[]).forEach(x=>CL[x.name]=x);H=new Set(ph&&ph.holidays||[]);
+ const h=new URLSearchParams(location.hash.slice(1));
+ sel=(h.get('p')||'').split(',').filter(id=>byId[id]).slice(0,4);if(!sel.length&&byId.gyeongbokgung)sel=['gyeongbokgung'];
+ focus=byId[h.get('f')]&&sel.includes(h.get('f'))?h.get('f'):sel[0]||null;day=/^\d{4}-\d\d-\d\d$/.test(h.get('d')||'')?h.get('d'):null;
+ const tr=/^(\d{4}-\d\d-\d\d)_(\d{4}-\d\d-\d\d)$/.exec(h.get('trip')||'');$('pf').value=tr?tr[1]:iso(today);$('pt').value=tr?tr[2]:iso(add(today,3));
+ if(focus&&byId[focus].reg){reg=byId[focus].reg;[...$('regs').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===reg))}
+ if(!P.length)$('view').innerHTML='<p class="mut">Data is not available right now. Please try again later.</p>';
+ i18n();update()});
+i18n();
+}
+</script><p class="nt-foot" style="text-align:center;font-size:13px;color:#7a8594;margin:28px 0 18px">Korea this week is part of <a href="/">NavalTool</a>, free marine and travel tools · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></p>
+</body></html>
