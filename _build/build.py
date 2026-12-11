@@ -16,6 +16,7 @@ ICONS = {
  'quiz': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M10.3 7.6a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1"/><path d="M12 12.2v.1"/><path d="M3 18c2 1.6 4 1.6 6 0s4-1.6 6 0 4 1.6 6 0"/></svg>',
  'shipmap': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/><path d="M5.5 12.5l3-1.2 7 0 3 1.2-3 1.2h-7z" fill="currentColor" stroke="none"/></svg>',
  'distance': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M7 7.5c6 1 1 7 10 9.2" stroke-dasharray="2.5 2.5"/></svg>',
+ 'ukc': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M5 7l1.5 5h11L19 7"/><path d="M12 12v6M10 16l2 2 2-2"/><path d="M2 21h20" stroke-dasharray="2 2"/></svg>',
  'container': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-4 9 4v8l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v8M7.5 10v8M16.5 10v8"/></svg>',
  'route': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M7 17c5-1 3-7 8-9.5"/><path d="M3 9h5M3 6h3" opacity=".6"/></svg>',
  'fuel': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13M7 8h5"/><path d="M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg>',
@@ -87,6 +88,11 @@ TOOLS = [
    "Sea Distance Calculator - Port to Port Distance, Sailing Time & ETA", "Free sea distance calculator: nautical miles between ports, sailing time at any speed, ETA, Suez vs Panama vs Cape of Good Hope, multi-stop voyages and route map."),
   ("해상 거리", "항구 사이 거리(해리), 속력별 항해 일수와 도착 예정 시각. 수에즈·파나마·희망봉 비교.",
    "해상 거리 계산기 - 항구 간 거리, 항해 시간, 도착 예정(ETA)", "무료 해상 거리 계산기: 항구 간 해리 거리, 속력별 항해 시간, ETA, 수에즈·파나마·희망봉 비교, 경유지, 항로 지도.")),
+ ("ukc-squat-calculator/", "ukc.html", "reg", "ukc", "n", True,
+  ("UKC & Squat", "Under keel clearance for port entry: squat, heel and tide, the max safe speed, the lowest tide needed and when you can pass.",
+   "UKC & Squat Calculator - Under Keel Clearance, Safe Speed & Tide Window (Free)", "Free under keel clearance calculator: ship squat by Barrass and Huuska (PIANC), heel, waves and water density, net UKC against the port rule, max safe speed, lowest tide needed, max draft and a tide window."),
+  ("UKC·스쿼트", "입항·얕은 수로의 여유수심: 스쿼트, 횡경사, 조고를 넣으면 안전 최대 속력, 필요한 최소 조고, 통과 가능한 시간대까지.",
+   "UKC·스쿼트 계산기 - 여유수심, 안전 속력, 조석 창 (무료)", "무료 여유수심(UKC) 계산기: Barrass·Huuska(PIANC) 스쿼트, 횡경사, 파랑, 수밀도를 반영한 순 UKC를 항만 기준과 비교하고 안전 최대 속력, 필요한 최소 조고, 최대 흘수, 통과 가능한 시간대를 보여 줍니다.")),
  ("container-load/", "container-load.html", "roro", "container", "s", True,
   ("Container Load", "CBM, weight and how many 20', 40' or high cube containers you need, with a 3D loading plan.",
    "Container Load Calculator - CBM, 20ft/40ft/HC & 3D Loading Plan", "Free container load calculator: total CBM and weight, number of 20ft, 40ft and 40ft high cube containers, pallets, stacking rules and a 3D loading plan."),
@@ -181,6 +187,7 @@ NAV = {lang: [(h, TOOL_BY[h][6 if lang == "en" else 7][0]) for h in TOPNAV] + [(
 KEYS = {
  "container-tracking/": "container tracking track trace bl bill of lading booking number msc maersk cma cosco hmm one evergreen check digit iso 6346 컨테이너 추적 조회 번호 선사 비엘 선하증권 부킹",
  "warship-builder/": "navy frigate destroyer corvette 3d game design military 군함 함정 구축함 호위함 게임 설계",
+ "ukc-squat-calculator/": "ukc under keel clearance squat barrass pianc tide draft depth channel shallow water pilot port entry 여유수심 스쿼트 조고 흘수 수심 수로 천수 도선 입항 물때",
  "sea-distance/": "port route voyage nm nautical miles eta days suez panama cape 항구 거리 항로 항해 도착 수에즈 파나마",
  "container-load/": "cbm carton box pallet teu feu 20ft 40ft high cube freight shipping 박스 상자 팔레트 컨테이너 수출 물류",
  "boat-fuel/": "yacht motorboat gallons litres range hull speed trip fuel cost planing 요트 보트 연료 리터 항속 비용 prop slip pitch rpm wot gear ratio outboard sterndrive stainless aluminum prop 프로펠러 피치 슬립 선외기 기어비 rpm boat capacity plate persons weight uscg how many people overload pontoon jon boat 정원 인원 몇 명 적재 과적 보트",
@@ -260,6 +267,8 @@ AUD = {
     "fun": (("🎮", "Just for fun", "Game, 3D globe, quiz"), ("🎮", "재미로", "게임, 3D 지구본, 테스트"),
             ["game/", "ship-globe/", "ship-personality/", "warship-builder/", "ship-on-map/", "ship-size-comparison/"]),
 }
+
+AUD["work"][2].insert(2, "ukc-squat-calculator/")  # UKC & squat sits next to sea distance in "Shipping work"
 
 def home_blocks(lang):
     en = lang == "en"
