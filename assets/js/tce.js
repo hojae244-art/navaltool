@@ -1,6 +1,7 @@
 /* NavalTool TCE (voyage earnings) calculator.
    Requires toolkit.js, navaltool-data.js (prices, EU ports, ECA outlines), eca-route-data.js (+ sea-lanes.js, world-land.js) and ntchart.js.
-   Hand-off in:  #open=..&lp=..&dp=..&vL=..&src=sea  (any form field id; ports as codes or "lat, lon").
+   Hand-off in:  #open=..&lp=..&dp=..&vL=..&src=sea or #qty=..&src=draft-survey  (any form field id; ports as codes or "lat, lon").
+   Hand-off out: laytime, CII (src=tce), ECA route, sea distance, UKC (src=tce-calculator).
    Hand-off out: laytime-calculator, cii-calculator (src=tce), eca-route-planner, sea-distance, all by URL hash. */
 (function () {
   const ko = NT.ko, LANG = ko ? 'ko' : 'en', $ = NT.$, loc = NT.loc;
@@ -43,9 +44,10 @@
         cii: ['CII rating on this trade', (n) => `If the ship repeats this voyage about ${n} times a year.`],
         eca: ['ECA fuel and Suez vs Cape', 'MGO miles, canal options and scrubber payback for the laden leg.'],
         sea: ['Sea distance and ETA', 'Distances, sailing days by speed and route map.'],
+        ukc: ['Under keel clearance at the berth', (c) => `Squat and UKC for a typical ${c} at summer draft. Put in the real drafts and charted depth.`],
         open: 'Open',
       },
-      inT: 'Came from', fromSea: 'Ports and speed came from the Sea Distance calculator. Add the cargo, freight and costs to see the earnings.',
+      inT: 'Came from', fromSea: 'Ports and speed came from the Sea Distance calculator. Add the cargo, freight and costs to see the earnings.', fromDs: 'Cargo quantity came from the Draft Survey calculator. The rest is a Supramax example; change the ports, freight and costs.',
       intakeT: 'Will the cargo fit?', intW: 'by deadweight', intV: 'by grain cubic', intOk: (q, i) => `Your ${q} t fits (intake about ${i} t).`, intBad: (q, i, d) => `Your ${q} t is ${d} t more than the ship can lift (about ${i} t). Freight is still worked out on your quantity.`,
       robHint: (t) => `Left empty: about ${t} t (fuel to the discharge port plus 20% reserve).`,
       autoD: (n) => `auto: ${n} nm`, autoE: (n) => `auto: ${n} nm in ECA`, autoC: (d) => `auto: ${d} days`, autoToll: (v) => `auto: ≈ ${v} (rough estimate from ship size)`, noCanal: 'No canal on this route',
@@ -87,9 +89,10 @@
         cii: ['이 항로의 CII 등급', (n) => `1년에 이 항차를 약 ${n}번 반복할 때예요.`],
         eca: ['ECA 연료와 수에즈·희망봉 비교', '만선 구간의 MGO 거리, 운하 선택, 스크러버 회수 기간.'],
         sea: ['해상 거리와 도착 예정', '구간 거리, 속력별 항해 일수, 항로 지도.'],
+        ukc: ['선석 수심 여유(UKC)', (c) => `일반적인 ${c}의 만재 흘수로 스쿼트와 UKC를 봐요. 실제 흘수와 해도 수심을 넣으세요.`],
         open: '열기',
       },
-      inT: '가져온 값', fromSea: '항구와 속력은 해상 거리 계산기에서 가져왔어요. 화물, 운임, 비용을 넣으면 수익이 나와요.',
+      inT: '가져온 값', fromSea: '항구와 속력은 해상 거리 계산기에서 가져왔어요. 화물, 운임, 비용을 넣으면 수익이 나와요.', fromDs: '화물량은 드래프트 서베이 계산기에서 가져왔어요. 나머지는 수프라막스 예시라서 항구, 운임, 비용을 바꿔 주세요.',
       intakeT: '화물이 다 실릴까?', intW: '재화중량 기준', intV: '그레인 용적 기준', intOk: (q, i) => `${q} t은 실을 수 있어요 (적재 가능량 약 ${i} t).`, intBad: (q, i, d) => `${q} t은 실을 수 있는 양(약 ${i} t)보다 ${d} t 많아요. 운임은 입력한 수량으로 계산했어요.`,
       robHint: (t) => `비워 두면 약 ${t} t (양하항까지 연료 + 여유 20%).`,
       autoD: (n) => `자동: ${n} nm`, autoE: (n) => `자동: ECA ${n} nm`, autoC: (d) => `자동: ${d}일`, autoToll: (v) => `자동: ≈ ${v} (선박 크기로 낸 대략값)`, noCanal: '이 항로에는 운하가 없어요',
@@ -259,7 +262,7 @@
     Object.entries(p).forEach(([k, v]) => { if (pk[k]) pk[k].set(v); else if ($(k)) $(k).value = v; });
     $('pV').value = DP.vlsfo; $('pM').value = DP.mgo; $('pH').value = DP.hsfo; $('scr').checked = false; $('pass').value = 'auto';
     document.querySelectorAll('[data-preset]').forEach((b) => b.classList.toggle('on', b.dataset.preset === name));
-    srcSea = false;
+    srcKind = '';
   }
 
   // ---------- route + ECA miles ----------
@@ -447,7 +450,7 @@
   }
 
   // ---------- results ----------
-  let srcSea = false, last = null;
+  let srcKind = '', last = null;
   const out = $('out');
   function calc() {
     const o = [];
@@ -463,7 +466,7 @@
     const H = m.hire > 0, diff = m.tce - m.hire;
     const cls = m.res < 0 ? 'neg' : !H ? '' : diff >= 0 ? 'up' : 'down';
     let h = '';
-    if (srcSea) h += `<p class="hint tce-src">↘ ${T.fromSea}</p>`;
+    if (srcKind) h += `<p class="hint tce-src">↘ ${srcKind === 'sea' ? T.fromSea : T.fromDs}</p>`;
     h += `<div class="tce-hero ${cls}"><div><span>${T.tce}</span><b>${usd(m.tce)}</b><small>${T.perDay}</small></div><p>${m.res < 0 ? T.heroNeg : H ? (diff >= 0 ? T.heroAbove : T.heroBelow) + '<br><small>' + T.vsHire(sgn(diff), usd(m.hire)) + '</small>' : '<small>' + T.noHire + '</small>'}</p></div>`;
     const unit = m.lump ? '' : '/t';
     h += '<div class="grid kpis tce-kpis">' + NT.stat(f1(m.days), T.days) + NT.stat(usd(m.res), T.net) + NT.stat(m.lump ? usd(m.be) : '$' + f2(m.be) + unit, T.be + (m.lump ? ` (${T.lump})` : '')) +
@@ -571,6 +574,11 @@
       cards.push(['eca-route-planner/', eca, C.eca[0], C.eca[1], [`${pname(m.lp)} → ${pname(m.dp)}`, `${f1(m.VL)} kn`], 'route']);
       cards.push(['sea-distance/', sea, C.sea[0], C.sea[1], [[m.open, m.lp, m.dp].filter(Boolean).filter((k, i, a) => a.indexOf(k) === i).map(pname).join(' → ')], 'distance']);
     }
+    if (s) {
+      const cn = $('cls').options[$('cls').selectedIndex].text.split(' (')[0], lbp = Math.round(s.loa * 0.97);
+      const ukc = new URLSearchParams({ tf: s.d, ta: s.d, lpp: lbp, b: s.b, cb: s.t === 'tanker' ? 0.82 : 0.84, depth: '', src: 'tce-calculator' });
+      cards.push(['ukc-squat-calculator/', ukc, C.ukc[0], C.ukc[1](cn), [`T ${s.d} m`, `LBP ${lbp} m`, `B ${s.b} m`], 'anchor']);
+    }
     return `<section class="tce-flow"><h3>${T.cfT}</h3><p class="hint">${T.cfSub}</p><div class="tce-cards">` + cards.map(([path, q, title, sub, chips]) =>
       `<a class="tce-card" href="${P}${path}#${q}"><b>${esc(title)} <i aria-hidden="true">→</i></b><span class="hint">${esc(sub)}</span><span class="tce-chips">${chip(chips)}</span></a>`).join('') + '</div></section>';
   }
@@ -599,7 +607,7 @@
 
   // ---------- state, events ----------
   const st = NT.state($('form'));
-  function save() { st.save(srcSea ? { src: 'sea' } : undefined); }
+  function save() { st.save(srcKind ? { src: srcKind } : undefined); }
   $('ets').checked = true;
   $('pnote').textContent = $('pnote').dataset.t.replace('{asof}', DATA.asOf);
   $('eua').value = DATA.ets.euaEur; $('fx').value = DATA.ets.eurUsd;
@@ -609,7 +617,7 @@
     document.querySelectorAll('[data-preset]').forEach((b) => b.classList.remove('on'));
     if (hp.get('src') === 'sea') { ['open', 'lp', 'dp'].forEach((k) => pk[k].set('')); }
     st.load();
-    srcSea = hp.get('src') === 'sea';
+    srcKind = ['sea', 'draft-survey'].includes(hp.get('src')) ? hp.get('src') : '';
     ['open', 'lp', 'dp'].forEach((k) => { const v = $(k).value; if (!v) return pk[k].set(''); const c = v.match(/^C(m?[\dd]+)_(m?[\dd]+)$/); const r = PORTS[v] ? v : c ? custom(+c[1].replace('m', '-').replace('d', '.'), +c[2].replace('m', '-').replace('d', '.')) : resolve(v); pk[k].set(r || ''); if (!r) $(k + '_t').value = v; });
   } else applyPreset('supra');
   document.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => { applyPreset(b.dataset.preset); calc(); }));
@@ -617,9 +625,9 @@
   $('basis').dispatchEvent(new Event('change'));
   const form = $('form');
   let tm;
-  form.addEventListener('input', (e) => { if (e.target.id && e.target.id.endsWith('_t')) return; if (['open', 'lp', 'dp'].includes(e.target.id)) srcSea = false; clearTimeout(tm); tm = setTimeout(calc, 300); });
+  form.addEventListener('input', (e) => { if (e.target.id && e.target.id.endsWith('_t')) return; if (['open', 'lp', 'dp'].includes(e.target.id) && srcKind === 'sea') srcKind = ''; clearTimeout(tm); tm = setTimeout(calc, 300); });
   form.addEventListener('change', (e) => { if (e.target.id && e.target.id.endsWith('_t')) return; calc(); });
-  form.addEventListener('picked', () => { srcSea = false; calc(); });
+  form.addEventListener('picked', () => { if (srcKind === 'sea') srcKind = ''; calc(); });
   out.addEventListener('click', (e) => {
     if (e.target.id === 'tcePrint') window.print();
     if (e.target.id === 'tceCopy' && last) {
