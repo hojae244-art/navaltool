@@ -30,10 +30,10 @@ ICONS = {
 # path, content file, category, icon, tint, new?, en=(menu name, card desc, <title>, meta description), ko=(...)
 TOOLS = [
  ("game/", "island-voyage.html", "util", "ship3d", "s", True,
-  ("Island Voyage (Game)", "A free low-poly boat action game: sneak out in a sailboat, salvage wrecks, build a gunboat and break a rogue harbour AI's blockade.",
-   "Island Voyage - Free Low-Poly Boat Action Game in Your Browser", "Play Island Voyage free in your browser: hide from patrolling drone ships in a sailboat, salvage wrecks, upgrade a gunboat at the shipyard, snipe heavy ships and fight through to the Core. Works on phones."),
-  ("섬나라 항해 (게임)", "돛단배로 몰래 빠져나가고, 잔해로 총 달린 배를 지어 폭주한 항만 AI의 봉쇄를 뚫는 무료 로우폴리 보트 액션 게임.",
-   "섬나라 항해 - 브라우저로 하는 무료 보트 액션 게임", "브라우저에서 바로 하는 무료 보트 액션 게임. 돛단배로 순찰 무인선을 피해 잔해를 모으고, 조선소에서 배를 키워 강한 적을 저격하며 핵까지 돌파하세요. 휴대폰에서도 됩니다.")),
+  ("The Last Voyage (Game)", "A free low-poly boat action game: sneak out in a sailboat, salvage wrecks, build a gunboat and break a rogue harbour AI's blockade.",
+   "The Last Voyage - Free Low-Poly Boat Action Game in Your Browser", "Play The Last Voyage free in your browser: hide from patrolling unmanned ships in a sailboat, salvage wrecks, upgrade a gunboat at the shipyard, snipe heavy ships and fight through to the Core. Works on phones."),
+  ("마지막 항해 (게임)", "돛단배로 몰래 빠져나가고, 잔해로 총 달린 배를 지어 폭주한 항만 AI의 봉쇄를 뚫는 무료 로우폴리 보트 액션 게임.",
+   "마지막 항해 - 브라우저로 하는 무료 보트 액션 게임", "브라우저에서 바로 하는 무료 보트 액션 게임. 돛단배로 순찰 무인선을 피해 잔해를 모으고, 조선소에서 배를 키워 강한 적을 저격하며 핵까지 돌파하세요. 휴대폰에서도 됩니다.")),
  ("ship-globe/", "ship-globe.html", "util", "globe", "", True,
   ("Ship Globe 3D", "A low-poly 3D world with ships on real trade routes. Name your ship, pick a voyage and watch it sail.",
    "Ship Globe 3D - Sail Your Ship Around the World (Free)", "Spin a cheerful low-poly 3D globe with ships moving on real trade routes. Pick a ship, name it, choose a voyage such as Busan to Rotterdam and watch it sail, with distance and days at sea."),
@@ -152,7 +152,7 @@ KEYS = {
  "seasickness/": "seasick motion sickness nausea cruise ferry cabin waves rough sea which cabin best month 멀미 뱃멀미 크루즈 여객선 객실 파도 울릉도 제주 배멀미",
  "boat-propeller-calculator/": "prop slip pitch rpm wot gear ratio outboard sterndrive stainless aluminum prop 프로펠러 피치 슬립 선외기 기어비 rpm",
  "boat-capacity/": "boat capacity plate persons weight uscg how many people overload pontoon jon boat 정원 인원 몇 명 적재 과적 보트",
- "game/": "game play free browser boat action stealth shooter rpg upgrade shipyard fun mobile 게임 플레이 무료 보트 액션 잠입 슈터 업그레이드 조선소 재미 모바일 섬나라 항해",
+ "game/": "game play free browser boat action stealth shooter rpg upgrade shipyard fun mobile 게임 플레이 무료 보트 액션 잠입 슈터 업그레이드 조선소 재미 모바일 마지막 항해 섬나라",
  "ship-globe/": "globe earth 3d world map shipping routes traffic voyage sail around the world game fun 지구본 세계 지도 항로 항해 3d 게임 재미 세계일주",
  "ship-personality/": "mbti personality test quiz type fun share which ship am i 16 types 성격 테스트 심리 유형 엠비티아이 재미 공유 나는 어떤 배",
  "ship-on-map/": "map city street overlay compare real size how big titanic carrier cruise container fun share 지도 동네 실제 크기 얼마나 큰지 타이타닉 항공모함 크루즈 재미 공유",
