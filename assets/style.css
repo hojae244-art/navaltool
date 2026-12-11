@@ -797,3 +797,46 @@ tr.is-cx td{background:#fdf1f1}
 @media(max-width:600px){.is-grid td .hint{display:block}.is-grid td,.is-grid th{padding-left:6px;padding-right:6px}}
 .is-grid td{word-break:keep-all;overflow-wrap:anywhere}.is-grid .ph-tag{white-space:nowrap}
 .is-ko{display:block;font-size:.74rem;color:var(--muted);font-weight:400}
+/* home v2: featured picture cards, audience doors, compact tiles */
+.hero-s .wrap{padding-top:34px;padding-bottom:34px}
+.hero-s h1{font-size:2.3rem}
+.hero-s .hero-art{max-height:230px;width:auto;margin-left:auto;display:block}
+.sec-feat{padding-top:26px}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.fcard{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:var(--text);box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
+.fcard:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(11,37,69,.14);color:var(--text)}
+.fimg{display:block;aspect-ratio:16/10;background:#dfeaf2;overflow:hidden}
+.fimg img{width:100%;height:100%;object-fit:cover;display:block}
+.fcard b{font-size:1.02rem;line-height:1.3;margin:12px 14px 4px}
+.fcard>span:last-child{color:var(--muted);font-size:.86rem;line-height:1.4;margin:0 14px 14px}
+.doors{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.door.chip{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--text);margin:0;height:auto;font-weight:400}
+.door i{grid-row:1/span 2;font-style:normal;font-size:1.7rem;line-height:1}
+.door b{font-size:.98rem}
+.door span{font-size:.8rem;color:var(--muted)}
+.door.chip.on{border-color:var(--sea);background:var(--sea-soft);box-shadow:0 0 0 2px var(--sea) inset}
+.tfinder .fsearch{max-width:none;margin-bottom:12px}
+.tshow{margin:0 0 10px;font-weight:700;color:var(--navy)}
+.linkish{background:none;border:0;padding:0;margin:0 0 0 8px;color:var(--sea-2);font-weight:700;text-decoration:underline;cursor:pointer;font-size:.92rem}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.tiles a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 8px 12px;background:#fff;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--text);transition:border-color .15s,transform .15s}
+.tiles a:hover{border-color:#9fd3d8;transform:translateY(-1px);color:var(--text)}
+.tiles a .ticon{margin:0;width:44px;height:44px}
+.tiles a b{font-size:.84rem;line-height:1.25;font-weight:600}
+.trust-line{text-align:center;color:var(--muted);font-size:.86rem;margin:6px 0 22px}
+@media(max-width:980px){.feat{grid-template-columns:repeat(2,1fr)}.doors{grid-template-columns:repeat(2,1fr)}.tiles{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:600px){.hero-s .hero-art{display:none}.hero-s .wrap{padding-top:22px;padding-bottom:22px}.hero-s h1{font-size:1.7rem}.hero-s p.sub{font-size:.98rem;margin:0}
+ .feat{gap:10px}.fcard b{font-size:.9rem;margin:8px 10px 2px}.fcard>span:last-child{display:none}.fcard b{margin-bottom:10px}
+ .doors{gap:8px}.door.chip{padding:10px}.door i{font-size:1.4rem}.door span{display:none}
+ .tiles{grid-template-columns:repeat(3,1fr);gap:8px}.tiles a{padding:10px 4px}.tiles a b{font-size:.76rem}}
+.feat.rot .fcard{display:none}.feat.rot .fcard.pick{display:flex}
+.feat:not(.rot) .fcard:nth-child(n+5){display:none}
+.hsearch{position:relative;max-width:560px;margin-top:18px}
+.hsearch .fsearch{max-width:none;margin:0;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.hsearch input{font-size:1rem;padding-top:13px;padding-bottom:13px}
+.hsugg{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border-radius:14px;box-shadow:0 14px 34px rgba(11,37,69,.25);z-index:40;overflow:hidden;color:var(--text)}
+.hsugg a{display:flex;align-items:center;gap:12px;padding:9px 14px;text-decoration:none;color:var(--text);border-bottom:1px solid var(--line-2)}
+.hsugg a.on,.hsugg a:hover{background:var(--sea-soft)}
+.hsugg .ticon{width:34px;height:34px;margin:0;border-radius:9px}.hsugg .ticon svg{width:20px;height:20px}
+.hsugg p{margin:0;padding:12px 14px;color:var(--muted);font-size:.9rem}
+.hero.hero-s{overflow:visible;z-index:5}

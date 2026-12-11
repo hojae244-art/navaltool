@@ -73,30 +73,35 @@ document.querySelectorAll('a.em[data-u]').forEach(function (a) {
   a.addEventListener('click', function () { if (window.ntTrack) window.ntTrack('contact_email'); });
 });
 
-/* Tool finder: search box + category chips filter the tool cards (home and All tools pages). */
+/* Tool finder: search box + category chips (All tools) or audience doors (home) filter the tool cards / tiles. */
 (function () {
   var box = document.querySelector('.finder'); if (!box) return;
   var input = box.querySelector('input'), chips = box.querySelectorAll('.chip'), empty = document.querySelector('.fempty');
-  var scope = box.parentNode, cat = '', t;
+  var scope = box.parentNode, cat = '', aud = '', t, show = box.querySelector('.tshow');
   function norm(s) { return (s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, ''); }
   function apply() {
     var words = norm(input.value).split(/\s+/).filter(Boolean), shown = 0;
-    scope.querySelectorAll('.tools a[data-k]').forEach(function (a) {
+    scope.querySelectorAll('.tools a[data-k], .tiles a[data-k]').forEach(function (a) {
       var hay = norm(a.getAttribute('data-k') + ' ' + a.textContent);
-      var ok = (!cat || a.getAttribute('data-cat') === cat) && words.every(function (w) { return hay.indexOf(w) >= 0; });
+      var ok = (!cat || a.getAttribute('data-cat') === cat) && (!aud || (' ' + a.getAttribute('data-aud') + ' ').indexOf(' ' + aud + ' ') >= 0) &&
+        words.every(function (w) { return hay.indexOf(w) >= 0; });
       a.hidden = !ok; if (ok) shown++;
     });
     scope.querySelectorAll('.tgroup').forEach(function (g) { g.hidden = !g.querySelector('a[data-k]:not([hidden])'); });
     if (empty) empty.hidden = shown > 0;
+    if (show) { show.hidden = !aud; var d = aud && box.querySelector('.door[data-aud="' + aud + '"] b'); show.querySelector('span').textContent = d ? d.textContent + ' · ' + shown : ''; }
   }
   input.addEventListener('input', function () {
     apply(); clearTimeout(t);
     t = setTimeout(function () { if (input.value && window.ntTrack) window.ntTrack('tool_search', { search_term: input.value.slice(0, 40) }); }, 1500);
   });
   box.addEventListener('click', function (e) {
-    var c = e.target.closest('.chip'); if (!c) return;
-    cat = c.getAttribute('data-cat');
-    chips.forEach(function (x) { x.classList.toggle('on', x === c); x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+    var c = e.target.closest('.chip, .linkish'); if (!c) return;
+    if (c.hasAttribute('data-aud')) {
+      var v = c.getAttribute('data-aud'); aud = aud === v ? '' : v;
+      if (aud && window.ntTrack) window.ntTrack('home_door', { door: aud });
+    } else cat = c.getAttribute('data-cat');
+    chips.forEach(function (x) { var on = x.hasAttribute('data-aud') ? x.getAttribute('data-aud') === aud && !!aud : x.getAttribute('data-cat') === cat; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     apply();
   });
   chips.forEach(function (x) { x.setAttribute('aria-pressed', x.classList.contains('on') ? 'true' : 'false'); });
@@ -211,4 +216,49 @@ document.querySelectorAll('.pagehead .lead').forEach(function (l) {
   card.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd);
   if (window.MutationObserver) new MutationObserver(function () { setTimeout(upd, 50); }).observe(card, { childList: true, subtree: true });
   setTimeout(upd, 300);
+})();
+
+/* Home: show 4 random picks from the featured pool on every visit. */
+(function () {
+  var f = document.getElementById('feat'); if (!f) return;
+  var c = [].slice.call(f.children);
+  for (var i = c.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = c[i]; c[i] = c[j]; c[j] = t; }
+  c.forEach(function (a, k) { a.classList.toggle('pick', k < 4); f.appendChild(a); });
+  f.classList.add('rot');
+})();
+
+/* Home: hero search with a dropdown of matching tools (names, keywords, Korean initials). */
+(function () {
+  var inp = document.getElementById('hfind'); if (!inp) return;
+  var box = inp.closest('.hsearch').querySelector('.hsugg'), hi = 0, res = [];
+  var CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').normalize('NFC'); }
+  function cho(s) { return s.replace(/[가-힣]/g, function (ch) { return CHO[Math.floor((ch.charCodeAt(0) - 0xac00) / 588)]; }); }
+  var items = [].map.call(document.querySelectorAll('.tiles a[data-k]'), function (a) {
+    var name = a.querySelector('b').textContent;
+    return { a: a, name: name, n: norm(name), k: norm(a.getAttribute('data-k')), c: cho(name.replace(/\s+/g, '')), icon: a.querySelector('.ticon').outerHTML };
+  });
+  var ko = document.documentElement.lang === 'ko';
+  function draw() {
+    var q = norm(inp.value.trim()); if (!q) { box.hidden = true; return; }
+    var words = q.split(/\s+/), jamo = /^[ㄱ-ㅎ]+$/.test(q);
+    res = items.map(function (it) {
+      var s = it.n.indexOf(q) === 0 ? 100 : it.n.indexOf(q) >= 0 ? 80 : jamo && it.c.indexOf(q) >= 0 ? 70 :
+        words.every(function (w) { return it.k.indexOf(w) >= 0 || it.n.indexOf(w) >= 0; }) ? 50 : 0;
+      return { it: it, s: s };
+    }).filter(function (x) { return x.s; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 7);
+    hi = 0;
+    box.innerHTML = res.length ? res.map(function (r, k) { return '<a href="' + r.it.a.getAttribute('href') + '"' + (k === 0 ? ' class="on"' : '') + '>' + r.it.icon + '<b>' + r.it.name + '</b></a>'; }).join('') :
+      '<p>' + (ko ? '맞는 도구가 없어요. <a href="contact.html">만들어 달라고 제안하기</a>' : 'No tool matches. <a href="contact.html">Suggest one</a>') + '</p>';
+    box.hidden = false;
+  }
+  inp.addEventListener('input', draw); inp.addEventListener('focus', draw);
+  inp.addEventListener('keydown', function (e) {
+    if (box.hidden || !res.length) return;
+    var links = [].filter.call(box.children, function (x) { return x.tagName === 'A'; });
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); hi = (hi + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length; links.forEach(function (l, k) { l.classList.toggle('on', k === hi); }); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (window.ntTrack) window.ntTrack('tool_search', { search_term: inp.value.slice(0, 40) }); location.href = links[hi].href; }
+    else if (e.key === 'Escape') box.hidden = true;
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.hsearch')) box.hidden = true; });
 })();
