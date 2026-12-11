@@ -1,8 +1,7 @@
 {
- "updated": "2026-12-11 11:49 KST",
+ "updated": "2026-12-11 12:15 KST",
  "errors": [
-  "ferry 20261212: 153 NOT_FOUND_DATA",
-  "stats 20260901: HTTP Error 429: Too Many Requests"
+  "stats 20261210: HTTP Error 429: Too Many Requests"
  ],
  "samples": {
   "tide": [
@@ -162,38 +161,6 @@
    "운항중|2",
    "입항중|5",
    "출항중|4"
-  ],
-  "stats": [
-   {
-    "seawy_cd": "D02-01",
-    "nvg_ymd": "20261210",
-    "plan_nvg_vsl_cnt": 2,
-    "nvg_vsl_cnt": 0,
-    "plan_nvg_nocs": 4,
-    "nvg_nocs": 0,
-    "trnspt_nope": 0,
-    "nvg_rtrcn_swthrt_nocs": 2
-   },
-   {
-    "seawy_cd": "D04-05",
-    "nvg_ymd": "20261210",
-    "plan_nvg_vsl_cnt": 2,
-    "nvg_vsl_cnt": 1,
-    "plan_nvg_nocs": 5,
-    "nvg_nocs": 2,
-    "trnspt_nope": 0,
-    "nvg_rtrcn_swthrt_nocs": 2
-   },
-   {
-    "seawy_cd": "D05-01",
-    "nvg_ymd": "20261210",
-    "plan_nvg_vsl_cnt": 1,
-    "nvg_vsl_cnt": 1,
-    "plan_nvg_nocs": 1,
-    "nvg_nocs": 1,
-    "trnspt_nope": 0,
-    "nvg_rtrcn_swthrt_nocs": 0
-   }
   ]
  }
 }
