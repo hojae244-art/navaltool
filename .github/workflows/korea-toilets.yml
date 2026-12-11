@@ -1,0 +1,40 @@
+name: Korea this week - public toilets (weekly)
+
+on:
+  schedule:
+    - cron: "10 19 * * 2"   # Wednesday 04:10 KST
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["_korea/fetch_toilets.py"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: korea-map-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Seoul public toilets (Seoul Open Data Plaza, same key as the events map)
+        env:
+          SEOUL_API_KEY: ${{ secrets.SEOUL_API_KEY }}
+        run: |
+          pip install holidays
+          python _korea/fetch_toilets.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add korea/data/toilets.json
+          git diff --cached --quiet && echo "no change" && exit 0
+          git commit -m "Korea this week: toilets refresh"
+          git pull --rebase --autostash origin main
+          git push
