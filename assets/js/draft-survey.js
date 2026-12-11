@@ -4,7 +4,7 @@
    hydrostatic table -> first trim correction (LCF) + second trim correction (Nemoto) -> dock water density
    -> minus deductibles = net displacement. Cargo = difference of net displacements.
    Hand-off: other tools can open this page with #bl=..&lbp=.. (any form field id) and src=<tool>.
-   It hands cargo to laytime-calculator/#qty= and, when those pages exist, tce-calculator/ and ukc-calculator/. */
+   It hands cargo to laytime-calculator/#qty= and, when those pages exist, tce-calculator/ and ukc-squat-calculator/. */
 (function () {
   const { $, num, ko, loc } = NT;
   const f = (x, d = 0) => NT.f(x, d);
@@ -250,7 +250,7 @@
   const NEXT = [
     { id: 'lay', path: 'laytime-calculator/', known: true, t: T.nLay, q: (c) => ({ qty: Math.round(c.cargo) }), carry: (c) => `${f(c.cargo)} t` },
     { id: 'tce', path: 'tce-calculator/', t: T.nTce, q: (c) => ({ qty: Math.round(c.cargo), src: 'draft-survey' }), carry: (c) => `${f(c.cargo)} t` },
-    { id: 'ukc', path: 'ukc-calculator/', t: T.nUkc, q: (c) => ({ tf: c.F.tf.toFixed(2), ta: c.F.ta.toFixed(2), lbp: c.L, rho: isFinite(c.F.rho) ? c.F.rho : '', src: 'draft-survey' }), carry: (c) => `F ${f(c.F.tf, 2)} m · A ${f(c.F.ta, 2)} m` },
+    { id: 'ukc', path: 'ukc-squat-calculator/', t: T.nUkc, q: (c) => ({ tf: c.F.tf.toFixed(2), ta: c.F.ta.toFixed(2), lpp: c.L, tpc: c.F.tpc.toFixed(2), src: 'draft-survey' }), carry: (c) => `F ${f(c.F.tf, 2)} m · A ${f(c.F.ta, 2)} m` },
   ];
   const alive = {};
   NEXT.forEach((n) => {
