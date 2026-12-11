@@ -28,13 +28,13 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5115778350829365" crossorigin="anonymous"></script>
 </head><body><main>
-<p class="mut"><a href="./">← Korea this week map</a> · <a href="booking-guide.html">Booking</a> · <a href="transport-guide.html">Getting around</a> · <a href="scams-guide.html">Don't overpay</a> · <a href="pharmacies.html">Pharmacies open now</a> · <a href="phrases.html">Korean phrase cards</a></p>
+<p class="mut"><a href="./">← Korea this week map</a> · <a href="booking-guide.html">Booking</a> · <a href="transport-guide.html">Getting around</a> · <a href="scams-guide.html">Don't overpay</a> · <a href="pharmacies.html">Pharmacies open now</a> · <a href="toilets.html">Toilets near you</a> · <a href="phrases.html">Korean phrase cards</a></p>
 <h1>Pharmacies open now in Seoul</h1>
 <p class="mut" id="st">Loading…</p>
 <div class="row"><button class="chip" id="near">Near me</button><button class="chip" id="all" aria-pressed="false">Show closed too</button></div>
 <div id="map"></div>
 <div id="list"></div>
-<div class="box"><b>Emergency:</b> call <b>119</b> and say "English, please". Tourist help line <b>1330</b> can interpret with doctors and pharmacists.<br>Not sure what to say? Use the <a href="phrases.html#pharmacy">pharmacy phrase cards</a>.</div>
+<div class="box"><b>Emergency:</b> call <b>119</b> and say "English, please". Tourist help line <b>1330</b> can interpret with doctors and pharmacists.<br>Not sure what to say? Use the <a href="phrases.html#pharmacy">pharmacy phrase cards</a>.<br>Need a restroom too? <a href="toilets.html" id="tlink">Public toilets near this map area</a>.</div>
 <h2>English-friendly hospitals</h2>
 <p>Big university hospitals run international clinics with English-speaking staff, usually on weekdays by appointment. At night, go to their emergency rooms.</p>
 <ul><li>Severance Hospital, Sinchon: International Health Care Center</li><li>Seoul National University Hospital, Hyehwa: International Healthcare Center</li><li>Asan Medical Center, Jamsil: International Healthcare Center</li><li>Seoul St. Mary's Hospital, Banpo: International Healthcare Center</li></ul>
@@ -65,7 +65,7 @@ function render(){const now=kst(),b=map.getBounds();
  $('st').textContent=`${P.filter(p=>openInfo(p,now).open).length} pharmacies open now (${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} Seoul time${H.has(iso(now))?', public holiday hours':''}). Showing ${Math.min(v.length,60)} in this map area.`;
  layer.clearLayers();for(const x of v.slice(0,300))L.marker([x.p.lat,x.p.lng],{icon:L.divIcon({className:'',html:`<div class="dot${x.o.open?'':' shut'}"></div>`,iconSize:[14,14]})}).bindPopup(`<b>${esc(x.p.n)}</b><br>${x.o.open?'Open until '+x.o.until:'Today: '+esc(x.o.today)}<br>${esc(x.p.t)}`).addTo(layer);
  $('list').innerHTML=v.slice(0,60).map(x=>`<div class="ph"><b>${esc(x.p.n)}</b>${x.o.open?`<span class="open">Open until ${x.o.until}</span>`:`<small>Today: ${esc(x.o.today)}</small>`}<br><small>${esc(x.p.a)} · ${esc(x.p.t)} · <a href="https://www.google.com/maps/search/?api=1&query=${x.p.lat},${x.p.lng}" target="_blank" rel="noopener">Map</a></small></div>`).join('')||'<p class="mut">No open pharmacy in this area. Zoom out or move the map.</p>';}
-map.on('moveend',render);
+map.on('moveend',()=>{render();const c=map.getCenter();$('tlink').href=`toilets.html?lat=${c.lat.toFixed(5)}&lng=${c.lng.toFixed(5)}`});
 $('all').onclick=e=>{showAll=!showAll;e.target.setAttribute('aria-pressed',showAll);render()};
 $('near').onclick=()=>navigator.geolocation&&navigator.geolocation.getCurrentPosition(pos=>{me={lat:pos.coords.latitude,lng:pos.coords.longitude};map.setView([me.lat,me.lng],15)},()=>{$('st').textContent='Location not available. Move the map instead.'});
 fetch('data/pharmacies.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{P=d.pharmacies||[];H=new Set(d.holidays||[]);render()}).catch(()=>$('st').textContent='Pharmacy data is not available yet.');
