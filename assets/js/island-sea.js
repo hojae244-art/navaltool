@@ -27,6 +27,28 @@
   const now = new Date(), ymd = (d) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
   const dLab = (s) => new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8)).toLocaleDateString(NT.loc, { weekday: 'short', month: 'short', day: 'numeric' });
   const stCls = (s) => { s = String(s || ''); return /결항|통제|취소|중지/.test(s) ? 'cx' : /완료|도착/.test(s) ? 'done' : /운항|출항|입항/.test(s) ? 'ok' : 'other'; };
+
+  // Revised Romanization for Korean names on the English page (main sound-change rules; place-name spellings fixed below)
+  const RI = ['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+  const RV = ['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+  const RF = ['','k','k','k','n','n','n','t','l','k','m','l','l','l','p','l','m','p','p','t','t','ng','t','t','k','t','p','t'];
+  const LINK = { 1: 'g', 2: 'kk', 4: 'n', 7: 'd', 8: 'r', 16: 'm', 17: 'b', 19: 's', 20: 'ss', 22: 'j', 23: 'ch', 24: 'k', 25: 't', 26: 'p' };
+  const FIX = { '울릉': 'Ulleung', '신라': 'Silla', '한림': 'Hallim', '독도': 'Dokdo', '백령': 'Baengnyeong', '대청': 'Daecheong', '흑산': 'Heuksan', '덕적': 'Deokjeok', '녹동': 'Nokdong', '격포': 'Gyeokpo', '묵호': 'Mukho', '팽목': 'Paengmok', '삼목': 'Sammok' };
+  function rr(t) {
+    if (ko || !t || !/[가-힣]/.test(t)) return t || '';
+    Object.keys(FIX).forEach((k) => { t = t.split(k).join('|' + FIX[k].toLowerCase() + '|'); });
+    t = t.replace(/직항/g, 'direct').replace(/순환/g, 'loop').replace(/편도/g, 'one-way').replace(/정기/g, 'regular').replace(/홀수일/g, 'odd days').replace(/짝수일/g, 'even days');
+    const sy = [...t].map((x) => { const c = x.charCodeAt(0) - 0xac00; return c >= 0 && c < 11172 ? { i: Math.floor(c / 588), m: Math.floor((c % 588) / 28), f: c % 28 } : x; });
+    sy.forEach((x, k) => { if (typeof x === 'object') x.lead = RI[x.i]; });
+    sy.forEach((x, k) => {
+      const n = sy[k + 1]; if (typeof x !== 'object' || typeof n !== 'object') return;
+      if (x.f && n.i === 11 && LINK[x.f]) { n.lead = LINK[x.f]; x.f = 0; }
+      else if ((x.f === 8 || x.f === 4) && n.i === 5) { x.tail = 'l'; n.lead = 'l'; }
+    });
+    return sy.map((x) => (typeof x === 'object' ? x.lead + RV[x.m] + (x.tail ?? RF[x.f]) : x)).join('').replace(/\|/g, '')
+      .replace(/(^|[\s\-(\/,·])([a-z])/g, (m, a, b) => a + b.toUpperCase());
+  }
+  const dual = (k) => (ko || !/[가-힣]/.test(k || '') ? esc(k) : `${esc(rr(k))}<small class="is-ko">${esc(k)}</small>`);
   let ISL = [], DATA = {}, cur = null, showAll = false;
 
   Promise.all(['islands', 'ferry', 'waves', 'tides', 'stats'].map(get)).then(([isl, fe, wv, td, stt]) => {
@@ -112,7 +134,7 @@
       if (!rs.length) return '';
       const lim = showAll ? rs.length : 8;
       return `<h3>${lab}</h3><div class="tablewrap"><table><tr><th>${T.time}</th><th>${T.route}</th><th>${T.ship}</th><th>${T.status}</th></tr>` +
-        rs.slice(0, lim).map((r) => { const c = stCls(r[5]); return `<tr class="is-${c}"><td><b>${esc(String(r[0] || '').replace(/^(\d\d)(\d\d)$/, '$1:$2'))}</b></td><td>${esc(r[2])}${r[4] ? ` <span class="hint">${esc(r[4])}</span>` : ''}</td><td>${esc(r[1])}</td><td><span class="ph-tag ${c === 'cx' ? 'ho' : c === 'ok' ? 'ok' : 'we'}">${esc(ko ? r[5] : T.st[c] || r[5])}</span></td></tr>`; }).join('') +
+        rs.slice(0, lim).map((r) => { const c = stCls(r[5]); return `<tr class="is-${c}"><td><b>${esc(String(r[0] || '').replace(/^(\d\d)(\d\d)$/, '$1:$2'))}</b></td><td>${dual(r[2])}${r[4] ? ` <span class="hint">${esc(rr(r[4]))}</span>` : ''}</td><td>${dual(r[1])}</td><td><span class="ph-tag ${c === 'cx' ? 'ho' : c === 'ok' ? 'ok' : 'we'}">${esc(ko ? r[5] : T.st[c] || r[5])}</span></td></tr>`; }).join('') +
         '</table></div>' + (rs.length > lim ? `<button type="button" class="ghost is-more">${T.more(rs.length - lim)}</button>` : '');
     };
     $('isFerry').innerHTML = (tbl(r0, T.today) || `<div class="msg">${T.noFerry}</div>`) + `<p class="small">${T.feedNote}</p>`;
@@ -139,8 +161,8 @@
       const sm = []; pts.sort((a, b) => a[0] - b[0]);
       for (let k = 0; k < pts.length - 1; k++) { const [x0, y0] = pts[k], [x1, y1] = pts[k + 1]; for (let s = 0; s < 6; s++) { const u = s / 6; sm.push([x0 + (x1 - x0) * u, y0 + (y1 - y0) * (1 - Math.cos(Math.PI * u)) / 2]); } }
       if (pts.length) sm.push(pts[pts.length - 1]);
-      NTChart.line($('isTide'), { xLabel: ko ? '지금부터 시간' : 'hours from now', yLabel: 'cm', height: 200, series: [{ name: S.name || i.tideName, points: sm, color: '#0e9aa7' }] });
-      $('isTideList').innerHTML = `<p class="is-ins">${T.range(dLab(best[0]), f(best[1], 0))}</p><div class="tablewrap"><table>${list}</table></div><p class="small">${ko ? '관측 지점' : 'Tide station'}: ${esc(S.name || i.tideName)}</p>`;
+      NTChart.line($('isTide'), { xLabel: ko ? '지금부터 시간' : 'hours from now', yLabel: 'cm', height: 200, series: [{ name: rr(S.name || i.tideName), points: sm, color: '#0e9aa7' }] });
+      $('isTideList').innerHTML = `<p class="is-ins">${T.range(dLab(best[0]), f(best[1], 0))}</p><div class="tablewrap"><table>${list}</table></div><p class="small">${ko ? '관측 지점' : 'Tide station'}: ${dual(S.name || i.tideName)}</p>`;
     } else { $('isTide').innerHTML = `<div class="msg">${T.noData}</div>`; $('isTideList').innerHTML = ''; }
     // cancellation history
     if (SR.length && M.some((x) => x[0])) {
@@ -149,7 +171,7 @@
       NTChart.cols($('isHist'), { cats: [...Array(12)].map((_, k) => T.m(k)), yLabel: T.pct, height: 210, fmt: (x) => f(x, 0),
         series: [{ name: T.pct, color: '#f47230', colors: mPct.map((_, k) => (k === now.getMonth() ? '#c2410c' : '#f4a06f')), values: mPct.map((x) => x || 0) }] });
       $('isHistIns').innerHTML = `<p class="is-ins">${T.bestM(T.m(bestM[1]), bestM[0])} · ${T.worstM(T.m(worstM[1]), worstM[0])}${l30[0] ? ' · ' + T.last30(pctOf(l30)) : ''}</p>` +
-        `<p class="small">${SR.map((r) => esc(r.name)).join(', ')} · ${SR[0].from.slice(0, 4)}.${SR[0].from.slice(4, 6)}–${SR[0].to.slice(0, 4)}.${SR[0].to.slice(4, 6)}</p>`;
+        `<p class="small">${SR.map((r) => esc(rr(r.name))).join(', ')} · ${SR[0].from.slice(0, 4)}.${SR[0].from.slice(4, 6)}–${SR[0].to.slice(0, 4)}.${SR[0].to.slice(4, 6)}</p>`;
     } else { $('isHist').innerHTML = `<div class="msg">${T.noStats}</div>`; $('isHistIns').innerHTML = ''; }
   }
 })();
