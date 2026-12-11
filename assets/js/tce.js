@@ -2,7 +2,6 @@
    Requires toolkit.js, navaltool-data.js (prices, EU ports, ECA outlines), eca-route-data.js (+ sea-lanes.js, world-land.js) and ntchart.js.
    Hand-off in:  #open=..&lp=..&dp=..&vL=..&src=sea or #qty=..&src=draft-survey  (any form field id; ports as codes or "lat, lon").
    Hand-off out: laytime, CII (src=tce), ECA route, sea distance, UKC (src=tce-calculator).
-   Hand-off out: laytime-calculator, cii-calculator (src=tce), eca-route-planner, sea-distance, all by URL hash. */
 (function () {
   const ko = NT.ko, LANG = ko ? 'ko' : 'en', $ = NT.$, loc = NT.loc;
   const DATA = NAVALTOOL_DATA, EU = new Set(DATA.euPorts), ECA = DATA.eca;
