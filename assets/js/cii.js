@@ -54,6 +54,7 @@
     capNone: '지금처럼 운항하면 2030년까지 대상이 아니에요.', capSc: (t) => ` 바꾸면: ${t}`, capScNone: '2030년까지 대상 아님',
     nextT: '다음 단계', nReg: '이 배에 적용되는 IMO·EU 규제, 기한, EU 탄소 비용 보기', nRegGt: '(총톤수는 그 화면에서 넣어 주세요)', nAdm: (a, b) => `${a}노트 대신 ${b}노트로 갈 때 마력과 연료 계산`, nAdmP: (p) => `속력을 ${p} 줄일 때 마력과 연료 계산`, nEca: '한 항차의 연료비, ECA 구간, EU ETS 비용 계산',
     est: (nm, t, p) => `연간 약 ${nm}해리, 항해 중 연료 ${t} t + 항구 MGO ${p} t`, estDone: '위 칸을 채웠어요 ✓',
+    fromTce: (n) => `TCE 계산기에서 가져온 값이에요: 이 항차를 연 ${n}번 반복, 항해·항만·운하 연료 포함. 선종과 크기를 확인하세요.`,
     fromEca: (n) => `ECA 항로 계획에서 가져온 값이에요: 연 ${n}항차, 항해 중 연료만 포함. 선종과 크기를 확인하고, 항구에서 쓴 연료를 더하면 더 정확해요.`
   } : {
     fill: 'Enter ship type, deadweight (or GT), annual distance and fuel burned.', att: 'Attained CII', req: 'Required CII',
@@ -80,6 +81,7 @@
     capNone: 'not triggered through 2030 at this operation.', capSc: (t) => ` With the what-if: ${t}`, capScNone: 'not triggered through 2030.',
     nextT: 'Next steps', nReg: 'All IMO and EU rules for this ship, deadlines and EU carbon cost', nRegGt: '(enter the GT there)', nAdm: (a, b) => `Power and fuel at ${b} kn instead of ${a} kn`, nAdmP: (p) => `Power and fuel at a ${p} lower speed`, nEca: 'Fuel, ECA and EU ETS cost of one voyage',
     est: (nm, t, p) => `≈ ${nm} nm a year, ${t} t fuel at sea + ${p} t MGO in port`, estDone: 'Filled in above ✓',
+    fromTce: (n) => `Distance and fuel came from the TCE calculator: the voyage repeated ${n} times a year, fuel at sea, in port and in canals included. Check the ship type and size.`,
     fromEca: (n) => `Distance and fuel came from the ECA route planner: ${n} voyages a year, fuel at sea only. Check the ship type and size, and add the fuel burned in port for a fuller figure.`
   };
   // build fuel rows + type select
@@ -259,7 +261,7 @@
       else s += year === 2030 ? T.last : T.safe;
     }
     let h = '';
-    if (srcEca) h += `<p class="hint cii-src">${T.fromEca(srcEca)}</p>`;
+    if (srcEca) h += `<p class="hint cii-src">${(srcKind === 'tce' ? T.fromTce : T.fromEca)(srcEca)}</p>`;
     h += `<div class="cii-hero"><div class="cii-letter" style="background:${COL[g]}">${g}</div><div><p>${s}</p>` +
       `<small>${T.att} ${f(att, 2)} · ${T.req} ${f(req, 2)} (${pct(att / req * 100)})</small></div></div>`;
     if (scOn) {
@@ -320,7 +322,7 @@
     out.innerHTML = h.replace('<h3>', bar + '<h3>');
     redraw = () => { if (!$('ciiBands')) return; bandChart($('ciiBands'), yrs, att, year, att2); if (anyCut) cutChart($('ciiCut'), yrs, year); };
     redraw();
-    st.save(srcEca ? { src: 'eca', voy: srcEca } : undefined);
+    st.save(srcEca ? { src: srcKind, voy: srcEca } : undefined);
   };
 
   // estimate a year's distance and fuel from days at sea and daily consumption
@@ -354,7 +356,8 @@
   }));
   const st = NT.state($('form'));
   const hp = new URLSearchParams(location.hash.slice(1));
-  let srcEca = hp.get('src') === 'eca' ? Math.max(0, parseInt(hp.get('voy'), 10) || 0) || 0 : 0;
+  const srcKind = hp.get('src') === 'tce' ? 'tce' : 'eca';
+  let srcEca = ['eca', 'tce'].includes(hp.get('src')) ? Math.max(0, parseInt(hp.get('voy'), 10) || 0) || 0 : 0;
   st.load(); capLabel();
   // the hand-off note only describes numbers that came from the route planner
   $('form').addEventListener('input', (e) => { if (srcEca && (e.target.id === 'dist' || e.target.id.startsWith('f_'))) srcEca = 0; });
