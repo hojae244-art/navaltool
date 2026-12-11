@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCE 계산기 - 항차 손익·손익분기 운임·정기용선 환산 일당 (무료)</title>
+<meta name="description" content="무료 항해용선 TCE 계산기: 실제 항로로 공선·만선 거리, ECA 연료, 운하 통행료, EU ETS, 수수료, 항만 시간을 반영해 일당 TCE, 손익분기 운임, 운임×연료값 민감도 표, 최적 속력을 보여 줘요. 정박 기간·CII·ECA 계산기와 연결.">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://navaltool.com/ko/tce-calculator/">
+<link rel="alternate" hreflang="en" href="https://navaltool.com/tce-calculator/">
+<link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/tce-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://navaltool.com/tce-calculator/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="TCE 계산기 - 항차 손익·손익분기 운임·정기용선 환산 일당 (무료)">
+<meta property="og:description" content="무료 항해용선 TCE 계산기: 실제 항로로 공선·만선 거리, ECA 연료, 운하 통행료, EU ETS, 수수료, 항만 시간을 반영해 일당 TCE, 손익분기 운임, 운임×연료값 민감도 표, 최적 속력을 보여 줘요. 정박 기간·CII·ECA 계산기와 연결.">
+<meta property="og:url" content="https://navaltool.com/ko/tce-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NavalTool">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://navaltool.com/assets/og/tce-calculator-ko.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TCE 계산기 - 항차 손익·손익분기 운임·정기용선 환산 일당 (무료)">
+<meta name="twitter:description" content="무료 항해용선 TCE 계산기: 실제 항로로 공선·만선 거리, ECA 연료, 운하 통행료, EU ETS, 수수료, 항만 시간을 반영해 일당 TCE, 손익분기 운임, 운임×연료값 민감도 표, 최적 속력을 보여 줘요. 정박 기간·CII·ECA 계산기와 연결.">
+<meta name="twitter:image" content="https://navaltool.com/assets/og/tce-calculator-ko.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "TCE 항차 수익", "url": "https://navaltool.com/ko/tce-calculator/", "description": "무료 항해용선 TCE 계산기: 실제 항로로 공선·만선 거리, ECA 연료, 운하 통행료, EU ETS, 수수료, 항만 시간을 반영해 일당 TCE, 손익분기 운임, 운임×연료값 민감도 표, 최적 속력을 보여 줘요. 정박 기간·CII·ECA 계산기와 연결.", "inLanguage": "ko", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "NavalTool", "url": "https://navaltool.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "NavalTool", "item": "https://navaltool.com/ko/"}, {"@type": "ListItem", "position": 2, "name": "TCE 항차 수익", "item": "https://navaltool.com/ko/tce-calculator/"}]}]}</script>
+<link rel="stylesheet" href="../../assets/style.css">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c,ad_storage:c,ad_user_data:c,ad_personalization:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-J9FYN22C56');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5115778350829365" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<div class="brandbox"><a class="logo" href="../../ko/index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>Naval<b>Tool</b></span></a><a class="krbadge" href="/korea/" title="Korea this week: events, festivals and travel tips"><svg class="krf" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#fff"/><path d="M10.5 10a4.5 4.5 0 0 1 9 0a2.25 2.25 0 0 1-4.5 0a2.25 2.25 0 0 0-4.5 0z" fill="#cd2e3a"/><path d="M19.5 10a4.5 4.5 0 0 1-9 0a2.25 2.25 0 0 1 4.5 0a2.25 2.25 0 0 0 4.5 0z" fill="#0047a0"/><g stroke="#000" stroke-width="1"><path d="M4 4.5l3-2.5M4.8 5.4l3-2.5M5.6 6.3l3-2.5M22 2.5l3 2.5M21.2 3.4l3 2.5M20.4 4.3l3 2.5M4 15.5l3 2.5M4.8 14.6l3 2.5M5.6 13.7l3 2.5M22 17.5l3-2.5M21.2 16.6l3-2.5M20.4 15.7l3-2.5"/></g></svg><span>Korea<em> this week</em></span></a></div>
+<button class="menu-btn" aria-label="메뉴" aria-expanded="false">&#9776;</button>
+<nav><a href="../../ko/ship-on-map/">우리 동네에 배 올려보기</a><a href="../../ko/sea-distance/">해상 거리</a><a href="../../ko/container-load/">컨테이너 적재</a><a href="../../ko/warship-builder/">나만의 함정 만들기</a><a href="../../ko/tools/" class="on">전체 도구</a><a href="../../ko/guides/">가이드</a><a class="lang" href="../../tce-calculator/" hreflang="en">English</a></nav>
+</div></header>
+<main>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../../ko/index.html">NavalTool</a> / 항해·해운</div><h1>TCE 계산기: 항차 일당 수익</h1><p class="lead">항해용선 항차가 하루에 실제로 얼마를 버는지(정기용선 환산 일당, TCE) 계산해요. 항구, 화물, 운임, 선박을 고르면 손익분기 운임, 돈이 어디로 가는지, 운임·연료값 변화표, 가장 좋은 속력을 보여 주고, 그 숫자를 정박 기간·CII·ECA 계산기로 바로 넘겨요.</p><div class="badges"><span class="badge cat">항해·해운</span><span class="badge">무료, 가입 없음</span><span class="badge">브라우저에서 계산</span><span class="badge">공식 공개</span></div></div></section>
+<div class="wrap">
+
+<div class="tce-flowstrip" aria-label="함께 쓰는 도구:"><span class="hint">함께 쓰는 도구:</span><a href="../sea-distance/">해상 거리</a>→<b>TCE</b>→<a href="../laytime-calculator/">정박 기간</a><a href="../cii-calculator/">CII</a><a href="../eca-route-planner/">ECA 항로</a></div>
+<div class="tool split">
+<div class="card" id="form">
+<a class="tce-mini" href="#out" id="tceMini"><span>TCE</span><b id="tceMiniV">–</b><span>결과 보기 ↓</span></a>
+<div class="tce-ex chips"><span>예시로 시작:</span><button type="button" data-preset="supra">수프라막스 석탄</button><button type="button" data-preset="cape">케이프사이즈 철광석</button><button type="button" data-preset="pmx">파나막스 대두</button><button type="button" data-preset="mr">MR 석유제품</button><button type="button" data-preset="vlcc">VLCC 원유</button></div>
+<div class="step"><i>1</i><span>항로</span></div>
+<div class="grid">
+<div class="tce-port"><label for="open_t">현재 위치 (배가 비는 곳)<span class="tip" tabindex="0" data-tip="이번 항차 전에 배가 비는 곳이에요. 이미 선적항에 있으면 비워 두세요. 그러면 공선 항해가 없어요.">?</span></label><input id="open_t" type="text" data-nostate="1" autocomplete="off" spellcheck="false" placeholder="예: 싱가포르, 비워 둬도 돼요" role="combobox" aria-autocomplete="list"><input type="hidden" id="open"></div>
+<div><label for="pass">통항로</label><select id="pass"><option value="auto">자동 (지날 수 있는 가장 짧은 길)</option><option value="suez">수에즈 경유</option><option value="panama">파나마 경유</option><option value="cape">희망봉 / 케이프혼</option></select></div>
+<div class="tce-port"><label for="lp_t">선적항</label><input id="lp_t" type="text" data-nostate="1" autocomplete="off" spellcheck="false" placeholder="예: 포트헤들랜드" role="combobox" aria-autocomplete="list"><input type="hidden" id="lp"></div>
+<div class="tce-row"><div class="tce-port"><label for="dp_t">양하항</label><input id="dp_t" type="text" data-nostate="1" autocomplete="off" spellcheck="false" placeholder="예: 칭다오" role="combobox" aria-autocomplete="list"><input type="hidden" id="dp"></div><button type="button" class="ghost" id="swap" title="선적항과 양하항 바꾸기" aria-label="선적항과 양하항 바꾸기">⇅</button></div>
+</div>
+<details class="adv"><summary>거리, ECA 거리, 운하 일수 <span class="hint">선택: 항로에서 자동 계산</span></summary><div class="body"><div class="grid"><div><label for="dB">공선 거리 (nm)</label><input id="dB" type="number" inputmode="decimal"></div><div><label for="dL">만선 거리 (nm)</label><input id="dL" type="number" inputmode="decimal"></div><div><label for="eB">공선 구간 ECA 안 거리</label><input id="eB" type="number" inputmode="decimal"></div><div><label for="eL">만선 구간 ECA 안 거리</label><input id="eL" type="number" inputmode="decimal"></div><div><label for="cd">운하 통과 일수<span class="tip" tabindex="0" data-tip="항로의 운하를 기다리고 지나는 시간이에요. 정박 중 연료 소모율로 계산해요. 비워 두면 운하마다 1일이에요.">?</span></label><input id="cd" type="number" inputmode="decimal" step="0.1"></div></div></div></details>
+<div class="step"><i>2</i><span>화물과 운임</span></div>
+<div class="grid">
+<div><label for="qty">화물량 (t)</label><input id="qty" type="number" inputmode="decimal"></div><div><label for="basis">운임 방식</label><select id="basis"><option value="pt">톤당 USD</option><option value="lump">총액 운임</option></select></div><div><label for="frt" id="frtLab">운임 (USD/t)</label><input id="frt" type="number" inputmode="decimal" step="0.05"></div><div><label for="adc">용선자 수수료 (%)<span class="tip" tabindex="0" data-tip="용선자에게 돌려주는 수수료로 보통 2.5~3.75%예요. 유조선 계약은 없는 경우가 많아요.">?</span></label><input id="adc" type="number" inputmode="decimal" step="0.25"></div><div><label for="brk">중개 수수료 (%)<span class="tip" tabindex="0" data-tip="중개인에게 주는 수수료로 보통 한쪽당 1.25%예요.">?</span></label><input id="brk" type="number" inputmode="decimal" step="0.25"></div><div><label for="lr">선적 속도 (t/일)</label><input id="lr" type="number" inputmode="decimal"></div><div><label for="dr">양하 속도 (t/일)</label><input id="dr" type="number" inputmode="decimal"></div><div><label for="lterms">선적 조건<span class="tip" tabindex="0" data-tip="제외일이 있으면 항만 시간이 늘어요. SHEX는 7일에 약 1일, SATPM은 일주일에 약 1.4일이 더 걸려요.">?</span></label><select id="lterms"><option value="shinc">SHINC: 모든 날 계산</option><option value="shex">SHEX: 일요일·공휴일 제외</option><option value="satpm">SATPM SHEX: 토 12시~월 8시 제외</option><option value="sshex">SSHEX: 토·일요일·공휴일 제외</option><option value="fhex">FHEX: 금요일·공휴일 제외</option></select></div><div><label for="dterms">양하 조건</label><select id="dterms"><option value="shinc">SHINC: 모든 날 계산</option><option value="shex">SHEX: 일요일·공휴일 제외</option><option value="satpm">SATPM SHEX: 토 12시~월 8시 제외</option><option value="sshex">SSHEX: 토·일요일·공휴일 제외</option><option value="fhex">FHEX: 금요일·공휴일 제외</option></select></div><div><label for="turn">항구마다 대기·입항 시간 (시간)<span class="tip" tabindex="0" data-tip="NOR 턴 타임에 도선·접안 시간을 더한 값이에요. 항구마다 더해요.">?</span></label><input id="turn" type="number" inputmode="decimal"></div><div><label for="wt">선적항 대기 (일)<span class="tip" tabindex="0" data-tip="선적 전 선석 대기 예상 일수예요.">?</span></label><input id="wt" type="number" inputmode="decimal" step="0.5"></div>
+</div>
+<div class="step"><i>3</i><span>선박</span></div>
+<div class="grid">
+<div><label for="cls">선박 크기<span class="tip" tabindex="0" data-tip="운하 제한, 대략적인 운하 통행료, CII 등급에 써요. 연료 소모량은 아래 칸에 넣어요.">?</span></label><select id="cls"><optgroup label="벌크선"><option value="handy">핸디사이즈 벌크 (38,000 dwt)</option><option value="supra">수프라막스 / 울트라막스 (60,000 dwt)</option><option value="pmx">파나막스 / 캄사르막스 (82,000 dwt)</option><option value="cape">케이프사이즈 (180,000 dwt)</option></optgroup><optgroup label="유조선"><option value="mr">MR 석유제품선 (50,000 dwt)</option><option value="afra">아프라막스 (115,000 dwt)</option><option value="suezmax">수에즈막스 (158,000 dwt)</option><option value="vlcc">VLCC (300,000 dwt)</option></optgroup></select></div><div><label for="mar">항해 일수 여유 (%)<span class="tip" tabindex="0" data-tip="날씨와 해류 때문에 더 걸리는 시간이에요. 발틱 항로 계산은 보통 5%를 써요.">?</span></label><input id="mar" type="number" inputmode="decimal"></div><div><label for="vL">만선 속력 (노트)</label><input id="vL" type="number" inputmode="decimal" step="0.1"></div><div><label for="vB">공선 속력 (노트)</label><input id="vB" type="number" inputmode="decimal" step="0.1"></div><div><label for="cL">항해 중 연료, 만선 (t/일)</label><input id="cL" type="number" inputmode="decimal" step="0.1"></div><div><label for="cB">항해 중 연료, 공선 (t/일)</label><input id="cB" type="number" inputmode="decimal" step="0.1"></div><div><label for="pi">항만·운하 정박 중 연료 (t/일)</label><input id="pi" type="number" inputmode="decimal" step="0.1"></div><div><label for="pwL">선적 중 연료 (t/일)</label><input id="pwL" type="number" inputmode="decimal" step="0.1"></div><div><label for="pwD">양하 중 연료 (t/일)<span class="tip" tabindex="0" data-tip="유조선은 화물 펌프 때문에 양하할 때 연료를 훨씬 많이 써요.">?</span></label><input id="pwD" type="number" inputmode="decimal" step="0.1"></div><div><label for="pfuel">항만 연료</label><select id="pfuel"><option value="mgo">MGO (저유황, EU 항구는 접안 중 의무)</option><option value="main">주 연료와 같음</option></select></div>
+</div>
+<label class="ck tce-ck"><input type="checkbox" id="scr"> 스크러버 장착 (ECA 안에서도 HSFO 사용)</label>
+<div class="step"><i>4</i><span>비용</span></div>
+<div class="grid">
+<div><label for="pV">VLSFO 가격 (USD/t)</label><input id="pV" type="number" inputmode="decimal"></div><div><label for="pM">MGO 가격 (USD/t)</label><input id="pM" type="number" inputmode="decimal"></div><div><label for="pH">HSFO 가격 (USD/t)</label><input id="pH" type="number" inputmode="decimal"></div><div><label for="pcL">선적항 항비 (USD)<span class="tip" tabindex="0" data-tip="입항료, 도선료, 예선료, 계선, 대리점 비용이에요. 대리점에 D/A 견적을 받아 보세요.">?</span></label><input id="pcL" type="number" inputmode="decimal"></div><div><label for="pcD">양하항 항비 (USD)</label><input id="pcD" type="number" inputmode="decimal"></div><div><label for="toll">운하 통행료 (USD)</label><input id="toll" type="number" inputmode="decimal"></div><div><label for="misc">기타 항차 비용 (USD)<span class="tip" tabindex="0" data-tip="추가 보험, 전쟁 위험 할증, 화물창 청소, 검정 비용 등이에요.">?</span></label><input id="misc" type="number" inputmode="decimal"></div><div><label for="inc">기타 수입 (USD)<span class="tip" tabindex="0" data-tip="공선 보너스, 예상 체선료 등 운임 말고 용선자가 내는 돈이에요.">?</span></label><input id="inc" type="number" inputmode="decimal"></div>
+</div>
+<p class="hint" id="pnote" data-t="기본 가격은 {asof} 기준 대략적인 평균이에요. 받은 견적으로 바꾸세요."></p>
+<label class="ck tce-ck"><input type="checkbox" id="ets"> EU ETS 비용 포함 (EU/EEA 항구 출발·도착·사이 항차)</label>
+<div class="grid"><div><label for="eua">EUA 가격 (EUR/t CO2)</label><input id="eua" type="number" inputmode="decimal"></div><div><label for="fx">EUR→USD 환율</label><input id="fx" type="number" inputmode="decimal" step="0.01"></div></div>
+<div class="step"><i>5</i><span>비교와 날짜</span></div>
+<div class="grid">
+<div><label for="hire">시장 정기용선료 (USD/일)<span class="tip" tabindex="0" data-tip="이 배를 정기용선으로 내주면 받을 일당이에요. 결과에서 항차 TCE와 비교해요.">?</span></label><input id="hire" type="number" inputmode="decimal"></div><div><label for="opex">하루 선박 운항비, OPEX (USD/일)<span class="tip" tabindex="0" data-tip="선원, 보험, 정비, 선용품 비용이에요. 선주 마진 줄에만 써요.">?</span></label><input id="opex" type="number" inputmode="decimal"></div><div><label for="start">항차 시작일<span class="tip" tabindex="0" data-tip="배가 현재 위치를 떠나는 날이에요. 일정 날짜, 그때 적용되는 ECA 규정, EU ETS 적용률에 써요.">?</span></label><input id="start" type="date" inputmode="decimal"></div>
+</div>
+<details class="adv"><summary>화물이 다 실릴까? <span class="hint">선택: 재화중량·용적 확인</span></summary><div class="body"><div class="grid"><div><label for="dwt">하계 재화중량 (t)</label><input id="dwt" type="number" inputmode="decimal"></div><div><label for="cnst">상수 (t)<span class="tip" tabindex="0" data-tip="선용품, 예비품, 침전물, 못 빼는 물이에요. 보통 200~500 t이에요.">?</span></label><input id="cnst" type="number" inputmode="decimal"></div><div><label for="fw">청수 (t)</label><input id="fw" type="number" inputmode="decimal"></div><div><label for="rob">선적항 도착 시 연료 잔량 (t)</label><input id="rob" type="number" inputmode="decimal"><div class="hint" id="robHint"></div></div><div><label for="sf">적부율 (m³/t)<span class="tip" tabindex="0" data-tip="화물 1톤이 차지하는 부피예요. 석탄 약 1.2~1.4, 철광석 0.4, 곡물 1.3~1.5.">?</span></label><input id="sf" type="number" inputmode="decimal" step="0.01"></div><div><label for="grain">그레인 용적 (m³)</label><input id="grain" type="number" inputmode="decimal"></div></div></div></details>
+<div class="actions"><button id="calc" type="button">계산하기</button><button class="ghost" id="share" type="button">링크 복사</button></div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>결과</h2></div><div id="out" aria-live="polite"></div></div>
+</div>
+<div class="ad-slot"></div>
+<div class="tce-prose">
+<h2>TCE란?</h2>
+<p>정기용선 환산 일당(TCE)은 항해용선 항차를 정기용선의 하루 용선료처럼 바꿔서 둘을 비교할 수 있게 해 줘요. 항해용선에서는 선주가 운임을 받고 항차 비용(연료, 항비, 운하 통행료)을 내요. 정기용선에서는 용선자가 그 비용을 내고 선주는 하루 용선료만 받아요. TCE는 운임에서 항차 비용을 빼고 남은 돈을 항차 일수로 나눈 값이에요.</p>
+<p><b>일당 TCE = (운임 − 수수료 + 기타 수입 − 항차 비용) ÷ 항차 일수</b></p>
+<ul>
+<li><b>항차 일수</b>는 배가 현재 위치에서 비는 순간부터 세요. 선적항까지 공선 항해, 대기, 선적, 만선 항해, 운하, 양하까지예요.</li>
+<li><b>항차 비용</b>은 연료비, 항비, 운하 통행료, EU ETS 배출권, 전쟁 위험 할증 같은 추가 비용이에요. 선원·보험·수리 같은 하루 운항비는 항차 비용이 아니라서 선주 마진 줄에 따로 보여 줘요.</li>
+<li><b>손익분기 운임</b>은 항차가 비용을 딱 메우는 운임이에요. <b>시장 용선료에 필요한 운임</b>은 정기용선으로 내준 것과 같은 수익을 내는 운임이에요.</li>
+</ul>
+<h2>계산 방법</h2>
+<ul>
+<li>항해 일수 = 거리 ÷ (속력 × 24) × (1 + 여유율). 거리는 <a href="../sea-distance/">해상 거리 계산기</a>와 같은 항로망에서 계산해요.</li>
+<li>항만 일수 = 화물량 ÷ 하역 속도 × 제외일 계수(SHEX 7/6, SATPM 168/124, SSHEX 1.4, FHEX 7/6) + 턴 타임, 그리고 선적항 대기 일수.</li>
+<li>배출규제해역(ECA) 안 거리는 MGO(스크러버가 있으면 HSFO)를, 나머지는 VLSFO를 써요. 항만 연료는 정박, 선적, 양하로 나눠 계산해요.</li>
+<li>EU ETS: 연료별 CO2(VLSFO 3.151, HSFO 3.114, MGO 3.206 t CO2/t)를 EU/EEA 항구 사이와 EU 접안 중은 100%, 출발·도착 한쪽만 EU면 50% 적용하고, 시작 연도 적용률(2024년 40%, 2025년 70%, 2026년부터 100%)을 곱해요.</li>
+<li>운하 통행료를 비워 두면 선박 크기로 낸 대략값(≈ 표시)을 써요. 자동 항로에서 운하를 지날 수 없는 크기면 돌아가는 항로로 계산해요.</li>
+<li>속력 차트는 하루 연료가 속력의 세제곱에 비례하고 운임은 그대로라고 봐요.</li>
+</ul>
+<h2>예시</h2>
+<p>케이프사이즈 예시는 철광석 170,000 t을 포트헤들랜드에서 칭다오까지 톤당 10.25달러에 싣고 칭다오에서 다시 출발하는 항차예요. 운임은 약 174만 달러이고, 수수료 3.75%, 연료비, 항비를 뺀 순수익을 한 달 남짓한 항차 일수로 나누면 TCE가 나와요. 운임이 톤당 1달러만 바뀌어도 TCE가 하루 약 5,000달러씩 움직여서 케이프사이즈 수익이 크게 출렁이는 거예요.</p>
+<h2>한계</h2>
+<p>계획용 추정치이고 항차 정산서가 아니에요. 실제 계약에는 여기 없는 내용이 있어요: 월드스케일 운임, 여러 선적·양하항, 연료 구매 전략, 실제로 생긴 정박 기간과 체선료(<a href="../laytime-calculator/">정박 기간 계산기</a>에서 확인), 용선자에게 넘기는 CO2 할증, FuelEU Maritime. 기본 가격과 운하 통행료 추정치는 대략값이에요. 계약 전에 용선 계약서, 대리점, 실시간 시세로 모든 숫자를 꼭 확인하세요.</p>
+</div>
+<style>
+.tce-ex{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 6px}.tce-ex span{font-size:.84rem;color:var(--muted);margin-right:2px}
+.tce-port{position:relative}.tce-sugg{position:absolute;left:0;right:0;top:100%;z-index:30;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(11,37,69,.18);max-height:320px;overflow:auto;margin-top:2px}
+.tce-sugg button{display:block;width:100%;text-align:left;background:none;color:var(--text);border:0;border-radius:0;padding:9px 12px;margin:0;font-weight:400;font-size:.92rem;min-height:44px}
+.tce-sugg button b{font-weight:700}.tce-sugg button span{display:block;font-size:.76rem;color:var(--muted)}.tce-sugg button.on,.tce-sugg button:hover{background:var(--sea-soft)}
+.tce-sh{padding:7px 12px;font-size:.78rem;color:var(--muted)}input.bad{border-color:var(--bad)!important;background:#fff6f6}
+.tce-row{display:flex;gap:8px;align-items:flex-end}.tce-row>div{flex:1}.tce-row .ghost{margin:0 0 2px;padding:8px 10px}
+.tce-mini{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:12px;padding:10px 14px;margin:0 0 14px;text-decoration:none}.tce-mini b{font-size:1.25rem}.tce-mini span{font-size:.82rem;color:#bcd0e6}.tce-mini:hover{color:#fff}
+@media (min-width:900px){.tce-mini{display:none}}
+.tce-hero{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border-radius:14px;padding:14px 16px;background:#f3f6fa;border:1px solid var(--line-2);margin:0 0 12px}
+.tce-hero>div span{display:block;font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.04em}.tce-hero>div b{font-size:2.3rem;line-height:1.1;color:var(--navy);font-variant-numeric:tabular-nums}.tce-hero>div small{color:var(--muted);margin-left:6px}
+.tce-hero p{margin:0;flex:1 1 220px;font-weight:700;color:var(--navy)}.tce-hero p small{font-weight:400;color:var(--muted)}
+.tce-hero.up{background:#eaf2fd;border-color:#a9cbf4}.tce-hero.down{background:#fdf1ef;border-color:#f6b0a6}.tce-hero.neg{background:#fdecec;border-color:#ec7a6b}.tce-hero.neg>div b{color:var(--bad)}
+.tce-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}@media (min-width:560px){.tce-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#out h3{margin:22px 0 8px;font-size:1.02rem}
+.tce-wf{margin:4px 0}.tce-wr{display:grid;grid-template-columns:7.2em minmax(0,1fr) 6.8em;gap:8px;align-items:center;font-size:.86rem;margin:3px 0}
+.tce-wt{position:relative;height:20px;background:#f3f6fa;border-radius:4px}.tce-wt i{position:absolute;top:2px;bottom:2px;border-radius:3px}
+.tce-wt i.rev{background:#257de0}.tce-wt i.inc{background:#6ea8ea}.tce-wt i.cost{background:#f47230}.tce-wt i.res{background:#0e9aa7}.tce-wt i.neg{background:#c62828}
+.tce-wv{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.tce-wr.tot{border-top:1px solid var(--line);padding-top:5px;font-weight:700}
+.tce-div{margin:6px 0 0;font-size:.92rem;color:var(--navy)}
+.tce-tl{display:flex;height:30px;border-radius:8px;overflow:hidden;gap:2px;margin:4px 0 6px}.tce-tl span{display:flex;align-items:center;justify-content:center;min-width:3px}.tce-tl b{color:#fff;font-size:.74rem;text-shadow:0 0 3px rgba(0,0,0,.45)}
+.tce-leg span{white-space:nowrap}
+.tce-ms{list-style:none;padding:0;margin:8px 0 0;font-size:.86rem}.tce-ms li{padding:4px 0;border-bottom:1px dashed var(--line)}.tce-ms li b{display:inline-block;min-width:7.5em;color:var(--navy)}
+.tce-map{width:100%;height:auto;background:#f3f7fb;border-radius:10px;display:block;max-height:340px}
+.tce-notes{margin:10px 0 0;padding-left:18px;font-size:.84rem;color:var(--muted)}.tce-notes li{margin:2px 0}
+.tce-heat{min-width:0;width:100%}.tce-heat th,.tce-heat td{padding:7px 4px;text-align:center;font-size:.84rem;white-space:nowrap}.tce-heat td{color:var(--navy);font-weight:600;font-variant-numeric:tabular-nums}
+.tce-heat td.me{outline:2.5px solid var(--navy);outline-offset:-3px}.tce-heat th.cur{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.tce-est td{vertical-align:top}.tce-est td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.tce-est tr.sub td{font-weight:700;border-top:1px solid var(--line)}.tce-est tr.tot td{font-weight:800;background:#f3f6fa}.tce-est td.hint{font-size:.78rem}
+.tce-acts{margin-top:10px}
+.tce-int{border-radius:10px;padding:10px 12px;margin:0 0 6px;font-size:.88rem}.tce-int.ok{background:#ecf7ef;border:1px solid #b9e1c4}.tce-int.bad{background:#fff7e6;border:1px solid #f5d38f}
+.tce-flow{margin-top:26px;border-top:1px solid var(--line);padding-top:6px}.tce-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tce-card{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;color:var(--text);background:#fff;min-height:44px}.tce-card:hover{border-color:var(--sea);background:var(--sea-soft);color:var(--text)}
+.tce-card b{color:var(--navy)}.tce-card b i{font-style:normal;color:var(--sea-2)}.tce-chips span{display:inline-block;background:#eef3f8;border-radius:999px;padding:1px 8px;margin:2px 4px 0 0;font-size:.74rem;color:var(--navy-3)}
+.tce-src{background:var(--sea-soft);border-radius:10px;padding:8px 12px}
+.tce-flowstrip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.86rem;margin:6px 0 14px}.tce-flowstrip a,.tce-flowstrip b{border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff;text-decoration:none}.tce-flowstrip b{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tce-ck{display:flex!important;margin:10px 0 4px;align-items:flex-start!important}.tce-ck input{margin-top:5px}
+.tce-ph{display:none}
+@media (max-width:420px){.tce-wr{grid-template-columns:6.2em minmax(0,1fr) 6.2em;font-size:.8rem}.tce-heat th,.tce-heat td{padding:6px 2px;font-size:.76rem}.tce-hero>div b{font-size:2rem}}
+@media print{#form,.tce-flow,.tce-acts,.tce-prose,.tce-mini,.tce-flowstrip,.pagehead .lead{display:none!important}.tce-ph{display:block;margin-bottom:10px}.tool.split>.card:last-child{position:static;max-height:none;overflow:visible}.tce-hero,.tce-wt i,.tce-tl span,.tce-heat td{-webkit-print-color-adjust:exact;print-color-adjust:exact}h3{break-after:avoid}.tablewrap,svg{break-inside:avoid}}
+</style>
+<script src="../../assets/js/navaltool-data.js"></script>
+<script src="../../assets/js/toolkit.js"></script>
+<script src="../../assets/js/eca-route-data.js"></script>
+<script src="../../assets/js/sea-lanes.js"></script>
+<script src="../../assets/js/world-land.js"></script>
+<script src="../../assets/js/ntchart.js"></script>
+<script src="../../assets/js/tce.js"></script>
+<section class="related"><h2>관련 도구</h2><div class="tools"><a href="../../ko/container-tracking/" data-cat="reg" data-k="container tracking 컨테이너 추적 container tracking track trace bl bill of lading booking number msc maersk cma cosco hmm one evergreen check digit iso 6346 컨테이너 추적 조회 번호 선사 비엘 선하증권 부킹"><span class="tag new">New<span class="tc"> · 항해·해운</span></span><span class="ticon n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="13" height="9" rx="1"/><path d="M5 8v9M8.5 8v9M12 8v9"/><circle cx="18.5" cy="7.5" r="3.5"/><path d="M21 10l2 2"/></svg></span><b>컨테이너 추적</b><span class="d">컨테이너·B/L·부킹 번호를 넣으면 선사를 찾아 오타를 검사하고 선사 추적 페이지를 열어 줘요. 도착 앞뒤 공휴일까지.</span><span class="go">도구 열기 →</span></a><a href="../../ko/regulation-timeline/" data-cat="reg" data-k="regulation timeline 해운 규제 일정 imo eu regulation rules deadline timeline compliance ets fueleu cii eexi eca sulphur hong kong convention ihm ballast d-2 solas net-zero mepc 규제 일정 기한 배출권 탄소 황 평형수 재활용 국제해사기구 넷제로"><span class="tag new">New<span class="tc"> · 항해·해운</span></span><span class="ticon n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9M3 12h14M3 18h7"/><circle cx="15" cy="6" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="13" cy="18" r="2"/></svg></span><b>해운 규제 일정</b><span class="d">내 배에 적용되는 IMO·EU 규제, 시작일, 다음 기한, 2035년까지 연도별 EU 탄소 비용.</span><span class="go">도구 열기 →</span></a><a href="../../ko/port-holidays/" data-cat="reg" data-k="port holidays 항구 공휴일 public holiday bank holiday calendar port closed chinese new year eid ramadan christmas golden week weekend friday shex fhex laytime national day 공휴일 휴일 항구 춘절 설날 추석 이드 라마단 크리스마스 국경절 주말 달력"><span class="tag new">New<span class="tc"> · 항해·해운</span></span><span class="ticon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M14.5 13.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3"/></svg></span><b>항구 공휴일</b><span class="d">240여 개 나라의 공휴일과 주말을 한 차트로. 춘절, 이드, 크리스마스를 피해 입항과 정박 기간을 계획하세요.</span><span class="go">도구 열기 →</span></a></div></section><aside class="support"><div><b>도움이 되셨나요?</b><p>NavalTool은 개인이 여가 시간에 만드는 무료 사이트입니다. Ko-fi로 커피 한 잔 후원해 주시면 무료 유지와 새 도구 추가에 큰 힘이 됩니다.</p></div><a class="kofi-btn" href="https://ko-fi.com/D2W12C88B2" target="_blank" rel="noopener" data-kofi="tool"><svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#fff"/><path d="M17 9.5h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="#fff" stroke-width="2"/><path d="M10.5 11.2c-.9-.9-2.4-.2-2.2 1 .2 1.1 2.2 2.4 2.2 2.4s2-1.3 2.2-2.4c.2-1.2-1.3-1.9-2.2-1z" fill="#ff5e5b"/></svg><span>Ko-fi로 후원하기</span></a></aside>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="../../ko/index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>NavalTool</span></a><p>해운, 화물, 선박 설계를 위한 무료 도구. 조선공학 전공자가 만들고 검토합니다.</p><p class="small">모든 계산은 브라우저 안에서만 이루어지며 입력값은 서버로 전송되지 않습니다. 결과는 초기 설계와 계획용 추정치입니다. 승인된 복원성 자료, 시운전 결과, 선급 규칙으로 반드시 확인하세요.</p><a class="kofi-btn" href="https://ko-fi.com/D2W12C88B2" target="_blank" rel="noopener" data-kofi="footer"><svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#fff"/><path d="M17 9.5h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="#fff" stroke-width="2"/><path d="M10.5 11.2c-.9-.9-2.4-.2-2.2 1 .2 1.1 2.2 2.4 2.2 2.4s2-1.3 2.2-2.4c.2-1.2-1.3-1.9-2.2-1z" fill="#ff5e5b"/></svg><span>Ko-fi로 후원하기</span></a></div>
+<div><h4>도구</h4><a href="../../ko/game/">마지막 항해 (게임)</a><a href="../../ko/container-tracking/">컨테이너 추적</a><a href="../../ko/ship-globe/">세계 일주 항해 3D</a><a href="../../ko/ship-personality/">나는 어떤 배일까?</a><a href="../../ko/ship-on-map/">우리 동네에 배 올려보기</a><a href="../../ko/island-ferry/">섬 여객선·바다 날씨</a><a href="../../ko/regulation-timeline/">해운 규제 일정</a><a href="../../ko/port-holidays/">항구 공휴일</a><a href="../../ko/seasickness/">뱃멀미 예측기</a><a href="../../ko/warship-builder/">나만의 함정 만들기</a><a href="../../ko/sea-distance/">해상 거리</a><a href="../../ko/ukc-squat-calculator/">UKC·스쿼트</a><a href="../../ko/container-load/">컨테이너 적재</a><a href="../../ko/draft-survey-calculator/">드래프트 서베이</a><a href="../../ko/boat-fuel/">보트 계산기</a><a href="../../ko/cii-calculator/">CII 등급</a><a href="../../ko/laytime-calculator/">정박 기간·체선료</a><a href="../../ko/tce-calculator/">TCE 항차 수익</a><a href="../../ko/rest-hours/">선원 휴식시간</a><a href="../../ko/ship-size-comparison/">선박 크기 비교</a><a href="../../ko/eca-route-planner/">ECA 항로 계획</a><a href="../../ko/swept-path/">회전 궤적</a><a href="../../ko/hull-coefficients/">선형 계수</a><a href="../../ko/admiralty-coefficient/">속력·마력</a><a href="../../ko/marine-unit-converter/">단위 변환</a></div>
+<div><h4>사이트</h4><a href="../../ko/about.html">소개</a><a href="../../ko/privacy.html">개인정보처리방침</a><a href="../../ko/contact.html">문의</a><a href="#" class="cookie-link">쿠키 설정</a><a href="/korea/">Korea this week</a></div>
+</div>
+<div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>규정·가격 데이터 기준 2026-12</span></div>
+</div></footer>
+<script src="../../assets/js/ui.js"></script>
+</body>
+</html>
