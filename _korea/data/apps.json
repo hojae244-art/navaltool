@@ -1,0 +1,303 @@
+{
+  "checked": "2026-12-11",
+  "categories": {
+    "map": {"en": "Maps", "ko": "지도", "icon": "🗺"},
+    "taxi": {"en": "Taxi", "ko": "택시", "icon": "🚕"},
+    "translate": {"en": "Translate", "ko": "번역", "icon": "💬"},
+    "rail": {"en": "Train & bus", "ko": "기차·버스", "icon": "🚄"},
+    "pay": {"en": "Pay & transit card", "ko": "결제·교통카드", "icon": "💳"},
+    "food": {"en": "Food", "ko": "음식", "icon": "🍜"},
+    "book": {"en": "Tickets & tours", "ko": "티켓·투어", "icon": "🎟"},
+    "help": {"en": "Chat & safety", "ko": "메신저·안전", "icon": "🆘"}
+  },
+  "apps": [
+    {
+      "id": "naver-map", "name": "Naver Map", "ko": "네이버 지도", "cat": "map", "must": true,
+      "alias": "naver maps navigation nmap 네이버맵 네이버지도 지도 길찾기",
+      "phone": "y", "en": "y", "card": "p",
+      "ios": "https://apps.apple.com/app/id311867728",
+      "android": "https://play.google.com/store/apps/details?id=com.nhn.android.nmap",
+      "what": {"en": "The map most Koreans use: walking, driving and transit directions, exit numbers, live bus times, restaurant reviews and bookings.", "ko": "한국인이 가장 많이 쓰는 지도예요. 도보·자동차·대중교통 길찾기, 출구 번호, 실시간 버스, 맛집 리뷰와 예약까지 돼요."},
+      "tip": {"en": "Switch to English in MY > Settings > Language. Directions work without an account. To book or pay inside the map, verify your Naver account with your passport (live since June 2026, no Korean number needed).", "ko": "MY > 설정 > 언어에서 영어로 바꿀 수 있어요. 길찾기는 계정 없이 돼요. 지도 안에서 예약·결제하려면 네이버 계정을 여권으로 인증해야 해요(2026년 6월부터, 한국 번호 불필요)."},
+      "fallback": {"en": "If an English search finds nothing, paste the Korean name or address. Some place names are still Korean only.", "ko": "영어로 검색이 안 되면 한글 이름이나 주소를 붙여 넣으세요. 아직 한글로만 나오는 장소가 있어요."},
+      "note": {"en": "Overseas cards inside Naver Pay: reported in 2025, not confirmed since.", "ko": "네이버페이 해외 카드 등록은 2025년 보도만 있고 이후 확인되지 않았어요."},
+      "src": [["Naver press release: passport verification", "https://www.navercorp.com/en/media/pressReleasesDetail?seq=10034413", "2026-06-09"], ["Seoulstart: Naver account guide", "https://seoulstart.com/guides/naver-account-guide", "2026-08-05"]]
+    },
+    {
+      "id": "kakaomap", "name": "KakaoMap", "ko": "카카오맵", "cat": "map",
+      "alias": "kakao map daum 카카오지도 다음지도 지도",
+      "phone": "x", "en": "p", "card": "x",
+      "ios": "https://apps.apple.com/app/id304608425",
+      "android": "https://play.google.com/store/apps/details?id=net.daum.android.map",
+      "what": {"en": "The other big Korean map. Shows buses and subway trains moving on the map in real time.", "ko": "또 하나의 대표 지도예요. 버스와 지하철 위치가 지도 위에 실시간으로 보여요."},
+      "tip": {"en": "Menu > Settings > App settings > Language > English. Good second opinion when Naver's route looks odd.", "ko": "메뉴 > 설정 > 앱 설정 > 언어에서 영어를 고르세요. 네이버 경로가 이상할 때 비교용으로 좋아요."},
+      "fallback": {"en": "English place names are not always standard, so keep the Korean name of your hotel handy.", "ko": "영어 장소명이 통일되지 않은 경우가 있어서 숙소의 한글 이름을 갖고 다니는 게 좋아요."},
+      "src": [["Kakao press release: real-time transit on KakaoMap", "https://www.kakaocorp.com/page/detail/11778?lang=ENG", "2025-10-01"]]
+    },
+    {
+      "id": "google-maps", "name": "Google Maps", "ko": "구글 지도", "cat": "map", "limited": true,
+      "alias": "google map 구글맵 구글지도",
+      "phone": "x", "en": "y", "card": "x",
+      "ios": "https://apps.apple.com/app/id585027354",
+      "android": "https://play.google.com/store/apps/details?id=com.google.android.apps.maps",
+      "what": {"en": "Works for finding places and for subway and bus routes, but still gives no walking or driving directions in Korea.", "ko": "장소 찾기와 대중교통 경로는 되지만, 한국에서는 아직 도보·자동차 길찾기가 안 돼요."},
+      "tip": {"en": "The government confirmed in November 2026 that Google met the conditions to export detailed map data. Full directions are expected in 2027, but no date has been announced.", "ko": "2026년 11월 정부가 구글의 지도 반출 조건 이행을 확인했어요. 전체 길찾기는 2027년으로 예상되지만 날짜는 발표되지 않았어요."},
+      "fallback": {"en": "Use it to save places before the trip, then open them in Naver Map or KakaoMap to walk there.", "ko": "여행 전 장소 저장용으로 쓰고, 실제로 걸어갈 때는 네이버 지도나 카카오맵에서 여세요."},
+      "src": [["Korea JoongAng Daily: Google meets map data conditions", "https://www.koreajoongangdaily.com/business/google-meets-seouls-security-conditions-for-map-data-export/12972008", "2026-11-13"]]
+    },
+    {
+      "id": "kakaometro", "name": "KakaoMetro", "ko": "카카오지하철", "cat": "map",
+      "alias": "kakao metro subway korea 지하철 노선도 카카오메트로",
+      "phone": "x", "en": "y", "card": "x",
+      "ios": "https://apps.apple.com/app/id1095533900",
+      "android": "https://play.google.com/store/apps/details?id=net.orizinal.subway",
+      "what": {"en": "Subway maps for Seoul, Busan, Daegu, Gwangju and Daejeon with live arrivals and which car to board for the fastest exit.", "ko": "서울·부산·대구·광주·대전 지하철 노선도, 실시간 도착, 빠른 하차 칸 안내가 있어요."},
+      "tip": {"en": "Set an arrival alarm so you don't miss your stop.", "ko": "도착 알림을 켜 두면 내릴 역을 놓치지 않아요."},
+      "fallback": {"en": "Naver Map and KakaoMap show the same subway routes.", "ko": "네이버 지도와 카카오맵에서도 같은 지하철 경로가 나와요."},
+      "src": [["Google Play listing (checked)", "https://play.google.com/store/apps/details?id=net.orizinal.subway", "2026-12-11"]]
+    },
+    {
+      "id": "k-ride", "name": "k.ride", "ko": "케이라이드", "cat": "taxi", "must": true,
+      "alias": "kride k ride kakao taxi foreigner 택시 케이라이드",
+      "phone": "y", "en": "y", "card": "y",
+      "ios": "https://apps.apple.com/app/id6474654222",
+      "android": "https://play.google.com/store/apps/details?id=com.kakaomobility.kride",
+      "what": {"en": "Kakao Mobility's taxi app for visitors. Uses the same taxi network as Kakao T, with chat to the driver translated.", "ko": "카카오모빌리티가 외국인용으로 만든 택시 앱이에요. 카카오 T와 같은 택시를 부르고, 기사님과 대화가 번역돼요."},
+      "tip": {"en": "Sign up with email, Google or Apple. Pay with an overseas card, Alipay+, WeChat Pay or PayPal. It only calls Blue, Venti, Black and deluxe taxis and adds a service fee, so check the estimate.", "ko": "이메일·구글·애플로 가입하고 해외 카드, 알리페이플러스, 위챗페이, 페이팔로 결제해요. 블루·벤티·블랙·모범택시만 부르고 수수료가 붙으니 예상 요금을 확인하세요."},
+      "fallback": {"en": "If no car comes, try Uber or TABA, or hail a taxi on the street.", "ko": "차가 안 잡히면 우버나 TABA를 쓰거나 길에서 택시를 잡으세요."},
+      "src": [["VisitKorea: must-have apps", "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1594983", "2026-11-04"], ["Google Play listing (checked)", "https://play.google.com/store/apps/details?id=com.kakaomobility.kride", "2026-12-11"]]
+    },
+    {
+      "id": "uber", "name": "Uber", "ko": "우버", "cat": "taxi",
+      "alias": "uber taxi ut 우버택시 택시",
+      "phone": "y", "en": "y", "card": "y",
+      "ios": "https://apps.apple.com/app/id368677368",
+      "android": "https://play.google.com/store/apps/details?id=com.ubercab",
+      "what": {"en": "Your Uber account from home works. In Korea it sends licensed metered taxis, not private cars.", "ko": "해외에서 쓰던 우버 계정 그대로 쓸 수 있어요. 한국에서는 일반 차량이 아니라 미터기 택시가 와요."},
+      "tip": {"en": "Works outside Seoul too: Busan and Jeju are the busiest regions for visitors after Seoul (Uber, Dec 2025).", "ko": "서울 밖에서도 돼요. 외국인 이용은 서울 다음으로 부산과 제주가 많아요(우버, 2025년 12월)."},
+      "fallback": {"en": "Fewer cars outside big cities. You can choose to pay the driver in the taxi instead.", "ko": "대도시 밖에서는 차가 적어요. 택시 안에서 기사님께 직접 결제하는 방식도 고를 수 있어요."},
+      "src": [["Uber Korea newsroom: 2025 infographic", "https://www.uber.com/kr/ko/newsroom/2025_infographic", "2025-12-10"], ["Korea taxi apps for foreigners", "https://thebitjoy.com/blogs/blog/korea-taxi-apps-for-foreigners", "2026-10-12"]]
+    },
+    {
+      "id": "taba", "name": "TABA", "ko": "타바", "cat": "taxi",
+      "alias": "taba taxi 타바 택시",
+      "phone": "y", "en": "y", "card": "y",
+      "ios": "https://apps.apple.com/app/id6466561408",
+      "android": "https://play.google.com/store/apps/details?id=com.globaleur.taxi",
+      "what": {"en": "Taxi app for visitors made with Seoul City and T-money. Takes most card brands, including UnionPay.", "ko": "서울시·티머니와 함께 만든 외국인용 택시 앱이에요. 유니온페이를 포함해 대부분의 카드를 받아요."},
+      "tip": {"en": "Sign up with a phone number, Google or Apple. No advance booking.", "ko": "전화번호·구글·애플로 가입해요. 예약 호출은 안 돼요."},
+      "fallback": {"en": "Fewer cars than Kakao outside Seoul. Keep k.ride or Uber as a backup.", "ko": "서울 밖에서는 카카오보다 차가 적어요. k.ride나 우버를 예비로 두세요."},
+      "src": [["Google Play listing (checked)", "https://play.google.com/store/apps/details?id=com.globaleur.taxi", "2026-12-11"], ["Korea Experience: TABA and k.ride", "https://koreaexperience.com/blog/taba-taxi-and-kride-2026", "2026-11-24"]]
+    },
+    {
+      "id": "kakao-t", "name": "Kakao T", "ko": "카카오 T", "cat": "taxi",
+      "alias": "kakaot kakao taxi 카카오택시 카카오티 택시",
+      "phone": "u", "en": "p", "card": "p",
+      "ios": "https://apps.apple.com/app/id981110422",
+      "android": "https://play.google.com/store/apps/details?id=com.kakao.taxi",
+      "what": {"en": "What most Koreans use, with the most cars, including the cheapest regular taxis.", "ko": "한국인 대부분이 쓰는 앱이에요. 차가 가장 많고 일반 택시도 부를 수 있어요."},
+      "tip": {"en": "Kakao says Visa, Mastercard, Amex and JCB cards from abroad work (not UnionPay), and the name must match your account. Sign-up needs an SMS code; whether a foreign number works is not confirmed by Kakao.", "ko": "카카오는 해외 비자·마스터·아멕스·JCB 카드가 된다고 해요(유니온페이 불가). 카드 명의가 계정과 같아야 해요. 가입에 문자 인증이 필요한데, 외국 번호 가능 여부는 카카오가 확인해 주지 않았어요."},
+      "fallback": {"en": "If the card won't register, choose to pay the driver directly, or use k.ride, which runs on the same taxis.", "ko": "카드 등록이 안 되면 기사님께 직접 결제를 고르거나, 같은 택시를 부르는 k.ride를 쓰세요."},
+      "src": [["Korea Times: foreign tourist taxi trips (Kakao data)", "https://www.koreatimes.co.kr/business/companies/20261208/foreign-tourist-taxi-trips-surge-outside-seoul-double-in-busan-kakao-mobility", "2026-12-08"]]
+    },
+    {
+      "id": "papago", "name": "Papago", "ko": "파파고", "cat": "translate", "must": true,
+      "alias": "papago naver translator translate 번역 파파고 통역",
+      "phone": "x", "en": "y", "card": "x",
+      "ios": "https://apps.apple.com/app/id1147874819",
+      "android": "https://play.google.com/store/apps/details?id=com.naver.labs.translator",
+      "what": {"en": "Naver's translator. Point the camera at a menu or sign, or talk back and forth with someone.", "ko": "네이버 번역기예요. 메뉴판이나 간판을 카메라로 비추거나, 대화를 주고받으며 통역할 수 있어요."},
+      "tip": {"en": "Download the offline language pack before you fly. Korean slang and food names usually come out better than in other translators.", "ko": "출국 전에 오프라인 언어 팩을 받아 두세요. 한국어 줄임말이나 음식 이름은 대체로 다른 번역기보다 잘 나와요."},
+      "fallback": {"en": "Camera and conversation modes may need data. Google Translate is the backup.", "ko": "카메라·대화 모드는 데이터가 필요할 수 있어요. 구글 번역을 예비로 두세요."},
+      "src": [["Naver press release: Papago Trend tab", "https://navercorp.com/en/media/pressReleasesDetail?seq=10034773", "2026-10-19"]]
+    },
+    {
+      "id": "google-translate", "name": "Google Translate", "ko": "구글 번역", "cat": "translate",
+      "alias": "google translate 구글번역 번역",
+      "phone": "x", "en": "y", "card": "x",
+      "ios": "https://apps.apple.com/app/id414706506",
+      "android": "https://play.google.com/store/apps/details?id=com.google.android.apps.translate",
+      "what": {"en": "Familiar backup translator with camera translation.", "ko": "익숙한 예비 번역기예요. 카메라 번역도 돼요."},
+      "tip": {"en": "Check that Korean shows a download button for offline use before you go.", "ko": "출국 전에 한국어 오프라인 다운로드가 되는지 확인하세요."},
+      "fallback": {"en": "Use Papago for menus and street signs.", "ko": "메뉴판과 간판은 파파고가 나아요."},
+      "src": [["Google Translate help: offline languages", "https://support.google.com/translate/answer/6142473?hl=en", "2026-12-11"]]
+    },
+    {
+      "id": "korail-plus", "name": "KORAIL+", "ko": "코레일플러스 (구 코레일톡)", "cat": "rail",
+      "alias": "korail talk korailtalk ktx srt train 코레일톡 코레일 기차 ktx 예매",
+      "phone": "u", "en": "y", "card": "p",
+      "ios": "https://apps.apple.com/app/id1000558562",
+      "android": "https://play.google.com/store/apps/details?id=com.korail.talk",
+      "what": {"en": "Korail's app, renamed from Korail Talk in August 2026. Since 1 September 2026 it also sells the former SRT trains from Suseo, now run as KTX.", "ko": "2026년 8월 코레일톡에서 이름이 바뀐 코레일 앱이에요. 2026년 9월 1일부터는 수서발 SRT도 KTX로 통합돼 이 앱에서 팔아요."},
+      "tip": {"en": "Seven languages including English. Some visitors report overseas cards failing at payment in the app.", "ko": "영어 등 7개 언어를 지원해요. 앱에서 해외 카드 결제가 실패했다는 후기가 있어요."},
+      "fallback": {"en": "Book on Korail's English website with your passport and card, or on Klook, or at the station counter.", "ko": "코레일 영문 사이트에서 여권과 카드로 예매하거나, 클룩이나 역 창구를 이용하세요."},
+      "src": [["Korea.net: KTX and SRT merge", "https://www.korea.net/NewsFocus/policies/view?articleId=297095", "2026-08"], ["Korea Times: KTX expands after SRT absorption", "https://koreatimes.co.kr/business/companies/20260831/ktx-expands-tuesday-following-srt-absorption", "2026-08-31"]]
+    },
+    {
+      "id": "bustago", "name": "Bustago", "ko": "버스타고", "cat": "rail",
+      "alias": "bustago bus intercity express 시외버스 고속버스 버스타고 버스",
+      "phone": "u", "en": "n", "card": "y",
+      "ios": "https://apps.apple.com/app/id966782397",
+      "android": "https://play.google.com/store/search?q=%EB%B2%84%EC%8A%A4%ED%83%80%EA%B3%A0&c=apps",
+      "what": {"en": "Intercity bus tickets. Added overseas card payment (with 3D Secure) in October 2026.", "ko": "시외버스 승차권 앱이에요. 2026년 10월부터 해외 카드(3D 보안 인증) 결제가 돼요."},
+      "tip": {"en": "The app is in Korean only. Have Papago's camera ready, or ask someone at your hotel.", "ko": "앱이 한국어로만 돼 있어요. 파파고 카메라를 쓰거나 숙소 직원에게 도움을 받으세요."},
+      "fallback": {"en": "Every intercity terminal counter takes overseas cards. Buying on the day usually works except on holiday weekends.", "ko": "시외버스 터미널 창구는 모두 해외 카드를 받아요. 연휴가 아니면 당일 구매도 대개 돼요."},
+      "src": [["Venture Square: Bustago adds overseas cards", "https://www.venturesquare.net/1118263/", "2026-10-07"]]
+    },
+    {
+      "id": "mobiletmoney", "name": "MobileTmoney", "ko": "모바일티머니", "cat": "pay", "must": true, "ios_only": true,
+      "alias": "t-money tmoney apple pay apple wallet iphone 티머니 교통카드 애플페이",
+      "phone": "x", "en": "y", "card": "p",
+      "ios": "https://apps.apple.com/app/id1470361790",
+      "what": {"en": "Puts a T-money transit card in Apple Wallet on iPhone. Tap your phone at subway gates and on buses.", "ko": "아이폰 애플 지갑에 티머니 교통카드를 넣어 줘요. 지하철 개찰구와 버스에서 폰을 대면 돼요."},
+      "tip": {"en": "No sign-up. Top up through Apple Pay; Mastercard says its overseas cards work (April 2026). Try a small top-up on day one.", "ko": "가입 없이 애플페이로 충전해요. 마스터카드는 해외 카드로 된다고 발표했어요(2026년 4월). 첫날 소액으로 먼저 충전해 보세요."},
+      "fallback": {"en": "A plastic T-money card from any convenience store does the same job. Top up with cash at station machines.", "ko": "편의점에서 파는 실물 티머니 카드도 똑같이 쓸 수 있어요. 역 충전기에서 현금으로 충전해요."},
+      "note": {"en": "Overseas cards still can't be tapped directly at subway gates. Seoul plans buses first, from 2027.", "ko": "해외 카드를 개찰구에 바로 대는 건 아직 안 돼요. 서울시는 2027년 버스부터 계획하고 있어요."},
+      "src": [["Mastercard: getting around Korea with iPhone", "https://www.mastercard.com/news/ap/en/newsroom/press-releases/en/2026/mastercard-makes-getting-around-korea-easier-for-international-travelers-with-iphone/", "2026-04-09"], ["Korea Herald: overseas cards on buses plan", "https://www.koreaherald.com/article/10878189", "2026-09-18"]]
+    },
+    {
+      "id": "wowpass", "name": "WOWPASS", "ko": "와우패스", "cat": "pay",
+      "alias": "wowpass wow pass prepaid card exchange 와우패스 환전 선불카드",
+      "phone": "u", "en": "y", "card": "p",
+      "ios": "https://apps.apple.com/app/id1626691440",
+      "android": "https://play.google.com/store/apps/details?id=com.wow.wowpass",
+      "what": {"en": "Prepaid card plus app for visitors: swap foreign cash into won at kiosks, pay in shops, and use it as a T-money card.", "ko": "외국인용 선불카드와 앱이에요. 키오스크에서 외화를 원화로 바꿔 충전하고, 가게 결제와 티머니 교통카드로 써요."},
+      "tip": {"en": "Kiosks take cash in 16 currencies. Load the T-money part separately with cash.", "ko": "키오스크는 16개 통화 현금을 받아요. 교통카드 기능은 현금으로 따로 충전해요."},
+      "fallback": {"en": "Airport machines can't refund your balance. Use a city kiosk (Seoul Station, Myeongdong, Hongdae) before you leave.", "ko": "공항 기계에서는 잔액 환불이 안 돼요. 출국 전에 서울역·명동·홍대 등 시내 키오스크를 이용하세요."},
+      "src": [["WOWPASS FAQ", "https://wowpass.oopy.io/en", "2026-12-11"], ["Trazy: WOWPASS guide", "https://blog.trazy.com/complete-guide-to-south-korea-wowpass/", "2025-04-10"]]
+    },
+    {
+      "id": "namane", "name": "NAMANE", "ko": "나마네", "cat": "pay",
+      "alias": "namane card for me prepaid 나마네 선불카드 교통카드",
+      "phone": "u", "en": "y", "card": "p",
+      "ios": "https://apps.apple.com/app/id1533784467",
+      "android": "https://play.google.com/store/apps/details?id=com.iaurora.cardforme",
+      "what": {"en": "Prepaid card with two balances, one for shops and one for transit. Kiosks at the airport and big stations.", "ko": "결제용과 교통용 잔액이 따로 있는 선불카드예요. 공항과 큰 역에 키오스크가 있어요."},
+      "tip": {"en": "Move money from Pay to Transit in the app. Card top-ups at kiosks cost about 4%; cash is free.", "ko": "앱에서 결제 잔액을 교통 잔액으로 옮겨요. 키오스크 카드 충전은 수수료가 약 4%, 현금은 무료예요."},
+      "fallback": {"en": "2026 reviews say overseas Visa top-ups in the app sometimes fail. Bring some cash.", "ko": "앱에서 해외 비자 카드 충전이 실패했다는 2026년 후기가 있어요. 현금을 조금 챙기세요."},
+      "src": [["Wise: NAMANE card guide", "https://wise.com/my/blog/namane-card-guide", "2026-11-20"]]
+    },
+    {
+      "id": "home-wallet", "name": "Alipay+ / WeChat Pay", "ko": "알리페이플러스·위챗페이", "cat": "pay", "nostore": true,
+      "alias": "alipay alipayhk paypay touch n go gcash wechat pay 알리페이 위챗페이 페이페이",
+      "phone": "x", "en": "y", "card": "y",
+      "what": {"en": "If you already use Alipay, AlipayHK, PayPay, Touch 'n Go, GCash or WeChat Pay at home, you can pay with it at many Korean shops and taxis.", "ko": "알리페이, 알리페이HK, 페이페이, 터치앤고, GCash, 위챗페이를 쓰고 있다면 한국의 많은 가게와 택시에서 그대로 결제할 수 있어요."},
+      "tip": {"en": "Alipay+ wallets work at about 2 million shops and 70,000+ Seoul taxis. Look for the Alipay+ or Kakao Pay sign.", "ko": "알리페이플러스 지갑은 약 200만 곳의 가게와 서울 택시 7만 대 이상에서 돼요. 알리페이플러스나 카카오페이 표시를 찾으세요."},
+      "fallback": {"en": "Nothing to install. Keep a card or some cash for places without the sign.", "ko": "따로 설치할 건 없어요. 표시가 없는 곳을 위해 카드나 현금을 챙기세요."},
+      "src": [["Korea Times: Alipay demand in Korea", "https://www.koreatimes.co.kr/amp/business/companies/20251209/alipay-sees-rising-demand-in-korea-as-global-wallet-gateway", "2025-12-09"]]
+    },
+    {
+      "id": "catchtable", "name": "CATCHTABLE Global", "ko": "캐치테이블 글로벌", "cat": "food",
+      "alias": "catchtable catch table restaurant reservation 캐치테이블 식당 예약",
+      "phone": "x", "en": "y", "card": "y",
+      "ios": "https://apps.apple.com/app/id1639046576",
+      "android": "https://play.google.com/store/apps/details?id=kr.co.catchtable.global.catchtable_global",
+      "what": {"en": "Restaurant reservations for visitors, in 20 languages.", "ko": "외국인용 식당 예약 앱이에요. 20개 언어를 지원해요."},
+      "tip": {"en": "Install the global CATCHTABLE app, not the Korean 캐치테이블. Sign up with email, Google or Apple. Deposits are paid by overseas card and are not refunded if you cancel.", "ko": "한국어 '캐치테이블'이 아니라 글로벌 'CATCHTABLE' 앱을 받으세요. 이메일·구글·애플로 가입하고, 예약금은 해외 카드로 내며 취소해도 돌려받지 못해요."},
+      "fallback": {"en": "Not every restaurant is listed. Many others book through Naver Map after passport verification.", "ko": "모든 식당이 있지는 않아요. 다른 곳은 여권 인증 후 네이버 지도로 예약되는 경우가 많아요."},
+      "src": [["CatchTable help: global version", "https://docs.channel.io/catchtable/ko/articles/%EA%B8%80%EB%A1%9C%EB%B2%8C-%EB%B2%84%EC%A0%84-%EC%98%81%EC%96%B4-%EB%B2%84%EC%A0%84-%EC%95%88%EB%82%B4-e4b96776", "2025-02-17"]]
+    },
+    {
+      "id": "baemin", "name": "Baemin", "ko": "배달의민족", "cat": "food",
+      "alias": "baemin baedal delivery food 배민 배달의민족 배달",
+      "phone": "p", "en": "y", "card": "y",
+      "ios": "https://apps.apple.com/app/id378084485",
+      "android": "https://play.google.com/store/apps/details?id=com.sampleapp",
+      "what": {"en": "Korea's biggest food delivery app. English since February 2026 (follows your phone's language).", "ko": "한국 최대 배달 앱이에요. 2026년 2월부터 휴대폰 언어에 따라 영어로 나와요."},
+      "tip": {"en": "Order without an account using your overseas number. Pays with overseas cards, Apple Pay, Alipay+ and WeChat Pay.", "ko": "해외 번호로 비회원 주문이 돼요. 해외 카드, 애플페이, 알리페이플러스, 위챗페이로 결제해요."},
+      "fallback": {"en": "Enter your hotel's Korean address and front desk number. Making a full account with a foreign number is still hard.", "ko": "숙소의 한글 주소와 프런트 번호를 넣으세요. 외국 번호로 정식 회원 가입은 아직 어려워요."},
+      "src": [["Seoul City: Baemin for foreign visitors", "https://www.seoul.go.kr/news/news_report.do?nttNo=462922", "2026-07-29"], ["Byline Network: Baemin languages", "https://byline.network/2026/02/04_baemin-2/", "2026-02-04"]]
+    },
+    {
+      "id": "shuttle", "name": "Shuttle Delivery", "ko": "셔틀딜리버리", "cat": "food",
+      "alias": "shuttle delivery food english 셔틀 배달",
+      "phone": "x", "en": "y", "card": "y",
+      "ios": "https://apps.apple.com/app/id1220751968",
+      "android": "https://play.google.com/store/apps/details?id=com.goshuttle",
+      "what": {"en": "English-first food delivery, with chat support in English.", "ko": "영어 중심 배달 앱이에요. 영어 채팅 상담이 돼요."},
+      "tip": {"en": "Sign up with email. Pays with overseas cards and PayPal.", "ko": "이메일로 가입하고 해외 카드와 페이팔로 결제해요."},
+      "fallback": {"en": "Fewer restaurants and higher fees than Baemin, mostly in Seoul.", "ko": "배민보다 식당이 적고 배달비가 비싸며, 주로 서울에서 돼요."},
+      "src": [["App Store listing (checked)", "https://apps.apple.com/app/id1220751968", "2026-12-11"]]
+    },
+    {
+      "id": "klook", "name": "Klook", "ko": "클룩", "cat": "book",
+      "alias": "klook tickets tours ktx train 클룩 투어 티켓",
+      "phone": "x", "en": "y", "card": "y",
+      "ios": "https://apps.apple.com/app/id961850126",
+      "android": "https://play.google.com/store/apps/details?id=com.klook",
+      "what": {"en": "Tours, passes and attraction tickets. Since April 2026 it also sells Korail trains in real time.", "ko": "투어, 패스, 입장권 앱이에요. 2026년 4월부터 코레일 기차표도 실시간으로 팔아요."},
+      "tip": {"en": "Handy when KORAIL+ won't take your card.", "ko": "KORAIL+에서 카드 결제가 안 될 때 유용해요."},
+      "fallback": {"en": "Compare with the price at the gate; not everything is cheaper.", "ko": "현장 가격과 비교해 보세요. 모두 더 싸지는 않아요."},
+      "src": [["Korea Times: Klook real-time rail booking", "https://www.koreatimes.co.kr/southkorea/society/20260421/klook-launches-real-time-rail-booking-service-for-foreign-tourists-in-korea", "2026-04-21"]]
+    },
+    {
+      "id": "nol-world", "name": "NOL World", "ko": "놀 월드 (구 인터파크 글로벌)", "cat": "book",
+      "alias": "nol world interpark global kpop concert tickets 인터파크 놀유니버스 콘서트 티켓",
+      "phone": "u", "en": "y", "card": "p",
+      "ios": "https://apps.apple.com/app/id6476254427",
+      "android": "https://play.google.com/store/apps/details?id=com.interparktriple.kint5",
+      "what": {"en": "Formerly Interpark Global. The main way for visitors to buy K-pop concert, musical and sports tickets.", "ko": "옛 인터파크 글로벌이에요. 외국인이 K팝 콘서트, 뮤지컬, 스포츠 티켓을 사는 주요 통로예요."},
+      "tip": {"en": "Make your account and test payment well before ticket sales open.", "ko": "티켓 오픈 한참 전에 가입하고 결제를 시험해 두세요."},
+      "fallback": {"en": "Some 2026 reviews report getting stuck at payment. Try the website on a computer.", "ko": "결제 단계에서 막혔다는 2026년 후기가 있어요. 컴퓨터로 웹사이트를 이용해 보세요."},
+      "src": [["Digital Today: NOL World launch", "https://www.digitaltoday.co.kr/en/view/123/nol-universe-unveils-nol-world-travel-ticket-platform-for-foreigners", "2025-12-02"]]
+    },
+    {
+      "id": "creatrip", "name": "Creatrip", "ko": "크리에이트립", "cat": "book",
+      "alias": "creatrip tours beauty 크리에이트립 투어",
+      "phone": "x", "en": "y", "card": "p",
+      "ios": "https://apps.apple.com/app/id1221245620",
+      "android": "https://play.google.com/store/apps/details?id=com.creatrip",
+      "what": {"en": "Korea-only booking for things like beauty clinics, photo studios and local tours, plus guides to Korean-only services.", "ko": "뷰티, 사진관, 로컬 투어처럼 한국에만 있는 예약과 한국 서비스 이용 가이드가 있어요."},
+      "tip": {"en": "Sign up with email.", "ko": "이메일로 가입해요."},
+      "fallback": {"en": "A review reports a declined overseas Visa card. Try another card.", "ko": "해외 비자 카드가 거절됐다는 후기가 있어요. 다른 카드를 시도하세요."},
+      "src": [["Google Play listing (checked)", "https://play.google.com/store/apps/details?id=com.creatrip", "2026-12-11"]]
+    },
+    {
+      "id": "kakaotalk", "name": "KakaoTalk", "ko": "카카오톡", "cat": "help", "must": true,
+      "alias": "kakaotalk kakao talk messenger chat 카톡 카카오톡 메신저",
+      "phone": "y", "en": "y", "card": "x",
+      "ios": "https://apps.apple.com/app/id362057947",
+      "android": "https://play.google.com/store/apps/details?id=com.kakao.talk",
+      "what": {"en": "The messenger everyone in Korea uses. Hotels, guides and shops send booking confirmations here.", "ko": "한국 사람 모두가 쓰는 메신저예요. 숙소, 가이드, 가게가 예약 확인을 여기로 보내요."},
+      "tip": {"en": "Sign up at home, while your own SIM can receive the SMS code. Add a backup email.", "ko": "본인 유심으로 문자를 받을 수 있을 때, 즉 출국 전에 가입하세요. 백업 이메일도 등록하세요."},
+      "fallback": {"en": "If you switch to a Korean SIM, the SMS code may not reach your home number.", "ko": "한국 유심으로 바꾸면 원래 번호로 오는 인증 문자를 못 받을 수 있어요."},
+      "src": [["Seoulstart: KakaoTalk setup guide", "https://seoulstart.com/guides/kakaotalk-setup-guide", "2026-07-26"]]
+    },
+    {
+      "id": "emergency-ready", "name": "Emergency Ready App", "ko": "Emergency Ready App (안전디딤돌 영문판)", "cat": "help",
+      "alias": "emergency ready safety disaster alert 안전디딤돌 재난문자 비상 응급",
+      "phone": "x", "en": "y", "card": "x",
+      "ios": "https://apps.apple.com/kr/app/emergency-ready-app/id6748374479",
+      "android": "https://play.google.com/store/apps/details?id=kr.or.klid.newengsafekorea2025",
+      "what": {"en": "Government app for disaster alerts in your language, nearby shelters and emergency rooms, first-aid guides and one-tap 119.", "ko": "정부의 재난 알림 앱이에요. 내 언어로 재난 문자를 받고, 주변 대피소·응급실 찾기, 응급처치 안내, 119 바로 걸기가 돼요."},
+      "tip": {"en": "A new version came out in 2025. Skip any listing named '(Old) Emergency Ready App'.", "ko": "2025년에 새 버전이 나왔어요. '(Old)'가 붙은 옛 앱은 받지 마세요."},
+      "fallback": {"en": "Call 119 for fire and ambulance, 112 for police, 1330 for the tourist help line with interpreters.", "ko": "화재·구급은 119, 경찰은 112, 통역이 되는 관광 안내는 1330이에요."},
+      "src": [["Ministry of Justice: Emergency Ready App notice", "https://mojhome.moj.go.kr/bbs/immigration_eng/229/601836/artclView.do", "2025-12-24"]]
+    },
+    {
+      "id": "visitkorea", "name": "VISITKOREA", "ko": "비짓코리아", "cat": "help",
+      "alias": "visit korea kto tourism 1330 관광공사 비짓코리아",
+      "phone": "x", "en": "y", "card": "x",
+      "ios": "https://apps.apple.com/app/id417340885",
+      "android": "https://play.google.com/store/apps/details?id=com.visitkorea.eng",
+      "what": {"en": "The Korea Tourism Organization's official app: sights, festivals, visa and emergency info, subway maps for five cities.", "ko": "한국관광공사 공식 앱이에요. 관광지, 축제, 비자·응급 정보, 5개 도시 지하철 노선도가 있어요."},
+      "tip": {"en": "Pair it with the 1330 tourist help line (+82-2-1330 from abroad), which interprets in several languages.", "ko": "여러 언어로 통역해 주는 1330 관광 안내 전화(해외에서는 +82-2-1330)와 함께 쓰세요."},
+      "fallback": {"en": "For what's on this week, see our Korea this week map.", "ko": "이번 주 행사는 'Korea this week' 지도에서 보세요."},
+      "src": [["Google Play listing (checked)", "https://play.google.com/store/apps/details?id=com.visitkorea.eng", "2026-12-11"]]
+    }
+  ],
+  "skip": [
+    {"en": "<b>SRT app</b>: SRT trains moved into KORAIL+ on 1 September 2026, and the app is Korean only.", "ko": "<b>SRT 앱</b>: 2026년 9월 1일 SRT가 KORAIL+로 통합됐고, 앱도 한국어로만 돼요."},
+    {"en": "<b>T-money GO</b> (bus tickets): takes Korean-issued cards only.", "ko": "<b>티머니GO</b>(버스 예매): 한국에서 발급한 카드만 받아요."},
+    {"en": "<b>Kakao Pay and Naver Pay apps</b>: built for residents. Visitors pay at the same shops with an Alipay+ wallet or a card.", "ko": "<b>카카오페이·네이버페이 앱</b>: 거주자용이에요. 같은 가게에서 알리페이플러스나 카드로 결제하면 돼요."},
+    {"en": "<b>Tabling</b> (waitlists): Korean only. The kiosk at the door needs a number that can get an SMS.", "ko": "<b>테이블링</b>(웨이팅): 한국어 전용이에요. 가게 앞 키오스크는 문자를 받을 수 있는 번호가 필요해요."},
+    {"en": "<b>Climate Card 30-day pass</b>: replaced by a residents' pass in September 2026. The 1 to 7 day tourist passes still exist.", "ko": "<b>기후동행카드 30일권</b>: 2026년 9월 거주자용 기후동행패스로 바뀌었어요. 1~7일 관광객용 단기권은 그대로예요."}
+  ],
+  "changes": [
+    {"d": "2026-03-17", "en": "Seoul subway ticket machines start taking overseas cards (about 3.7% fee). Gates still don't.", "ko": "서울 지하철 승차권 발매기가 해외 카드를 받기 시작했어요(수수료 약 3.7%). 개찰구는 아직 안 돼요."},
+    {"d": "2026-06-04", "en": "Naver lets visitors verify with a passport, so Naver Map bookings and payments work without a Korean number.", "ko": "네이버가 여권 인증을 열어 한국 번호 없이 네이버 지도 예약·결제가 돼요."},
+    {"d": "2026-08-03", "en": "Korail Talk becomes KORAIL+.", "ko": "코레일톡이 KORAIL+로 이름을 바꿨어요."},
+    {"d": "2026-09-01", "en": "SRT merges into KTX and is sold only in KORAIL+. The Climate Card 30-day pass becomes a residents' pass.", "ko": "SRT가 KTX로 통합돼 KORAIL+에서만 팔고, 기후동행카드 30일권은 거주자용 패스로 바뀌었어요."},
+    {"d": "2026-11-13", "en": "Google clears the last condition for detailed map data. Walking and driving directions are expected in 2027.", "ko": "구글이 정밀 지도 반출 조건을 충족했어요. 도보·자동차 길찾기는 2027년 예상이에요."}
+  ]
+}
