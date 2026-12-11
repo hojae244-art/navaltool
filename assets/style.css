@@ -767,3 +767,9 @@ a.ph-cn:hover{color:var(--sea-2);text-decoration:underline}
   .rt-row .rt-track{height:22px}
 }
 .stat.hl .ph-sub{color:#bcd0e6}
+header.site .brandbox{display:flex;align-items:center;gap:12px;min-width:0}
+header.site a.krbadge{display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 6px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-size:.86rem;font-weight:700;white-space:nowrap}
+header.site a.krbadge:hover{background:rgba(255,255,255,.18)}
+header.site a.krbadge .krf{width:24px;height:16px;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+header.site a.krbadge em{font-style:normal}
+@media(max-width:400px){header.site a.krbadge em{display:none}header.site .brandbox{gap:8px}}
