@@ -17,6 +17,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -159,6 +160,33 @@ def norm_tour(it):
             "img": (it.get("firstimage2") or it.get("firstimage") or "").replace("http://", "https://")}
 
 
+def tour_kor_items(today):
+    """Korean-language TourAPI festivals for Busan and Jeju (far more than the English list).
+    Needs the Korean TourAPI service (KorService2) approved for the same data.go.kr key."""
+    key = os.environ.get("TOUR_API_KEY")
+    if not key:
+        return []
+    out = []
+    for area in ("6", "39"):
+        q = urllib.parse.urlencode({"serviceKey": key, "MobileOS": "ETC", "MobileApp": "NavalTool", "_type": "json",
+                                    "numOfRows": 200, "pageNo": 1, "areaCode": area,
+                                    "eventStartDate": (today - dt.timedelta(days=120)).strftime("%Y%m%d")})
+        body = get_json("https://apis.data.go.kr/B551011/KorService2/searchFestival2?" + q)
+        items = body.get("response", {}).get("body", {}).get("items") or {}
+        items = items.get("item", []) if isinstance(items, dict) else []
+        out += items if isinstance(items, list) else [items]
+    return out
+
+
+def norm_tour_kor(it):
+    e = norm_tour(it)
+    if not e:
+        return None
+    e.update({"id": "ktok-" + str(it.get("contentid")), "src": "kto", "title_ko": e["title"], "title": None,
+              "place_ko": e["place"], "place": ""})
+    return e
+
+
 KOPIS_GENRE = {"연극": "Theatre", "뮤지컬": "Musical / opera", "서양음악(클래식)": "Classical",
                "한국음악(국악)": "Korean traditional music", "대중음악": "Concert", "무용": "Dance",
                "대중무용": "Dance", "서커스/마술": "Circus / magic", "복합": "Other"}
@@ -172,7 +200,7 @@ def get_xml(url):
 
 
 def kopis_events(sample, today, limit=150):
-    """Performances running in Seoul (signgucode=11). Venue coordinates are cached per venue id."""
+    """Performances in Seoul, Busan and Jeju (signgucode 11, 26, 50). Venue coordinates are cached per venue id."""
     if sample:
         root = ET.parse(ROOT / "fixtures" / "kopis_sample.xml").getroot()
         places = {"FC000001": [37.5826, 127.0019]}
@@ -182,10 +210,15 @@ def kopis_events(sample, today, limit=150):
         if not key:
             print("KOPIS_API_KEY not set, skipping KOPIS data")
             return []
-        q = urllib.parse.urlencode({"service": key, "stdate": today.strftime("%Y%m%d"),
-                                    "eddate": (today + dt.timedelta(days=30)).strftime("%Y%m%d"),
-                                    "cpage": 1, "rows": limit, "signgucode": 11})
-        root = get_xml(f"{KOPIS_BASE}/pblprfr?{q}")
+        root = ET.Element("dbs")
+        for code, rows in (("11", limit), ("26", 80), ("50", 60)):  # Seoul, Busan, Jeju
+            q = urllib.parse.urlencode({"service": key, "stdate": today.strftime("%Y%m%d"),
+                                        "eddate": (today + dt.timedelta(days=30)).strftime("%Y%m%d"),
+                                        "cpage": 1, "rows": rows, "signgucode": code})
+            try:
+                root.extend(get_xml(f"{KOPIS_BASE}/pblprfr?{q}").iter("db"))
+            except Exception as err:
+                print("kopis list failed", code, err)
         places = json.loads(PLACES.read_text("utf-8")) if PLACES.exists() else {}
         details = {}
     out = []
@@ -229,11 +262,51 @@ def kopis_events(sample, today, limit=150):
     return out
 
 
+def translate_gemini(todo, limit=400):
+    """Free-tier fallback: Gemini Flash translates new titles/venues (cached, so each string is sent once)."""
+    key, base = os.environ["GEMINI_API_KEY"], "https://generativelanguage.googleapis.com/v1beta"
+    def call(url, body=None):
+        req = urllib.request.Request(url, data=json.dumps(body).encode() if body else None, headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=90) as r:
+            return json.loads(r.read().decode("utf-8"))
+    try:
+        model = os.environ.get("GEMINI_MODEL")
+        if not model:
+            ms = [m["name"].split("/", 1)[1] for m in call(f"{base}/models?pageSize=200&key={key}").get("models", [])
+                  if "generateContent" in m.get("supportedGenerationMethods", []) and "flash" in m["name"]
+                  and not re.search(r"lite|image|tts|live|audio|thinking|exp|preview", m["name"])]
+            model = sorted(ms, key=lambda n: float((re.search(r"gemini-(\d+(?:\.\d+)?)", n) or [0, 0])[1] or 0))[-1]
+    except Exception as err:
+        print("gemini model lookup failed:", err)
+        return {}
+    got = {}
+    todo = todo[:limit]
+    for i in range(0, len(todo), 50):
+        chunk = todo[i:i + 50]
+        prompt = ("Translate these Korean event titles and venue names into short natural English for foreign visitors. "
+                  "Keep proper names romanized (Revised Romanization). Return only a JSON object mapping each original "
+                  "string to its English version.\n\n" + json.dumps(chunk, ensure_ascii=False))
+        try:
+            r = call(f"{base}/models/{model}:generateContent?key={key}",
+                     {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}})
+            text = r["candidates"][0]["content"]["parts"][0]["text"]
+            d = json.loads(text[text.find("{"):text.rfind("}") + 1])
+            got.update({k: v.strip() for k, v in d.items() if k in chunk and isinstance(v, str) and v.strip()})
+        except Exception as err:
+            print("gemini batch failed", i, err)
+        time.sleep(4)  # free tier rate limit
+    print(f"gemini translated {len(got)} of {len(todo)}")
+    return got
+
+
 def translate(events):
     """Translate Korean titles/places that are not cached yet. Skipped without ANTHROPIC_API_KEY."""
     cache = json.loads(TRANS.read_text("utf-8")) if TRANS.exists() else {}
     todo = sorted({t for e in events for t in (e.get("title_ko"), e.get("place_ko")) if t and t not in cache})
-    if todo and os.environ.get("ANTHROPIC_API_KEY"):
+    if todo and not os.environ.get("ANTHROPIC_API_KEY") and os.environ.get("GEMINI_API_KEY"):
+        cache.update(translate_gemini(todo))
+        TRANS.write_text(json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True), "utf-8")
+    elif todo and os.environ.get("ANTHROPIC_API_KEY"):
         import anthropic
         client = anthropic.Anthropic()
         for i in range(0, len(todo), 60):
@@ -277,6 +350,7 @@ def main():
             return []
     ev = ([x for x in map(norm_seoul, safe("seoul", lambda: seoul_rows(sample))) if x]
           + [x for x in map(norm_tour, safe("tourapi", lambda: tour_items(sample, today))) if x]
+          + ([] if sample else [x for x in map(norm_tour_kor, safe("tourapi-kor", lambda: tour_kor_items(today))) if x])
           + safe("kopis", lambda: kopis_events(sample, today)))
     ev = [e for e in ev if e["end"] >= today.isoformat() and e["start"] <= horizon.isoformat()]
     curated = json.loads(CURATED.read_text("utf-8")) if CURATED.exists() else []
