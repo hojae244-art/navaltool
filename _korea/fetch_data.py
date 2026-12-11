@@ -172,9 +172,12 @@ def tour_kor_items(today):
                                     "numOfRows": 200, "pageNo": 1, "areaCode": area,
                                     "eventStartDate": (today - dt.timedelta(days=120)).strftime("%Y%m%d")})
         body = get_json("https://apis.data.go.kr/B551011/KorService2/searchFestival2?" + q)
+        hdr = body.get("response", {}).get("header", {}) or body.get("header", {})
         items = body.get("response", {}).get("body", {}).get("items") or {}
         items = items.get("item", []) if isinstance(items, dict) else []
-        out += items if isinstance(items, list) else [items]
+        items = items if isinstance(items, list) else [items]
+        print(f"tourapi-kor area {area}: {len(items)} items ({hdr.get('resultCode')} {hdr.get('resultMsg')})" if items or hdr else f"tourapi-kor area {area}: unexpected reply {str(body)[:200]}")
+        out += items
     return out
 
 
