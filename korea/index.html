@@ -101,7 +101,7 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <main class="band">
 <h1>Korea this week</h1>
 <p class="sub">What's on in Korea for visitors, on one map: festivals, lights, markets and shows, and whether you can go without a Korean phone.</p>
-<div class="guides"><a href="booking-guide.html" title="Book without a Korean phone">📱 Booking</a><a href="transport-guide.html" title="Getting around">🚇 Transport</a><a href="scams-guide.html" title="Don't overpay">💸 Scams</a><a href="phrases.html" title="Phrase cards">🗣 Phrases</a></div>
+<div class="guides"><a href="booking-guide.html" title="Book without a Korean phone">📱 Booking</a><a href="transport-guide.html" title="Getting around">🚇 Transport</a><a href="scams-guide.html" title="Don't overpay">💸 Scams</a><a href="phrases.html" title="Phrase cards">🗣 Phrases</a><a href="quiet-days.html" title="Least crowded days for palaces and sights">🕒 Quiet days</a></div>
 <div class="row" id="where" role="group" aria-label="Where">
 <button class="chip" data-r="seoul" aria-pressed="true">Seoul</button><button class="chip" data-r="busan">Busan</button><button class="chip" data-r="jeju">Jeju</button><button class="chip" data-r="all">All Korea</button>
 </div>
@@ -209,6 +209,7 @@ fetch('data/trends.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(t=
  el.innerHTML=`<ol>${it.map(i=>`<li><b>${esc(i.title_en||i.term)}</b>${i.title_en?`<span class="ko">${esc(i.term)}</span>`:''}<br>${esc(i.why)}${i.news&&i.news[0]&&/^https?:\/\//.test(i.news[0].url)?`<br><span class="src">Korean news: <a href="${esc(i.news[0].url)}" target="_blank" rel="noopener">${esc(i.news[0].source||'link')}</a></span>`:''}</li>`).join('')}</ol><p class="src">Based on Google Trends searches in Korea, ${esc(t.date)}. Explained by our editors.</p>`;el.hidden=false}).catch(()=>{});
 const dedupe=list=>{const pr={curated:0,seoul:1,kto:2,kopis:3},kept=[];const k=o=>String(o.title||o.title_ko||'').toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z0-9가-힣]/g,'').slice(0,14);
  list.slice().sort((a,b)=>(pr[a.src]??9)-(pr[b.src]??9)).forEach(o=>{if(!kept.some(x=>k(x)===k(o)&&Math.abs(x.lat-o.lat)<.01&&Math.abs(x.lng-o.lng)<.012))kept.push(o)});return kept};
+{const hn=/[#&]near=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/.exec(location.hash);if(hn){me=[+hn[1],+hn[2]];reg=Object.keys(REG).find(k=>k!=='all'&&(([[a,b],[c,d]])=>me[0]>=a&&me[0]<=c&&me[1]>=b&&me[1]<=d)(REG[k]))||'all';for(const c of $('where').children)c.setAttribute('aria-pressed',c.dataset.r===reg);$('near').textContent='📍 Sorted by distance';$('near').setAttribute('aria-pressed','true');meMark=L.circleMarker(me,{radius:8,color:'#fff',weight:3,fillColor:'#0a5cff',fillOpacity:1}).addTo(map);map.setView(me,14)}}
 fetch('data/events.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{E=dedupe(d.events||[]);$('upd').textContent=d.updated?` (last update ${d.updated})`:'';render()}).catch(()=>{$('count').textContent='Could not load events. Please refresh.'});
 }
 </script>
