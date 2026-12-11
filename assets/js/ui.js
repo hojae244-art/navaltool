@@ -217,3 +217,48 @@ document.querySelectorAll('.pagehead .lead').forEach(function (l) {
   if (window.MutationObserver) new MutationObserver(function () { setTimeout(upd, 50); }).observe(card, { childList: true, subtree: true });
   setTimeout(upd, 300);
 })();
+
+/* Home: show 4 random picks from the featured pool on every visit. */
+(function () {
+  var f = document.getElementById('feat'); if (!f) return;
+  var c = [].slice.call(f.children);
+  for (var i = c.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = c[i]; c[i] = c[j]; c[j] = t; }
+  c.forEach(function (a, k) { a.classList.toggle('pick', k < 4); f.appendChild(a); });
+  f.classList.add('rot');
+})();
+
+/* Home: hero search with a dropdown of matching tools (names, keywords, Korean initials). */
+(function () {
+  var inp = document.getElementById('hfind'); if (!inp) return;
+  var box = inp.closest('.hsearch').querySelector('.hsugg'), hi = 0, res = [];
+  var CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').normalize('NFC'); }
+  function cho(s) { return s.replace(/[가-힣]/g, function (ch) { return CHO[Math.floor((ch.charCodeAt(0) - 0xac00) / 588)]; }); }
+  var items = [].map.call(document.querySelectorAll('.tiles a[data-k]'), function (a) {
+    var name = a.querySelector('b').textContent;
+    return { a: a, name: name, n: norm(name), k: norm(a.getAttribute('data-k')), c: cho(name.replace(/\s+/g, '')), icon: a.querySelector('.ticon').outerHTML };
+  });
+  var ko = document.documentElement.lang === 'ko';
+  function draw() {
+    var q = norm(inp.value.trim()); if (!q) { box.hidden = true; return; }
+    var words = q.split(/\s+/), jamo = /^[ㄱ-ㅎ]+$/.test(q);
+    res = items.map(function (it) {
+      var s = it.n.indexOf(q) === 0 ? 100 : it.n.indexOf(q) >= 0 ? 80 : jamo && it.c.indexOf(q) >= 0 ? 70 :
+        words.every(function (w) { return it.k.indexOf(w) >= 0 || it.n.indexOf(w) >= 0; }) ? 50 : 0;
+      return { it: it, s: s };
+    }).filter(function (x) { return x.s; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 7);
+    hi = 0;
+    box.innerHTML = res.length ? res.map(function (r, k) { return '<a href="' + r.it.a.getAttribute('href') + '"' + (k === 0 ? ' class="on"' : '') + '>' + r.it.icon + '<b>' + r.it.name + '</b></a>'; }).join('') :
+      '<p>' + (ko ? '맞는 도구가 없어요. <a href="contact.html">만들어 달라고 제안하기</a>' : 'No tool matches. <a href="contact.html">Suggest one</a>') + '</p>';
+    box.hidden = false;
+  }
+  inp.addEventListener('input', draw); inp.addEventListener('focus', draw);
+  inp.addEventListener('keydown', function (e) {
+    if (box.hidden || !res.length) return;
+    var links = [].filter.call(box.children, function (x) { return x.tagName === 'A'; });
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); hi = (hi + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length; links.forEach(function (l, k) { l.classList.toggle('on', k === hi); }); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (window.ntTrack) window.ntTrack('tool_search', { search_term: inp.value.slice(0, 40) }); location.href = links[hi].href; }
+    else if (e.key === 'Escape') box.hidden = true;
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.hsearch')) box.hidden = true; });
+})();
