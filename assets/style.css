@@ -874,3 +874,9 @@ footer.site .kofi-btn{margin:10px 0 0}
 .support p{margin:4px 0 0;color:#4a5a70;font-size:.9rem;max-width:60ch}
 @media (max-width:560px){.support{padding:14px}.support .kofi-btn{width:100%;justify-content:center}}
 @media print{.support,.kofi-btn{display:none!important}}
+/* phone: shorter footer tool list and country directory */
+@media(max-width:700px){
+footer.site .ftl{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+footer.site .ftl a{font-size:.88rem}
+.ph-dir{max-height:360px;overflow-y:auto;border:1px solid #d6e0ea;border-radius:12px;padding:6px 10px;-webkit-overflow-scrolling:touch}
+}

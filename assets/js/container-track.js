@@ -121,7 +121,7 @@
   }
 
   let t; $('ctIn').addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => run(false), 250); });
-  $('ctForm').addEventListener('submit', (e) => { e.preventDefault(); run(true); });
+  $('ctForm').addEventListener('submit', (e) => { e.preventDefault(); run(true); if (innerWidth < 900) $('ctOut').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   $('ctOut').addEventListener('click', (e) => {
     const a = e.target.closest('.ct-go'); if (!a) return;
     try { navigator.clipboard.writeText(a.dataset.n); } catch (err) {}
