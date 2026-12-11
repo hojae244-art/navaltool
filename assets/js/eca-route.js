@@ -24,7 +24,7 @@
       custom: 'Custom position',
       splitT: 'Distance inside and outside ECAs', outEca: 'Outside ECA', soxEca: 'SOx ECA (MGO)', noxOnly: 'NOx ECA only',
       costT: 'Voyage cost breakdown', costCmpT: 'Voyage cost by route', speedT: 'Voyage cost vs speed', speedX: 'Speed (kn)', costY: 'Voyage cost (USD)',
-      heroSub: 'fuel + EU ETS + canal + hire', tollEstShort: 'canal toll estimated', noFitShort: "doesn't fit",
+      heroSub: 'fuel + EU ETS + canal + hire', ciiLink: (n) => `Yearly CII rating for this trade (${n} voyages a year)`, tollEstShort: 'canal toll estimated', noFitShort: "doesn't fit",
       noFitPan: "Doesn't fit the Panama Canal (too large for the Neopanamax locks)", noFitSuez: "Doesn't fit the Suez Canal (too large or too deep)",
       noFitHint: 'Its cost is shown for reference only; compare the other routes below.', neoOnly: 'Panama: new Neopanamax locks only',
       tollNone: 'not entered', tollMissingMsg: 'A canal toll on this route is 0, so it is not ranked as cheapest. Leave the toll box empty for an indicative estimate, or enter your own figure.',
@@ -54,7 +54,7 @@
       custom: '직접 입력 위치',
       splitT: 'ECA 안팎 거리', outEca: 'ECA 밖', soxEca: 'SOx ECA (MGO)', noxOnly: 'NOx ECA 전용',
       costT: '항차 비용 구성', costCmpT: '통항로별 항차 비용', speedT: '속력별 항차 비용', speedX: '속력 (노트)', costY: '항차 비용 (USD)',
-      heroSub: '연료 + EU ETS + 운하 + 용선료', tollEstShort: '운하 통행료는 추정값', noFitShort: '통과 불가',
+      heroSub: '연료 + EU ETS + 운하 + 용선료', ciiLink: (n) => `이 항로로 1년 운항할 때 CII 등급 보기 (연 ${n}항차)`, tollEstShort: '운하 통행료는 추정값', noFitShort: '통과 불가',
       noFitPan: '파나마 운하를 통과할 수 없어요 (네오파나맥스 갑문보다 커요)', noFitSuez: '수에즈 운하를 통과할 수 없어요 (선박이 너무 크거나 흘수가 깊어요)',
       noFitHint: '비용은 참고용으로만 보여 드려요. 아래 다른 항로와 비교해 보세요.', neoOnly: '파나마: 신 갑문(네오파나맥스)만 가능',
       tollNone: '미입력', tollMissingMsg: '이 항로의 운하 통행료가 0이라 최저 비용으로 표시하지 않아요. 통행료 칸을 비워 두면 참고용 추정값을 쓰고, 직접 입력할 수도 있어요.',
@@ -114,6 +114,8 @@
   });
 
   // ---------- state <-> URL ----------
+  // ECA presets -> CII calculator ship type and capacity (indicative sizes from the preset names)
+  const CII_SHIP = { feeder: ['container', 22000], neo: ['container', 145000], ulcv: ['container', 230000], supramax: ['bulk', 58000], capesize: ['bulk', 180000], mr: ['tanker', 50000], vlcc: ['tanker', 300000], pctc: ['pctc', 60000] };
   const FIELDS = ['from', 'to', 'via1', 'via2', 'pass', 'date', 'keel', 'preset', 'speed', 'vref', 'cref', 'aux', 'kmgo', 'voy', 'hire',
     'pv', 'pm', 'ph', 'eua', 'eurusd', 'tsuez', 'tpan', 'khs', 'capex', 'sopex', 'disc', 'yrs', 'ureapct', 'pu', 'loa', 'beam', 'draft', 'hullv', 'wrisk', 'wsuez', 'wpan'];
   const P = DATA.prices;
@@ -311,6 +313,15 @@
     if (!e.fits) h += `<p class="eca-warn">${res.usesPanama ? T.noFitPan : T.noFitSuez}. ${T.noFitHint}</p>`;
     if (e.tollMissing) h += `<p class="eca-warn">${T.tollMissingMsg}</p>`;
     h += '<div class="grid eca-kpis">' + stat(f0(res.total) + ' nm', T.total) + stat(f0(res.sox) + ' nm', T.ecaNm) + stat(f1(e.days), T.days) + stat(usd(e.fuelA), T.cost) + '</div>';
+    // hand the year's distance and sea fuel to the CII calculator (same folder depth in both languages)
+    const nV = Math.round(num('voy') || 0);
+    if (nV > 0) {
+      const sp = CII_SHIP[$('preset').value], cy = Math.min(2030, Math.max(2023, e.year || 2026));
+      const q = new URLSearchParams(sp ? { type: sp[0], cap: sp[1] } : {});
+      q.set('year', cy); q.set('dist', Math.round(res.total * nV)); q.set('f_lfo', Math.round(e.tVls * nV)); q.set('f_mgo', Math.round(e.tMgo * nV));
+      ['hfo', 'lng', 'lpg', 'meoh'].forEach((k) => q.set('f_' + k, '')); q.set('src', 'eca'); q.set('voy', nV);
+      h += `<p class="small eca-cii">📊 <a href="../cii-calculator/#${q}">${T.ciiLink(nV)}</a></p>`;
+    }
     h += '<div style="margin-top:12px">' + mapSVG(res, stops, date, keel) + '</div>' + tape(res);
     const via = res.path.filter((k) => GATE_LABEL_EN[k] || stops.includes(k)).map((k) => PORTS[k] ? esc(pname(k)) : (LANG === 'ko' ? GATE_LABEL[k] : GATE_LABEL_EN[k]));
     h += `<p class="hint">${T.route}: ${via.join(' → ')}.</p>`;
