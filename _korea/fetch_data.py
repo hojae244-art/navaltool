@@ -166,18 +166,32 @@ def tour_kor_items(today):
     key = os.environ.get("TOUR_API_KEY")
     if not key:
         return []
-    out = []
-    for area in ("6", "39"):
+    # KorService2 dropped the old areaCode filter in practice (it returns 0 items), so fetch every
+    # festival nationwide and keep the ones inside the Busan and Jeju boxes by coordinates.
+    boxes = [(34.95, 35.40, 128.75, 129.35), (33.1, 33.6, 126.1, 127.0)]
+    out, total, page = [], None, 1
+    while page <= 10:
         q = urllib.parse.urlencode({"serviceKey": key, "MobileOS": "ETC", "MobileApp": "NavalTool", "_type": "json",
-                                    "numOfRows": 200, "pageNo": 1, "areaCode": area,
+                                    "numOfRows": 500, "pageNo": page, "arrange": "A",
                                     "eventStartDate": (today - dt.timedelta(days=120)).strftime("%Y%m%d")})
         body = get_json("https://apis.data.go.kr/B551011/KorService2/searchFestival2?" + q)
         hdr = body.get("response", {}).get("header", {}) or body.get("header", {})
-        items = body.get("response", {}).get("body", {}).get("items") or {}
+        b = body.get("response", {}).get("body", {})
+        items = b.get("items") or {}
         items = items.get("item", []) if isinstance(items, dict) else []
         items = items if isinstance(items, list) else [items]
-        print(f"tourapi-kor area {area}: {len(items)} items ({hdr.get('resultCode')} {hdr.get('resultMsg')})" if items or hdr else f"tourapi-kor area {area}: unexpected reply {str(body)[:200]}")
-        out += items
+        total = int(b.get("totalCount") or 0)
+        for it in items:
+            try:
+                x, y = float(it.get("mapx")), float(it.get("mapy"))
+            except (TypeError, ValueError):
+                continue
+            if any(a <= y <= c and lo <= x <= hi for a, c, lo, hi in boxes):
+                out.append(it)
+        print(f"tourapi-kor page {page}: {len(items)} of {total} nationwide ({hdr.get('resultCode')} {hdr.get('resultMsg')}), Busan/Jeju so far {len(out)}")
+        if not items or page * 500 >= total:
+            break
+        page += 1
     return out
 
 
