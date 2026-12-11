@@ -427,7 +427,9 @@ def page(path, title, desc, body, lang="en"):
             head = (f'<section class="pagehead"><div class="wrap">{crumbs}<h1>{m.group(1)}</h1>'
                     + (f'<p class="lead">{m.group(2)}</p>' if m.group(2) else "")
                     + (f'<div class="badges">{badges}</div>' if badges else "") + '</div></section>\n')
-        main = head + f'<div class="wrap">\n{group_tabs(sect, lang)}{body}\n</div>'
+        # group_tabs() writes {{P}} and is added after the {{P}} replace above, so fill it in here.
+        tabs = group_tabs(sect, lang).replace("{{P}}", p)
+        main = head + f'<div class="wrap">\n{tabs}{body}\n</div>'
     og_img = og_image(sect, lang)
     ld = ld_json(out, path, sect, title, desc, lang)
     toollinks = "".join(f'<a href="{home}{tl[0]}">{tl[6 if lang == "en" else 7][0]}</a>' for tl in LISTED)
