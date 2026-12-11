@@ -1,0 +1,25 @@
+<h1>섬 여객선 운항·바다 날씨 한눈에</h1>
+<p class="lead">울릉도, 우도, 백령도 가는 날, 오늘 여객선이 뜨는지, 파고 예보, 물때, 그 달에 결항이 얼마나 잦은지를 한 페이지에서 확인하세요.</p>
+<div class="card is-app" id="isApp" data-root="{{P}}korea/data/sea/">
+<div class="ph-find"><input id="isFind" type="search" data-nostate placeholder="섬·항구 검색: 울릉도, 우도, 백령도, 포항…" autocomplete="off" aria-label="섬·항구 검색"></div>
+<div class="chips" id="isChips" style="margin:10px 0 4px"></div>
+<h2 class="is-name" id="isName"></h2>
+<div class="is-verdict" id="isVerdict"></div>
+<div class="ph-sum" id="isSum"></div>
+<p class="small">자료 갱신: <span id="isUpd">–</span> (여객선·파고는 오전 7시~오후 9시 2시간마다)</p>
+</div>
+<div class="is-grid">
+<div class="card"><div class="step"><i>1</i><span>여객선</span></div><div id="isFerry"></div></div>
+<div class="card"><div class="step"><i>2</i><span>파고 예보 (m)</span></div><div id="isWave"></div></div>
+<div class="card"><div class="step"><i>3</i><span>물때</span></div><div id="isTide"></div><div id="isTideList"></div></div>
+<div class="card"><div class="step"><i>4</i><span>달마다 결항 비율</span></div><div id="isHist"></div><div id="isHistIns"></div></div>
+</div>
+<div class="callout"><b>출발 전 꼭 확인하세요.</b> 공공데이터를 모아 보여 주는 페이지라 실제보다 늦을 수 있어요. 여객선은 당일에 갑자기 통제되기도 합니다. 당일 여객선터미널이나 <a href="https://island.haewoon.co.kr/" rel="noopener">가보고 싶은 섬</a>에서 확인하세요.</div>
+<h2>판정 기준</h2>
+<p>"가기 좋아요"는 오늘 결항이 없고 파고가 2m 아래인 경우예요. 2~3m는 큰 배는 대부분 다니지만 많이 흔들리고, 3m를 넘거나 이미 결항이 나오면 중소형 여객선은 자주 멈춥니다. 달별 결항 비율은 지난 기록에서 그 달 계획된 운항 중 기상 때문에 결항된 비율이에요.</p>
+<h2>알아 두면 좋은 것</h2>
+<ul><li>한 주 중 물때 차가 가장 큰 날(사리)이 갯벌 체험, 바닷길 걷기에 좋아요.</li><li>뱃멀미가 걱정되면 위에서 가장 잔잔한 날을 고르고 <a href="{{P}}seasickness/">뱃멀미 예측기</a>도 보세요.</li><li>외국인 친구에게는 <a href="{{P}}korea/">Korea this week</a>(행사·예약 안내)를 알려 주세요.</li></ul>
+<p class="hint">출처: 조석 예보 국립해양조사원(공공누리 1유형), 여객선 운항 상태·항로 통계 한국해양교통안전공단(공공데이터포털), 파고 기상청 단기예보. 자동으로 모아 받은 그대로 보여 줍니다.</p>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/ntchart.js"></script>
+<script src="{{P}}assets/js/island-sea.js"></script>

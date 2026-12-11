@@ -773,3 +773,25 @@ header.site a.krbadge:hover{background:rgba(255,255,255,.18)}
 header.site a.krbadge .krf{width:24px;height:16px;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
 header.site a.krbadge em{font-style:normal}
 @media(max-width:400px){header.site a.krbadge em{display:none}header.site .brandbox{gap:8px}}
+/* island ferry & sea */
+.is-name{margin:10px 0 8px;font-size:1.35rem}
+.is-verdict{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:14px 16px;border-radius:14px;margin:0 0 12px;border:1px solid var(--line);background:var(--line-2)}
+.is-verdict b{font-size:1.3rem;color:var(--navy)}
+.is-verdict span{color:var(--text)}
+.is-verdict small{flex-basis:100%;color:var(--muted)}
+.is-verdict b::before{margin-right:6px}
+.is-verdict.good{background:#e6f6ee;border-color:#9fd9bb}.is-verdict.good b::before{content:"🟢"}
+.is-verdict.mid{background:#fff6dd;border-color:#f1d27a}.is-verdict.mid b::before{content:"🟡"}
+.is-verdict.bad{background:#fdecec;border-color:#f3a5a5}.is-verdict.bad b::before{content:"🔴"}
+.is-grid{display:grid;grid-template-columns:1fr;gap:0 18px}
+@media(min-width:980px){.is-grid{grid-template-columns:1fr 1fr}}
+.is-grid h3{margin:10px 0 6px;font-size:1rem}
+.is-grid table{width:100%}
+.is-grid td{vertical-align:top}
+tr.is-cx td{background:#fdf1f1}
+.is-tide{display:inline-block;white-space:nowrap;margin:2px 8px 2px 0;font-variant-numeric:tabular-nums}
+.is-tide.h{color:#0b6e78}.is-tide.l{color:var(--muted)}
+.is-ins{background:var(--sea-soft);border-radius:10px;padding:8px 12px;margin:10px 0;font-weight:600;color:var(--navy)}
+.is-more{margin-top:6px}
+.is-grid td:first-child{white-space:nowrap;width:1%}
+@media(max-width:600px){.is-grid td .hint{display:block}.is-grid td,.is-grid th{padding-left:6px;padding-right:6px}}
