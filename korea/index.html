@@ -19,7 +19,8 @@ h1{font:400 clamp(34px,7vw,52px)/1.05 "Black Han Sans",sans-serif;margin:0}
 .chip:focus-visible,.card:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:16px}
 #map{height:min(70vh,640px);border-radius:18px;border:1px solid var(--line);z-index:0}
-@media(min-width:900px){#map{position:sticky;top:16px}}
+@media(min-width:900px){.wrap{grid-template-areas:"map lcol" "talk lcol";grid-template-rows:auto 1fr}#map{grid-area:map}#lcol{grid-area:lcol}#talkbox{grid-area:talk;margin-top:0!important;align-self:start}
+#talk{max-height:300px;overflow-y:auto}.list{max-height:calc(min(70vh,640px) + 300px);overflow-y:auto;padding-right:4px;overscroll-behavior:contain}}
 @media(max-width:899px){.wrap{grid-template-columns:minmax(0,1fr)}#map{height:58vh}}
 .count{color:var(--mut);font-size:14px;margin:0 0 8px}
 .list{display:grid;gap:10px}
@@ -78,6 +79,7 @@ footer a{color:inherit}
 .pin.cur{background:#0a5cff}.pin.on{transform:scale(1.3);outline:3px solid #ffd400}
 .dot.sm{width:11px;height:11px;opacity:.75}
 .card h3 .n{margin-right:6px;vertical-align:2px}
+.more-btn{justify-self:center;margin:4px 0 8px}
 .lhead select{font:inherit;font-size:14px;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .lhead .ctl{display:flex;gap:6px;align-items:center}
 .why{font-size:12.5px;color:var(--mut);margin:6px 2px 0}
@@ -110,9 +112,9 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <section id="picks" hidden aria-label="Top this week"><h2>Top 10 right now</h2><ol class="pl" id="pickrow"></ol><p class="why" id="why"></p></section>
 <div class="wrap">
 <div id="map" role="region" aria-label="Map"></div>
-<div><div class="lhead"><p class="count" id="count">Loading events…</p><span class="ctl"><select id="sort" aria-label="Sort"><option value="pop">Popular</option><option value="end">Ending soon</option><option value="new">Starting soon</option></select><button class="chip s" id="near" type="button">📍 Near me</button></span></div><div class="list" id="list"></div></div>
-</div>
+<div id="lcol"><div class="lhead"><p class="count" id="count">Loading events…</p><span class="ctl"><select id="sort" aria-label="Sort"><option value="pop">Popular</option><option value="end">Ending soon</option><option value="new">Starting soon</option></select><button class="chip s" id="near" type="button">📍 Near me</button></span></div><div class="list" id="list"></div></div>
 <details id="talkbox" hidden><summary>What Koreans are searching for today</summary><section id="talk" aria-label="What Korea is talking about today"></section></details>
+</div>
 <footer>
 <p><b>Blue pins</b> are places we checked ourselves. Red pins come from public data (city events, festivals and theatre listings), refreshed daily<span id="upd"></span>.</p>
 <p>Sources: Seoul Metropolitan Government, Seoul Culture Portal event data (KOGL Type 1); Korea Tourism Organization, TourAPI; KOPIS (Korea Performing Arts Box Office Information System). Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Always confirm dates with the organiser before you go.</p>
@@ -153,7 +155,7 @@ function score(o){if(o.pop!=null)return 100+o.pop;let n=(o.src==='curated'?45:0)
  if(o.src==='kto')n+=10;if(o.rank)n+=Math.max(0,20-o.rank);if(BIG.test((o.place_ko||'')+(o.title_ko||'')+(o.place||'')))n+=15;
  if(o.img)n+=6;if(o.free===true)n+=4;if(o.title)n+=3;if(junk(o))n-=40;
  const len=(D(o.end)-D(o.start))/DAY;if(len>120)n-=6;return n}
-let sortBy='pop';const rank={};
+let sortBy='pop',lim=30;const rank={};
 const EMO={Lights:'💡',Festival:'🎉',Market:'🛍️',Exhibition:'🖼️',Winter:'❄️',Film:'🎬','Class / hands-on':'🧑‍🎨',Other:'📍'};
 const emo=o=>EMO[o.cat]||(SHOW.includes(o.cat)?'🎭':'📍');
 const ph=o=>`<span class="ph">${/^https:\/\//.test(o.img||'')?`<img src="${esc(o.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith('${emo(o)}')">`:emo(o)}</span>`;
@@ -169,12 +171,13 @@ function card(o){const s=status(o),title=o.title||o.title_ko,place=o.place||o.pl
 function render(){const v=shown();v.sort((a,b)=>score(b)-score(a)||D(a.end)-D(b.end));for(const k in rank)delete rank[k];v.forEach((o,i)=>rank[o.id]=i+1);
  if(sortBy==='end')v.sort((a,b)=>D(a.end)-D(b.end));else if(sortBy==='new')v.sort((a,b)=>D(a.start)-D(b.start)||D(a.end)-D(b.end));if(me)v.sort((a,b)=>km(a)-km(b));$('fn').textContent=flt.size?`(${flt.size})`:'';picks(v);
  $('count').textContent=`${v.length} event${v.length===1?'':'s'}`;
- $('list').innerHTML=v.length?v.slice(0,200).map(card).join(''):'<p class="empty">Nothing matches. Try a longer date range or fewer filters.</p>';
+ const sh=Math.min(v.length,lim,200),selI=sel?v.findIndex(o=>o.id===sel):-1;lim=30;const n2=Math.max(sh,selI+1);
+ $('list').innerHTML=v.length?v.slice(0,n2).map(card).join('')+(v.length>n2?`<button class="chip s more-btn" id="morebtn" type="button">Show ${Math.min(30,v.length-n2)} more of ${v.length-n2}</button>`:''):'<p class="empty">Nothing matches. Try a longer date range or fewer filters.</p>';
  layer.clearLayers();for(const k in marks)delete marks[k];
  for(const o of [...v].sort((a,b)=>rank[b.id]-rank[a.id])){const r=rank[o.id],big=r<=NUM,c=(o.src==='curated'?' cur':'')+(o.id===sel?' on':'');
   const m=L.marker([o.lat,o.lng],{icon:L.divIcon({className:'',html:big?`<div class="pin${c}">${r}</div>`:`<div class="dot sm${c}"></div>`,iconSize:big?[26,26]:[11,11]}),title:(big?r+'. ':'')+(o.title||o.title_ko),zIndexOffset:big?1000-r:0});m.on('click',()=>pick(o.id,false));m.addTo(layer);marks[o.id]=m}}
 const NUM=30;const nb=o=>rank[o.id]<=NUM?`<span class="n${o.src==='curated'?' cur':''}">${rank[o.id]}</span>`:'';
-function pick(id,fly){sel=sel===id?null:id;render();if(!sel)return;const o=E.find(x=>x.id===id);if(fly)map.flyTo([o.lat,o.lng],15,{duration:.6});const c=document.getElementById('c-'+id);c&&c.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function pick(id,fly){sel=sel===id?null:id;lim=Math.max(30,$('list').querySelectorAll('.card').length);render();if(!sel)return;const o=E.find(x=>x.id===id);if(fly)map.flyTo([o.lat,o.lng],15,{duration:.6});const c=document.getElementById('c-'+id);c&&c.scrollIntoView({block:'nearest',behavior:'smooth'})}
 
 function picks(v){const P=[...v].sort((a,b)=>rank[a.id]-rank[b.id]).slice(0,10);
  $('picks').hidden=P.length<3;$('pickrow').innerHTML=P.map(o=>`<li><button data-id="${esc(o.id)}">${nb(o)}<span class="t">${esc(tt(o))}</span><span class="m">${status(o).t==="On now"?"":esc(status(o).t)}${o.free===true?(status(o).t==="On now"?"":" · ")+"Free":""}</span></button></li>`).join('');
@@ -189,7 +192,7 @@ $('near').addEventListener('click',()=>{const b=$('near');if(!navigator.geolocat
 $('where').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;reg=b.dataset.r;for(const c of $('where').children)c.setAttribute('aria-pressed',c===b);sel=null;map.fitBounds(REG[reg]);render()});
 $('when').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;when=b.dataset.f;for(const c of $('when').children)c.setAttribute('aria-pressed',c===b);sel=null;render()});
 $('what').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.c;flt.has(k)?flt.delete(k):flt.add(k);b.setAttribute('aria-pressed',flt.has(k));sel=null;render()});
-$('list').addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('.card');if(c)pick(c.dataset.id,true)});
+$('list').addEventListener('click',e=>{if(e.target.closest('a'))return;if(e.target.id==='morebtn'){const n=$('list').querySelectorAll('.card').length;lim=n+30;const y=scrollY,ly=$('list').scrollTop;render();scrollTo(0,y);$('list').scrollTop=ly;return}const c=e.target.closest('.card');if(c)pick(c.dataset.id,true)});
 for(const c of $('when').children)c.setAttribute('aria-pressed',c.dataset.f===when);
 const kst=()=>new Date(Date.now()+(new Date().getTimezoneOffset()+540)*6e4);
 const isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -198,7 +201,7 @@ fetch('data/today.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(t=>
 Promise.all([fetch('data/closures.json').then(r=>r.json()),fetch('data/pharmacies.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([c,ph])=>{const H=new Set(ph.holidays||[]),n=kst(),y=new Date(n.getTime()-864e5);
  const closed=c.places.filter(p=>{if(H.has(isoD(n)))return false;if(p.closed.includes(n.getDay()))return true;return H.has(isoD(y))&&p.closed.includes(y.getDay())});
  $('tc').innerHTML=closed.length?`🏛 Closed today: <b>${closed.map(p=>esc(p.name)).join(', ')}</b>`:'🏛 Palaces and museums: <b>all open today</b>'}).catch(()=>$('tc').remove());
-fetch('data/trends.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(t=>{const it=(t&&t.items||[]).filter(i=>i.why);if(!it.length)return;const el=$('talk');$('talkbox').hidden=false;
+fetch('data/trends.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(t=>{const it=(t&&t.items||[]).filter(i=>i.why);if(!it.length)return;const el=$('talk');$('talkbox').hidden=false;if(matchMedia('(min-width:900px)').matches)$('talkbox').open=true;
  el.innerHTML=`<ol>${it.map(i=>`<li><b>${esc(i.title_en||i.term)}</b>${i.title_en?`<span class="ko">${esc(i.term)}</span>`:''}<br>${esc(i.why)}${i.news&&i.news[0]&&/^https?:\/\//.test(i.news[0].url)?`<br><span class="src">Korean news: <a href="${esc(i.news[0].url)}" target="_blank" rel="noopener">${esc(i.news[0].source||'link')}</a></span>`:''}</li>`).join('')}</ol><p class="src">Based on Google Trends searches in Korea, ${esc(t.date)}. Explained by our editors.</p>`;el.hidden=false}).catch(()=>{});
 const dedupe=list=>{const pr={curated:0,seoul:1,kto:2,kopis:3},kept=[];const k=o=>String(o.title||o.title_ko||'').toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z0-9가-힣]/g,'').slice(0,14);
  list.slice().sort((a,b)=>(pr[a.src]??9)-(pr[b.src]??9)).forEach(o=>{if(!kept.some(x=>k(x)===k(o)&&Math.abs(x.lat-o.lat)<.01&&Math.abs(x.lng-o.lng)<.012))kept.push(o)});return kept};
