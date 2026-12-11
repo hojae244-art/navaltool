@@ -1,0 +1,104 @@
+<h1>UKC·스쿼트 계산기: 입항 여유수심 점검</h1>
+<p class="lead">항구 접근로나 얕은 수로에서 배 밑에 물이 충분한지 확인하세요. 흘수, 해도 수심, 조고를 넣으면 스쿼트와 순 여유수심(UKC), 안전 최대 속력, 필요한 최소 조고, 통과 가능한 시간대를 보여 줍니다.</p>
+<div class="tool split">
+<div class="card" id="form" data-live="calc">
+<div class="ukc-in" id="inBanner" hidden></div>
+<div class="chips ukc-ex" style="margin:0 0 12px"><span class="hint">예시 (대략적인 값):</span><button type="button" data-ex="tf:14.3,ta:14.5,lpp:225,b:32.26,cb:0.84,tpc:70,depth:14.8,tide:2.6,wtype:open,v:8,heel:1,wave:0.2,dallow:0.2">캄사르막스 벌크선</button><button type="button" data-ex="tf:17.9,ta:18.1,lpp:283,b:45,cb:0.85,tpc:122,depth:18.5,tide:3.2,wtype:open,v:7,heel:1,wave:0.3,dallow:0.3">케이프사이즈</button><button type="button" data-ex="tf:14.6,ta:15,lpp:350,b:48.2,cb:0.66,tpc:125,depth:16,tide:1.4,wtype:chan,cw:300,slope:3,v:10,heel:1.5,wave:0.2,dallow:0.2">컨테이너선 14,000 TEU</button><button type="button" data-ex="tf:20.6,ta:20.8,lpp:320,b:60,cb:0.82,tpc:183,depth:21.5,tide:2.4,wtype:open,v:6,heel:0.5,wave:0.4,dallow:0.3">VLCC</button><button type="button" data-ex="tf:9.9,ta:10.2,lpp:172,b:28,cb:0.82,tpc:46,depth:10.8,tide:1,wtype:chan,cw:150,slope:2,v:8,heel:1,wave:0,dallow:0.2">강을 오르는 핸디사이즈</button></div>
+<div class="step"><i>1</i><span>배</span></div>
+<div class="grid">
+<div><label for="tf">선수 흘수 (m)</label><input id="tf" type="number" step="0.01" min="0" value="14.3"></div>
+<div><label for="ta">선미 흘수 (m)</label><input id="ta" type="number" step="0.01" min="0" value="14.5"></div>
+<div><label for="lpp">수선간장 LBP (m)</label><input id="lpp" type="number" step="0.1" min="0" value="225"></div>
+<div><label for="b">선폭 (m)</label><input id="b" type="number" step="0.01" min="0" value="32.26"></div>
+<div><label for="cb">방형계수 C<sub>B</sub><span class="tip" tabindex="0" data-tip="지금 흘수 기준. 보통 유조선·벌크선 0.80~0.86, 일반 화물선 0.70, 컨테이너선 0.60~0.70. 모르면 선형 계수 도구로 계산하세요.">?</span></label><input id="cb" type="number" step="0.01" min="0.3" max="0.99" value="0.84"></div>
+<div><label for="tpc">TPC (t/cm) <span class="hint">선택</span><span class="tip" tabindex="0" data-tip="유체정역학표의 매 센티미터 배수톤. 흘수 차이를 화물 톤수로 바꿀 때 씁니다.">?</span></label><input id="tpc" type="number" step="0.1" min="0" value="70"></div>
+</div>
+<div class="step"><i>2</i><span>수심</span></div>
+<div class="grid">
+<div><label for="depth">최저 해도 수심 (m)<span class="tip" tabindex="0" data-tip="통과 구간이나 선석에서 가장 얕은 해도 수심(기본수준면 아래). 해도가 오래됐으면 최신 측량이나 항만 공지를 쓰세요.">?</span></label><input id="depth" type="number" step="0.1" min="0" value="14.8"></div>
+<div><label for="tide">조고 (CD 위, m)<span class="tip" tabindex="0" data-tip="통과 시각의 예측 조고(기본수준면 위 높이). 조석표나 항만 예보에서 확인하세요. 음수도 됩니다.">?</span></label><input id="tide" type="number" step="0.01" value="2.6"></div>
+<div><label for="dallow">수심 여유 (m)<span class="tip" tabindex="0" data-tip="측량 정확도(해도 CATZOC), 마지막 측량 뒤 퇴적, 예보보다 낮은 해면(음의 해일, 고기압)에 대비한 여유. 항만이 정해 두는 경우가 많아요.">?</span></label><input id="dallow" type="number" step="0.1" min="0" value="0.2"></div>
+<div><label for="wtype">수역</label><select id="wtype"><option value="open">넓은 바다·넓은 수역</option><option value="chan">양쪽에 둑이 있는 수로·강</option></select></div>
+</div>
+<div class="grid" id="chanBox" hidden>
+<div><label for="cw">수로 바닥 폭 (m)</label><input id="cw" type="number" step="1" min="0" value="250"></div>
+<div><label for="slope">사면 기울기 1 : n <span class="hint">0 = 수직</span><span class="tip" tabindex="0" data-tip="수로 옆면이 1 m 올라갈 때 수평으로 나가는 거리. 1:3 준설 사면이면 3. 수면 쪽이 넓을수록 막힘이 줄어요.">?</span></label><input id="slope" type="number" step="0.5" min="0" value="3"></div>
+</div>
+<div class="step"><i>3</i><span>속력과 여유</span></div>
+<div class="grid">
+<div><label for="v">대수속력 (kn)<span class="tip" tabindex="0" data-tip="스쿼트는 대지속력이 아니라 물에 대한 속력으로 정해져요. 2노트 순조에서 대지 10노트면 대수속력은 8노트예요.">?</span></label><input id="v" type="number" step="0.5" min="0" value="8"></div>
+<div><label for="heel">횡경사 (°)<span class="tip" tabindex="0" data-tip="바람이나 수로 안 선회로 배가 기울면 빌지가 내려가요. 1~2°를 많이 쓰지만 항만 기준을 따르세요.">?</span></label><input id="heel" type="number" step="0.5" min="0" max="15" value="1"></div>
+<div><label for="wave">파랑 여유 (m)<span class="tip" tabindex="0" data-tip="너울 속 종동요·횡동요·상하동요로 더 가라앉는 양. 잔잔한 곳은 0, 노출된 접근로는 항만 기준이나 동적 UKC 검토값을 쓰세요.">?</span></label><input id="wave" type="number" step="0.1" min="0" value="0.2"></div>
+</div>
+<div class="chips" style="margin:8px 0 0"><span class="hint">횡경사:</span><button type="button" data-heel="0">0°</button><button type="button" data-heel="1">1°</button><button type="button" data-heel="2">2°</button><button type="button" data-heel="3">3°</button></div>
+<p class="hint" style="margin:14px 0 4px">항만·도선 규정의 최소 순 UKC:</p>
+<div class="grid">
+<div><label for="rmin">최소 (m)</label><input id="rmin" type="number" step="0.1" min="0" value="0.5"></div>
+<div><label for="rpct">또는 흘수의 %, 큰 값 적용</label><input id="rpct" type="number" step="1" min="0" value="10"></div>
+</div>
+<details class="adv"><summary>추가 옵션 <span class="hint">· 스쿼트 공식, 수밀도</span></summary><div class="body"><div class="grid">
+<div><label for="method">적용 스쿼트</label><select id="method"><option value="max">Barrass와 Huuska 중 큰 값</option><option value="barrass">Barrass</option><option value="huuska">Huuska / PIANC</option></select></div>
+<div><label for="rho">수로의 물 밀도 (t/m³)<span class="tip" tabindex="0" data-tip="바닷물 1.025, 강물·도크 물은 약 1.000~1.010. 물이 가벼우면 배가 더 가라앉아요.">?</span></label><input id="rho" type="number" step="0.001" min="0.99" max="1.04" value="1.025"></div>
+<div><label for="rho0">흘수를 읽은 곳의 밀도 (t/m³)</label><input id="rho0" type="number" step="0.001" min="0.99" max="1.04" value="1.025"></div>
+</div></div></details>
+<details class="adv" id="twBox"><summary>조석 창 <span class="hint">· 오늘 언제 지나갈 수 있을까?</span></summary><div class="body">
+<p class="hint" style="margin:0 0 6px">조석표에서 고조 한 번과 그 앞이나 뒤의 저조:</p>
+<div class="grid">
+<div><label for="hwt">고조 시각</label><input id="hwt" type="time" value="11:40"></div>
+<div><label for="hwh">고조 높이 (m)</label><input id="hwh" type="number" step="0.01" value="3.4"></div>
+<div><label for="lwt">저조 시각</label><input id="lwt" type="time" value="17:55"></div>
+<div><label for="lwh">저조 높이 (m)</label><input id="lwh" type="number" step="0.01" value="0.6"></div>
+<div><label for="pt">통과 예정 시각 <span class="hint">선택</span></label><input id="pt" type="time" value="13:00"></div>
+</div></div></details>
+<div class="actions"><button id="calc" hidden>계산</button><button class="ghost" id="share" type="button">링크 복사</button></div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>결과</h2><span class="live">입력하면 바로 계산</span></div><div id="out"></div></div>
+</div>
+<div class="callout"><b>계획용 참고치예요.</b> 스쿼트 공식은 경험식이라 둑 가까이, 다른 배와 마주치거나 추월할 때, 급선회할 때는 실제 스쿼트가 더 클 수 있어요. 항만이나 도선사의 여유수심 규정이 항상 우선이고, 판단은 선장과 도선사가 합니다.</div>
+<div class="ad-slot"></div>
+<h2>여유수심(UKC)이란?</h2>
+<p>여유수심(Under Keel Clearance, UKC)은 용골과 해저 사이에 남는 물의 깊이예요. 멈춘 배의 수심에서 흘수를 뺀 값이 <b>정적 UKC</b>예요. 배가 움직이면 선체와 바닥 사이로 물이 빨리 흐르면서 압력이 떨어져 배가 더 가라앉는데, 이것이 <b>스쿼트</b>예요. 횡경사, 파랑, 가벼운 강물도 여유를 줄여요. 이것들을 다 빼고 남은 것이 <b>순 UKC</b>이고, 항만 규정은 이 값의 최소치를 정해요.</p>
+<p><span class="f">순 UKC = 해도 수심 + 조고 − 수심 여유 − (정적 흘수 + 수밀도 침하 + 스쿼트 + 횡경사 + 파랑)</span></p>
+<h2>사용한 스쿼트 공식</h2>
+<p><b>Barrass (2004)</b>, 항해사 교육에서 쓰는 공식이에요. <span class="f">S<sub>max</sub> = K · C<sub>B</sub> · V² / 100</span> (m, V는 대수속력 노트), <span class="f">K = 5.74 · S<sup>0.76</sup></span>. S는 막힘 계수(blockage factor)로, 배의 중앙단면적(0.98·B·T)을 수로 단면적으로 나눈 값이에요. 넓은 바다에서는 수로 폭 대신 Barrass의 영향 폭 <span class="f">F<sub>B</sub> = 7.04 / C<sub>B</sub><sup>0.85</sup> · B</span>를 써서 K가 1 가까이 나와요. 좁은 수로에서는 K가 2쪽으로 커져서, 흔히 쓰는 경험칙(넓은 곳 C<sub>B</sub>·V²/100, 좁은 수로 C<sub>B</sub>·V²/50)과 이어져요.</p>
+<p><b>Huuska/Guliev</b>, PIANC(2014) 개념 설계 지침이 권하는 공식이에요. <span class="f">S = 2.4 · (∇ / L²) · Fnh² / √(1 − Fnh²) · K<sub>s</sub></span>, 수심 프루드 수 <span class="f">Fnh = V / √(g·h)</span>. K<sub>s</sub>는 넓은 바다에서 1, 둑이 있는 수로에서 막힘 s₁이 0.03보다 크면 <span class="f">7.45 · s₁ + 0.76</span>이에요. Fnh가 1에 가까워지면 값이 급히 커져서, 계산기는 Fnh 0.6부터 경고해요.</p>
+<p>기본값은 둘 중 큰 값이고, 각 공식의 유효범위도 함께 보여 줘서 공식을 범위 밖에서 쓰고 있는지 알 수 있어요.</p>
+<h2>다른 여유 항목</h2>
+<ul>
+<li><b>횡경사:</b> θ만큼 기울면 빌지가 약 <span class="f">T·cosθ + B/2·sinθ − T</span> 내려가요. 폭 32 m 배가 1° 기울면 약 0.28 m예요. 상자 모양으로 본 값이라 둥근 빌지에서는 조금 안전 쪽이에요.</li>
+<li><b>수밀도:</b> 바닷물(1.025)에서 강물(1.000)로 들어가면 <span class="f">T · (C<sub>B</sub>/C<sub>WP</sub>) · (ρ₀/ρ − 1)</span>만큼 가라앉아요. 비대선이면 흘수의 약 2.5%예요. C<sub>WP</sub>는 TPC를 넣으면 그 값으로, 없으면 (1 + 2·C<sub>B</sub>)/3로 잡아요.</li>
+<li><b>파랑과 수심 여유:</b> 항만, 너울, 측량 상태에 따라 달라서 직접 넣어요. PIANC(1997)의 수심/흘수 비 경험 기준은 잔잔한 곳 1.10, 파고 1 m까지 1.30, 더 높은 파도 1.50이에요.</li>
+</ul>
+<h2>답을 찾는 방법</h2>
+<p>안전 최대 속력은 순 UKC가 요구 UKC와 같아지는 속력이에요. 필요한 최소 조고와 최대 흘수도 입력한 속력을 그대로 두고 같은 방식으로 찾아요. 스쿼트는 수심과 흘수에 따라 달라지므로 매 단계 다시 계산해요. TPC가 있으면 흘수 차이를 화물 톤수로 바꿔 줘요. 조석 창은 고조와 저조를 코사인 곡선으로 이었고, 12분의 1 규칙과 비슷해요.</p>
+<h2>한계</h2>
+<ul>
+<li>스쿼트 경험식은 제한된 범위의 모형시험과 실선 계측에 맞춘 식이에요. 범위 밖에서는 대략적인 참고로만 보세요.</li>
+<li>둑 효과(뱅크 이펙트), 마주치거나 추월하는 배, 선회, 트림 변화, 연한 펄 바닥은 반영하지 않았어요.</li>
+<li>최대 흘수는 더 깊은 쪽 흘수예요. 스쿼트를 그대로 더해 안전 쪽으로 잡았어요. 비대선은 선수, 날씬한 배는 선미에서 가장 많이 가라앉아요.</li>
+<li>실제 통과는 공식 조석 예보, 최신 측량, 항만 UKC 규정과, 있다면 항만의 동적 UKC 시스템으로 확인하세요.</li>
+</ul>
+<h2>자주 묻는 질문</h2>
+<p><b>속력을 절반으로 줄이면 왜 그렇게 효과가 클까요?</b><br>스쿼트는 대략 속력의 제곱에 비례해서, 12노트에서 6노트로 줄이면 약 4분의 1이 돼요. 그래서 도선사는 얕은 구간 앞에서 속력을 줄여요.</p>
+<p><b>우리 항만은 정적 UKC(예: 흘수의 10%)로 정해요. 어느 줄을 봐야 하나요?</b><br>정적 기준은 스쿼트와 다른 여유를 이미 포함한 값이에요. 수심 예산 표의 정적 UKC 줄과 비교하고, 요구 순 UKC에는 항만이 항행 중에 요구하는 값(흔히 0.3~0.6 m)을 넣으세요.</p>
+<p><b>다른 도구에서 흘수를 가져올 수 있나요?</b><br>네. 이 페이지로 연결하는 도구는 주소에 흘수를 담아요. 예: <span class="f">ukc-squat-calculator/#tf=10.2&amp;ta=10.8&amp;lpp=225&amp;b=32.3&amp;cb=0.84</span>. 어디서 가져왔는지도 화면에 보여 줘요. 링크 복사를 누르면 입력한 값이 모두 저장돼요.</p>
+<p class="hint">출처: C.B. Barrass, Ship Squat and Interaction (2004, 2009); PIANC Report 121, Harbour Approach Channels Design Guidelines (2014) 스쿼트 경험식 부록; PIANC, Approach Channels: A Guide for Design (1997); Huuska (1976), Guliev (1971).</p>
+<style>
+.ukc-hero{display:flex;gap:14px;align-items:center;border-radius:14px;padding:14px 16px;margin:0 0 12px;color:#fff}
+.ukc-hero.ok{background:#1f7a45}.ukc-hero.bad{background:#b42f2f}
+.ukc-hero p{margin:0 0 2px;line-height:1.4;color:#fff}.ukc-hero p b{font-size:1.15rem}
+.ukc-ico{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:26px;font-weight:800}
+.ukc-kpi{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:6px}.ukc-kpi .stat b{font-size:1.25rem}
+.ukc-fig svg{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.ukc-tbl td,.ukc-tbl th{padding-left:6px;padding-right:6px}.ukc-tbl td.num{white-space:nowrap}.ukc-tbl td .hint,.ukc-tbl td.hint{font-size:.8rem}
+.ukc-pill{display:inline-block;font-size:.76rem;font-weight:700;border-radius:999px;padding:1px 8px}.ukc-pill.in{background:#e3f4e8;color:#1f7a45}.ukc-pill.out{background:#fff1e0;color:#9a4b00}
+.ukc-next{display:grid;gap:8px}.ukc-go{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#f7fafc;text-decoration:none;color:var(--navy);font-size:.93rem}
+.ukc-go b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center}.ukc-go:hover{border-color:var(--sea);background:var(--sea-soft)}
+.ukc-in{display:flex;gap:10px;align-items:center;background:var(--sea-soft);border:1px solid #bfe6e9;border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:.92rem}.ukc-in span{font-size:1.2rem;color:var(--sea-2)}
+.ukc-win{margin:4px 0 8px;padding-left:20px}.ukc-sm{padding:4px 10px;margin:0 0 0 6px;font-size:.84rem}
+.ukc-ex button{white-space:nowrap}
+@media (max-width:480px){.ukc-hero{padding:12px}.ukc-kpi .stat b{font-size:1.1rem}.ukc-tbl{font-size:.84rem}}
+</style>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/ntchart.js"></script>
+<script src="{{P}}assets/js/ukc.js"></script>

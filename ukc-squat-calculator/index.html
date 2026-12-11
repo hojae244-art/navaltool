@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UKC & Squat Calculator - Under Keel Clearance, Safe Speed & Tide Window (Free)</title>
+<meta name="description" content="Free under keel clearance calculator: ship squat by Barrass and Huuska (PIANC), heel, waves and water density, net UKC against the port rule, max safe speed, lowest tide needed, max draft and a tide window.">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://navaltool.com/ukc-squat-calculator/">
+<link rel="alternate" hreflang="en" href="https://navaltool.com/ukc-squat-calculator/">
+<link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/ukc-squat-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://navaltool.com/ukc-squat-calculator/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="UKC & Squat Calculator - Under Keel Clearance, Safe Speed & Tide Window (Free)">
+<meta property="og:description" content="Free under keel clearance calculator: ship squat by Barrass and Huuska (PIANC), heel, waves and water density, net UKC against the port rule, max safe speed, lowest tide needed, max draft and a tide window.">
+<meta property="og:url" content="https://navaltool.com/ukc-squat-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NavalTool">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://navaltool.com/assets/og/default-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UKC & Squat Calculator - Under Keel Clearance, Safe Speed & Tide Window (Free)">
+<meta name="twitter:description" content="Free under keel clearance calculator: ship squat by Barrass and Huuska (PIANC), heel, waves and water density, net UKC against the port rule, max safe speed, lowest tide needed, max draft and a tide window.">
+<meta name="twitter:image" content="https://navaltool.com/assets/og/default-en.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "UKC & Squat", "url": "https://navaltool.com/ukc-squat-calculator/", "description": "Free under keel clearance calculator: ship squat by Barrass and Huuska (PIANC), heel, waves and water density, net UKC against the port rule, max safe speed, lowest tide needed, max draft and a tide window.", "inLanguage": "en", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "NavalTool", "url": "https://navaltool.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "NavalTool", "item": "https://navaltool.com/"}, {"@type": "ListItem", "position": 2, "name": "UKC & Squat", "item": "https://navaltool.com/ukc-squat-calculator/"}]}]}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c,ad_storage:c,ad_user_data:c,ad_personalization:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-J9FYN22C56');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5115778350829365" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<div class="brandbox"><a class="logo" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>Naval<b>Tool</b></span></a><a class="krbadge" href="/korea/" title="Korea this week: events, festivals and travel tips"><svg class="krf" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#fff"/><path d="M10.5 10a4.5 4.5 0 0 1 9 0a2.25 2.25 0 0 1-4.5 0a2.25 2.25 0 0 0-4.5 0z" fill="#cd2e3a"/><path d="M19.5 10a4.5 4.5 0 0 1-9 0a2.25 2.25 0 0 1 4.5 0a2.25 2.25 0 0 0 4.5 0z" fill="#0047a0"/><g stroke="#000" stroke-width="1"><path d="M4 4.5l3-2.5M4.8 5.4l3-2.5M5.6 6.3l3-2.5M22 2.5l3 2.5M21.2 3.4l3 2.5M20.4 4.3l3 2.5M4 15.5l3 2.5M4.8 14.6l3 2.5M5.6 13.7l3 2.5M22 17.5l3-2.5M21.2 16.6l3-2.5M20.4 15.7l3-2.5"/></g></svg><span>Korea<em> this week</em></span></a></div>
+<button class="menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav><a href="../ship-on-map/">Ship on Your Map</a><a href="../sea-distance/">Sea Distance</a><a href="../container-load/">Container Load</a><a href="../warship-builder/">Warship Builder 3D</a><a href="../tools/" class="on">All tools</a><a href="../guides/">Guides</a><a class="lang" href="../ko/ukc-squat-calculator/" hreflang="ko">한국어</a></nav>
+</div></header>
+<main>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../index.html">NavalTool</a> / Voyage & shipping</div><h1>UKC &amp; Squat Calculator: Under Keel Clearance for Port Entry</h1><p class="lead">Check whether there is enough water under the keel for a port approach or a shallow channel. Enter drafts, charted depth and the tide, and see squat, the net under keel clearance, the highest safe speed, the lowest tide you need and when you can pass.</p><div class="badges"><span class="badge cat">Voyage & shipping</span><span class="badge">Free, no sign-up</span><span class="badge">Runs in your browser</span><span class="badge">Formulas shown</span></div></div></section>
+<div class="wrap">
+
+<div class="tool split">
+<div class="card" id="form" data-live="calc">
+<div class="ukc-in" id="inBanner" hidden></div>
+<div class="chips ukc-ex" style="margin:0 0 12px"><span class="hint">Examples (rough figures):</span><button type="button" data-ex="tf:14.3,ta:14.5,lpp:225,b:32.26,cb:0.84,tpc:70,depth:14.8,tide:2.6,wtype:open,v:8,heel:1,wave:0.2,dallow:0.2">Kamsarmax bulk</button><button type="button" data-ex="tf:17.9,ta:18.1,lpp:283,b:45,cb:0.85,tpc:122,depth:18.5,tide:3.2,wtype:open,v:7,heel:1,wave:0.3,dallow:0.3">Capesize</button><button type="button" data-ex="tf:14.6,ta:15,lpp:350,b:48.2,cb:0.66,tpc:125,depth:16,tide:1.4,wtype:chan,cw:300,slope:3,v:10,heel:1.5,wave:0.2,dallow:0.2">Container 14,000 TEU</button><button type="button" data-ex="tf:20.6,ta:20.8,lpp:320,b:60,cb:0.82,tpc:183,depth:21.5,tide:2.4,wtype:open,v:6,heel:0.5,wave:0.4,dallow:0.3">VLCC</button><button type="button" data-ex="tf:9.9,ta:10.2,lpp:172,b:28,cb:0.82,tpc:46,depth:10.8,tide:1,wtype:chan,cw:150,slope:2,v:8,heel:1,wave:0,dallow:0.2">Handysize in a river</button></div>
+<div class="step"><i>1</i><span>Ship</span></div>
+<div class="grid">
+<div><label for="tf">Draft forward (m)</label><input id="tf" type="number" step="0.01" min="0" value="14.3"></div>
+<div><label for="ta">Draft aft (m)</label><input id="ta" type="number" step="0.01" min="0" value="14.5"></div>
+<div><label for="lpp">Length LBP (m)</label><input id="lpp" type="number" step="0.1" min="0" value="225"></div>
+<div><label for="b">Beam (m)</label><input id="b" type="number" step="0.01" min="0" value="32.26"></div>
+<div><label for="cb">Block coefficient C<sub>B</sub><span class="tip" tabindex="0" data-tip="At the present draft. Typical: tankers and bulk carriers 0.80-0.86, general cargo 0.70, container ships 0.60-0.70. Not sure? Use the Hull Coefficients tool.">?</span></label><input id="cb" type="number" step="0.01" min="0.3" max="0.99" value="0.84"></div>
+<div><label for="tpc">TPC (t/cm) <span class="hint">optional</span><span class="tip" tabindex="0" data-tip="Tonnes per centimetre immersion from the hydrostatic tables. Used to turn a draft change into cargo tonnes.">?</span></label><input id="tpc" type="number" step="0.1" min="0" value="70"></div>
+</div>
+<div class="step"><i>2</i><span>Water depth</span></div>
+<div class="grid">
+<div><label for="depth">Least charted depth (m)<span class="tip" tabindex="0" data-tip="Shallowest charted sounding on the passage or at the berth, below chart datum. Use the latest survey or port notice if the chart is older.">?</span></label><input id="depth" type="number" step="0.1" min="0" value="14.8"></div>
+<div><label for="tide">Tide height above CD (m)<span class="tip" tabindex="0" data-tip="Predicted height of tide above chart datum at the time of passing, from the tide table or port forecast. Can be negative.">?</span></label><input id="tide" type="number" step="0.01" value="2.6"></div>
+<div><label for="dallow">Depth allowance (m)<span class="tip" tabindex="0" data-tip="Margin for survey accuracy (chart CATZOC), siltation since the last survey and a lower water level than predicted (negative surge, low pressure). Many ports set this.">?</span></label><input id="dallow" type="number" step="0.1" min="0" value="0.2"></div>
+<div><label for="wtype">Waterway</label><select id="wtype"><option value="open">Open or wide water</option><option value="chan">Channel or river with banks</option></select></div>
+</div>
+<div class="grid" id="chanBox" hidden>
+<div><label for="cw">Channel bottom width (m)</label><input id="cw" type="number" step="1" min="0" value="250"></div>
+<div><label for="slope">Bank slope 1 : n <span class="hint">0 = vertical</span><span class="tip" tabindex="0" data-tip="Horizontal run per metre of rise of the channel sides, for example 3 for a 1:3 dredged slope. Wider at the waterline means less blockage.">?</span></label><input id="slope" type="number" step="0.5" min="0" value="3"></div>
+</div>
+<div class="step"><i>3</i><span>Speed and margins</span></div>
+<div class="grid">
+<div><label for="v">Speed through the water (kn)<span class="tip" tabindex="0" data-tip="Squat depends on speed relative to the water, not over the ground. With a following current of 2 kn, a ship making 10 kn over the ground moves at 8 kn through the water.">?</span></label><input id="v" type="number" step="0.5" min="0" value="8"></div>
+<div><label for="heel">Heel (°)<span class="tip" tabindex="0" data-tip="Heel from wind or from turning in the channel lowers the bilge. 1-2° is a common allowance; use your port's figure.">?</span></label><input id="heel" type="number" step="0.5" min="0" max="15" value="1"></div>
+<div><label for="wave">Wave allowance (m)<span class="tip" tabindex="0" data-tip="Extra sinkage from pitch, roll and heave in swell. Leave 0 in sheltered water; in exposed approaches use the port's figure or a dynamic UKC study.">?</span></label><input id="wave" type="number" step="0.1" min="0" value="0.2"></div>
+</div>
+<div class="chips" style="margin:8px 0 0"><span class="hint">Heel:</span><button type="button" data-heel="0">0°</button><button type="button" data-heel="1">1°</button><button type="button" data-heel="2">2°</button><button type="button" data-heel="3">3°</button></div>
+<p class="hint" style="margin:14px 0 4px">Required net UKC, from the port or pilot rule:</p>
+<div class="grid">
+<div><label for="rmin">At least (m)</label><input id="rmin" type="number" step="0.1" min="0" value="0.5"></div>
+<div><label for="rpct">or % of draft, whichever is greater</label><input id="rpct" type="number" step="1" min="0" value="10"></div>
+</div>
+<details class="adv"><summary>More options <span class="hint">· squat method, water density</span></summary><div class="body"><div class="grid">
+<div><label for="method">Squat used</label><select id="method"><option value="max">Larger of Barrass and Huuska</option><option value="barrass">Barrass</option><option value="huuska">Huuska / PIANC</option></select></div>
+<div><label for="rho">Water density in the channel (t/m³)<span class="tip" tabindex="0" data-tip="1.025 sea water, about 1.000-1.010 in rivers and dock water. Lighter water makes the ship sink deeper.">?</span></label><input id="rho" type="number" step="0.001" min="0.99" max="1.04" value="1.025"></div>
+<div><label for="rho0">Density where drafts were read (t/m³)</label><input id="rho0" type="number" step="0.001" min="0.99" max="1.04" value="1.025"></div>
+</div></div></details>
+<details class="adv" id="twBox"><summary>Tide window <span class="hint">· when can you pass today?</span></summary><div class="body">
+<p class="hint" style="margin:0 0 6px">From the tide table, one high water and the next or previous low water:</p>
+<div class="grid">
+<div><label for="hwt">High water time</label><input id="hwt" type="time" value="11:40"></div>
+<div><label for="hwh">High water height (m)</label><input id="hwh" type="number" step="0.01" value="3.4"></div>
+<div><label for="lwt">Low water time</label><input id="lwt" type="time" value="17:55"></div>
+<div><label for="lwh">Low water height (m)</label><input id="lwh" type="number" step="0.01" value="0.6"></div>
+<div><label for="pt">Planned passing time <span class="hint">optional</span></label><input id="pt" type="time" value="13:00"></div>
+</div></div></details>
+<div class="actions"><button id="calc" hidden>Calculate</button><button class="ghost" id="share" type="button">Copy link</button></div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>Result</h2><span class="live">Updates as you type</span></div><div id="out"></div></div>
+</div>
+<div class="callout"><b>Planning aid only.</b> Squat formulas are empirical and the real squat can be larger near banks, when passing other ships or in a sharp turn. The port's or pilot's under keel clearance rule always applies, and the master and pilot decide.</div>
+<div class="ad-slot"></div>
+<h2>What is under keel clearance?</h2>
+<p>Under keel clearance (UKC) is the water left between the keel and the seabed. The <b>static UKC</b> is the depth of water minus the draft of a ship at rest. Once the ship moves, it sinks deeper: water speeds up between the hull and the bottom, the pressure drops and the ship <b>squats</b>. Heel, waves and lighter river water take away more. What is left is the <b>net UKC</b>, and port rules set a minimum for it.</p>
+<p><span class="f">Net UKC = charted depth + tide − depth allowance − (static draft + density sinkage + squat + heel + waves)</span></p>
+<h2>Squat formulas used</h2>
+<p><b>Barrass (2004)</b>, the formula taught to deck officers: <span class="f">S<sub>max</sub> = K · C<sub>B</sub> · V² / 100</span> metres, with V in knots through the water and <span class="f">K = 5.74 · S<sup>0.76</sup></span>, where S is the blockage factor, the ship's midship area (0.98·B·T) divided by the channel cross-section. In open water the channel width is replaced by Barrass's width of influence, <span class="f">F<sub>B</sub> = 7.04 / C<sub>B</sub><sup>0.85</sup> · B</span>, which makes K close to 1. In a narrow channel K rises towards 2, which gives the familiar rules of thumb C<sub>B</sub>·V²/100 in open water and C<sub>B</sub>·V²/50 in a confined channel.</p>
+<p><b>Huuska/Guliev</b>, recommended in the PIANC (2014) concept design guidelines: <span class="f">S = 2.4 · (∇ / L²) · Fnh² / √(1 − Fnh²) · K<sub>s</sub></span>, with the depth Froude number <span class="f">Fnh = V / √(g·h)</span>. K<sub>s</sub> is 1 in open water; in a channel with banks it is <span class="f">7.45 · s₁ + 0.76</span> when the blockage s₁ is above 0.03. This formula grows sharply as Fnh nears 1, which is why the calculator warns above Fnh 0.6.</p>
+<p>By default the calculator uses the larger of the two, and shows each one with its validity range so you can see when a formula is being stretched.</p>
+<h2>The other allowances</h2>
+<ul>
+<li><b>Heel:</b> a heel of θ lowers the bilge by about <span class="f">T·cosθ + B/2·sinθ − T</span>. For a 32 m beam ship, 1° is about 0.28 m. This box-shaped estimate is a little on the safe side for rounded bilges.</li>
+<li><b>Water density:</b> moving from sea water (1.025) to river water (1.000) sinks the ship by <span class="f">T · (C<sub>B</sub>/C<sub>WP</sub>) · (ρ₀/ρ − 1)</span>, about 2.5% of the draft for a full-bodied ship. C<sub>WP</sub> comes from TPC when you give it, otherwise from (1 + 2·C<sub>B</sub>)/3.</li>
+<li><b>Waves and depth allowance:</b> entered by you, because they depend on the port, the swell and the survey. PIANC's 1997 rule of thumb for the depth-to-draft ratio is 1.10 in sheltered water, 1.30 with waves up to 1 m and 1.50 in higher waves.</li>
+</ul>
+<h2>How the answers are found</h2>
+<p>The max safe speed is the speed at which the net UKC equals the required UKC. The lowest tide needed and the max draft are found the same way, holding the speed you entered. Squat is worked out again at every step, because it depends on the depth and the draft. With TPC, the draft difference is turned into cargo tonnes. The tide window joins high and low water with a cosine curve, which is close to the rule of twelfths.</p>
+<h2>Limits</h2>
+<ul>
+<li>Empirical squat formulas are fitted to model tests and full-scale measurements within limited ranges. Outside them, treat the result as a rough guide.</li>
+<li>Bank effect, passing and overtaking ships, turning, trim changes and soft mud bottoms are not modelled.</li>
+<li>The maximum draft is the deepest end. Squat is added to it as a whole, which is on the safe side; full ships squat most at the bow and fine ships at the stern.</li>
+<li>For a real passage use the official tide predictions, the latest survey, the port's UKC policy and, where it exists, the port's dynamic UKC system.</li>
+</ul>
+<h2>FAQ</h2>
+<p><b>Why does halving the speed matter so much?</b><br>Squat goes with roughly the square of the speed, so 12 kn to 6 kn cuts it to about a quarter. That is why pilots slow down before shallow stretches.</p>
+<p><b>My port gives a static UKC, for example 10% of draft. Which line do I use?</b><br>A static rule is meant to cover squat and the other allowances already. Compare it with the static UKC line in the depth budget table, and set the required net UKC to whatever the port asks for once underway (often 0.3-0.6 m).</p>
+<p><b>Can I bring my drafts from another tool?</b><br>Yes. Tools that link here put the drafts in the address, for example <span class="f">ukc-squat-calculator/#tf=10.2&amp;ta=10.8&amp;lpp=225&amp;b=32.3&amp;cb=0.84</span>, and the page shows where they came from. Copy link saves everything you entered.</p>
+<p class="hint">Sources: C.B. Barrass, Ship Squat and Interaction (2004, 2009); PIANC Report 121, Harbour Approach Channels Design Guidelines (2014), appendix on empirical squat formulas; PIANC, Approach Channels: A Guide for Design (1997); Huuska (1976), Guliev (1971).</p>
+<style>
+.ukc-hero{display:flex;gap:14px;align-items:center;border-radius:14px;padding:14px 16px;margin:0 0 12px;color:#fff}
+.ukc-hero.ok{background:#1f7a45}.ukc-hero.bad{background:#b42f2f}
+.ukc-hero p{margin:0 0 2px;line-height:1.4;color:#fff}.ukc-hero p b{font-size:1.15rem}
+.ukc-ico{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:26px;font-weight:800}
+.ukc-kpi{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:6px}.ukc-kpi .stat b{font-size:1.25rem}
+.ukc-fig svg{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.ukc-tbl td,.ukc-tbl th{padding-left:6px;padding-right:6px}.ukc-tbl td.num{white-space:nowrap}.ukc-tbl td .hint,.ukc-tbl td.hint{font-size:.8rem}
+.ukc-pill{display:inline-block;font-size:.76rem;font-weight:700;border-radius:999px;padding:1px 8px}.ukc-pill.in{background:#e3f4e8;color:#1f7a45}.ukc-pill.out{background:#fff1e0;color:#9a4b00}
+.ukc-next{display:grid;gap:8px}.ukc-go{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#f7fafc;text-decoration:none;color:var(--navy);font-size:.93rem}
+.ukc-go b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center}.ukc-go:hover{border-color:var(--sea);background:var(--sea-soft)}
+.ukc-in{display:flex;gap:10px;align-items:center;background:var(--sea-soft);border:1px solid #bfe6e9;border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:.92rem}.ukc-in span{font-size:1.2rem;color:var(--sea-2)}
+.ukc-win{margin:4px 0 8px;padding-left:20px}.ukc-sm{padding:4px 10px;margin:0 0 0 6px;font-size:.84rem}
+.ukc-ex button{white-space:nowrap}
+@media (max-width:480px){.ukc-hero{padding:12px}.ukc-kpi .stat b{font-size:1.1rem}.ukc-tbl{font-size:.84rem}}
+</style>
+<script src="../assets/js/toolkit.js"></script>
+<script src="../assets/js/ntchart.js"></script>
+<script src="../assets/js/ukc.js"></script>
+<section class="related"><h2>Related tools</h2><div class="tools"><a href="../container-tracking/" data-cat="reg" data-k="container tracking 컨테이너 추적 container tracking track trace bl bill of lading booking number msc maersk cma cosco hmm one evergreen check digit iso 6346 컨테이너 추적 조회 번호 선사 비엘 선하증권 부킹"><span class="tag new">New<span class="tc"> · Voyage & shipping</span></span><span class="ticon n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="13" height="9" rx="1"/><path d="M5 8v9M8.5 8v9M12 8v9"/><circle cx="18.5" cy="7.5" r="3.5"/><path d="M21 10l2 2"/></svg></span><b>Container Tracking</b><span class="d">Paste a container, B/L or booking number: find the shipping line, check for typos, open its tracker and see port holidays around your ETA.</span><span class="go">Open tool →</span></a><a href="../regulation-timeline/" data-cat="reg" data-k="regulation timeline 해운 규제 일정 imo eu regulation rules deadline timeline compliance ets fueleu cii eexi eca sulphur hong kong convention ihm ballast d-2 solas net-zero mepc 규제 일정 기한 배출권 탄소 황 평형수 재활용 국제해사기구 넷제로"><span class="tag new">New<span class="tc"> · Voyage & shipping</span></span><span class="ticon n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9M3 12h14M3 18h7"/><circle cx="15" cy="6" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="13" cy="18" r="2"/></svg></span><b>Regulation Timeline</b><span class="d">Which IMO and EU rules apply to my ship, when they start, my next deadlines and the EU carbon cost each year to 2035.</span><span class="go">Open tool →</span></a><a href="../port-holidays/" data-cat="reg" data-k="port holidays 항구 공휴일 public holiday bank holiday calendar port closed chinese new year eid ramadan christmas golden week weekend friday shex fhex laytime national day 공휴일 휴일 항구 춘절 설날 추석 이드 라마단 크리스마스 국경절 주말 달력"><span class="tag new">New<span class="tc"> · Voyage & shipping</span></span><span class="ticon "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M14.5 13.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3"/></svg></span><b>Port Holidays</b><span class="d">Public holidays and weekends in 240+ countries on one chart. Plan port calls and laytime around Chinese New Year, Eid and Christmas.</span><span class="go">Open tool →</span></a></div></section><aside class="support"><div><b>Found this useful?</b><p>NavalTool is free and made by one person in their spare time. A small tip on Ko&#8209;fi keeps the tools free and helps add new ones.</p></div><a class="kofi-btn" href="https://ko-fi.com/D2W12C88B2" target="_blank" rel="noopener" data-kofi="tool"><svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#fff"/><path d="M17 9.5h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="#fff" stroke-width="2"/><path d="M10.5 11.2c-.9-.9-2.4-.2-2.2 1 .2 1.1 2.2 2.4 2.2 2.4s2-1.3 2.2-2.4c.2-1.2-1.3-1.9-2.2-1z" fill="#ff5e5b"/></svg><span>Support NavalTool on Ko-fi</span></a></aside>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="../index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M5 17h22l-3.2 6.2a2 2 0 0 1-1.8 1.1H10a2 2 0 0 1-1.8-1.1z" fill="#fff"/><path d="M11 17v-5h7v5M18 14h4v3M13 12V8.5h3V12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 27.5c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3" fill="none" stroke="#0b2545" stroke-width="1.6" stroke-linecap="round"/></svg><span>NavalTool</span></a><p>Free tools for shipping, cargo and ship design. Built and checked by a naval architect.</p><p class="small">All calculations run in your browser; nothing you enter is sent to a server. Results are estimates for preliminary design and planning only. Always verify against approved stability booklets, sea trial data and class rules.</p><a class="kofi-btn" href="https://ko-fi.com/D2W12C88B2" target="_blank" rel="noopener" data-kofi="footer"><svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#fff"/><path d="M17 9.5h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="#fff" stroke-width="2"/><path d="M10.5 11.2c-.9-.9-2.4-.2-2.2 1 .2 1.1 2.2 2.4 2.2 2.4s2-1.3 2.2-2.4c.2-1.2-1.3-1.9-2.2-1z" fill="#ff5e5b"/></svg><span>Support NavalTool on Ko-fi</span></a></div>
+<div><h4>Tools</h4><a href="../game/">The Last Voyage (Game)</a><a href="../container-tracking/">Container Tracking</a><a href="../ship-globe/">Ship Globe 3D</a><a href="../ship-personality/">Which Ship Are You?</a><a href="../ship-on-map/">Ship on Your Map</a><a href="../island-ferry/">Island Ferry & Sea Today</a><a href="../regulation-timeline/">Regulation Timeline</a><a href="../port-holidays/">Port Holidays</a><a href="../seasickness/">Seasickness Risk</a><a href="../warship-builder/">Warship Builder 3D</a><a href="../sea-distance/">Sea Distance</a><a href="../ukc-squat-calculator/">UKC & Squat</a><a href="../container-load/">Container Load</a><a href="../boat-fuel/">Boat Calculator</a><a href="../cii-calculator/">CII Rating</a><a href="../laytime-calculator/">Laytime & Demurrage</a><a href="../rest-hours/">Rest Hours (MLC/STCW)</a><a href="../ship-size-comparison/">Ship Size Comparison</a><a href="../eca-route-planner/">ECA Route Planner</a><a href="../swept-path/">Swept Path</a><a href="../hull-coefficients/">Hull Coefficients</a><a href="../admiralty-coefficient/">Speed & Power</a><a href="../marine-unit-converter/">Units</a></div>
+<div><h4>Site</h4><a href="../about.html">About</a><a href="../privacy.html">Privacy Policy</a><a href="../contact.html">Contact</a><a href="#" class="cookie-link">Cookie settings</a><a href="/korea/">Korea this week</a></div>
+</div>
+<div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>Regulation & price data as of 2026-12</span></div>
+</div></footer>
+<script src="../assets/js/ui.js"></script>
+</body>
+</html>
