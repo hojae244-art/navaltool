@@ -846,3 +846,21 @@ tr.is-cx td{background:#fdf1f1}
 .gtabs a{padding:8px 14px;font-weight:600;font-size:.95rem;color:var(--navy-3);text-decoration:none;border-radius:10px 10px 0 0;margin-bottom:-2px;border:2px solid transparent}
 .gtabs a:hover{background:#eef3f8}
 .gtabs a[aria-current]{background:#fff;border-color:#d6e0ea;border-bottom-color:#fff;color:var(--navy)}
+/* container tracking */
+.ct-in{width:100%;font:600 1.05rem/1.4 ui-monospace,Menlo,monospace;padding:10px 12px;border-radius:10px;border:1px solid #c9d6e3;text-transform:uppercase;min-height:0;height:96px}
+.ct-recent{margin-top:10px}.ct-recent button{font-family:ui-monospace,monospace}
+.ct-row{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:12px 0;border-bottom:1px solid #e3eaf1}
+.ct-num b{font:700 1.1rem ui-monospace,Menlo,monospace;letter-spacing:.5px}.ct-num span{margin-left:10px;font-weight:700;color:var(--sea-2,#0e7c86)}
+.ct-ok{color:#15803d;font-weight:600}.ct-bad{color:#b45309;font-weight:600}
+.ct-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ct-go{display:inline-block;text-decoration:none}
+.ct-sum{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}.ct-sum span{background:#eef3f8;border-radius:999px;padding:3px 10px;font-size:.9rem}
+.ct-dest{position:relative}.ct-sugg{position:absolute;z-index:10;left:0;right:0;top:100%;background:#fff;border:1px solid #c9d6e3;border-radius:10px;box-shadow:0 8px 24px #0002;overflow:hidden}
+.ct-sugg button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 12px;font:inherit;color:inherit;cursor:pointer}.ct-sugg button:hover{background:#eef3f8}
+#ctHol h3{margin:18px 0 8px;font-size:1rem}
+.ct-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.ct-d{position:relative;text-align:center;padding:6px 0 4px;border-radius:8px;background:#f4f7fa;font-weight:600;font-size:.9rem}
+.ct-d i{display:block;font-style:normal;font-size:.68rem;color:#5b6b7f;font-weight:500}
+.ct-d.w{background:#e3e8ee;color:#5b6b7f}.ct-d.h{background:#fde2e1;color:#b42318}.ct-d.e{outline:2.5px solid #0b2545}
+.ct-d em{position:absolute;left:0;right:0;bottom:-15px;font-style:normal;font-size:.62rem;font-weight:800;color:#0b2545}
+.ct-leg{display:flex;gap:6px;align-items:center;font-size:.82rem;color:#5b6b7f;margin:20px 0 6px}.ct-leg .ct-d{display:inline-block;width:14px;height:14px;padding:0;margin-left:8px}
+.ct-hl{margin:6px 0 10px;padding-left:18px}
