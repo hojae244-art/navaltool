@@ -1,0 +1,401 @@
+{
+"islands": [
+{
+"id": "ulleung",
+"ko": "울릉도",
+"en": "Ulleungdo",
+"tide": "DT_0013",
+"tideName": "울릉도",
+"kw": [
+"울릉",
+"도동",
+"사동",
+"저동"
+],
+"sea": [
+36.9,
+130.1
+]
+},
+{
+"id": "dokdo",
+"ko": "독도",
+"en": "Dokdo",
+"tide": "DT_0903",
+"tideName": "독도",
+"kw": [
+"독도"
+],
+"sea": [
+37.2,
+131.4
+]
+},
+{
+"id": "jeju",
+"ko": "제주도",
+"en": "Jeju Island",
+"tide": "DT_0004",
+"tideName": "제주",
+"kw": [
+"제주"
+],
+"sea": [
+33.9,
+126.6
+]
+},
+{
+"id": "udo",
+"ko": "우도",
+"en": "Udo",
+"tide": "DT_0022",
+"tideName": "성산포",
+"kw": [
+"우도",
+"하우목동",
+"천진"
+],
+"sea": [
+33.49,
+126.93
+]
+},
+{
+"id": "marado",
+"ko": "마라도·가파도",
+"en": "Marado & Gapado",
+"tide": "DT_0023",
+"tideName": "모슬포",
+"kw": [
+"마라",
+"가파",
+"운진",
+"산이수동"
+],
+"sea": [
+33.15,
+126.27
+]
+},
+{
+"id": "chuja",
+"ko": "추자도",
+"en": "Chujado",
+"tide": "DT_0021",
+"tideName": "추자도",
+"kw": [
+"추자"
+],
+"sea": [
+33.95,
+126.3
+]
+},
+{
+"id": "baengnyeong",
+"ko": "백령도·대청도",
+"en": "Baengnyeongdo & Daecheongdo",
+"tide": "DT_0059",
+"tideName": "백령도",
+"kw": [
+"백령",
+"대청",
+"소청"
+],
+"sea": [
+37.5,
+125.6
+]
+},
+{
+"id": "yeonpyeong",
+"ko": "연평도",
+"en": "Yeonpyeongdo",
+"tide": "DT_0060",
+"tideName": "연평도",
+"kw": [
+"연평"
+],
+"sea": [
+37.55,
+125.9
+]
+},
+{
+"id": "deokjeok",
+"ko": "덕적도",
+"en": "Deokjeokdo",
+"tide": "DT_0065",
+"tideName": "덕적도",
+"kw": [
+"덕적",
+"소야",
+"문갑",
+"굴업"
+],
+"sea": [
+37.3,
+126.3
+]
+},
+{
+"id": "jawol",
+"ko": "자월도·이작도",
+"en": "Jawoldo & Ijakdo",
+"tide": "SO_1259",
+"tideName": "자월도",
+"kw": [
+"자월",
+"승봉",
+"이작"
+],
+"sea": [
+37.25,
+126.35
+]
+},
+{
+"id": "heuksan",
+"ko": "흑산도",
+"en": "Heuksando",
+"tide": "DT_0035",
+"tideName": "흑산도",
+"kw": [
+"흑산"
+],
+"sea": [
+34.75,
+125.9
+]
+},
+{
+"id": "hongdo",
+"ko": "홍도",
+"en": "Hongdo",
+"tide": "SO_0701",
+"tideName": "홍도항",
+"kw": [
+"홍도"
+],
+"sea": [
+34.7,
+125.3
+]
+},
+{
+"id": "gageo",
+"ko": "가거도",
+"en": "Gageodo",
+"tide": "SO_0577",
+"tideName": "가거도",
+"kw": [
+"가거"
+],
+"sea": [
+34.2,
+125.4
+]
+},
+{
+"id": "geomun",
+"ko": "거문도",
+"en": "Geomundo",
+"tide": "DT_0031",
+"tideName": "거문도",
+"kw": [
+"거문"
+],
+"sea": [
+34.2,
+127.4
+]
+},
+{
+"id": "cheongsan",
+"ko": "청산도",
+"en": "Cheongsando",
+"tide": "SO_0706",
+"tideName": "청산도",
+"kw": [
+"청산"
+],
+"sea": [
+34.25,
+126.85
+]
+},
+{
+"id": "bogil",
+"ko": "보길도·노화도",
+"en": "Bogildo & Nohwado",
+"tide": "SO_0704",
+"tideName": "소안항",
+"kw": [
+"보길",
+"노화",
+"소안"
+],
+"sea": [
+34.2,
+126.6
+]
+},
+{
+"id": "oeyeon",
+"ko": "외연도",
+"en": "Oeyeondo",
+"tide": "SO_1252",
+"tideName": "외연도항",
+"kw": [
+"외연",
+"녹도",
+"호도"
+],
+"sea": [
+36.25,
+126.2
+]
+},
+{
+"id": "eocheong",
+"ko": "어청도",
+"en": "Eocheongdo",
+"tide": "DT_0037",
+"tideName": "어청도",
+"kw": [
+"어청"
+],
+"sea": [
+36.1,
+126.1
+]
+},
+{
+"id": "wido",
+"ko": "위도",
+"en": "Wido",
+"tide": "DT_0068",
+"tideName": "위도",
+"kw": [
+"위도"
+],
+"sea": [
+35.6,
+126.4
+]
+},
+{
+"id": "yokji",
+"ko": "욕지도·연화도",
+"en": "Yokjido & Yeonhwado",
+"tide": "DT_0014",
+"tideName": "통영",
+"kw": [
+"욕지",
+"연화"
+],
+"sea": [
+34.7,
+128.3
+]
+},
+{
+"id": "maemul",
+"ko": "소매물도",
+"en": "Somaemuldo",
+"tide": "SO_0578",
+"tideName": "소매물도",
+"kw": [
+"매물"
+],
+"sea": [
+34.65,
+128.5
+]
+},
+{
+"id": "bijin",
+"ko": "비진도·한산도",
+"en": "Bijindo & Hansando",
+"tide": "DT_0014",
+"tideName": "통영",
+"kw": [
+"비진",
+"한산",
+"학림",
+"연대"
+],
+"sea": [
+34.75,
+128.45
+]
+},
+{
+"id": "oedo",
+"ko": "외도 (거제)",
+"en": "Oedo (Geoje)",
+"tide": "DT_0029",
+"tideName": "거제도",
+"kw": [
+"외도",
+"장승포",
+"지세포",
+"구조라",
+"와현"
+],
+"sea": [
+34.77,
+128.72
+]
+},
+{
+"id": "gwanmae",
+"ko": "관매도·조도",
+"en": "Gwanmaedo & Jodo",
+"tide": "DT_0028",
+"tideName": "진도",
+"kw": [
+"관매",
+"조도",
+"팽목"
+],
+"sea": [
+34.25,
+126.1
+]
+},
+{
+"id": "geumo",
+"ko": "금오도",
+"en": "Geumodo",
+"tide": "DT_0016",
+"tideName": "여수",
+"kw": [
+"금오",
+"함구미",
+"여천"
+],
+"sea": [
+34.55,
+127.75
+]
+},
+{
+"id": "imja",
+"ko": "임자도·증도",
+"en": "Imjado & Jeungdo",
+"tide": "SO_0566",
+"tideName": "송공항",
+"kw": [
+"임자",
+"증도",
+"지도"
+],
+"sea": [
+35.05,
+126.05
+]
+}
+]
+}
