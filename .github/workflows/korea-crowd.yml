@@ -1,0 +1,45 @@
+name: Korea quiet days - crowd forecast
+
+on:
+  schedule:
+    - cron: "30 20 * * *"            # 05:30 KST: 30-day crowd forecast (KTO)
+    - cron: "0 0,3,6,9,11 * * *"     # 09, 12, 15, 18, 20 KST: Seoul live crowd levels
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["_korea/fetch_crowd.py", "_korea/data/crowd_places.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: korea-map-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 30-day forecast (daily run, manual run, or code change)
+        if: github.event.schedule != '0 0,3,6,9,11 * * *'
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
+        run: python _korea/fetch_crowd.py
+      - name: Seoul live crowd levels
+        env:
+          SEOUL_API_KEY: ${{ secrets.SEOUL_API_KEY }}
+        run: python _korea/fetch_crowd.py --now
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          for f in korea/data/crowd.json korea/data/crowd-now.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          git diff --cached --quiet && echo "no change" && exit 0
+          git commit -m "Korea quiet days: crowd data refresh"
+          git pull --rebase origin main
+          git push
