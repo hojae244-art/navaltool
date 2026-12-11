@@ -1,0 +1,35 @@
+<h1>해운 규제 일정: 내 배에 적용되는 규제</h1>
+<p class="lead">배와 항로를 넣으면 적용되는 IMO·EU 규제, 시작일, 다음 기한, 2035년까지 해마다 드는 EU 탄소 비용 추정을 한눈에 보여 줍니다.</p>
+<div class="card" id="rtForm">
+<div class="chips" style="margin:0 0 12px"><span class="hint">예시:</span><button type="button" data-rtp="container,95000,2015,1,0,26000,45">컨테이너선, 아시아~유럽</button><button type="button" data-rtp="bulk,33000,2012,0,0,7000,0">벌크선, 아시아만</button><button type="button" data-rtp="tanker,62000,2019,1,0,9000,60">유조선, 유럽 항로</button><button type="button" data-rtp="ropax,30000,2008,1,0,12000,100">EU 카페리</button><button type="button" data-rtp="general,3500,2021,1,0,1500,80">소형 일반화물선</button></div>
+<div class="step"><i>1</i><span>내 배</span></div>
+<div class="grid rt-grid">
+<div><label for="rtType">선종</label><select id="rtType"><option value="container" selected>컨테이너선</option><option value="bulk">벌크선</option><option value="tanker">유조선·케미컬선</option><option value="gas">가스운반선 (LNG/LPG)</option><option value="roro">로로선·자동차운반선</option><option value="ropax">카페리 (로팩스)</option><option value="cruise">크루즈선</option><option value="general">일반화물선</option><option value="offshore">해양작업선</option><option value="other">기타</option></select></div>
+<div><label for="rtGt">총톤수 (GT)</label><input id="rtGt" type="number" value="95000" min="0"></div>
+<div><label for="rtBuilt">건조 계약·건조 연도</label><input id="rtBuilt" type="number" value="2015" min="1970" max="2035"></div>
+<div><label for="rtFuel">연간 연료 소모량 (t)</label><input id="rtFuel" type="number" value="26000" min="0"></div>
+<div><label for="rtShare">EU 계산 대상 항해의 연료 비율 (%)<span class="tip" tabindex="0" data-tip="EU 역내 항해와 정박은 100%, EU 출입 항해는 50%로 계산해요. 아시아~유럽 정기선은 보통 40~50% 정도예요.">?</span></label><input id="rtShare" type="number" value="45" min="0" max="100"></div>
+<div class="rt-checks"><label class="chk"><input type="checkbox" id="rtEu" checked> EU/EEA 항만 기항</label><label class="chk"><input type="checkbox" id="rtArc"> 북극·노르웨이해 운항</label></div>
+</div>
+<div class="step"><i>2</i><span>한눈에 보기</span></div>
+<div class="ph-sum" id="rtSum"></div>
+</div>
+<div class="card rt-main">
+<div class="step"><i>3</i><span>일정</span></div>
+<div class="rt-tools"><input type="search" id="rtFind" data-nostate placeholder="규제 찾기: ETS, 황, 평형수…" aria-label="규제 찾기: ETS, 황, 평형수…"><button type="button" class="ghost" id="rtAll">전체 보기</button></div>
+<div class="rt-wrap"><div><div id="rtLine" class="rt-line"></div><div class="ph-leg" id="rtLeg"></div></div><aside class="rt-det" id="rtDet" aria-live="polite"></aside></div>
+<div class="rt-two">
+<div><h3>다가오는 기한</h3><ul class="rt-dl" id="rtDl"></ul><button type="button" class="ghost" id="rtIcs">기한을 내 달력에 넣기 (.ics)</button> <button type="button" class="ghost" id="share">이 배 링크 복사</button></div>
+<div><h3>연도별 EU 탄소 비용 (추정)</h3><div id="rtCostBox"><div id="rtCost"></div><p class="small">대략적인 추정: EU ETS는 CO2 톤당 €{EUA}(연료 1톤당 CO2 3.114톤), FuelEU는 화석 연료만 쓸 때의 벌금(전과정 약 91 gCO2e/MJ). 실제 비용은 연료, 풀링, 배출권 가격에 따라 달라요.</p></div><p class="msg" id="rtNoCost" hidden>EU 항만에 기항하지 않거나 5,000 GT 미만이라 EU 탄소 비용이 없어요.</p></div>
+</div>
+</div>
+<div class="callout"><b>법률 자문이 아닙니다.</b> 날짜는 2026년 12월에 각 규제에 링크한 IMO·EU 자료로 확인했습니다. 면제 조건이나 기국별 세부 사항은 빠져 있으니 실제 조치 전에 선급과 기국에 확인하세요.</div>
+<h2>일정 보는 법</h2>
+<p>막대는 내 배 같은 선박에 규제가 적용되기 시작하는 날부터 그려집니다. 막대 위 작은 표시는 강화되는 시점이에요. 예를 들어 EU ETS가 배출의 40%에서 100%로 오르거나 FuelEU 감축률이 2030년에 세 배가 되는 때입니다. 회색 막대는 있지만 입력한 배에는 해당하지 않는 규제예요. <b>전체 보기</b>를 누르면 이유와 함께 보입니다. 점선 막대는 아직 채택되지 않은 규제입니다.</p>
+<h2>2027~2030년의 핵심 세 가지</h2>
+<ul><li><b>EU ETS</b>는 이제 배출의 100%라서 비용이 배출권 가격에 따라 움직여요.</li><li><b>CII</b>는 2030년까지 해마다 약 2.6%포인트씩 강화돼 오래된 배가 D로 밀리기 쉬워요.</li><li><b>FuelEU Maritime</b>은 2030년에 2%에서 6% 감축으로 올라, 화석 연료만 쓰는 배는 벌금이 크게 늘어요.</li></ul>
+<p><a href="{{P}}ko/cii-calculator/">CII 계산기</a>, <a href="{{P}}ko/eca-route-planner/">ECA 항로 계획기</a>, <a href="{{P}}ko/guides/eu-ets-shipping/">해운 EU ETS 가이드</a>로 숫자를 확인해 보세요.</p>
+<script src="{{P}}assets/js/navaltool-data.js"></script>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/ntchart.js"></script>
+<script src="{{P}}assets/js/reg-timeline.js"></script>
