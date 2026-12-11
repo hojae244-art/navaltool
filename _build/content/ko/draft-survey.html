@@ -1,0 +1,108 @@
+<h1>드래프트 서베이 계산기 (흘수 검정)</h1>
+<p class="lead">처음과 끝의 흘수 읽기로 실은(또는 내린) 화물량을 계산합니다. 여섯 곳 흘수, 부두 해수 밀도, 공제 중량을 넣고 배의 수선표(하이드로스태틱 테이블)를 한 번만 붙여 넣으면 수선 보정, 쿼터 민, 트림 보정, 밀도 보정을 단계마다 보여 주며 계산해요.</p>
+<div class="tool split">
+<div class="card" id="form">
+<div class="ds-mini" id="dsMini" hidden></div>
+<p class="hint ds-exnote">예제 값이 들어 있어요. 내 배의 읽기 값과 수선표로 바꾸거나 <button type="button" class="linkish" id="dsClear">흘수·공제 값 지우기</button>를 누르세요.</p>
+<div class="step"><i>1</i><span>검정 정보</span></div>
+<div class="grid">
+<div><label for="mode">작업</label><select id="mode"><option value="load">적재 (화물을 싣는 경우)</option><option value="disch">양하 (화물을 내리는 경우)</option></select></div>
+<div><label for="bl">B/L 또는 육상 수치 (톤)<span class="tip" tabindex="0" data-tip="선택. 결과에서 톤과 % 차이를 보여 줘요.">?</span></label><input id="bl" type="number" placeholder="선택"></div>
+<div><label for="vsl">선명</label><input id="vsl" type="text" placeholder="선택, 보고서용"></div>
+<div><label for="port">항구</label><input id="port" type="text" placeholder="선택, 보고서용"></div>
+</div>
+<div class="step"><i>2</i><span>선박과 수선표</span></div>
+<div class="grid">
+<div><label for="lbp">수선간 길이 LBP (m)</label><input id="lbp" type="number" step="0.01"></div>
+<div><label for="rhoT">수선표 기준 밀도 (t/m³)<span class="tip" tabindex="0" data-tip="수선표를 만든 기준 해수 밀도. 보통 1.025(해수)입니다.">?</span></label><input id="rhoT" type="number" step="0.001" value="1.025"></div>
+<div><label for="keel">용골 보정 (m)<span class="tip" tabindex="0" data-tip="흘수 마크가 용골 바닥 기준이고 수선표가 형(moulded) 흘수 기준이면 용골판 두께를 넣으세요. 보정 흘수마다 빼요. 수선표가 용골 바닥 기준이면 0.">?</span></label><input id="keel" type="number" step="0.001" value="0"></div>
+<div><label for="ls">경하중량 (톤)<span class="tip" tabindex="0" data-tip="선택. 화물창이 빈 검정에서 상수(Constant)를 보여 줘요.">?</span></label><input id="ls" type="number" placeholder="선택"></div>
+</div>
+<p class="ds-sub">흘수 마크 위치 <span class="hint">흘수 마크 배치도나 복원성 자료에 있어요.</span></p>
+<div class="grid ds-marks">
+<div><label for="dF">선수 마크, FP에서 (m)</label><div class="ds-pair"><input id="dF" type="number" step="0.01"><select id="dFd" aria-label="선수 마크 방향"><option value="aft">FP 뒤</option><option value="fwd">FP 앞</option></select></div></div>
+<div><label for="dM">중앙 마크, 선체 중앙에서 (m)</label><div class="ds-pair"><input id="dM" type="number" step="0.01"><select id="dMd" aria-label="중앙 마크 방향"><option value="aft">뒤</option><option value="fwd">앞</option></select></div></div>
+<div><label for="dA">선미 마크, AP에서 (m)</label><div class="ds-pair"><input id="dA" type="number" step="0.01"><select id="dAd" aria-label="선미 마크 방향"><option value="fwd">AP 앞</option><option value="aft">AP 뒤</option></select></div></div>
+</div>
+<label for="hyd" class="ds-hl">수선표: 흘수, 배수량, TPC, LCF, MTC<span class="tip" tabindex="0" data-tip="한 줄에 한 흘수, 숫자 5개: 흘수(m), 배수량(t), TPC(t/cm), 중앙에서 LCF(m), MTC(t·m/cm). 엑셀이나 PDF에서 그대로 복사해 붙여 넣으세요. 두 검정의 평균 흘수 아래 0.5 m부터 위 0.5 m까지 줄은 꼭 넣어 주세요.">?</span></label>
+<textarea id="hyd" rows="6" class="ds-hyd" spellcheck="false" placeholder="5.00	30120	52.10	1.45	630.0"></textarea>
+<div class="ds-hrow"><span class="hint" id="hydInfo"></span><label class="ds-inl" for="lcfs">LCF 부호 <select id="lcfs"><option value="fwd">+가 중앙 앞</option><option value="aft">+가 중앙 뒤</option></select></label></div>
+<div class="step"><i>3</i><span>흘수와 공제 중량</span></div>
+<div class="chips ds-ftabs" role="tablist"><button type="button" data-pane="i" role="tab" aria-selected="false">첫 검정(Initial)</button><button type="button" data-pane="f" role="tab" class="on" aria-selected="true">끝 검정(Final)</button></div>
+<div class="ds-pane" data-pane="i" hidden>
+<div class="ds-six"><span></span><b>선미</b><b>중앙</b><b>선수</b>
+<b>좌현</b><input id="i_ap" type="number" step="0.01" aria-label="처음 선미 좌현"><input id="i_mp" type="number" step="0.01" aria-label="처음 중앙 좌현"><input id="i_fp" type="number" step="0.01" aria-label="처음 선수 좌현">
+<b>우현</b><input id="i_as" type="number" step="0.01" aria-label="처음 선미 우현"><input id="i_ms" type="number" step="0.01" aria-label="처음 중앙 우현"><input id="i_fs" type="number" step="0.01" aria-label="처음 선수 우현"></div>
+<div class="grid">
+<div><label for="i_rho">부두 해수 밀도 (t/m³)</label><input id="i_rho" type="number" step="0.001" value="1.025"></div>
+<div><label for="i_bw">밸러스트 (톤)</label><input id="i_bw" type="number"></div>
+<div><label for="i_fw">청수 (톤)</label><input id="i_fw" type="number"></div>
+<div><label for="i_fo">연료유 (톤)</label><input id="i_fo" type="number"></div>
+<div><label for="i_do">디젤유·경유 (톤)</label><input id="i_do" type="number"></div>
+<div><label for="i_lo">윤활유 (톤)</label><input id="i_lo" type="number"></div>
+<div><label for="i_ot">기타: 빌지, 슬롭, 오수 (톤)</label><input id="i_ot" type="number"></div>
+</div>
+</div>
+<div class="ds-pane" data-pane="f">
+<div class="ds-six"><span></span><b>선미</b><b>중앙</b><b>선수</b>
+<b>좌현</b><input id="f_ap" type="number" step="0.01" aria-label="끝 선미 좌현"><input id="f_mp" type="number" step="0.01" aria-label="끝 중앙 좌현"><input id="f_fp" type="number" step="0.01" aria-label="끝 선수 좌현">
+<b>우현</b><input id="f_as" type="number" step="0.01" aria-label="끝 선미 우현"><input id="f_ms" type="number" step="0.01" aria-label="끝 중앙 우현"><input id="f_fs" type="number" step="0.01" aria-label="끝 선수 우현"></div>
+<div class="grid">
+<div><label for="f_rho">부두 해수 밀도 (t/m³)</label><input id="f_rho" type="number" step="0.001" value="1.025"></div>
+<div><label for="f_bw">밸러스트 (톤)</label><input id="f_bw" type="number"></div>
+<div><label for="f_fw">청수 (톤)</label><input id="f_fw" type="number"></div>
+<div><label for="f_fo">연료유 (톤)</label><input id="f_fo" type="number"></div>
+<div><label for="f_do">디젤유·경유 (톤)</label><input id="f_do" type="number"></div>
+<div><label for="f_lo">윤활유 (톤)</label><input id="f_lo" type="number"></div>
+<div><label for="f_ot">기타: 빌지, 슬롭, 오수 (톤)</label><input id="f_ot" type="number"></div>
+</div>
+</div>
+<div class="actions"><button type="button" class="ghost" id="dsEx">예제 불러오기</button><button class="ghost" id="share" type="button">링크 복사</button></div>
+</div>
+<div class="card out-card" id="outCard"><div class="out-title"><h2>결과</h2></div><p class="ds-head" id="dsHead"></p><div id="out"></div></div>
+</div>
+<div class="ad-slot"></div>
+<h2>드래프트 서베이는 이렇게 계산해요</h2>
+<p>화물을 실으면 배가 깊이 잠깁니다. 싣기 전과 후의 흘수를 읽어 각각 배가 밀어낸 물의 무게(배수량)로 바꾸고, 화물이 아닌 무게(밸러스트, 연료, 청수)를 빼면 그 차이가 화물 무게입니다. 아래 단계는 건화물에서 널리 쓰는 UN ECE <i>석탄 화물 흘수 검정 통일 기준 및 절차</i>(1992)를 따릅니다.</p>
+<ol>
+<li><b>여섯 곳 흘수:</b> 선수, 중앙, 선미를 좌우 양현에서 읽고 좌우를 평균합니다.</li>
+<li><b>수선 보정:</b> 흘수 마크는 대개 수선(FP, AP)이나 선체 중앙에 정확히 있지 않아서, 트림 선을 따라 각 평균을 수선 위치로 옮깁니다. 보정량 = 거리 × 겉보기 트림 ÷ 마크 사이 길이.</li>
+<li><b>쿼터 민:</b> <code>(F + A + 6 × M) ÷ 8</code>로 선체 처짐(호깅·새깅)을 반영합니다. 이 흘수에서 수선표의 배수량, TPC, LCF, MTC를 읽습니다.</li>
+<li><b>1차 트림 보정 (LCF):</b> <code>트림 × LCF × TPC × 100 ÷ LBP</code> (톤). 선미 트림이면서 LCF가 중앙 뒤에 있을 때(또는 선수 트림이면서 LCF가 앞일 때) 더해집니다.</li>
+<li><b>2차 트림 보정 (네모토):</b> <code>50 × 트림² × (QM + 0.5 m의 MTC − QM − 0.5 m의 MTC) ÷ LBP</code>, 항상 더합니다.</li>
+<li><b>밀도:</b> 배수량 × 부두 해수 밀도 ÷ 수선표 기준 밀도.</li>
+<li><b>공제 중량:</b> 측심한 밸러스트, 청수, 연료, 윤활유, 기타 액체를 빼면 순배수량입니다. 화물량 = 끝 순배수량 − 처음 순배수량(적재) 또는 처음 − 끝(양하).</li>
+</ol>
+<h2>예제</h2>
+<p>예제는 수프라막스급 벌크선에 지어낸 수선표(실제 배 아님)를 쓴 것입니다. 밸러스트 상태에서 평균 흘수 약 6 m, 선미 트림 2.85 m, 밸러스트 18,200톤이고, 적재 후에는 약 12.5 m에 거의 등흘수입니다. 결과는 적재 화물량 53,843톤으로 B/L 53,950톤보다 0.20% 적고, 상수는 약 314톤입니다. 처음 검정에서 1차 트림 보정만으로 화물량이 약 98톤, 2차 보정으로 약 47톤 바뀌기 때문에 보정을 빼면 화물량이 틀려집니다. 두 번 다 부두 물 밀도가 수선표 기준 1.025보다 낮아서 배수량이 각각 약 210~260톤 줄어듭니다.</p>
+<h2>한계</h2>
+<p>결과는 읽기 값만큼만 정확합니다. 너울, 횡경사, 측심 오류, 상수 변화가 B/L과 차이 나는 흔한 원인이고, 드래프트 서베이의 정확도는 보통 ±0.5% 정도입니다. 네모토 2차 트림 보정은 트림이 약 3 m를 넘으면 오차가 커집니다. 승인된 트림 보정 수선표가 있는 배는 1·2차 보정 대신 그 표를 쓰세요. 이 계산기는 확인용이며 공식 검정이 아닙니다. 공식 수치는 검정인과 용선 계약 조건을 따릅니다.</p>
+<style>
+.ds-exnote{margin:0 0 4px}.linkish{background:none;border:0;color:var(--navy-3);text-decoration:underline;padding:0;margin:0;font:inherit;font-weight:400;cursor:pointer}
+.ds-sub{font-weight:600;margin:16px 0 6px}.ds-pair{display:flex;gap:6px}.ds-pair input{flex:1;min-width:0}.ds-pair select{flex:1;min-width:0}
+.ds-hl{display:block;margin-top:16px}.ds-hyd{width:100%;font-family:var(--mono);font-size:.84rem;padding:8px 10px;border-radius:10px;border:1px solid #d6e0ea;white-space:pre;overflow:auto;resize:vertical;min-height:110px}
+.ds-hrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;margin-top:4px}.ds-inl{display:flex;align-items:center;gap:6px;font-size:.85rem;margin:0}.ds-inl select{width:auto;padding:4px 6px;font-size:.84rem}
+.ds-ftabs{margin:0 0 10px}.ds-six{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:6px 8px;align-items:center;margin-bottom:12px}.ds-six b{font-size:.84rem;color:var(--muted);font-weight:600}.ds-six input{min-width:0}
+.ds-mini{position:sticky;top:64px;z-index:5;margin:-6px 0 8px}.ds-minib{margin:0;width:100%;justify-content:center;background:var(--sea);border-color:var(--sea);padding:8px}
+@media (min-width:980px){.ds-mini{display:none}}
+.ds-head{margin:-4px 0 8px;color:var(--muted);font-size:.86rem}.ds-head:empty{display:none}
+.ds-kpis .stat span{font-size:.78rem}.ds-bl.ok b{color:var(--ok)}.ds-bl.mid b{color:var(--warn)}.ds-bl.bad b{color:var(--bad)}
+.ds-warn{margin:10px 0;padding:10px 12px 10px 30px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;font-size:.87rem}.ds-warn li{margin:3px 0}
+.ds-view{margin:14px 0 4px}.ds-sv{display:none}.ds-sv.on{display:block}.ds-pt{display:none}
+.ds-svg{width:100%;height:auto;display:block;background:#f8fafc;border:1px solid var(--line-2);border-radius:10px;margin-top:6px}
+.ds-t{font-size:12px;fill:#152238}.ds-t.b{font-weight:700}.ds-t.m{font-weight:600;fill:#9a3412}.ds-t.s{fill:#5a6a80;font-size:11px}
+.ds-tab td,.ds-tab th{padding:6px 8px;font-size:.87rem}.ds-tab .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ds-tab .ds-sub td{background:#f3f6fa;font-weight:600;font-size:.82rem}
+.ds-lad td:first-child{min-width:150px}.ds-tot td{font-weight:700;border-top:2px solid var(--line)}
+.ds-bar{display:inline-block;position:relative;width:70px;height:10px;margin-right:6px;vertical-align:-1px;background:linear-gradient(90deg,transparent calc(50% - .5px),#94a3b8 calc(50% - .5px),#94a3b8 calc(50% + .5px),transparent calc(50% + .5px))}.ds-bar i{position:absolute;top:1px;bottom:1px;border-radius:3px}
+.ds-crow{display:flex;align-items:center;gap:10px;margin:8px 0}.ds-cl{flex:none;width:86px;font-size:.84rem}.ds-cl b{display:block;font-size:.82rem;color:var(--muted);font-weight:500}
+.ds-cbar{display:flex;gap:2px;height:26px}.ds-cbar i{min-width:2px;height:100%}.ds-cbar i:first-child{border-radius:4px 0 0 4px}.ds-cbar i:last-child{border-radius:0 4px 4px 0}
+.ds-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;margin-top:8px}.ds-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.ds-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.ds-ncard{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--sea);border-radius:12px;text-decoration:none;color:var(--text);background:#fff}
+.ds-ncard:hover{border-color:var(--sea);background:var(--sea-soft);color:var(--text)}.ds-ncard span{font-size:.82rem;color:var(--muted)}.ds-ncard em{font-style:normal;font-size:.82rem}.ds-ncard .go{color:var(--sea-2);font-weight:700;font-size:.85rem}
+@media print{#form,.related,.support,.ds-view,.ds-noprint,.ad-slot,.out-title,main h2:not(.ds-keep),main>.wrap>p,main>.wrap>ol{display:none!important}
+.ds-sv{display:block!important;break-inside:avoid}.ds-pt{display:block}.out-card{position:static!important;max-height:none!important;overflow:visible!important}.ds-head{font-size:1rem;color:#000}
+.ds-cbar i,.ds-leg i,.ds-bar i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/draft-survey.js"></script>
