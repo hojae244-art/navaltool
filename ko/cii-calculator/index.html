@@ -48,6 +48,7 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 
 <div class="tool split">
 <div class="card" id="form" data-live="calc">
+<div class="chips cii-ex" style="margin:0 0 12px"><span class="hint">예시 선박 (대략적인 값):</span><button type="button" data-cp="bulk,58000,69000,lfo:6100,mgo:330">수프라맥스 벌크선</button><button type="button" data-cp="bulk,180000,69000,lfo:9000,mgo:350">케이프사이즈</button><button type="button" data-cp="tanker,50000,68000,lfo:6300,mgo:580">MR 탱커</button><button type="button" data-cp="tanker,300000,66000,lfo:12600,mgo:1080">VLCC</button><button type="button" data-cp="container,22000,84000,lfo:7300,mgo:360">피더 1,700 TEU</button><button type="button" data-cp="container,145000,100000,lfo:22400,mgo:520">컨테이너 13,000 TEU</button><button type="button" data-cp="pctc,60000,90000,lfo:9250,mgo:460">자동차 운반선 7,000 CEU</button><button type="button" data-cp="lng,82000,106000,lng:20300,mgo:600">LNG선 17.4만 m³</button></div>
 <div class="step"><i>1</i><span>선박</span></div>
 <div class="grid">
 <div><label for="type">선종</label><select id="type"></select></div>
@@ -61,10 +62,31 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <p class="hint" style="margin:10px 0 4px">1년간 연료 소모량(톤), 주기·발전기·보일러 모두 포함:</p>
 <div class="grid" id="fuels"></div>
 <p class="hint" style="margin:6px 0 0">VLSFO는 LFO(Cf 3.151)로 계산해요. DCS 자료에 HFO로 보고한다면 HFO(Cf 3.114) 칸에 넣으세요.</p>
-<details class="adv"><summary>추가 옵션 <span class="hint">· G1 보정 계수와 항해 조정</span></summary><div class="body"><div class="grid">
+<details class="adv" id="estBox"><summary>연간 합계를 모르면 <span class="hint">· 항해 일수와 하루 연료로 추정</span></summary><div class="body"><div class="grid">
+<div><label for="e_days">연간 항해 일수</label><input id="e_days" type="number" min="0" max="366" value="230"></div>
+<div><label for="e_spd">평균 항해 속력 (노트)</label><input id="e_spd" type="number" min="0" step="0.1" value="12.5"></div>
+<div><label for="e_sea">항해 중 하루 연료 (t)<span class="tip" tabindex="0" data-tip="주기와 발전기, 보일러를 합친 값이에요. 정오 보고서 값이 있으면 그걸 쓰세요.">?</span></label><input id="e_sea" type="number" min="0" step="0.1" value="26.5"></div>
+<div><label for="e_fuel">항해 중 연료</label><select id="e_fuel"><option value="lfo">VLSFO / LFO</option><option value="hfo">HFO</option><option value="mgo">MGO / MDO</option><option value="lng">LNG</option><option value="meoh">메탄올</option></select></div>
+<div><label for="e_port">항구에서 하루 연료 (t, MGO)</label><input id="e_port" type="number" min="0" step="0.1" value="2.5"></div>
+</div><p id="estOut" class="hint" style="margin:10px 0 6px"></p><button type="button" class="ghost" id="estUse">이 값으로 채우기</button> <span class="hint">항로를 안다면 <a href="../../ko/sea-distance/">거리 계산</a>이나 <a href="../../ko/eca-route-planner/">항해 계획</a>을 써 보세요.</span></div></details>
+<details class="adv"><summary>추가 옵션 <span class="hint">· G1 보정 계수, 항해 조정, 받은 등급</span></summary><div class="body"><div class="grid">
 <div><label for="xfuel">보정 계수·항해 조정으로 제외하는 연료 (t)<span class="tip" tabindex="0" data-tip="MEPC.355(78)에 따라 기국·선급이 달성 CII에서 빼도록 인정한 연료예요. 예: 빙해 항해, 선박 간 화물 이송(STS), 화물 가열, 재액화 등. 입력한 연료 구성의 평균 탄소계수로 빼요.">?</span></label><input id="xfuel" type="number" min="0" step="1" value="0"></div>
 <div><label for="xdist">제외하는 거리 (해리) <span class="hint">(선택)</span><span class="tip" tabindex="0" data-tip="해당 기간의 항해 거리도 함께 빼는 항해 조정(예: 빙해 항해)일 때 넣으세요. 연료만 빼면 0으로 두세요.">?</span></label><input id="xdist" type="number" min="0" step="1" value="0"></div>
+</div>
+<p class="hint" style="margin:12px 0 4px">이미 받은 등급 <span class="tip" tabindex="0" data-tip="시정 조치 계획 기준(D 3년 연속 또는 E 1회)을 확인할 때 써요. 모르면 비워 두세요.">?</span></p>
+<div class="grid cii-past">
+<div><label for="p2023">2023</label><select id="p2023"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
+<div><label for="p2024">2024</label><select id="p2024"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
+<div><label for="p2025">2025</label><select id="p2025"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
 </div></div></details>
+<div class="step" style="margin-top:18px"><i>3</i><span>이렇게 바꾸면? <span class="hint" style="font-weight:400">선택, 지금과 비교</span></span></div>
+<div class="chips" style="margin:0 0 8px"><span class="hint">예:</span><button type="button" data-sc="-10,0,0">속력 10% 감속</button><button type="button" data-sc="0,8,0">선체 청소+절감장치 8%</button><button type="button" data-sc="0,0,30,lng">LNG 30%</button><button type="button" data-sc="0,0,0">초기화</button></div>
+<div class="grid">
+<div><label for="s_spd">속력 변화 (%)<span class="tip" tabindex="0" data-tip="1년 항해 거리는 같고, 연료는 속력의 제곱에 비례한다고 봐요. −10은 10% 감속이에요.">?</span></label><input id="s_spd" type="number" step="1" min="-50" max="30" value="0"></div>
+<div><label for="s_save">연료 절감 (%)<span class="tip" tabindex="0" data-tip="선체 청소, 프로펠러 연마, 에너지 절감 장치, 공기 윤활, 트림·항로 최적화 등.">?</span></label><input id="s_save" type="number" step="1" min="0" max="60" value="0"></div>
+<div><label for="s_sw">연료 일부 전환 (에너지 %)<span class="tip" tabindex="0" data-tip="1년 연료 에너지 중 이만큼을 오른쪽 연료로 바꿔요. IMO 저위발열량 기준이고, CII처럼 탱크-투-웨이크(TtW)만 셉니다.">?</span></label><input id="s_sw" type="number" step="5" min="0" max="100" value="0"></div>
+<div><label for="s_to">전환할 연료</label><select id="s_to"><option value="lng">LNG</option><option value="meoh">메탄올</option><option value="lpg">LPG</option></select></div>
+</div>
 <div class="actions"><button id="calc" hidden>계산</button><button class="ghost" id="share" type="button">링크 복사</button></div>
 </div>
 <div class="card out-card"><div class="out-title"><h2>결과</h2><span class="live">입력하면 바로 계산</span></div><div id="out"></div></div>
@@ -77,12 +99,16 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <p>요구 CII는 선종별 2019년 기준선 <span class="f">a × 용량<sup>−c</sup></span>에서 매년 감축률 Z만큼 낮춘 값이에요. 2023년 5%, 2024년 7%, 2025년 9%, 2026년 11%, 2025년 개정으로 2027년 13.625%, 2028년 16.25%, 2029년 18.875%, 2030년 21.5%예요.</p>
 <h2>등급 경계</h2>
 <p>A~E 구간은 요구 CII에 선종별 계수 4개를 곱해 정해요. 벌크선은 0.86, 0.94, 1.06, 1.18이라 요구값보다 6% 높아도 C 등급이에요. 3년 연속 D 또는 한 번이라도 E를 받으면 SEEMP에 시정 조치 계획을 넣어야 해요.</p>
+<h2>'이렇게 바꾸면?'으로 미리 계획하기</h2>
+<p>3단계에서는 지금 운항과 검토 중인 변화를 비교해요. 감속 운항, 선체 청소나 에너지 절감 장치로 줄이는 연료, 연료 일부를 LNG·메탄올·LPG로 바꾸는 경우를 넣으면 그래프에 두 번째 선과 두 번째 등급 줄이 생겨서 C 등급을 몇 년 더 지킬 수 있는지 바로 보여요. 추가 옵션에 이미 받은 등급을 넣으면 시정 조치 계획이 필요해지는 연도도 알려 줘요.</p>
 <h2>한계</h2>
 <ul>
 <li>기본 달성 CII를 계산해요. 추가 옵션에서 MEPC.355(78)의 보정 계수·항해 조정으로 제외하는 연료(와 거리)를 뺄 수 있지만, 그 양(내빙 등급, 셔틀 탱커, 냉동 컨테이너 전력, 화물 가열, STS 등)을 대신 계산해 주지는 않아요.</li>
+<li>'이렇게 바꾸면?'은 대략적인 계산이에요. 같은 거리에서 연료가 속력의 제곱에 비례한다고 보고, 연료 전환은 IMO 저위발열량으로 에너지를 맞춰 계산해요. 메탄 슬립과 웰-투-웨이크(WtW) 효과는 CII에 들어가지 않아 빼요.</li>
+<li>예시 선박은 일반적인 선박의 대략적인 값이고 실제 선박이 아니에요. 내 배의 DCS 자료로 바꿔 넣으세요.</li>
 <li>공식 보고에는 검증된 IMO DCS 데이터와 기국·선급의 도구를 쓰세요.</li>
 </ul>
-<p class="hint">출처: IMO 결의서 MEPC.352(78), MEPC.353(78) (G1, G2), MEPC.400(83)으로 개정된 MEPC.338(76) (G3), MEPC.354(78) (G4).</p>
+<p class="hint">출처: IMO 결의서 MEPC.352(78), MEPC.353(78) (G1, G2), MEPC.400(83)으로 개정된 MEPC.338(76) (G3), MEPC.354(78) (G4), MEPC.364(79) (탄소계수와 발열량).</p>
 <style>
 .cii-hero{display:flex;gap:16px;align-items:center;background:var(--navy);color:#fff;border-radius:14px;padding:16px 18px;margin:0 0 12px}
 .cii-letter{flex:0 0 auto;width:76px;height:76px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:800;line-height:1;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
@@ -90,7 +116,16 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 .cii-hero small{color:#bcd0e6;font-size:.84rem}
 .cii-tbl td,.cii-tbl th{padding-left:6px;padding-right:6px}
 .cii-tbl td:first-child,.cii-tbl td.num{white-space:nowrap}.cii-tbl td .hint{font-size:.78rem}
-@media (max-width:480px){.cii-letter{width:64px;height:64px;font-size:44px}.cii-hero{padding:14px;gap:12px}.cii-hero p{font-size:.98rem}.cii-tbl{font-size:.84rem}}
+.cii-sc{display:flex;gap:14px;align-items:center;background:#f5f3ff;border:2px solid #7c3aed;border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.cii-sc p{margin:0 0 3px;line-height:1.4}.cii-sc small{color:#5b6b7f;font-size:.84rem}
+.cii-letter.sm{width:52px;height:52px;font-size:34px;border-radius:12px}
+.cii-two{margin-bottom:12px}.cii-two .stat b{font-size:1.15rem}
+.cii-cap{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#eef7ef;border:1px solid #cfe8d2;font-size:.93rem}
+.cii-cap.bad{background:#fff1f0;border-color:#f5c2c0}
+.cii-next{margin:6px 0 0;padding-left:20px}.cii-next li{margin:4px 0}
+.cii-past{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cii-ex button{white-space:nowrap}
+@media (max-width:480px){.cii-letter.sm{width:44px;height:44px;font-size:28px}.cii-sc{padding:10px 12px;gap:10px}.cii-letter{width:64px;height:64px;font-size:44px}.cii-hero{padding:14px;gap:12px}.cii-hero p{font-size:.98rem}.cii-tbl{font-size:.84rem}}
 </style>
 <script src="../../assets/js/toolkit.js"></script>
 <script src="../../assets/js/ntchart.js"></script>
