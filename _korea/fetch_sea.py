@@ -115,26 +115,35 @@ def tides():
 def ferry():
     routes = load(ROUTES, {})
     res = {}
-    for k in (0, 1):
+    for k in (0,):
         day = (NOW + dt.timedelta(days=k)).strftime("%Y%m%d")
         try:
             it = paged("https://apis.data.go.kr/B554035/ferry-route-info-v4/get-ferry-route-info-v4", {"dataType": "JSON", "rlvtYmd": day})
         except Exception as e:
             note(f"ferry {day}", e)
             continue
-        if k == 0:
-            DEBUG["samples"]["ferry"] = it[:5]
-            DEBUG["samples"]["ferry_status_names"] = sorted({str(x.get("nvg_stts_nm")) + "|" + str(x.get("nvg_stts_cd")) for x in it})[:40]
-        rows = []
+        DEBUG["samples"]["ferry"] = it[:5]
+        DEBUG["samples"]["ferry_status_names"] = sorted({str(x.get("nvg_stts_nm")) + "|" + str(x.get("nvg_stts_cd")) for x in it})[:40]
+        # the feed is an event log (departing, under way, arriving, done): keep the latest event per sailing
+        last = {}
         for x in it:
-            for c, n in ((x.get("lcns_seawy_cd"), x.get("lcns_seawy_nm")), (x.get("nvg_seawy_cd"), x.get("nvg_seawy_nm"))):
-                if c and n:
-                    routes[str(c)] = n
-            rows.append([x.get("sail_tm"), x.get("psnshp_nm"), x.get("nvg_seawy_nm") or x.get("lcns_seawy_nm"), x.get("nvg_drc_nm"),
+            lc, nc = x.get("lcns_seawy_cd"), x.get("nvg_seawy_cd")
+            if lc and nc:
+                routes[f"{lc}-{nc}"] = x.get("lcns_seawy_nm") or x.get("nvg_seawy_nm") or ""
+            key = (x.get("sail_tm"), x.get("psnshp_nm"), lc, nc, x.get("nvg_drc_cd"))
+            prev = last.get(key)
+            if prev is None or str(x.get("nvg_stts_chg_dt") or "") >= str(prev.get("nvg_stts_chg_dt") or ""):
+                if prev is not None and not x.get("portcl_nm"):
+                    x = {**x, "portcl_nm": prev.get("portcl_nm")}
+                last[key] = x
+        rows = []
+        for x in last.values():
+            rows.append([str(x.get("sail_tm") or "").zfill(4), x.get("psnshp_nm"), x.get("lcns_seawy_nm") or x.get("nvg_seawy_nm"), x.get("nvg_seawy_nm"),
                          x.get("portcl_nm"), x.get("nvg_stts_nm"), x.get("nvg_stts_chg_dt"), x.get("lcns_seawy_cd"), x.get("nvg_seawy_cd")])
+        rows.sort(key=lambda r: r[0])
         res[day] = rows
     if res:
-        save(SITE / "ferry.json", {"updated": DEBUG["updated"], "cols": ["time", "ship", "route", "dir", "port", "status", "changed", "lcode", "ncode"], "days": res})
+        save(SITE / "ferry.json", {"updated": DEBUG["updated"], "cols": ["time", "ship", "route", "subroute", "port", "status", "changed", "lcode", "ncode"], "days": res})
     save(ROUTES, routes, indent=0)
     return routes
 
@@ -142,19 +151,23 @@ def ferry():
 def stats(routes, back):
     daily = load(DAILY, {})
     have = {d for r in daily.values() for d in r}
-    first = not daily
-    n = 400 if first else back
-    for k in range(1, n + 1):
+    budget = 60 if back <= 4 else back  # new past days fetched per run (API rate limit)
+    for k in range(1, 401):
         day = (NOW - dt.timedelta(days=k)).strftime("%Y%m%d")
         if day in have and k > 3:
             continue
+        if k > 3:
+            if budget <= 0:
+                break
+            budget -= 1
         try:
             it = paged("https://apis.data.go.kr/B554035/daily/route-pt-oprt-stts/get-daily/route-pt-oprt-stts", {"dataType": "JSON", "nvgYmd": day})
         except Exception as e:
             note(f"stats {day}", e)
-            if k > 5 and first:
+            if "429" in str(e):
                 break
             continue
+        time.sleep(0.4)
         if "stats" not in DEBUG["samples"] and it:
             DEBUG["samples"]["stats"] = it[:3]
         for x in it:
@@ -175,7 +188,8 @@ def stats(routes, back):
                 l30[0] += plan; l30[1] += run; l30[2] += wx
         if sum(x[0] for x in m) == 0:
             continue
-        agg[c] = {"name": routes.get(c, ""), "months": m, "last30": l30, "days": len(days), "from": min(days), "to": max(days)}
+        y = days.get(max(days))
+        agg[c] = {"name": routes.get(c) or routes.get(c.split("-")[0], ""), "yday": [max(days)] + y[:3], "months": m, "last30": l30, "days": len(days), "from": min(days), "to": max(days)}
     save(SITE / "stats.json", {"updated": DEBUG["updated"], "routes": agg})
 
 
