@@ -298,12 +298,23 @@ def related(path, lang):
     pre = "" if lang == "en" else "ko/"
     gl = [g for g in GUIDES if g[1] == path]
     gh = "".join(f'<div class="callout"><b>{"Read the guide" if lang == "en" else "해설 글 읽기"}:</b> <a href="{{{{P}}}}{pre}guides/{g[0]}/">{(g[2] if lang == "en" else g[3])[0]}</a></div>' for g in gl)
-    return gh + f'<section class="related"><h2>{"Related tools" if lang == "en" else "관련 도구"}</h2>' + tool_cards(lang, pick) + '</section>'
+    return gh + f'<section class="related"><h2>{"Related tools" if lang == "en" else "관련 도구"}</h2>' + tool_cards(lang, pick) + '</section>' + support_card(lang)
 
 FOOT = {"en": ("About", "Privacy Policy", "Contact",
                "All calculations run in your browser; nothing you enter is sent to a server. Results are estimates for preliminary design and planning only. Always verify against approved stability booklets, sea trial data and class rules."),
         "ko": ("소개", "개인정보처리방침", "문의",
                "모든 계산은 브라우저 안에서만 이루어지며 입력값은 서버로 전송되지 않습니다. 결과는 초기 설계와 계획용 추정치입니다. 승인된 복원성 자료, 시운전 결과, 선급 규칙으로 반드시 확인하세요.")}
+KOFI_URL = "https://ko-fi.com/D2W12C88B2"
+CUP = ('<svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#fff"/>'
+       '<path d="M17 9.5h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="#fff" stroke-width="2"/>'
+       '<path d="M10.5 11.2c-.9-.9-2.4-.2-2.2 1 .2 1.1 2.2 2.4 2.2 2.4s2-1.3 2.2-2.4c.2-1.2-1.3-1.9-2.2-1z" fill="#ff5e5b"/></svg>')
+SUPPORT = {"en": ("Support NavalTool on Ko-fi", "Found this useful?", "NavalTool is free and made by one person in their spare time. A small tip on Ko&#8209;fi keeps the tools free and helps add new ones."),
+           "ko": ("Ko-fi로 후원하기", "도움이 되셨나요?", "NavalTool은 개인이 여가 시간에 만드는 무료 사이트입니다. Ko-fi로 커피 한 잔 후원해 주시면 무료 유지와 새 도구 추가에 큰 힘이 됩니다.")}
+def kofi_btn(lang, where):
+    return f'<a class="kofi-btn" href="{KOFI_URL}" target="_blank" rel="noopener" data-kofi="{where}">{CUP}<span>{SUPPORT[lang][0]}</span></a>'
+def support_card(lang):
+    lbl, q, txt = SUPPORT[lang]
+    return f'<aside class="support"><div><b>{q}</b><p>{txt}</p></div>{kofi_btn(lang, "tool")}</aside>'
 PAGES = {}
 AS_OF = re.search(r"asOf:\s*'([^']+)'", (ROOT / "assets/js/navaltool-data.js").read_text()).group(1)
 
@@ -482,7 +493,7 @@ gtag('js',new Date());gtag('config','{GA_ID}');
 </main>
 <footer class="site"><div class="wrap">
 <div class="fgrid">
-<div><a class="logo" href="{home}index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem">{LOGO.replace('<svg ', '<svg width="26" height="26" ')}<span>NavalTool</span></a><p>{t["blurb"]}</p><p class="small">{note}</p></div>
+<div><a class="logo" href="{home}index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem">{LOGO.replace('<svg ', '<svg width="26" height="26" ')}<span>NavalTool</span></a><p>{t["blurb"]}</p><p class="small">{note}</p>{kofi_btn(lang, "footer")}</div>
 <div><h4>{t["tools"]}</h4>{toollinks}</div>
 <div><h4>{t["site"]}</h4><a href="{home}about.html">{a}</a><a href="{home}privacy.html">{pr}</a><a href="{home}contact.html">{c}</a><a href="#" class="cookie-link">{t["cookies"]}</a><a href="/korea/">Korea this week</a></div>
 </div>

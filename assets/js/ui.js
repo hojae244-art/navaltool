@@ -25,6 +25,10 @@
     gtag('event', name, p);
   }
   window.ntTrack = track;
+  document.addEventListener('click', function (e) {
+    var k = e.target.closest && e.target.closest('[data-kofi]');
+    if (k) track('kofi_click', { place: k.getAttribute('data-kofi') });
+  });
   var NAMES = { calc: 'calculate', calcA: 'calculate', calcB: 'calculate', share: 'share_link', csv: 'export_csv',
     print: 'print', png: 'export_png', sample: 'load_sample', play: 'play_animation', add: 'add_leg' };
   document.addEventListener('click', function (e) {
