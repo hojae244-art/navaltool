@@ -1,0 +1,108 @@
+<h1>Draft Survey Calculator</h1>
+<p class="lead">Work out the cargo loaded or discharged from the initial and final draft readings. Enter the six drafts, dock water density and deductibles; paste your ship's hydrostatic table once and the tool does the perpendicular, quarter-mean, trim and density corrections, with every step shown.</p>
+<div class="tool split">
+<div class="card" id="form">
+<div class="ds-mini" id="dsMini" hidden></div>
+<p class="hint ds-exnote">Example values are filled in. Replace them with your own readings and table, or <button type="button" class="linkish" id="dsClear">clear the readings</button>.</p>
+<div class="step"><i>1</i><span>The survey</span></div>
+<div class="grid">
+<div><label for="mode">Operation</label><select id="mode"><option value="load">Loading (cargo goes on)</option><option value="disch">Discharging (cargo comes off)</option></select></div>
+<div><label for="bl">B/L or shore figure (t)<span class="tip" tabindex="0" data-tip="Optional. The result shows the difference in tonnes and %.">?</span></label><input id="bl" type="number" placeholder="optional"></div>
+<div><label for="vsl">Vessel name</label><input id="vsl" type="text" placeholder="optional, for the report"></div>
+<div><label for="port">Port</label><input id="port" type="text" placeholder="optional, for the report"></div>
+</div>
+<div class="step"><i>2</i><span>Ship and hydrostatic table</span></div>
+<div class="grid">
+<div><label for="lbp">Length between perpendiculars, LBP (m)</label><input id="lbp" type="number" step="0.01"></div>
+<div><label for="rhoT">Table density (t/m³)<span class="tip" tabindex="0" data-tip="The water density the hydrostatic table is made for, usually 1.025 (salt water).">?</span></label><input id="rhoT" type="number" step="0.001" value="1.025"></div>
+<div><label for="keel">Keel correction (m)<span class="tip" tabindex="0" data-tip="If the draft marks are read from the bottom of the keel but the table is moulded, enter the keel plate thickness. It is subtracted from every corrected draft. Leave 0 if the table is extreme (from keel bottom).">?</span></label><input id="keel" type="number" step="0.001" value="0"></div>
+<div><label for="ls">Lightship (t)<span class="tip" tabindex="0" data-tip="Optional. Shows the ship's constant from the survey when the holds are empty.">?</span></label><input id="ls" type="number" placeholder="optional"></div>
+</div>
+<p class="ds-sub">Where are the draft marks? <span class="hint">From the ship's draft mark plan or stability booklet.</span></p>
+<div class="grid ds-marks">
+<div><label for="dF">Forward marks from FP (m)</label><div class="ds-pair"><input id="dF" type="number" step="0.01"><select id="dFd" aria-label="Forward marks side"><option value="aft">aft of FP</option><option value="fwd">fwd of FP</option></select></div></div>
+<div><label for="dM">Midship marks from midship (m)</label><div class="ds-pair"><input id="dM" type="number" step="0.01"><select id="dMd" aria-label="Midship marks side"><option value="aft">aft</option><option value="fwd">fwd</option></select></div></div>
+<div><label for="dA">Aft marks from AP (m)</label><div class="ds-pair"><input id="dA" type="number" step="0.01"><select id="dAd" aria-label="Aft marks side"><option value="fwd">fwd of AP</option><option value="aft">aft of AP</option></select></div></div>
+</div>
+<label for="hyd" class="ds-hl">Hydrostatic table: draft, displacement, TPC, LCF, MTC<span class="tip" tabindex="0" data-tip="One row per draft, five numbers: draft (m), displacement (t), TPC (t/cm), LCF from midship (m), MTC (t·m/cm). Copy the rows straight from Excel or a PDF. Include at least the rows from 0.5 m below to 0.5 m above both mean drafts.">?</span></label>
+<textarea id="hyd" rows="6" class="ds-hyd" spellcheck="false" placeholder="5.00	30120	52.10	1.45	630.0"></textarea>
+<div class="ds-hrow"><span class="hint" id="hydInfo"></span><label class="ds-inl" for="lcfs">LCF sign <select id="lcfs"><option value="fwd">+ is forward of midship</option><option value="aft">+ is aft of midship</option></select></label></div>
+<div class="step"><i>3</i><span>Drafts and deductibles</span></div>
+<div class="chips ds-ftabs" role="tablist"><button type="button" data-pane="i" role="tab" aria-selected="false">Initial survey</button><button type="button" data-pane="f" role="tab" class="on" aria-selected="true">Final survey</button></div>
+<div class="ds-pane" data-pane="i" hidden>
+<div class="ds-six"><span></span><b>Aft</b><b>Midship</b><b>Forward</b>
+<b>Port</b><input id="i_ap" type="number" step="0.01" aria-label="Initial aft port"><input id="i_mp" type="number" step="0.01" aria-label="Initial midship port"><input id="i_fp" type="number" step="0.01" aria-label="Initial forward port">
+<b>Stbd</b><input id="i_as" type="number" step="0.01" aria-label="Initial aft starboard"><input id="i_ms" type="number" step="0.01" aria-label="Initial midship starboard"><input id="i_fs" type="number" step="0.01" aria-label="Initial forward starboard"></div>
+<div class="grid">
+<div><label for="i_rho">Dock water density (t/m³)</label><input id="i_rho" type="number" step="0.001" value="1.025"></div>
+<div><label for="i_bw">Ballast (t)</label><input id="i_bw" type="number"></div>
+<div><label for="i_fw">Fresh water (t)</label><input id="i_fw" type="number"></div>
+<div><label for="i_fo">Fuel oil (t)</label><input id="i_fo" type="number"></div>
+<div><label for="i_do">Diesel / gas oil (t)</label><input id="i_do" type="number"></div>
+<div><label for="i_lo">Lube oil (t)</label><input id="i_lo" type="number"></div>
+<div><label for="i_ot">Other: bilge, slops, sewage (t)</label><input id="i_ot" type="number"></div>
+</div>
+</div>
+<div class="ds-pane" data-pane="f">
+<div class="ds-six"><span></span><b>Aft</b><b>Midship</b><b>Forward</b>
+<b>Port</b><input id="f_ap" type="number" step="0.01" aria-label="Final aft port"><input id="f_mp" type="number" step="0.01" aria-label="Final midship port"><input id="f_fp" type="number" step="0.01" aria-label="Final forward port">
+<b>Stbd</b><input id="f_as" type="number" step="0.01" aria-label="Final aft starboard"><input id="f_ms" type="number" step="0.01" aria-label="Final midship starboard"><input id="f_fs" type="number" step="0.01" aria-label="Final forward starboard"></div>
+<div class="grid">
+<div><label for="f_rho">Dock water density (t/m³)</label><input id="f_rho" type="number" step="0.001" value="1.025"></div>
+<div><label for="f_bw">Ballast (t)</label><input id="f_bw" type="number"></div>
+<div><label for="f_fw">Fresh water (t)</label><input id="f_fw" type="number"></div>
+<div><label for="f_fo">Fuel oil (t)</label><input id="f_fo" type="number"></div>
+<div><label for="f_do">Diesel / gas oil (t)</label><input id="f_do" type="number"></div>
+<div><label for="f_lo">Lube oil (t)</label><input id="f_lo" type="number"></div>
+<div><label for="f_ot">Other: bilge, slops, sewage (t)</label><input id="f_ot" type="number"></div>
+</div>
+</div>
+<div class="actions"><button type="button" class="ghost" id="dsEx">Load example</button><button class="ghost" id="share" type="button">Copy link</button></div>
+</div>
+<div class="card out-card" id="outCard"><div class="out-title"><h2>Result</h2></div><p class="ds-head" id="dsHead"></p><div id="out"></div></div>
+</div>
+<div class="ad-slot"></div>
+<h2>How a draft survey works</h2>
+<p>A ship floats deeper as cargo goes on. Reading the drafts before and after, and turning each reading into the weight of water the ship displaces, gives the cargo weight as the difference, once everything that is not cargo (ballast, fuel, fresh water) is taken out. The steps below follow the UN ECE <i>Code of Uniform Standards and Procedures for the Performance of Draught Surveys of Coal Cargoes</i> (1992), which is the common reference for dry bulk.</p>
+<ol>
+<li><b>Six drafts:</b> forward, midship and aft, on both sides. The two sides are averaged.</li>
+<li><b>Perpendicular corrections:</b> the marks are rarely at the perpendiculars, so each mean is moved to the forward perpendicular, midship and aft perpendicular along the trim line: correction = distance × apparent trim ÷ length between marks.</li>
+<li><b>Quarter mean:</b> <code>(F + A + 6 × M) ÷ 8</code> allows for the hull bending (hog or sag). The displacement, TPC, LCF and MTC are read from your table at this draft.</li>
+<li><b>1st trim correction (LCF):</b> <code>trim × LCF × TPC × 100 ÷ LBP</code>, in tonnes. It is positive when the ship trims by the stern with LCF aft of midship (or by the head with LCF forward).</li>
+<li><b>2nd trim correction (Nemoto):</b> <code>50 × trim² × (MTC at QM + 0.5 m − MTC at QM − 0.5 m) ÷ LBP</code>, always positive.</li>
+<li><b>Density:</b> displacement × dock water density ÷ table density.</li>
+<li><b>Deductibles:</b> ballast, fresh water, fuel, lube oil and other liquids sounded on board are subtracted to give the net displacement. Cargo = final net − initial net (loading) or initial net − final net (discharging).</li>
+</ol>
+<h2>Example</h2>
+<p>The example is a Supramax-sized bulk carrier with a made-up hydrostatic table (not a real ship). In ballast she floats at about 6 m with 2.85 m trim by the stern and 18,200 t of ballast; after loading she is at about 12.5 m, almost on even keel. The result is 53,843 t loaded against a B/L figure of 53,950 t (−0.20%), with a constant of about 314 t. In the initial survey the first trim correction alone moves the cargo figure by about 98 t and the second by about 47 t, which is why skipping them gives a wrong answer. Both dock-water densities are below the table's 1.025, so each displacement is reduced by about 210 to 260 t.</p>
+<h2>Limits</h2>
+<p>The result is only as good as the readings: swell, a list, wrong soundings or an unknown constant change are the usual causes of a difference from the B/L, and a draft survey is typically accurate to about ±0.5%. The Nemoto 2nd trim correction loses accuracy above about 3 m trim. Some ships have approved trim-corrected tables; if yours does, use them in place of the 1st and 2nd corrections. This calculator is a working check, not an official survey: the official figure comes from the surveyor and the charter party terms.</p>
+<style>
+.ds-exnote{margin:0 0 4px}.linkish{background:none;border:0;color:var(--navy-3);text-decoration:underline;padding:0;margin:0;font:inherit;font-weight:400;cursor:pointer}
+.ds-sub{font-weight:600;margin:16px 0 6px}.ds-pair{display:flex;gap:6px}.ds-pair input{flex:1;min-width:0}.ds-pair select{flex:1;min-width:0}
+.ds-hl{display:block;margin-top:16px}.ds-hyd{width:100%;font-family:var(--mono);font-size:.84rem;padding:8px 10px;border-radius:10px;border:1px solid #d6e0ea;white-space:pre;overflow:auto;resize:vertical;min-height:110px}
+.ds-hrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;margin-top:4px}.ds-inl{display:flex;align-items:center;gap:6px;font-size:.85rem;margin:0}.ds-inl select{width:auto;padding:4px 6px;font-size:.84rem}
+.ds-ftabs{margin:0 0 10px}.ds-six{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:6px 8px;align-items:center;margin-bottom:12px}.ds-six b{font-size:.84rem;color:var(--muted);font-weight:600}.ds-six input{min-width:0}
+.ds-mini{position:sticky;top:64px;z-index:5;margin:-6px 0 8px}.ds-minib{margin:0;width:100%;justify-content:center;background:var(--sea);border-color:var(--sea);padding:8px}
+@media (min-width:980px){.ds-mini{display:none}}
+.ds-head{margin:-4px 0 8px;color:var(--muted);font-size:.86rem}.ds-head:empty{display:none}
+.ds-kpis .stat span{font-size:.78rem}.ds-bl.ok b{color:var(--ok)}.ds-bl.mid b{color:var(--warn)}.ds-bl.bad b{color:var(--bad)}
+.ds-warn{margin:10px 0;padding:10px 12px 10px 30px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;font-size:.87rem}.ds-warn li{margin:3px 0}
+.ds-view{margin:14px 0 4px}.ds-sv{display:none}.ds-sv.on{display:block}.ds-pt{display:none}
+.ds-svg{width:100%;height:auto;display:block;background:#f8fafc;border:1px solid var(--line-2);border-radius:10px;margin-top:6px}
+.ds-t{font-size:12px;fill:#152238}.ds-t.b{font-weight:700}.ds-t.m{font-weight:600;fill:#9a3412}.ds-t.s{fill:#5a6a80;font-size:11px}
+.ds-tab td,.ds-tab th{padding:6px 8px;font-size:.87rem}.ds-tab .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ds-tab .ds-sub td{background:#f3f6fa;font-weight:600;font-size:.82rem}
+.ds-lad td:first-child{min-width:150px}.ds-tot td{font-weight:700;border-top:2px solid var(--line)}
+.ds-bar{display:inline-block;position:relative;width:70px;height:10px;margin-right:6px;vertical-align:-1px;background:linear-gradient(90deg,transparent calc(50% - .5px),#94a3b8 calc(50% - .5px),#94a3b8 calc(50% + .5px),transparent calc(50% + .5px))}.ds-bar i{position:absolute;top:1px;bottom:1px;border-radius:3px}
+.ds-crow{display:flex;align-items:center;gap:10px;margin:8px 0}.ds-cl{flex:none;width:86px;font-size:.84rem}.ds-cl b{display:block;font-size:.82rem;color:var(--muted);font-weight:500}
+.ds-cbar{display:flex;gap:2px;height:26px}.ds-cbar i{min-width:2px;height:100%}.ds-cbar i:first-child{border-radius:4px 0 0 4px}.ds-cbar i:last-child{border-radius:0 4px 4px 0}
+.ds-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;margin-top:8px}.ds-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.ds-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.ds-ncard{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--sea);border-radius:12px;text-decoration:none;color:var(--text);background:#fff}
+.ds-ncard:hover{border-color:var(--sea);background:var(--sea-soft);color:var(--text)}.ds-ncard span{font-size:.82rem;color:var(--muted)}.ds-ncard em{font-style:normal;font-size:.82rem}.ds-ncard .go{color:var(--sea-2);font-weight:700;font-size:.85rem}
+@media print{#form,.related,.support,.ds-view,.ds-noprint,.ad-slot,.out-title,main h2:not(.ds-keep),main>.wrap>p,main>.wrap>ol{display:none!important}
+.ds-sv{display:block!important;break-inside:avoid}.ds-pt{display:block}.out-card{position:static!important;max-height:none!important;overflow:visible!important}.ds-head{font-size:1rem;color:#000}
+.ds-cbar i,.ds-leg i,.ds-bar i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/draft-survey.js"></script>
