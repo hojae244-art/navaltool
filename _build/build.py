@@ -214,6 +214,54 @@ def finder(lang):
             f'<div class="chips" role="group" aria-label="{"Category" if en else "분류"}">{chips}</div></div>'
             f'<p class="fempty" hidden>{empty}</p>')
 
+
+# Home page: 4 featured tools with pictures, 4 audience "doors", then compact icon tiles for everything.
+FEATURED = [
+    ("ship-on-map/", "assets/thumbs/ship-on-map.svg", ("Put a real-size ship on your street", "Container ship, aircraft carrier or Titanic, to scale on any map."), ("우리 동네에 실제 크기 배 올리기", "컨테이너선, 항공모함, 타이타닉을 실제 크기로 지도 위에.")),
+    ("island-ferry/", "assets/thumbs/island-ferry.svg", ("Will the island ferry sail today?", "Ferry status, waves, tides and cancellations for 26 Korean islands."), ("섬 가는 날, 배 뜰까?", "섬 26곳의 여객선 운항, 파고, 물때, 결항 비율을 한눈에.")),
+    ("ship-globe/", "assets/thumbs/ship-globe-{lang}.jpg", ("Sail the world in 3D", "Ships on real trade routes. Name your ship and watch it sail."), ("3D 지구본에서 세계 일주", "실제 항로 위의 배들. 내 배 이름을 붙여 항해시켜 보세요.")),
+    ("game/", "assets/img/island-voyage-{lang}.jpg", ("The Last Voyage: free boat game", "Sneak, salvage, build a gunboat and break the blockade."), ("무료 보트 게임 '마지막 항해'", "몰래 빠져나가고, 잔해를 모아 배를 키워 봉쇄를 뚫어요.")),
+]
+AUD = {
+    "trip": (("🧳", "Travel & islands", "Ferries, seasickness, ship sizes"), ("🧳", "여행·섬", "배편, 뱃멀미, 배 크기"),
+             ["island-ferry/", "seasickness/", "ship-on-map/", "ship-size-comparison/", "ship-personality/", "sea-distance/"]),
+    "work": (("🚢", "Shipping work", "Distance, CII, laytime, rules"), ("🚢", "해운 실무", "거리, CII, 정박기간, 규제"),
+             ["sea-distance/", "container-load/", "cii-calculator/", "laytime-calculator/", "port-holidays/", "regulation-timeline/", "rest-hours/",
+              "eca-route-planner/", "eca-fuel-planner/", "swept-path/", "hull-coefficients/", "admiralty-coefficient/", "marine-unit-converter/"]),
+    "boat": (("⛵", "Boat owners", "Fuel, propeller, capacity"), ("⛵", "보트", "연료, 프로펠러, 정원"),
+             ["boat-fuel/", "boat-propeller-calculator/", "boat-capacity/", "seasickness/", "island-ferry/", "marine-unit-converter/"]),
+    "fun": (("🎮", "Just for fun", "Game, 3D globe, quiz"), ("🎮", "재미로", "게임, 3D 지구본, 테스트"),
+            ["game/", "ship-globe/", "ship-personality/", "warship-builder/", "ship-on-map/", "ship-size-comparison/"]),
+}
+
+def home_blocks(lang):
+    en = lang == "en"
+    pre = "{{P}}" + ("" if en else "ko/")
+    feat = '<div class="feat">'
+    for path, img, e, k in FEATURED:
+        t, d = e if en else k
+        feat += (f'<a href="{pre}{path}" class="fcard"><span class="fimg"><img src="{{{{P}}}}{img.format(lang=lang)}" alt="" loading="lazy" width="640" height="400"></span>'
+                 f'<b>{t}</b><span>{d}</span></a>')
+    feat += '</div>'
+    doors = '<div class="doors" role="group" aria-label="' + ("Who are you?" if en else "누구세요?") + '">'
+    for key, (de, dk, paths) in AUD.items():
+        ic, name, sub = de if en else dk
+        doors += f'<button type="button" class="door chip" data-aud="{key}"><i>{ic}</i><b>{name}</b><span>{sub}</span></button>'
+    doors += '</div>'
+    ph = "Search all tools: distance, CII, ferry…" if en else "전체 도구 검색: 거리, CII, 여객선…"
+    tiles = (f'<div class="finder tfinder" role="search">{doors}<label class="fsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
+             f'<input type="search" id="tfind" placeholder="{ph}" aria-label="{"Search tools" if en else "도구 검색"}" autocomplete="off"></label>'
+             f'<p class="tshow" hidden><span></span> <button type="button" class="linkish" data-aud="">{"Show all" if en else "전체 보기"}</button></p>'
+             '<div class="tiles">')
+    for tl in TOOLS:
+        name = tl[6 if en else 7][0]
+        aud = " ".join(k for k, v in AUD.items() if tl[0] in v[2])
+        kw = " ".join([tl[6][0], tl[7][0], KEYS.get(tl[0], "")]).lower().replace('"', "")
+        tiles += f'<a href="{pre}{tl[0]}" data-k="{kw}" data-cat="{tl[2]}" data-aud="{aud}"><span class="ticon {tl[4]}">{ICONS[tl[3]]}</span><b>{name}</b></a>'
+    empty = ("No tool matches. <a href=\"{{P}}contact.html\">Suggest it</a>." if en else "맞는 도구가 없어요. <a href=\"{{P}}ko/contact.html\">제안해 주세요</a>.")
+    tiles += f'</div></div><p class="fempty" hidden>{empty}</p>'
+    return feat, tiles
+
 def related(path, lang):
     me = TOOL_BY[path]
     same = [t[0] for t in TOOLS if t[0] != path and t[2] == me[2]]
@@ -319,6 +367,9 @@ def page(path, title, desc, body, lang="en"):
     nav = "".join(f'<a href="{home}{h}"{" class=\"on\"" if h == sect or (h == "guides/" and sect.startswith("guides/")) or (h == "tools/" and sect in TOOL_BY and sect not in TOPNAV) else ""}>{n}</a>' for h, n in NAV[lang])
     toggle = f'<a class="lang" href="{p}{other.replace("index.html", "")}" hreflang="{"ko" if lang == "en" else "en"}">{"한국어" if lang == "en" else "English"}</a>'
     a, pr, c, note = FOOT[lang]
+    if '{{FEATURED}}' in body:
+        fb, tb = home_blocks(lang)
+        body = body.replace('{{FEATURED}}', fb).replace('{{TILES}}', tb)
     if '{{TOOLCARDS}}' in body:
         body = body.replace('{{TOOLCARDS}}', finder(lang) + tool_cards(lang, feature="ship-on-map/"))
     if sect in TOOL_BY and '<!--norelated-->' not in body:
