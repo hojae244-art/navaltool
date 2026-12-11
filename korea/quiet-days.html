@@ -193,7 +193,7 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const today=D(iso(kst()));
-let lang=(()=>{const h=/[#&]lang=(en|ko)/.exec(location.hash);if(h)return h[1];try{const s=localStorage.getItem('nt_qd_lang');if(s)return s}catch(e){}return /^ko/i.test(navigator.language||'')?'ko':'en'})();
+let lang=(()=>{const h=/[#&]lang=(en|ko)/.exec(location.hash);if(h)return h[1];try{const s=localStorage.getItem('nt_qd_lang');if(s)return s}catch(e){}return 'en'})(); // English by default (site is for visitors); Korean only by toggle or #lang=ko
 const t=k=>T[lang][k];
 let P=[],byId={},F={source:'none',days:0},NOW=null,CL={},H=new Set();
 let sel=[],focus=null,view='cal',day=null,reg='seoul',ddI=-1,ddList=[];

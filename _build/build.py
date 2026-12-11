@@ -517,7 +517,7 @@ gtag('js',new Date());gtag('config','{GA_ID}');
 <footer class="site"><div class="wrap">
 <div class="fgrid">
 <div><a class="logo" href="{home}index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem">{LOGO.replace('<svg ', '<svg width="26" height="26" ')}<span>NavalTool</span></a><p>{t["blurb"]}</p><p class="small">{note}</p>{kofi_btn(lang, "footer")}</div>
-<div><h4>{t["tools"]}</h4>{toollinks}</div>
+<div class="ftools"><h4>{t["tools"]}</h4><div class="ftl">{toollinks}</div></div>
 <div><h4>{t["site"]}</h4><a href="{home}about.html">{a}</a><a href="{home}privacy.html">{pr}</a><a href="{home}contact.html">{c}</a><a href="#" class="cookie-link">{t["cookies"]}</a><a href="/korea/">Korea this week</a></div>
 </div>
 <div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>{t["data"]} {AS_OF}</span></div>
