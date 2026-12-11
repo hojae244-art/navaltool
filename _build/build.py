@@ -6,6 +6,7 @@ SITE = "navaltool.com"
 GA_ID = "G-J9FYN22C56"  # Google Analytics 4 measurement ID
 ADSENSE_ID = "ca-pub-5115778350829365"  # Google AdSense publisher ID (also in /ads.txt)
 ICONS = {
+ 'track': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="13" height="9" rx="1"/><path d="M5 8v9M8.5 8v9M12 8v9"/><circle cx="18.5" cy="7.5" r="3.5"/><path d="M21 10l2 2"/></svg>',
  'timeline': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9M3 12h14M3 18h7"/><circle cx="15" cy="6" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="13" cy="18" r="2"/></svg>',
  'calendar': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M14.5 13.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3"/></svg>',
  'prop': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M12 10c-1-3-.5-6 1.5-7 1.5 2 .5 5-1.5 7zM13.7 13c3 .5 5.3 2.5 5 4.7-2.4.3-4.6-2-5-4.7zM10.3 13c-2.4 1.8-5.4 2.2-6.8.4 1.4-2 4.5-2 6.8-.4z"/></svg>',
@@ -36,6 +37,11 @@ TOOLS = [
    "The Last Voyage - Free Low-Poly Boat Action Game in Your Browser", "Play The Last Voyage free in your browser: hide from patrolling unmanned ships in a sailboat, salvage wrecks, upgrade a gunboat at the shipyard, snipe heavy ships and fight through to the Core. Works on phones."),
   ("마지막 항해 (게임)", "돛단배로 몰래 빠져나가고, 잔해로 총 달린 배를 지어 폭주한 항만 AI의 봉쇄를 뚫는 무료 로우폴리 보트 액션 게임.",
    "마지막 항해 - 브라우저로 하는 무료 보트 액션 게임", "브라우저에서 바로 하는 무료 보트 액션 게임. 돛단배로 순찰 무인선을 피해 잔해를 모으고, 조선소에서 배를 키워 강한 적을 저격하며 핵까지 돌파하세요. 휴대폰에서도 됩니다.")),
+ ("container-tracking/", "container-track.html", "reg", "track", "n", True,
+  ("Container Tracking", "Paste a container, B/L or booking number: find the shipping line, check for typos, open its tracker and see port holidays around your ETA.",
+   "Container Tracking by Number - Find the Shipping Line & Track (Free) | NavalTool", "Free container tracking finder: paste one or many container, B/L or booking numbers to find the shipping line (MSC, Maersk, CMA CGM, COSCO, HMM, ONE...), validate the ISO 6346 check digit and open the carrier's own tracking page, plus port holidays around your ETA."),
+  ("컨테이너 추적", "컨테이너·B/L·부킹 번호를 넣으면 선사를 찾아 오타를 검사하고 선사 추적 페이지를 열어 줘요. 도착 앞뒤 공휴일까지.",
+   "컨테이너 번호 조회 - 선사 찾기·추적 바로가기 (무료) | NavalTool", "무료 컨테이너 추적 도우미: 컨테이너·B/L·부킹 번호를 하나 또는 여러 개 넣으면 선사(MSC, 머스크, CMA CGM, COSCO, HMM, ONE 등)를 찾고 ISO 6346 체크 디지트로 오타를 검사한 뒤 선사 추적 페이지를 열어 줘요. 도착 예정일 앞뒤 항구 공휴일도 확인.")),
  ("ship-globe/", "ship-globe.html", "util", "globe", "", True,
   ("Ship Globe 3D", "A low-poly 3D world with ships on real trade routes. Name your ship, pick a voyage and watch it sail.",
    "Ship Globe 3D - Sail Your Ship Around the World (Free)", "Spin a cheerful low-poly 3D globe with ships moving on real trade routes. Pick a ship, name it, choose a voyage such as Busan to Rotterdam and watch it sail, with distance and days at sea."),
@@ -173,6 +179,7 @@ NAV = {lang: [(h, TOOL_BY[h][6 if lang == "en" else 7][0]) for h in TOPNAV] + [(
 
 # Extra search words for the tool finder (both languages; the name and description are searched too).
 KEYS = {
+ "container-tracking/": "container tracking track trace bl bill of lading booking number msc maersk cma cosco hmm one evergreen check digit iso 6346 컨테이너 추적 조회 번호 선사 비엘 선하증권 부킹",
  "warship-builder/": "navy frigate destroyer corvette 3d game design military 군함 함정 구축함 호위함 게임 설계",
  "sea-distance/": "port route voyage nm nautical miles eta days suez panama cape 항구 거리 항로 항해 도착 수에즈 파나마",
  "container-load/": "cbm carton box pallet teu feu 20ft 40ft high cube freight shipping 박스 상자 팔레트 컨테이너 수출 물류",
@@ -231,6 +238,7 @@ def finder(lang):
 
 # Home page: 4 featured tools with pictures, 4 audience "doors", then compact icon tiles for everything.
 FEATURED = [
+    ("container-tracking/", "assets/thumbs/container-tracking.svg", ("Where is my container?", "Paste the number: find the line, check typos, open its tracker."), ("내 컨테이너 어디쯤?", "번호만 넣으면 선사를 찾아 추적 페이지로 바로.")),
     ("ship-on-map/", "assets/thumbs/ship-on-map.svg", ("Put a real-size ship on your street", "Container ship, aircraft carrier or Titanic, to scale on any map."), ("우리 동네에 실제 크기 배 올리기", "컨테이너선, 항공모함, 타이타닉을 실제 크기로 지도 위에.")),
     ("island-ferry/", "assets/thumbs/island-ferry.svg", ("Will the island ferry sail today?", "Ferry status, waves, tides and cancellations for 26 Korean islands."), ("섬 가는 날, 배 뜰까?", "섬 26곳의 여객선 운항, 파고, 물때, 결항 비율을 한눈에.")),
     ("ship-globe/", "assets/thumbs/ship-globe-{lang}.jpg", ("Sail the world in 3D", "Ships on real trade routes. Name your ship and watch it sail."), ("3D 지구본에서 세계 일주", "실제 항로 위의 배들. 내 배 이름을 붙여 항해시켜 보세요.")),
@@ -245,7 +253,7 @@ AUD = {
     "trip": (("🧳", "Travel & islands", "Ferries, seasickness, ship sizes"), ("🧳", "여행·섬", "배편, 뱃멀미, 배 크기"),
              ["island-ferry/", "seasickness/", "ship-on-map/", "ship-size-comparison/", "ship-personality/", "sea-distance/"]),
     "work": (("🚢", "Shipping work", "Distance, CII, laytime, rules"), ("🚢", "해운 실무", "거리, CII, 정박기간, 규제"),
-             ["sea-distance/", "container-load/", "cii-calculator/", "laytime-calculator/", "port-holidays/", "regulation-timeline/", "rest-hours/",
+             ["container-tracking/", "sea-distance/", "container-load/", "cii-calculator/", "laytime-calculator/", "port-holidays/", "regulation-timeline/", "rest-hours/",
               "eca-route-planner/", "eca-fuel-planner/", "swept-path/", "hull-coefficients/", "admiralty-coefficient/", "marine-unit-converter/"]),
     "boat": (("⛵", "Boat owners", "Fuel, propeller, capacity"), ("⛵", "보트", "연료, 프로펠러, 정원"),
              ["boat-fuel/", "boat-propeller-calculator/", "boat-capacity/", "seasickness/", "island-ferry/", "marine-unit-converter/"]),

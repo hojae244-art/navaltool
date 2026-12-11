@@ -1,0 +1,25 @@
+<h1>Container Tracking: Find the Shipping Line From the Number</h1>
+<p class="lead">Type or paste a container number, bill of lading or booking number. We tell you which shipping line it belongs to, check the number for typos, and open that line's own tracking page. Add your destination and ETA to see the port holidays around arrival.</p>
+<div class="tool split" id="ctWrap" data-hroot="{{P}}assets/holidays/" data-cal="{{P}}port-holidays/">
+<div class="card">
+<form id="ctForm" autocomplete="off"><div class="step"><i>1</i><span>Container, B/L or booking number</span></div>
+<textarea id="ctIn" rows="3" class="ct-in" placeholder="MSCU1234566 – one per line, or paste a whole list" aria-label="Container numbers" spellcheck="false"></textarea>
+<div class="chips" style="margin:8px 0"><span class="hint">Try:</span><button type="button" data-ex="MSCU1234566">MSC</button><button type="button" data-ex="MAEU1234567">Maersk</button><button type="button" data-ex="HDMU5281047">HMM</button><button type="button" data-ex="CMAU7719325&#10;HLXU8044157&#10;TCNU3012660&#10;MAEU1234568">A list of 4</button></div>
+<button type="submit">Find the carrier</button>
+<div class="chips ct-recent" id="ctRecent"></div>
+</form>
+<div class="step" style="margin-top:18px"><i>2</i><span>Where and when does it arrive? <span class="hint">(optional)</span></span></div>
+<div class="grid"><div class="ct-dest"><label for="ctDest">Destination port or country</label><input id="ctDest" type="search" placeholder="Busan, Rotterdam, China…"><div class="ct-sugg" id="ctSugg" hidden></div></div>
+<div><label for="ctEta">ETA</label><input id="ctEta" type="date"></div></div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>Result</h2><span class="live">Updates as you type</span></div>
+<div id="ctOut"><p class="hint">Enter a number on the left.</p></div><p class="hint" id="ctMsg" aria-live="polite"></p><div id="ctHol"></div></div>
+</div>
+<div class="ad-slot"></div>
+<h2>How the number tells you the shipping line</h2>
+<p>Every container number follows ISO 6346: a three-letter <b>owner code</b>, an equipment letter (U for freight containers), six serial digits and a <b>check digit</b>. The owner code is registered with the BIC in Paris, so MSCU and MEDU belong to MSC, MAEU and MSKU to Maersk, HDMU to HMM and so on. When the box belongs to a leasing company such as Triton or Textainer, the number does not tell you the carrier: use the shipping line printed on your bill of lading.</p>
+<h2>The check digit catches typos</h2>
+<p>The last digit is calculated from the first ten characters, so one wrong letter or swapped digit almost always shows up. If the tracker says the number is invalid, look again at letters that are easy to confuse, such as O and 0 or I and 1.</p>
+<h2>What this tool does not do</h2>
+<p>We do not collect tracking data ourselves. Live position and events come from each shipping line's own website, which is the official and free source. Some lines open with your number already filled in; for the others we copy the number so you can paste it. Prefix lists change as lines merge and lease boxes, so treat an unknown result as "check your B/L", not as an error.</p>
+<script src="{{P}}assets/js/container-track.js"></script>
