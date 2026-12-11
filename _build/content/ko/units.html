@@ -1,5 +1,9 @@
 <h1>해양 단위 변환기</h1>
 <p class="lead">선박 제원, 용선 계약서, 엔진 자료에 나오는 단위를 변환해요. 속력, 거리, 질량, 동력, 압력, 온도, 연료 밀도와 API 비중, 그리고 원하는 밀도에서 연료 톤을 m³·배럴·시간당 리터로 바꿀 수 있어요. 아무 칸에나 입력하면 나머지가 바로 바뀌어요.</p>
+<div class="card" style="margin-bottom:18px"><h2 style="margin-top:0">제원 한 줄 붙여넣기</h2><p class="hint">제원표, 중개인 메일, 용선 계약서 문장을 붙여 넣으면 단위가 붙은 숫자를 한꺼번에 바꿔 드려요.</p>
+<textarea id="specp" rows="3" style="width:100%;height:88px;min-height:0;font:inherit;padding:10px;border-radius:10px;border:1px solid #d6e0ea" data-nostate>LOA 229 m, 폭 32.26 m, 흘수 14.4 m, 60,000 DWT, 항해 속력 14.5 kn, 주기관 9,000 kW, SFOC 175 g/kWh</textarea>
+<div class="chips" style="margin:8px 0"><span class="hint">예시:</span> <button type="button" data-spec="요트: LOA 52 ft, 폭 15 ft, 2 x 425 hp, 순항 22 knots, 연료 400 gal">요트 매물</button><button type="button" data-spec="벙커: 1,200 t VLSFO, 150 m3 MGO, 탱크 온도 45 C, 7 bar">벙커 메모</button></div>
+<div id="specout"></div></div>
 <div id="groups"></div>
 <div class="ad-slot"></div>
 <h2>단위 정의 참고</h2>
@@ -107,3 +111,4 @@ G.forEach((g,gi)=>{const c=document.createElement('div');c.className='card uc-ca
 renderRef(0);
 })();
 </script>
+<script src="{{P}}assets/js/spec-paste.js"></script>

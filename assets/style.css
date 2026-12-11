@@ -840,3 +840,9 @@ tr.is-cx td{background:#fdf1f1}
 .hsugg .ticon{width:34px;height:34px;margin:0;border-radius:9px}.hsugg .ticon svg{width:20px;height:20px}
 .hsugg p{margin:0;padding:12px 14px;color:var(--muted);font-size:.9rem}
 .hero.hero-s{overflow:visible;z-index:5}
+.vtog{margin-bottom:10px}.vtog button{font-weight:600}
+.funbox{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:10px;font-size:.92rem}.funbox span{background:var(--bg2,#eef4f9);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.gtabs{display:flex;gap:4px;flex-wrap:wrap;margin:14px 0 4px;border-bottom:2px solid #d6e0ea}
+.gtabs a{padding:8px 14px;font-weight:600;font-size:.95rem;color:var(--navy-3);text-decoration:none;border-radius:10px 10px 0 0;margin-bottom:-2px;border:2px solid transparent}
+.gtabs a:hover{background:#eef3f8}
+.gtabs a[aria-current]{background:#fff;border-color:#d6e0ea;border-bottom-color:#fff;color:var(--navy)}

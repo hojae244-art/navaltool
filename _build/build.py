@@ -87,9 +87,9 @@ TOOLS = [
   ("컨테이너 적재", "CBM, 무게, 20피트·40피트·하이큐브가 몇 개 필요한지와 3D 적재도.",
    "컨테이너 적재 계산기 - CBM, 20피트·40피트·하이큐브, 3D 적재도", "무료 컨테이너 적재 계산기: 총 CBM과 무게, 20피트·40피트·40피트 하이큐브 수량, 팔레트, 적층 조건, 3D 적재도.")),
  ("boat-fuel/", "boat-fuel.html", "crew", "boat", "s", True,
-  ("Boat Fuel & Range", "How far your boat goes on a tank, trip fuel and cost, hull speed and the most economical rpm.",
+  ("Boat Calculator", "Fuel and range on a tank, propeller slip and pitch, and how many people your boat can carry, in one place.",
    "Boat Fuel & Range Calculator - Fuel Burn, MPG, Hull Speed", "Free boat fuel calculator: gallons or litres per hour, range on a tank, trip fuel and cost, hull speed, rule of thirds and the most economical rpm for planing and displacement boats."),
-  ("보트 연료·항속", "연료 한 탱크로 갈 수 있는 거리, 항해 연료와 비용, 선체 속도, 가장 경제적인 rpm.",
+  ("보트 계산기", "한 탱크 항속 거리와 연료비, 프로펠러 슬립·피치, 보트 정원까지 한곳에서.",
    "보트 연료·항속 거리 계산기 - 시간당 연료, 연비, 선체 속도", "무료 보트 연료 계산기: 시간당 연료(L/h), 한 탱크 항속 거리, 항해 연료와 비용, 선체 속도, 3분의 1 규칙, 경제 rpm.")),
  ("boat-propeller-calculator/", "prop-calc.html", "crew", "prop", "s", True,
   ("Propeller Calculator", "Prop slip, theoretical speed and whether your pitch suits the engine's full-throttle rpm, with the pitch to try next.",
@@ -153,6 +153,20 @@ TOOLS = [
    "해양 단위 변환기 - 노트, 해리, 롱톤, kW·마력 변환", "노트, km/h, 해리, 롱톤, 톤, kW, 마력, 배럴, 세제곱미터 등 해양 단위를 변환합니다.")),
 ]
 TOOL_BY = {t[0]: t for t in TOOLS}
+# Tool families shown as one entry in menus, with tabs on each page (pages keep their own URLs for search).
+GROUPS = [
+    [("boat-fuel/", "Fuel & range", "연료·항속"), ("boat-propeller-calculator/", "Propeller", "프로펠러"), ("boat-capacity/", "Capacity", "정원")],
+    [("eca-route-planner/", "Route planner (ports)", "항로 계획 (항구 선택)"), ("eca-fuel-planner/", "Manual legs", "구간 직접 입력")],
+]
+GROUP_OF = {p: g for g in GROUPS for p, _, _ in g}
+HIDDEN = {p for g in GROUPS for p, _, _ in g[1:]}
+LISTED = [t for t in TOOLS if t[0] not in HIDDEN]
+def group_tabs(sect, lang):
+    g = GROUP_OF.get(sect)
+    if not g: return ""
+    pre = "{{P}}" + ("" if lang == "en" else "ko/")
+    return '<nav class="gtabs" aria-label="Related calculators">' + "".join(
+        f'<a href="{pre}{p}"{" aria-current=\"page\"" if p == sect else ""}>{en if lang == "en" else ko}</a>' for p, en, ko in g) + '</nav>\n'
 CATS = {t[0]: t[2] for t in TOOLS}
 TOPNAV = ["ship-on-map/", "sea-distance/", "container-load/", "warship-builder/"]
 NAV = {lang: [(h, TOOL_BY[h][6 if lang == "en" else 7][0]) for h in TOPNAV] + [("tools/", "All tools" if lang == "en" else "전체 도구"), ("guides/", "Guides" if lang == "en" else "가이드")] for lang in ("en", "ko")}
@@ -162,7 +176,7 @@ KEYS = {
  "warship-builder/": "navy frigate destroyer corvette 3d game design military 군함 함정 구축함 호위함 게임 설계",
  "sea-distance/": "port route voyage nm nautical miles eta days suez panama cape 항구 거리 항로 항해 도착 수에즈 파나마",
  "container-load/": "cbm carton box pallet teu feu 20ft 40ft high cube freight shipping 박스 상자 팔레트 컨테이너 수출 물류",
- "boat-fuel/": "yacht motorboat gallons litres range hull speed trip fuel cost planing 요트 보트 연료 리터 항속 비용",
+ "boat-fuel/": "yacht motorboat gallons litres range hull speed trip fuel cost planing 요트 보트 연료 리터 항속 비용 prop slip pitch rpm wot gear ratio outboard sterndrive stainless aluminum prop 프로펠러 피치 슬립 선외기 기어비 rpm boat capacity plate persons weight uscg how many people overload pontoon jon boat 정원 인원 몇 명 적재 과적 보트",
  "cii-calculator/": "carbon intensity imo emissions co2 rating aer 탄소 배출 등급 imo",
  "laytime-calculator/": "charter party demurrage despatch nor shinc shex voyage charter 용선 체선료 조출료 정박",
  "rest-hours/": "seafarer crew watch work hours fatigue mlc stcw 선원 당직 근무 휴식 피로",
@@ -177,7 +191,7 @@ KEYS = {
  "ship-personality/": "mbti personality test quiz type fun share which ship am i 16 types 성격 테스트 심리 유형 엠비티아이 재미 공유 나는 어떤 배",
  "ship-on-map/": "map city street overlay compare real size how big titanic carrier cruise container fun share 지도 동네 실제 크기 얼마나 큰지 타이타닉 항공모함 크루즈 재미 공유",
  "ship-size-comparison/": "panamax suezmax capesize vlcc ulcv titanic aircraft carrier length size 파나막스 크기 길이 타이타닉 항공모함",
- "eca-route-planner/": "emission control area map sulphur mgo vlsfo ets eu carbon cost route 배출규제 황 연료 지도 탄소",
+ "eca-route-planner/": "emission control area map sulphur mgo vlsfo ets eu carbon cost route 배출규제 황 연료 지도 탄소 mgo hfo vlsfo bunker changeover fuel switch ets 벙커 연료 전환",
  "eca-fuel-planner/": "mgo hfo vlsfo bunker changeover fuel switch ets 벙커 연료 전환",
  "swept-path/": "trailer truck turning ro-ro deck dxf ramp clearance 트레일러 트럭 회전 로로 데크",
  "hull-coefficients/": "block coefficient cb cp cm displacement tpc naval architecture 방형계수 배수량 조선",
@@ -188,7 +202,7 @@ KEYS = {
 def tool_cards(lang, paths=None, feature=None):
     pre = "{{P}}" + ("" if lang == "en" else "ko/")
     out = '<div class="tools">'
-    for tl in TOOLS:
+    for tl in LISTED:
         if paths is not None and tl[0] not in paths: continue
         name, d = tl[6 if lang == "en" else 7][:2]
         catl = T[lang]["cats"][tl[2]]
@@ -202,9 +216,9 @@ def tool_cards(lang, paths=None, feature=None):
 def finder(lang):
     """Search box and category chips; ui.js filters the .tools cards below it."""
     en = lang == "en"
-    chips = f'<button type="button" class="chip on" data-cat="">{"All" if en else "전체"} <i>{len(TOOLS)}</i></button>'
+    chips = f'<button type="button" class="chip on" data-cat="">{"All" if en else "전체"} <i>{len(LISTED)}</i></button>'
     for c in ("reg", "roro", "crew", "design", "util"):
-        n = sum(1 for t in TOOLS if t[2] == c)
+        n = sum(1 for t in LISTED if t[2] == c)
         chips += f'<button type="button" class="chip" data-cat="{c}">{T[lang]["cats"][c]} <i>{n}</i></button>'
     ph = "Search: distance, container, fuel, CII, demurrage…" if en else "검색: 거리, 컨테이너, 연료, CII, 체선료…"
     empty = ("No tool matches yet. <a href=\"{{P}}contact.html\">Suggest it</a> and we may build it." if en
@@ -259,7 +273,7 @@ def home_blocks(lang):
     tiles = (f'<div class="finder tfinder">{doors}<input type="hidden" id="tfind" value="">'
              f'<p class="tshow" hidden><span></span> <button type="button" class="linkish" data-aud="">{"Show all" if en else "전체 보기"}</button></p>'
              '<div class="tiles">')
-    for tl in TOOLS:
+    for tl in LISTED:
         name = tl[6 if en else 7][0]
         aud = " ".join(k for k, v in AUD.items() if tl[0] in v[2])
         kw = " ".join([tl[6][0], tl[7][0], KEYS.get(tl[0], "")]).lower().replace('"', "")
@@ -270,8 +284,8 @@ def home_blocks(lang):
 
 def related(path, lang):
     me = TOOL_BY[path]
-    same = [t[0] for t in TOOLS if t[0] != path and t[2] == me[2]]
-    other = [t[0] for t in TOOLS if t[0] != path and t[2] != me[2]]
+    same = [t[0] for t in LISTED if t[0] != path and t[2] == me[2] and t[0] not in {q for q, _, _ in GROUP_OF.get(path, [])}]
+    other = [t[0] for t in LISTED if t[0] != path and t[2] != me[2]]
     pick = (same + other)[:3]
     pre = "" if lang == "en" else "ko/"
     gl = [g for g in GUIDES if g[1] == path]
@@ -387,7 +401,7 @@ def page(path, title, desc, body, lang="en"):
     if '{{HOLOPTS}}' in body:
         body = body.replace('{{HOLOPTS}}', hol_opts(lang))
     body = body.replace('{{HOLLIB}}', HOL_CHECKED)
-    body = body.replace('{{P}}', p).replace('{{ASOF}}', AS_OF).replace('{{NTOOLS}}', str(len(TOOLS)))
+    body = body.replace('{{P}}', p).replace('{{ASOF}}', AS_OF).replace('{{NTOOLS}}', str(len(LISTED)))
     if body.lstrip().startswith("<!--full-->"):
         main = body
     else:
@@ -405,10 +419,10 @@ def page(path, title, desc, body, lang="en"):
             head = (f'<section class="pagehead"><div class="wrap">{crumbs}<h1>{m.group(1)}</h1>'
                     + (f'<p class="lead">{m.group(2)}</p>' if m.group(2) else "")
                     + (f'<div class="badges">{badges}</div>' if badges else "") + '</div></section>\n')
-        main = head + f'<div class="wrap">\n{body}\n</div>'
+        main = head + f'<div class="wrap">\n{group_tabs(sect, lang)}{body}\n</div>'
     og_img = og_image(sect, lang)
     ld = ld_json(out, path, sect, title, desc, lang)
-    toollinks = "".join(f'<a href="{home}{tl[0]}">{tl[6 if lang == "en" else 7][0]}</a>' for tl in TOOLS)
+    toollinks = "".join(f'<a href="{home}{tl[0]}">{tl[6 if lang == "en" else 7][0]}</a>' for tl in LISTED)
     PAGES[out] = f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -629,7 +643,7 @@ for lang in ("en", "ko"):
     body = f'<h1>{h}</h1>\n<p class="lead">{lead}</p>\n'
     body += finder(lang)
     for cat in ("reg", "roro", "crew", "design", "util"):
-        body += f'<section class="tgroup"><h2>{T[lang]["cats"][cat]}</h2>' + tool_cards(lang, [t[0] for t in TOOLS if t[2] == cat]) + '</section>'
+        body += f'<section class="tgroup"><h2>{T[lang]["cats"][cat]}</h2>' + tool_cards(lang, [t[0] for t in LISTED if t[2] == cat]) + '</section>'
     page("tools/index.html", title, desc, body, lang)
 page("about.html", "About - NavalTool", "About NavalTool", load("about.html"))
 page("privacy.html", "Privacy Policy - NavalTool", "NavalTool privacy policy", load("privacy.html"))
