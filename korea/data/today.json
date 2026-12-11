@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 13:38 KST",
+ "updated": "2026-12-11 19:32 KST",
  "day": "20261211",
  "weather": {
   "low": 3.0,
@@ -14,7 +14,8 @@
   "pm25": "6",
   "pm10": "7",
   "pm25_grade": "Good",
-  "pm10_grade": "Good"
+  "pm10_grade": "Good",
+  "stale": true
  },
  "tips": [
   "Cold: warm coat and layers."
