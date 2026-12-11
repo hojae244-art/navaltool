@@ -23,6 +23,7 @@
 <div><label for="turn">Turn time (hours)<span class="tip" tabindex="0" data-tip="Free time after NOR before laytime starts, often 6 or 12 hours.">?</span></label><input id="turn" type="number" value="6"></div>
 <div><label for="done">Loading / discharge completed</label><input id="done" type="datetime-local"></div>
 <div><label for="hol">Holidays (YYYY-MM-DD, comma separated)</label><input id="hol" placeholder="e.g. 2027-01-01"></div>
+<div><label for="hc">Port country (fills holidays)</label><select id="hc"><option value="">Choose a country…</option>{{HOLOPTS}}</select><div class="hint" id="hcHint">Public holidays near your dates are added to the box above.</div></div>
 </div>
 <div class="step"><i>3</i><span>Stoppages and deductions</span></div>
 <div class="tablewrap"><table class="items"><thead><tr><th>From</th><th>To</th><th>Reason</th><th>Counts %<span class="tip" tabindex="0" data-tip="0 = time does not count (e.g. rain, shifting at owner's expense). 50 = half counts.">?</span></th><th class="c">Also on demurrage<span class="tip" tabindex="0" data-tip="Tick for interruptions caused by the ship (breakdown), which do not count even after laytime expires.">?</span></th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
