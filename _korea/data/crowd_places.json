@@ -56,7 +56,7 @@
   {"id":"jeonjuhanok","en":"Jeonju Hanok Village","ko":"전주한옥마을","al":["jeonju"],"r":"more","sg":"52111","kto":["전주한옥마을"],"rt":[],"lat":35.8150,"lng":127.1530,"top":1},
   {"id":"hwaseong","en":"Suwon Hwaseong Fortress","ko":"수원화성","al":["hwaseong","suwon"],"r":"more","sg":"41115","kto":["수원화성","화성행궁"],"rt":[],"lat":37.2870,"lng":127.0110},
   {"id":"everland","en":"Everland","ko":"에버랜드","al":["theme park","yongin"],"r":"more","sg":"41461","kto":["에버랜드"],"rt":[],"lat":37.2940,"lng":127.2020,"top":1},
-  {"id":"nami","en":"Nami Island","ko":"남이섬","al":["namiseom","gapyeong"],"r":"more","sg":"41820","kto":["남이섬"],"rt":[],"lat":37.7900,"lng":127.5260,"top":1},
+  {"id":"nami","en":"Nami Island","ko":"남이섬","al":["namiseom","gapyeong"],"r":"more","sg":"51110","kto":["남이섬"],"rt":[],"lat":37.7900,"lng":127.5260,"top":1},
   {"id":"gyeongpo","en":"Gyeongpo Beach, Gangneung","ko":"경포해변","al":["gangneung","강릉","gyeongpo"],"r":"more","sg":"51150","kto":["경포해변","경포해수욕장","경포대"],"rt":[],"lat":37.8050,"lng":128.9080},
   {"id":"anmok","en":"Anmok Coffee Street, Gangneung","ko":"안목해변","al":["anmok","coffee street","커피거리"],"r":"more","sg":"51150","kto":["안목해변","안목커피거리"],"rt":[],"lat":37.7720,"lng":128.9470},
   {"id":"seorak","en":"Seoraksan National Park","ko":"설악산","al":["seorak","sokcho","속초"],"r":"more","sg":"51210","kto":["설악산","설악산국립공원"],"rt":[],"lat":38.1190,"lng":128.4650},

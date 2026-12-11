@@ -60,7 +60,7 @@ DIST = {"11110": "Jongno-gu / 종로구", "11140": "Jung-gu, Seoul / 서울 중�
         "26380": "Saha-gu, Busan / 부산 사하구", "26710": "Gijang, Busan / 부산 기장군", "26110": "Jung-gu, Busan / 부산 중구",
         "26200": "Yeongdo-gu, Busan / 부산 영도구", "50110": "Jeju City / 제주시", "50130": "Seogwipo / 서귀포시",
         "47130": "Gyeongju / 경주시", "52111": "Jeonju / 전주시", "41115": "Suwon / 수원시", "41461": "Yongin / 용인시",
-        "41820": "Gapyeong / 가평군", "51150": "Gangneung / 강릉시", "51210": "Sokcho / 속초시", "28110": "Incheon Jung-gu / 인천 중구"}
+        "41820": "Gapyeong / 가평군", "51110": "Chuncheon / 춘천시", "51150": "Gangneung / 강릉시", "51210": "Sokcho / 속초시", "28110": "Incheon Jung-gu / 인천 중구"}
 
 
 def districts():
