@@ -1,0 +1,35 @@
+<h1>Shipping Regulation Timeline: What Applies to My Ship</h1>
+<p class="lead">Enter your ship and trade, and see every IMO and EU rule that applies, when it starts, your next deadlines and roughly what the EU carbon rules will cost each year to 2035.</p>
+<div class="card" id="rtForm">
+<div class="chips" style="margin:0 0 12px"><span class="hint">Examples:</span><button type="button" data-rtp="container,95000,2015,1,0,26000,45">Container ship, Asia-Europe</button><button type="button" data-rtp="bulk,33000,2012,0,0,7000,0">Bulk carrier, Asia only</button><button type="button" data-rtp="tanker,62000,2019,1,0,9000,60">Tanker, Europe trade</button><button type="button" data-rtp="ropax,30000,2008,1,0,12000,100">Ro-pax ferry in the EU</button><button type="button" data-rtp="general,3500,2021,1,0,1500,80">Small general cargo ship</button></div>
+<div class="step"><i>1</i><span>Your ship</span></div>
+<div class="grid rt-grid">
+<div><label for="rtType">Ship type</label><select id="rtType"><option value="container" selected>Container ship</option><option value="bulk">Bulk carrier</option><option value="tanker">Oil / chemical tanker</option><option value="gas">Gas carrier (LNG/LPG)</option><option value="roro">Ro-ro / car carrier</option><option value="ropax">Ro-pax ferry</option><option value="cruise">Cruise ship</option><option value="general">General cargo</option><option value="offshore">Offshore vessel</option><option value="other">Other</option></select></div>
+<div><label for="rtGt">Gross tonnage (GT)</label><input id="rtGt" type="number" value="95000" min="0"></div>
+<div><label for="rtBuilt">Year contracted / built</label><input id="rtBuilt" type="number" value="2015" min="1970" max="2035"></div>
+<div><label for="rtFuel">Fuel burned per year (t)</label><input id="rtFuel" type="number" value="26000" min="0"></div>
+<div><label for="rtShare">Share of fuel on EU-counted voyages (%)<span class="tip" tabindex="0" data-tip="Intra-EU voyages and port stays count 100%, voyages into or out of the EU count 50%. A ship on Asia-Europe service is often about 40-50%.">?</span></label><input id="rtShare" type="number" value="45" min="0" max="100"></div>
+<div class="rt-checks"><label class="chk"><input type="checkbox" id="rtEu" checked> Calls at EU/EEA ports</label><label class="chk"><input type="checkbox" id="rtArc"> Trades in Arctic / Norwegian Sea</label></div>
+</div>
+<div class="step"><i>2</i><span>At a glance</span></div>
+<div class="ph-sum" id="rtSum"></div>
+</div>
+<div class="card rt-main">
+<div class="step"><i>3</i><span>Timeline</span></div>
+<div class="rt-tools"><input type="search" id="rtFind" data-nostate placeholder="Find a rule: ETS, sulphur, ballast…" aria-label="Find a rule: ETS, sulphur, ballast…"><button type="button" class="ghost" id="rtAll">Show all</button></div>
+<div class="rt-wrap"><div><div id="rtLine" class="rt-line"></div><div class="ph-leg" id="rtLeg"></div></div><aside class="rt-det" id="rtDet" aria-live="polite"></aside></div>
+<div class="rt-two">
+<div><h3>Coming deadlines</h3><ul class="rt-dl" id="rtDl"></ul><button type="button" class="ghost" id="rtIcs">Add deadlines to my calendar (.ics)</button> <button type="button" class="ghost" id="share">Copy link to this ship</button></div>
+<div><h3>EU carbon cost per year (estimate)</h3><div id="rtCostBox"><div id="rtCost"></div><p class="small">Rough estimate: EU ETS at €{EUA}/t CO2 (3.114 t CO2 per t fuel) and the FuelEU penalty if the ship burns only fossil fuel oil (about 91 g CO2e/MJ well-to-wake). Real costs depend on the fuel, pooling and the allowance price.</p></div><p class="msg" id="rtNoCost" hidden>No EU carbon cost: the ship does not call at EU ports or is below 5,000 GT.</p></div>
+</div>
+</div>
+<div class="callout"><b>Not legal advice.</b> Dates were checked in December 2026 against IMO and EU sources linked on each rule. Rules have exemptions and flag-state details that this summary leaves out. Confirm with your class society and flag before acting.</div>
+<h2>How to read the timeline</h2>
+<p>Each bar starts when a rule begins to apply to ships like yours. Small labels on a bar show when it gets stricter, such as the EU ETS rising from 40% to 100% of emissions or the FuelEU cut tripling in 2030. Grey bars are rules that exist but do not apply to the ship you entered; press <b>Show all</b> to see them and the reason. A dashed bar is not adopted yet.</p>
+<h2>The big three for 2027-2030</h2>
+<ul><li><b>EU ETS</b> is now at 100% of emissions, so its cost moves with the allowance price.</li><li><b>CII</b> tightens by about 2.6 points a year to 2030, which pushes many older ships towards D.</li><li><b>FuelEU Maritime</b> steps from a 2% to a 6% cut in 2030, the first year many fossil-only ships pay a large penalty.</li></ul>
+<p>Check the numbers with the <a href="{{P}}cii-calculator/">CII calculator</a>, the <a href="{{P}}eca-route-planner/">ECA route planner</a> and the guide to <a href="{{P}}guides/eu-ets-shipping/">EU ETS for shipping</a>.</p>
+<script src="{{P}}assets/js/navaltool-data.js"></script>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/ntchart.js"></script>
+<script src="{{P}}assets/js/reg-timeline.js"></script>

@@ -6,6 +6,7 @@ SITE = "navaltool.com"
 GA_ID = "G-J9FYN22C56"  # Google Analytics 4 measurement ID
 ADSENSE_ID = "ca-pub-5115778350829365"  # Google AdSense publisher ID (also in /ads.txt)
 ICONS = {
+ 'timeline': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9M3 12h14M3 18h7"/><circle cx="15" cy="6" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="13" cy="18" r="2"/></svg>',
  'calendar': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M14.5 13.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3"/></svg>',
  'prop': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M12 10c-1-3-.5-6 1.5-7 1.5 2 .5 5-1.5 7zM13.7 13c3 .5 5.3 2.5 5 4.7-2.4.3-4.6-2-5-4.7zM10.3 13c-2.4 1.8-5.4 2.2-6.8.4 1.4-2 4.5-2 6.8-.4z"/></svg>',
  'people': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="2.3"/><circle cx="16" cy="7" r="2.3"/><path d="M4 13a4 3 0 0 1 8 0M12 13a4 3 0 0 1 8 0"/><path d="M2 16h20l-2.5 4h-15z"/></svg>',
@@ -50,6 +51,11 @@ TOOLS = [
    "Ship on Your Map - How Big Is a Ship Compared to Your Street? (Free)", "Put a real-size ship on any place on the map: the largest container ship, cruise ship, aircraft carrier or the Titanic over your street, school or city. Drag, turn, save a picture and share."),
   ("우리 동네에 배 올려보기", "실제 크기의 컨테이너선, 항공모함, 타이타닉을 우리 동네 지도 위에 올리고 돌려 보고 사진으로 공유.",
    "우리 동네에 배 올려보기 - 배는 실제로 얼마나 클까? (무료)", "실제 크기의 배를 지도 위 어디든 올려 보세요. 초대형 컨테이너선, 크루즈선, 항공모함, 타이타닉을 우리 집, 학교, 도시 위에 겹쳐 보고 사진으로 저장·공유.")),
+ ("regulation-timeline/", "reg-timeline.html", "reg", "timeline", "n", True,
+  ("Regulation Timeline", "Which IMO and EU rules apply to my ship, when they start, my next deadlines and the EU carbon cost each year to 2035.",
+   "Shipping Regulation Timeline 2024-2035 - What Applies to My Ship? | NavalTool", "Free shipping regulation timeline: enter ship type, GT and trade to see which IMO and EU rules apply (EU ETS, FuelEU, CII, ECAs, Hong Kong Convention), your next deadlines and an estimate of EU carbon costs to 2035."),
+  ("해운 규제 일정", "내 배에 적용되는 IMO·EU 규제, 시작일, 다음 기한, 2035년까지 연도별 EU 탄소 비용.",
+   "해운 규제 일정 2024~2035 - 내 배에 적용되는 규제는? | NavalTool", "무료 해운 규제 일정표: 선종, 총톤수, 항로를 넣으면 EU ETS, FuelEU, CII, ECA, 홍콩협약 등 적용 규제와 다음 기한, 2035년까지 EU 탄소 비용 추정을 보여 줍니다.")),
  ("port-holidays/", "port-holidays.html", "reg", "calendar", "", True,
   ("Port Holidays", "Public holidays and weekends in 240+ countries on one chart. Plan port calls and laytime around Chinese New Year, Eid and Christmas.",
    "Port Holiday Calendar 2026-2028 - Public Holidays in 240+ Countries | NavalTool", "Free port holiday calendar: national public holidays and weekend days for 240+ countries in 2026, 2027 and 2028. Compare the countries on your route on one chart, download calendars and plan laytime."),
@@ -155,6 +161,7 @@ KEYS = {
  "cii-calculator/": "carbon intensity imo emissions co2 rating aer 탄소 배출 등급 imo",
  "laytime-calculator/": "charter party demurrage despatch nor shinc shex voyage charter 용선 체선료 조출료 정박",
  "rest-hours/": "seafarer crew watch work hours fatigue mlc stcw 선원 당직 근무 휴식 피로",
+ "regulation-timeline/": "imo eu regulation rules deadline timeline compliance ets fueleu cii eexi eca sulphur hong kong convention ihm ballast d-2 solas net-zero mepc 규제 일정 기한 배출권 탄소 황 평형수 재활용 국제해사기구 넷제로",
  "port-holidays/": "public holiday bank holiday calendar port closed chinese new year eid ramadan christmas golden week weekend friday shex fhex laytime national day 공휴일 휴일 항구 춘절 설날 추석 이드 라마단 크리스마스 국경절 주말 달력",
  "seasickness/": "seasick motion sickness nausea cruise ferry cabin waves rough sea which cabin best month 멀미 뱃멀미 크루즈 여객선 객실 파도 울릉도 제주 배멀미",
  "boat-propeller-calculator/": "prop slip pitch rpm wot gear ratio outboard sterndrive stainless aluminum prop 프로펠러 피치 슬립 선외기 기어비 rpm",
