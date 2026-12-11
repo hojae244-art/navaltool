@@ -156,6 +156,9 @@
     h += `<div style="margin-top:14px">${mapSVG(res, stops)}</div>`;
     const via = res.path.filter((k) => GATE_LABEL_EN[k] || stops.includes(k)).map(gname);
     h += `<p class="hint">${T.via}: ${via.map(esc).join(' → ')}</p>`;
+    // hand-off to the TCE calculator: 2 stops = load/discharge; 3+ = open position, load port, discharge port
+    const ref = (k) => (/^C[m\d]/.test(k) ? `${PORTS[k].c[1].toFixed(2)}, ${PORTS[k].c[0].toFixed(2)}` : k), tq = new URLSearchParams({ open: stops.length > 2 ? ref(stops[0]) : '', lp: ref(stops[stops.length > 2 ? 1 : 0]), dp: ref(stops[stops.length - 1]), pass: $('pass').value, vL: V, src: 'sea' });
+    h += `<p class="sd-tce"><a href="../tce-calculator/#${tq}">${LANG === 'ko' ? '이 항로로 항차 수익(TCE) 계산하기 →' : 'Work out voyage earnings (TCE) on this route →'}</a></p>`;
     if (res.legs.length > 1) h += `<h3>${T.legs}</h3><p class="hint sd-sub">${T.legChart}</p><div id="sdLegChart"></div><div class="tablewrap"><table><tr><th>${T.from}</th><th>${T.to}</th><th class="num">${T.dist}</th><th class="num">${T.time}</th></tr>` +
       res.legs.map((l) => `<tr><td>${esc(pname(l.from))}</td><td>${esc(pname(l.to))}</td><td class="num">${dfmt(l.nm)}</td><td class="num">${dur(seaD(l.nm, V))}</td></tr>`).join('') + '</table></div>';
     // passage comparison
