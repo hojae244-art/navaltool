@@ -1,0 +1,199 @@
+{
+ "updated": "2026-12-11 11:49 KST",
+ "errors": [
+  "ferry 20261212: 153 NOT_FOUND_DATA",
+  "stats 20260901: HTTP Error 429: Too Many Requests"
+ ],
+ "samples": {
+  "tide": [
+   {
+    "obsvtrNm": "제주",
+    "lot": 126.54305,
+    "lat": 33.5275,
+    "predcDt": "2026-12-11 05:41",
+    "predcTdlvVl": 46.0,
+    "extrSe": "2"
+   },
+   {
+    "obsvtrNm": "제주",
+    "lot": 126.54305,
+    "lat": 33.5275,
+    "predcDt": "2026-12-11 12:17",
+    "predcTdlvVl": 256.0,
+    "extrSe": "3"
+   },
+   {
+    "obsvtrNm": "제주",
+    "lot": 126.54305,
+    "lat": 33.5275,
+    "predcDt": "2026-12-11 18:47",
+    "predcTdlvVl": 105.0,
+    "extrSe": "4"
+   }
+  ],
+  "wave": [
+   {
+    "baseDate": "20261211",
+    "baseTime": "1100",
+    "category": "WAV",
+    "fcstDate": "20261211",
+    "fcstTime": "1200",
+    "fcstValue": "2.5",
+    "nx": 114,
+    "ny": 114
+   },
+   {
+    "baseDate": "20261211",
+    "baseTime": "1100",
+    "category": "WAV",
+    "fcstDate": "20261211",
+    "fcstTime": "1300",
+    "fcstValue": "2.5",
+    "nx": 114,
+    "ny": 114
+   }
+  ],
+  "ferry": [
+   {
+    "psnshp_cd": "F135",
+    "psnshp_nm": "퀸제누비아",
+    "rlvt_ymd": "20261211",
+    "sail_tm": "100",
+    "lcns_seawy_cd": "F01",
+    "lcns_seawy_nm": "목포-제주",
+    "nvg_seawy_cd": "01",
+    "nvg_seawy_nm": "목포제주",
+    "nvg_drc_cd": "1",
+    "nvg_drc_nm": "정방향",
+    "nvg_stts_cd": "4",
+    "nvg_stts_nm": "출항중",
+    "nvg_stts_chg_dt": "2026-12-11T00:58:09",
+    "portcl_cd": "F000",
+    "portcl_nm": "목포",
+    "emkt_nope": 397,
+    "lvsp_nope": null,
+    "vsl_no": "9867475"
+   },
+   {
+    "psnshp_cd": "F135",
+    "psnshp_nm": "퀸제누비아",
+    "rlvt_ymd": "20261211",
+    "sail_tm": "100",
+    "lcns_seawy_cd": "F01",
+    "lcns_seawy_nm": "목포-제주",
+    "nvg_seawy_cd": "01",
+    "nvg_seawy_nm": "목포제주",
+    "nvg_drc_cd": "1",
+    "nvg_drc_nm": "정방향",
+    "nvg_stts_cd": "2",
+    "nvg_stts_nm": "운항중",
+    "nvg_stts_chg_dt": "2026-12-11T01:03:10",
+    "portcl_cd": "",
+    "portcl_nm": null,
+    "emkt_nope": null,
+    "lvsp_nope": null,
+    "vsl_no": "9867475"
+   },
+   {
+    "psnshp_cd": "F135",
+    "psnshp_nm": "퀸제누비아",
+    "rlvt_ymd": "20261211",
+    "sail_tm": "100",
+    "lcns_seawy_cd": "F01",
+    "lcns_seawy_nm": "목포-제주",
+    "nvg_seawy_cd": "01",
+    "nvg_seawy_nm": "목포제주",
+    "nvg_drc_cd": "1",
+    "nvg_drc_nm": "정방향",
+    "nvg_stts_cd": "5",
+    "nvg_stts_nm": "입항중",
+    "nvg_stts_chg_dt": "2026-12-11T05:29:40",
+    "portcl_cd": "G000",
+    "portcl_nm": "제주",
+    "emkt_nope": null,
+    "lvsp_nope": null,
+    "vsl_no": "9867475"
+   },
+   {
+    "psnshp_cd": "F135",
+    "psnshp_nm": "퀸제누비아",
+    "rlvt_ymd": "20261211",
+    "sail_tm": "100",
+    "lcns_seawy_cd": "F01",
+    "lcns_seawy_nm": "목포-제주",
+    "nvg_seawy_cd": "01",
+    "nvg_seawy_nm": "목포제주",
+    "nvg_drc_cd": "1",
+    "nvg_drc_nm": "정방향",
+    "nvg_stts_cd": "3",
+    "nvg_stts_nm": "완료",
+    "nvg_stts_chg_dt": "2026-12-11T05:35:50",
+    "portcl_cd": "G000",
+    "portcl_nm": "제주",
+    "emkt_nope": null,
+    "lvsp_nope": 397,
+    "vsl_no": "9867475"
+   },
+   {
+    "psnshp_cd": "D51",
+    "psnshp_nm": "세종9호",
+    "rlvt_ymd": "20261211",
+    "sail_tm": "1000",
+    "lcns_seawy_cd": "D22",
+    "lcns_seawy_nm": "장봉-삼목",
+    "nvg_seawy_cd": "04",
+    "nvg_seawy_nm": "장봉삼목(직항)",
+    "nvg_drc_cd": "2",
+    "nvg_drc_nm": "역방향",
+    "nvg_stts_cd": "4",
+    "nvg_stts_nm": "출항중",
+    "nvg_stts_chg_dt": "2026-12-11T10:01:19",
+    "portcl_cd": "D052",
+    "portcl_nm": "삼목",
+    "emkt_nope": 45,
+    "lvsp_nope": null,
+    "vsl_no": "ICR171804"
+   }
+  ],
+  "ferry_status_names": [
+   "기항지도착|6",
+   "데이터미수신|7",
+   "완료|3",
+   "운항중|2",
+   "입항중|5",
+   "출항중|4"
+  ],
+  "stats": [
+   {
+    "seawy_cd": "D02-01",
+    "nvg_ymd": "20261210",
+    "plan_nvg_vsl_cnt": 2,
+    "nvg_vsl_cnt": 0,
+    "plan_nvg_nocs": 4,
+    "nvg_nocs": 0,
+    "trnspt_nope": 0,
+    "nvg_rtrcn_swthrt_nocs": 2
+   },
+   {
+    "seawy_cd": "D04-05",
+    "nvg_ymd": "20261210",
+    "plan_nvg_vsl_cnt": 2,
+    "nvg_vsl_cnt": 1,
+    "plan_nvg_nocs": 5,
+    "nvg_nocs": 2,
+    "trnspt_nope": 0,
+    "nvg_rtrcn_swthrt_nocs": 2
+   },
+   {
+    "seawy_cd": "D05-01",
+    "nvg_ymd": "20261210",
+    "plan_nvg_vsl_cnt": 1,
+    "nvg_vsl_cnt": 1,
+    "plan_nvg_nocs": 1,
+    "nvg_nocs": 1,
+    "trnspt_nope": 0,
+    "nvg_rtrcn_swthrt_nocs": 0
+   }
+  ]
+ }
+}
