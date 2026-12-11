@@ -1,0 +1,38 @@
+name: Rebuild site pages
+
+# Edit text in _build/content (or _build/build.py) on github.com, commit,
+# and this job regenerates the HTML pages so nobody has to run Python.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "_build/**"
+      - "assets/js/navaltool-data.js"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build pages
+        run: python _build/build.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A -- . ':!_build' ':!_korea'
+          git diff --cached --quiet && echo "no change" && exit 0
+          git commit -m "Rebuild site pages"
+          git pull --rebase origin main
+          git push
