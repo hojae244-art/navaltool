@@ -3,7 +3,10 @@ name: Korea this week - daily data refresh
 on:
   schedule:
     - cron: "0 20 * * *"   # 05:00 KST every day
-  workflow_dispatch: {}    # "Run workflow" button for a manual refresh
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["_korea/fetch_data.py"]    # "Run workflow" button for a manual refresh
 
 permissions:
   contents: write

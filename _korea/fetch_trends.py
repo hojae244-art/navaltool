@@ -135,7 +135,7 @@ def main():
         i.pop("korea", None)
     OUT.write_text(json.dumps({"date": dt.datetime.now(KST).strftime("%Y-%m-%d"),
                                "items": items}, ensure_ascii=False, indent=1), "utf-8")
-    print(f"wrote {len(items)} trends -> {OUT.relative_to(ROOT.parent)}")
+    print(f"wrote {len(items)} trends -> {OUT}")
 
 
 if __name__ == "__main__":

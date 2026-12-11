@@ -15,6 +15,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 import sys
 import urllib.parse
 import urllib.request
@@ -118,7 +119,28 @@ def norm_seoul(r):
             "cat": CAT.get(r.get("CODENAME", ""), "Other"), "area": GU.get(r.get("GUNAME", ""), r.get("GUNAME", "")),
             "place_ko": (r.get("PLACE") or "").strip(), "start": s, "end": e, "lat": lat, "lng": lng,
             "free": free, "fee_ko": "" if free else (r.get("USE_FEE") or "").strip(),
-            "link": (r.get("ORG_LINK") or r.get("HMPG_ADDR") or "").strip(), "book": None, "tip": ""}
+            "link": (r.get("ORG_LINK") or r.get("HMPG_ADDR") or "").strip(), "book": None, "tip": "",
+            "img": (r.get("MAIN_IMG") or "").strip().replace("http://", "https://")}
+
+
+# TourAPI content type codes (cat3) and keywords -> our categories
+TOUR_CAT3 = {"A02080100": "Korean traditional music", "A02080200": "Theatre", "A02080300": "Musical / opera",
+             "A02080400": "Musical / opera", "A02080500": "Exhibition", "A02080600": "Exhibition",
+             "A02080800": "Dance", "A02080900": "Classical", "A02081000": "Concert", "A02081100": "Film"}
+TOUR_KW = [("Exhibition", r"exhibition|museum|gallery|art show|biennale|expo"), ("Market", r"market|bazaar|fair\b"),
+           ("Lights", r"light|lantern|illumination"), ("Concert", r"concert|live|busking|street performance"),
+           ("Theatre", r"performance|show|theater|theatre|musical|painters|nanta|jump")]
+
+
+def tour_cat(it):
+    c = TOUR_CAT3.get(str(it.get("cat3") or ""))
+    if c:
+        return c
+    t = (it.get("title") or "").lower()
+    for cat, rx in TOUR_KW:
+        if re.search(rx, t):
+            return cat
+    return "Festival"
 
 
 def norm_tour(it):
@@ -131,9 +153,10 @@ def norm_tour(it):
     if not (lat and s and e):
         return None
     return {"id": "kto-" + str(it.get("contentid")), "src": "kto", "title": (it.get("title") or "").strip(),
-            "title_ko": "", "cat": "Festival", "area": "", "place_ko": "", "place": (it.get("addr1") or "").strip(),
+            "title_ko": "", "cat": tour_cat(it), "area": "", "place_ko": "", "place": (it.get("addr1") or "").strip(),
             "start": s, "end": e, "lat": lat, "lng": lng, "free": None, "fee_ko": "",
-            "link": "", "book": None, "tip": ""}
+            "link": "", "book": None, "tip": "",
+            "img": (it.get("firstimage2") or it.get("firstimage") or "").replace("http://", "https://")}
 
 
 KOPIS_GENRE = {"연극": "Theatre", "뮤지컬": "Musical / opera", "서양음악(클래식)": "Classical",
@@ -261,7 +284,7 @@ def main():
     ev.sort(key=lambda e: (e["src"] != "curated", e["start"]))
     OUT.write_text(json.dumps({"updated": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
                                "count": len(ev), "events": ev}, ensure_ascii=False, separators=(",", ":")), "utf-8")
-    print(f"wrote {len(ev)} events -> {OUT.relative_to(ROOT.parent)}")
+    print(f"wrote {len(ev)} events -> {OUT}")
 
 
 if __name__ == "__main__":
