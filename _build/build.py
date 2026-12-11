@@ -508,6 +508,7 @@ gtag('js',new Date());gtag('config','{GA_ID}');
 <body>
 <header class="site"><div class="wrap">
 <div class="brandbox"><a class="logo" href="{home}index.html">{LOGO}<span>Naval<b>Tool</b></span></a><a class="krbadge" href="/korea/" title="Korea this week: events, festivals and travel tips"><svg class="krf" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#fff"/><path d="M10.5 10a4.5 4.5 0 0 1 9 0a2.25 2.25 0 0 1-4.5 0a2.25 2.25 0 0 0-4.5 0z" fill="#cd2e3a"/><path d="M19.5 10a4.5 4.5 0 0 1-9 0a2.25 2.25 0 0 1 4.5 0a2.25 2.25 0 0 0 4.5 0z" fill="#0047a0"/><g stroke="#000" stroke-width="1"><path d="M4 4.5l3-2.5M4.8 5.4l3-2.5M5.6 6.3l3-2.5M22 2.5l3 2.5M21.2 3.4l3 2.5M20.4 4.3l3 2.5M4 15.5l3 2.5M4.8 14.6l3 2.5M5.6 13.7l3 2.5M22 17.5l3-2.5M21.2 16.6l3-2.5M20.4 15.7l3-2.5"/></g></svg><span>Korea<em> this week</em></span></a></div>
+<a class="hkofi" href="{KOFI_URL}" target="_blank" rel="noopener" data-kofi="header" aria-label="{SUPPORT[lang][0]}" title="{SUPPORT[lang][0]}">{CUP}<span>{"Tip" if lang == "en" else "후원"}</span></a>
 <button class="menu-btn" aria-label="{t["menu"]}" aria-expanded="false">&#9776;</button>
 <nav>{nav}{toggle}</nav>
 </div></header>

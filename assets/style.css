@@ -880,3 +880,13 @@ footer.site .ftl{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
 footer.site .ftl a{font-size:.88rem}
 .ph-dir{max-height:360px;overflow-y:auto;border:1px solid #d6e0ea;border-radius:12px;padding:6px 10px;-webkit-overflow-scrolling:touch}
 }
+/* Ko-fi in header */
+header.site a.hkofi{order:5;display:inline-flex;align-items:center;gap:6px;flex:none;background:#72a4f2;color:#fff;text-decoration:none;font-weight:700;font-size:.86rem;padding:6px 12px 6px 9px;border-radius:999px;white-space:nowrap;margin-left:8px}
+header.site a.hkofi:hover{background:#5b93ea}
+header.site a.hkofi .cup{width:20px;height:20px}
+@media (max-width:1100px){header.site a.hkofi{order:0;margin-left:auto}header.site .wrap{gap:10px}}
+@media (min-width:1101px) and (max-width:1320px){header.site nav a{padding:8px 8px}header.site a.hkofi span{display:none}header.site a.hkofi{padding:7px}header.site .wrap{gap:10px}}
+@media (max-width:400px){header.site a.hkofi{padding:6px 10px 6px 8px}}
+@media (max-width:360px){header.site a.hkofi span{display:none}header.site a.hkofi{padding:7px}}
+header.site .brandbox{flex:none}
+@media (min-width:1101px) and (max-width:1180px){header.site a.krbadge em{display:none}}
