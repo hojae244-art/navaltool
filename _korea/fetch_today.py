@@ -5,6 +5,7 @@ Writes site/data/today.json. Key: DATA_GO_KR_KEY (falls back to TOUR_API_KEY; sa
 each API needs its own 활용신청). Usage: python fetch_today.py [--sample]"""
 import datetime as dt
 import json
+import time
 import os
 import sys
 import urllib.parse
@@ -89,16 +90,25 @@ def main():
             items = weather(key, now)
         except Exception as err:
             print("weather failed:", err); items = []
-        try:
-            a = air(key)
-        except Exception as err:
-            print("air failed:", err); a = {}
+        a = {}
+        for attempt in range(3):  # AirKorea often times out (504); retry, then keep the last good reading
+            try:
+                a = air(key); break
+            except Exception as err:
+                print("air failed:", attempt, err); time.sleep(8)
     w = summarize_weather(items, day) if items else {}
     GR = {"1": "Good", "2": "Moderate", "3": "Bad", "4": "Very bad"}
     airout = {"station": "Jung-gu (central Seoul)", "time": a.get("dataTime", ""),
               "pm25": a.get("pm25Value", ""), "pm10": a.get("pm10Value", ""),
               "pm25_grade": GR.get(str(a.get("pm25Grade1h") or a.get("pm25Grade") or ""), ""),
               "pm10_grade": GR.get(str(a.get("pm10Grade1h") or a.get("pm10Grade") or ""), "")} if a else {}
+    if not airout:
+        try:
+            airout = json.loads(OUT.read_text("utf-8")).get("air") or {}
+            if airout:
+                airout["stale"] = True
+        except Exception:
+            pass
     OUT.write_text(json.dumps({"updated": now.strftime("%Y-%m-%d %H:%M KST"), "day": day, "weather": w,
                                "air": airout, "tips": advice(w, a)}, ensure_ascii=False, indent=1), "utf-8")
     print("wrote today.json", w, airout.get("pm25_grade"))

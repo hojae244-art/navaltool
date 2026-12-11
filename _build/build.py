@@ -6,6 +6,8 @@ SITE = "navaltool.com"
 GA_ID = "G-J9FYN22C56"  # Google Analytics 4 measurement ID
 ADSENSE_ID = "ca-pub-5115778350829365"  # Google AdSense publisher ID (also in /ads.txt)
 ICONS = {
+ 'timeline': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9M3 12h14M3 18h7"/><circle cx="15" cy="6" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="13" cy="18" r="2"/></svg>',
+ 'calendar': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M14.5 13.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3"/></svg>',
  'prop': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M12 10c-1-3-.5-6 1.5-7 1.5 2 .5 5-1.5 7zM13.7 13c3 .5 5.3 2.5 5 4.7-2.4.3-4.6-2-5-4.7zM10.3 13c-2.4 1.8-5.4 2.2-6.8.4 1.4-2 4.5-2 6.8-.4z"/></svg>',
  'people': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="2.3"/><circle cx="16" cy="7" r="2.3"/><path d="M4 13a4 3 0 0 1 8 0M12 13a4 3 0 0 1 8 0"/><path d="M2 16h20l-2.5 4h-15z"/></svg>',
  'wave': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14l-2 4H7z"/><path d="M9 12V9h5v3"/><path d="M2 20c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/><path d="M19 4c-1 1-1 2 0 3M21 3c-1.6 1.6-1.6 3.4 0 5"/></svg>',
@@ -49,6 +51,21 @@ TOOLS = [
    "Ship on Your Map - How Big Is a Ship Compared to Your Street? (Free)", "Put a real-size ship on any place on the map: the largest container ship, cruise ship, aircraft carrier or the Titanic over your street, school or city. Drag, turn, save a picture and share."),
   ("우리 동네에 배 올려보기", "실제 크기의 컨테이너선, 항공모함, 타이타닉을 우리 동네 지도 위에 올리고 돌려 보고 사진으로 공유.",
    "우리 동네에 배 올려보기 - 배는 실제로 얼마나 클까? (무료)", "실제 크기의 배를 지도 위 어디든 올려 보세요. 초대형 컨테이너선, 크루즈선, 항공모함, 타이타닉을 우리 집, 학교, 도시 위에 겹쳐 보고 사진으로 저장·공유.")),
+ ("island-ferry/", "island-sea.html", "util", "wave", "s", True,
+  ("Island Ferry & Sea Today", "Korean island ferries today: sailing status, wave forecast, tides and how often each month is cancelled.",
+   "Korean Island Ferry Status, Waves & Tides Today (Ulleungdo, Jeju, Udo) | NavalTool", "Free Korean island trip checker: today's ferry status, wave forecast, tide times and monthly cancellation rates for Ulleungdo, Udo, Baengnyeongdo, Heuksando and 20+ islands, with a plain go / rough / cancelled verdict."),
+  ("섬 여객선·바다 날씨", "섬 가는 날 여객선 운항 상태, 파고 예보, 물때, 달별 결항 비율을 한눈에.",
+   "섬 여객선 운항·파고·물때 오늘 (울릉도, 우도, 백령도) | NavalTool", "무료 섬 여행 바다 정보: 울릉도, 우도, 백령도, 흑산도 등 섬 26곳의 오늘 여객선 운항 상태, 파고 예보, 물때, 달별 결항 비율과 가기 좋은 날 판정.")),
+ ("regulation-timeline/", "reg-timeline.html", "reg", "timeline", "n", True,
+  ("Regulation Timeline", "Which IMO and EU rules apply to my ship, when they start, my next deadlines and the EU carbon cost each year to 2035.",
+   "Shipping Regulation Timeline 2024-2035 - What Applies to My Ship? | NavalTool", "Free shipping regulation timeline: enter ship type, GT and trade to see which IMO and EU rules apply (EU ETS, FuelEU, CII, ECAs, Hong Kong Convention), your next deadlines and an estimate of EU carbon costs to 2035."),
+  ("해운 규제 일정", "내 배에 적용되는 IMO·EU 규제, 시작일, 다음 기한, 2035년까지 연도별 EU 탄소 비용.",
+   "해운 규제 일정 2024~2035 - 내 배에 적용되는 규제는? | NavalTool", "무료 해운 규제 일정표: 선종, 총톤수, 항로를 넣으면 EU ETS, FuelEU, CII, ECA, 홍콩협약 등 적용 규제와 다음 기한, 2035년까지 EU 탄소 비용 추정을 보여 줍니다.")),
+ ("port-holidays/", "port-holidays.html", "reg", "calendar", "", True,
+  ("Port Holidays", "Public holidays and weekends in 240+ countries on one chart. Plan port calls and laytime around Chinese New Year, Eid and Christmas.",
+   "Port Holiday Calendar 2026-2028 - Public Holidays in 240+ Countries | NavalTool", "Free port holiday calendar: national public holidays and weekend days for 240+ countries in 2026, 2027 and 2028. Compare the countries on your route on one chart, download calendars and plan laytime."),
+  ("항구 공휴일", "240여 개 나라의 공휴일과 주말을 한 차트로. 춘절, 이드, 크리스마스를 피해 입항과 정박 기간을 계획하세요.",
+   "세계 항구 공휴일 달력 2026~2028 - 240여 개 나라 공휴일 | NavalTool", "무료 항구 공휴일 달력: 240여 개 나라의 2026, 2027, 2028년 법정 공휴일과 주말 요일. 항로의 나라를 한 차트로 비교하고, 달력 파일을 받고, 정박 기간을 계획하세요.")),
  ("seasickness/", "seasickness.html", "crew", "wave", "n", True,
   ("Seasickness Risk", "Will you get seasick? Pick the sea, month, ship and cabin and see the risk, the calmest cabin and the best month.",
    "Seasickness Risk Planner - Will I Get Seasick on a Cruise or Ferry? (Free)", "Free seasickness calculator for cruises and ferries: choose the sea area, month, ship size and cabin to see how many people feel queasy, the calmest cabin, the best month to go and tips."),
@@ -70,9 +87,9 @@ TOOLS = [
   ("컨테이너 적재", "CBM, 무게, 20피트·40피트·하이큐브가 몇 개 필요한지와 3D 적재도.",
    "컨테이너 적재 계산기 - CBM, 20피트·40피트·하이큐브, 3D 적재도", "무료 컨테이너 적재 계산기: 총 CBM과 무게, 20피트·40피트·40피트 하이큐브 수량, 팔레트, 적층 조건, 3D 적재도.")),
  ("boat-fuel/", "boat-fuel.html", "crew", "boat", "s", True,
-  ("Boat Fuel & Range", "How far your boat goes on a tank, trip fuel and cost, hull speed and the most economical rpm.",
+  ("Boat Calculator", "Fuel and range on a tank, propeller slip and pitch, and how many people your boat can carry, in one place.",
    "Boat Fuel & Range Calculator - Fuel Burn, MPG, Hull Speed", "Free boat fuel calculator: gallons or litres per hour, range on a tank, trip fuel and cost, hull speed, rule of thirds and the most economical rpm for planing and displacement boats."),
-  ("보트 연료·항속", "연료 한 탱크로 갈 수 있는 거리, 항해 연료와 비용, 선체 속도, 가장 경제적인 rpm.",
+  ("보트 계산기", "한 탱크 항속 거리와 연료비, 프로펠러 슬립·피치, 보트 정원까지 한곳에서.",
    "보트 연료·항속 거리 계산기 - 시간당 연료, 연비, 선체 속도", "무료 보트 연료 계산기: 시간당 연료(L/h), 한 탱크 항속 거리, 항해 연료와 비용, 선체 속도, 3분의 1 규칙, 경제 rpm.")),
  ("boat-propeller-calculator/", "prop-calc.html", "crew", "prop", "s", True,
   ("Propeller Calculator", "Prop slip, theoretical speed and whether your pitch suits the engine's full-throttle rpm, with the pitch to try next.",
@@ -136,6 +153,20 @@ TOOLS = [
    "해양 단위 변환기 - 노트, 해리, 롱톤, kW·마력 변환", "노트, km/h, 해리, 롱톤, 톤, kW, 마력, 배럴, 세제곱미터 등 해양 단위를 변환합니다.")),
 ]
 TOOL_BY = {t[0]: t for t in TOOLS}
+# Tool families shown as one entry in menus, with tabs on each page (pages keep their own URLs for search).
+GROUPS = [
+    [("boat-fuel/", "Fuel & range", "연료·항속"), ("boat-propeller-calculator/", "Propeller", "프로펠러"), ("boat-capacity/", "Capacity", "정원")],
+    [("eca-route-planner/", "Route planner (ports)", "항로 계획 (항구 선택)"), ("eca-fuel-planner/", "Manual legs", "구간 직접 입력")],
+]
+GROUP_OF = {p: g for g in GROUPS for p, _, _ in g}
+HIDDEN = {p for g in GROUPS for p, _, _ in g[1:]}
+LISTED = [t for t in TOOLS if t[0] not in HIDDEN]
+def group_tabs(sect, lang):
+    g = GROUP_OF.get(sect)
+    if not g: return ""
+    pre = "{{P}}" + ("" if lang == "en" else "ko/")
+    return '<nav class="gtabs" aria-label="Related calculators">' + "".join(
+        f'<a href="{pre}{p}"{" aria-current=\"page\"" if p == sect else ""}>{en if lang == "en" else ko}</a>' for p, en, ko in g) + '</nav>\n'
 CATS = {t[0]: t[2] for t in TOOLS}
 TOPNAV = ["ship-on-map/", "sea-distance/", "container-load/", "warship-builder/"]
 NAV = {lang: [(h, TOOL_BY[h][6 if lang == "en" else 7][0]) for h in TOPNAV] + [("tools/", "All tools" if lang == "en" else "전체 도구"), ("guides/", "Guides" if lang == "en" else "가이드")] for lang in ("en", "ko")}
@@ -145,10 +176,13 @@ KEYS = {
  "warship-builder/": "navy frigate destroyer corvette 3d game design military 군함 함정 구축함 호위함 게임 설계",
  "sea-distance/": "port route voyage nm nautical miles eta days suez panama cape 항구 거리 항로 항해 도착 수에즈 파나마",
  "container-load/": "cbm carton box pallet teu feu 20ft 40ft high cube freight shipping 박스 상자 팔레트 컨테이너 수출 물류",
- "boat-fuel/": "yacht motorboat gallons litres range hull speed trip fuel cost planing 요트 보트 연료 리터 항속 비용",
+ "boat-fuel/": "yacht motorboat gallons litres range hull speed trip fuel cost planing 요트 보트 연료 리터 항속 비용 prop slip pitch rpm wot gear ratio outboard sterndrive stainless aluminum prop 프로펠러 피치 슬립 선외기 기어비 rpm boat capacity plate persons weight uscg how many people overload pontoon jon boat 정원 인원 몇 명 적재 과적 보트",
  "cii-calculator/": "carbon intensity imo emissions co2 rating aer 탄소 배출 등급 imo",
  "laytime-calculator/": "charter party demurrage despatch nor shinc shex voyage charter 용선 체선료 조출료 정박",
  "rest-hours/": "seafarer crew watch work hours fatigue mlc stcw 선원 당직 근무 휴식 피로",
+ "island-ferry/": "korea korean island ferry boat status cancelled cancellation wave forecast tide times ulleungdo dokdo jeju udo baengnyeong heuksan hongdo 섬 여객선 배편 운항 결항 통제 파고 물때 조석 울릉도 독도 우도 백령도 흑산도 홍도 마라도 섬여행",
+ "regulation-timeline/": "imo eu regulation rules deadline timeline compliance ets fueleu cii eexi eca sulphur hong kong convention ihm ballast d-2 solas net-zero mepc 규제 일정 기한 배출권 탄소 황 평형수 재활용 국제해사기구 넷제로",
+ "port-holidays/": "public holiday bank holiday calendar port closed chinese new year eid ramadan christmas golden week weekend friday shex fhex laytime national day 공휴일 휴일 항구 춘절 설날 추석 이드 라마단 크리스마스 국경절 주말 달력",
  "seasickness/": "seasick motion sickness nausea cruise ferry cabin waves rough sea which cabin best month 멀미 뱃멀미 크루즈 여객선 객실 파도 울릉도 제주 배멀미",
  "boat-propeller-calculator/": "prop slip pitch rpm wot gear ratio outboard sterndrive stainless aluminum prop 프로펠러 피치 슬립 선외기 기어비 rpm",
  "boat-capacity/": "boat capacity plate persons weight uscg how many people overload pontoon jon boat 정원 인원 몇 명 적재 과적 보트",
@@ -157,7 +191,7 @@ KEYS = {
  "ship-personality/": "mbti personality test quiz type fun share which ship am i 16 types 성격 테스트 심리 유형 엠비티아이 재미 공유 나는 어떤 배",
  "ship-on-map/": "map city street overlay compare real size how big titanic carrier cruise container fun share 지도 동네 실제 크기 얼마나 큰지 타이타닉 항공모함 크루즈 재미 공유",
  "ship-size-comparison/": "panamax suezmax capesize vlcc ulcv titanic aircraft carrier length size 파나막스 크기 길이 타이타닉 항공모함",
- "eca-route-planner/": "emission control area map sulphur mgo vlsfo ets eu carbon cost route 배출규제 황 연료 지도 탄소",
+ "eca-route-planner/": "emission control area map sulphur mgo vlsfo ets eu carbon cost route 배출규제 황 연료 지도 탄소 mgo hfo vlsfo bunker changeover fuel switch ets 벙커 연료 전환",
  "eca-fuel-planner/": "mgo hfo vlsfo bunker changeover fuel switch ets 벙커 연료 전환",
  "swept-path/": "trailer truck turning ro-ro deck dxf ramp clearance 트레일러 트럭 회전 로로 데크",
  "hull-coefficients/": "block coefficient cb cp cm displacement tpc naval architecture 방형계수 배수량 조선",
@@ -168,7 +202,7 @@ KEYS = {
 def tool_cards(lang, paths=None, feature=None):
     pre = "{{P}}" + ("" if lang == "en" else "ko/")
     out = '<div class="tools">'
-    for tl in TOOLS:
+    for tl in LISTED:
         if paths is not None and tl[0] not in paths: continue
         name, d = tl[6 if lang == "en" else 7][:2]
         catl = T[lang]["cats"][tl[2]]
@@ -182,9 +216,9 @@ def tool_cards(lang, paths=None, feature=None):
 def finder(lang):
     """Search box and category chips; ui.js filters the .tools cards below it."""
     en = lang == "en"
-    chips = f'<button type="button" class="chip on" data-cat="">{"All" if en else "전체"} <i>{len(TOOLS)}</i></button>'
+    chips = f'<button type="button" class="chip on" data-cat="">{"All" if en else "전체"} <i>{len(LISTED)}</i></button>'
     for c in ("reg", "roro", "crew", "design", "util"):
-        n = sum(1 for t in TOOLS if t[2] == c)
+        n = sum(1 for t in LISTED if t[2] == c)
         chips += f'<button type="button" class="chip" data-cat="{c}">{T[lang]["cats"][c]} <i>{n}</i></button>'
     ph = "Search: distance, container, fuel, CII, demurrage…" if en else "검색: 거리, 컨테이너, 연료, CII, 체선료…"
     empty = ("No tool matches yet. <a href=\"{{P}}contact.html\">Suggest it</a> and we may build it." if en
@@ -194,10 +228,64 @@ def finder(lang):
             f'<div class="chips" role="group" aria-label="{"Category" if en else "분류"}">{chips}</div></div>'
             f'<p class="fempty" hidden>{empty}</p>')
 
+
+# Home page: 4 featured tools with pictures, 4 audience "doors", then compact icon tiles for everything.
+FEATURED = [
+    ("ship-on-map/", "assets/thumbs/ship-on-map.svg", ("Put a real-size ship on your street", "Container ship, aircraft carrier or Titanic, to scale on any map."), ("우리 동네에 실제 크기 배 올리기", "컨테이너선, 항공모함, 타이타닉을 실제 크기로 지도 위에.")),
+    ("island-ferry/", "assets/thumbs/island-ferry.svg", ("Will the island ferry sail today?", "Ferry status, waves, tides and cancellations for 26 Korean islands."), ("섬 가는 날, 배 뜰까?", "섬 26곳의 여객선 운항, 파고, 물때, 결항 비율을 한눈에.")),
+    ("ship-globe/", "assets/thumbs/ship-globe-{lang}.jpg", ("Sail the world in 3D", "Ships on real trade routes. Name your ship and watch it sail."), ("3D 지구본에서 세계 일주", "실제 항로 위의 배들. 내 배 이름을 붙여 항해시켜 보세요.")),
+    ("game/", "assets/img/island-voyage-{lang}.jpg", ("The Last Voyage: free boat game", "Sneak, salvage, build a gunboat and break the blockade."), ("무료 보트 게임 '마지막 항해'", "몰래 빠져나가고, 잔해를 모아 배를 키워 봉쇄를 뚫어요.")),
+    ("sea-distance/", "assets/thumbs/sea-distance-{lang}.jpg", ("How far is Shanghai to Rotterdam?", "Sea distance and sailing days via Suez, Panama or the Cape."), ("상하이에서 로테르담까지 며칠?", "수에즈, 파나마, 희망봉 경유 해상 거리와 항해 일수.")),
+    ("container-load/", "assets/thumbs/container-load-{lang}.jpg", ("Will my cargo fit in a container?", "Boxes packed into a 20 ft or 40 ft container, in 3D."), ("내 짐, 컨테이너에 다 들어갈까?", "20피트, 40피트 컨테이너에 상자를 3D로 쌓아 봐요.")),
+    ("warship-builder/", "assets/thumbs/warship-builder-{lang}.jpg", ("Build your own warship in 3D", "Pick a hull, add guns and radar, and see it at sea."), ("나만의 함정 3D로 만들기", "선체를 고르고 함포와 레이더를 달아 바다에 띄워요.")),
+    ("ship-size-comparison/", "assets/thumbs/ship-size-comparison-{lang}.jpg", ("How big is the biggest ship?", "Container ships, carriers and Titanic next to a football pitch."), ("가장 큰 배는 얼마나 클까?", "컨테이너선, 항공모함, 타이타닉을 축구장과 나란히.")),
+    ("seasickness/", "assets/thumbs/seasickness-{lang}.jpg", ("Which cabin gets less seasick?", "Best cabin, deck and month for a calmer cruise or ferry."), ("어느 객실이 멀미가 덜할까?", "덜 흔들리는 객실, 층, 달을 골라 드려요.")),
+]
+AUD = {
+    "trip": (("🧳", "Travel & islands", "Ferries, seasickness, ship sizes"), ("🧳", "여행·섬", "배편, 뱃멀미, 배 크기"),
+             ["island-ferry/", "seasickness/", "ship-on-map/", "ship-size-comparison/", "ship-personality/", "sea-distance/"]),
+    "work": (("🚢", "Shipping work", "Distance, CII, laytime, rules"), ("🚢", "해운 실무", "거리, CII, 정박기간, 규제"),
+             ["sea-distance/", "container-load/", "cii-calculator/", "laytime-calculator/", "port-holidays/", "regulation-timeline/", "rest-hours/",
+              "eca-route-planner/", "eca-fuel-planner/", "swept-path/", "hull-coefficients/", "admiralty-coefficient/", "marine-unit-converter/"]),
+    "boat": (("⛵", "Boat owners", "Fuel, propeller, capacity"), ("⛵", "보트", "연료, 프로펠러, 정원"),
+             ["boat-fuel/", "boat-propeller-calculator/", "boat-capacity/", "seasickness/", "island-ferry/", "marine-unit-converter/"]),
+    "fun": (("🎮", "Just for fun", "Game, 3D globe, quiz"), ("🎮", "재미로", "게임, 3D 지구본, 테스트"),
+            ["game/", "ship-globe/", "ship-personality/", "warship-builder/", "ship-on-map/", "ship-size-comparison/"]),
+}
+
+def home_blocks(lang):
+    en = lang == "en"
+    pre = "{{P}}" + ("" if en else "ko/")
+    feat = '<div class="feat" id="feat">'
+    for path, img, e, k in FEATURED:
+        t, d = e if en else k
+        feat += (f'<a href="{pre}{path}" class="fcard"><span class="fimg"><img src="{{{{P}}}}{img.format(lang=lang)}" alt="" loading="lazy" width="640" height="400"></span>'
+                 f'<b>{t}</b><span>{d}</span></a>')
+    feat += '</div>'
+    doors = '<div class="doors" role="group" aria-label="' + ("Who are you?" if en else "누구세요?") + '">'
+    for key, (de, dk, paths) in AUD.items():
+        ic, name, sub = de if en else dk
+        doors += f'<button type="button" class="door chip" data-aud="{key}"><i>{ic}</i><b>{name}</b><span>{sub}</span></button>'
+    doors += '</div>'
+    ph = "Search all tools: distance, CII, ferry, seasick…" if en else "도구 검색: 거리, CII, 여객선, 멀미…"
+    hs = (f'<div class="hsearch" role="search"><label class="fsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
+          f'<input type="search" id="hfind" placeholder="{ph}" aria-label="{"Search tools" if en else "도구 검색"}" autocomplete="off"></label><div class="hsugg" hidden></div></div>')
+    tiles = (f'<div class="finder tfinder">{doors}<input type="hidden" id="tfind" value="">'
+             f'<p class="tshow" hidden><span></span> <button type="button" class="linkish" data-aud="">{"Show all" if en else "전체 보기"}</button></p>'
+             '<div class="tiles">')
+    for tl in LISTED:
+        name = tl[6 if en else 7][0]
+        aud = " ".join(k for k, v in AUD.items() if tl[0] in v[2])
+        kw = " ".join([tl[6][0], tl[7][0], KEYS.get(tl[0], "")]).lower().replace('"', "")
+        tiles += f'<a href="{pre}{tl[0]}" data-k="{kw}" data-cat="{tl[2]}" data-aud="{aud}"><span class="ticon {tl[4]}">{ICONS[tl[3]]}</span><b>{name}</b></a>'
+    empty = ("No tool matches. <a href=\"{{P}}contact.html\">Suggest it</a>." if en else "맞는 도구가 없어요. <a href=\"{{P}}ko/contact.html\">제안해 주세요</a>.")
+    tiles += f'</div></div><p class="fempty" hidden>{empty}</p>'
+    return feat, tiles, hs
+
 def related(path, lang):
     me = TOOL_BY[path]
-    same = [t[0] for t in TOOLS if t[0] != path and t[2] == me[2]]
-    other = [t[0] for t in TOOLS if t[0] != path and t[2] != me[2]]
+    same = [t[0] for t in LISTED if t[0] != path and t[2] == me[2] and t[0] not in {q for q, _, _ in GROUP_OF.get(path, [])}]
+    other = [t[0] for t in LISTED if t[0] != path and t[2] != me[2]]
     pick = (same + other)[:3]
     pre = "" if lang == "en" else "ko/"
     gl = [g for g in GUIDES if g[1] == path]
@@ -242,6 +330,51 @@ HEAD_RE = re.compile(r'^\s*<h1>(.*?)</h1>\s*(?:<p class="lead">(.*?)</p>)?', re.
 def url_of(path):
     return "https://" + SITE + "/" + (path[:-10] if path.endswith("index.html") else path)
 
+import json as _json
+def og_image(sect, lang):
+    """Share-preview image: per tool/guide-tool if generated (assets/og, made by _build/make-og.js), else the site card."""
+    key = sect.strip("/")
+    if key.startswith("port-holidays/"): key = "port-holidays"
+    if sect.startswith("guides/") and sect != "guides/":
+        g = next((g for g in GUIDES if "guides/" + g[0] + "/" == sect), None)
+        key = g[1].strip("/") if g else ""
+    for k in (key, "default"):
+        f = f"assets/og/{k}-{lang}.jpg"
+        if k and (ROOT / f).exists():
+            return f
+    return "assets/og/default-en.jpg"
+
+def ld_json(out, path, sect, title, desc, lang):
+    url = url_of(out)
+    home = url_of("index.html" if lang == "en" else "ko/index.html")
+    crumbs = [{"@type": "ListItem", "position": 1, "name": "NavalTool", "item": home}]
+    if sect in TOOL_BY:
+        name = TOOL_BY[sect][6 if lang == "en" else 7][0]
+        crumbs.append({"@type": "ListItem", "position": 2, "name": name, "item": url})
+        main = {"@type": "WebApplication", "name": name, "url": url, "description": desc, "inLanguage": lang,
+                "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": True,
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                "publisher": {"@type": "Organization", "name": "NavalTool", "url": "https://" + SITE + "/"}}
+    elif sect.startswith("guides/") and sect != "guides/":
+        gl = url_of("guides/index.html" if lang == "en" else "ko/guides/index.html")
+        crumbs += [{"@type": "ListItem", "position": 2, "name": "Guides" if lang == "en" else "가이드", "item": gl},
+                   {"@type": "ListItem", "position": 3, "name": title.replace(" | NavalTool", ""), "item": url}]
+        main = {"@type": "Article", "headline": title.replace(" | NavalTool", "")[:110], "description": desc, "url": url, "inLanguage": lang,
+                "image": "https://" + SITE + "/" + og_image(sect, lang),
+                "author": {"@type": "Organization", "name": "NavalTool", "url": "https://" + SITE + "/"},
+                "publisher": {"@type": "Organization", "name": "NavalTool", "url": "https://" + SITE + "/"}}
+    elif sect.startswith("port-holidays/"):
+        pl = url_of("port-holidays/" if lang == "en" else "ko/port-holidays/")
+        crumbs += [{"@type": "ListItem", "position": 2, "name": TOOL_BY["port-holidays/"][6 if lang == "en" else 7][0], "item": pl},
+                   {"@type": "ListItem", "position": 3, "name": title.split(" | ")[0].split(" - ")[0], "item": url}]
+        main = {"@type": "WebPage", "name": title.split(" | ")[0], "url": url, "description": desc, "inLanguage": lang}
+    elif sect in ("", "index.html"):
+        main = {"@type": "WebSite", "name": "NavalTool", "url": home, "description": desc, "inLanguage": lang}
+    else:
+        main = {"@type": "WebPage", "name": title, "url": url, "description": desc, "inLanguage": lang}
+    items = [main] + ([{"@type": "BreadcrumbList", "itemListElement": crumbs}] if len(crumbs) > 1 else [])
+    return _json.dumps({"@context": "https://schema.org", "@graph": items}, ensure_ascii=False).replace("</", "<\\/")
+
 def page(path, title, desc, body, lang="en"):
     """path is the English path; Korean pages live under ko/."""
     out = path if lang == "en" else "ko/" + path
@@ -254,13 +387,21 @@ def page(path, title, desc, body, lang="en"):
     nav = "".join(f'<a href="{home}{h}"{" class=\"on\"" if h == sect or (h == "guides/" and sect.startswith("guides/")) or (h == "tools/" and sect in TOOL_BY and sect not in TOPNAV) else ""}>{n}</a>' for h, n in NAV[lang])
     toggle = f'<a class="lang" href="{p}{other.replace("index.html", "")}" hreflang="{"ko" if lang == "en" else "en"}">{"한국어" if lang == "en" else "English"}</a>'
     a, pr, c, note = FOOT[lang]
+    if '{{FEATURED}}' in body:
+        fb, tb, hs = home_blocks(lang)
+        body = body.replace('{{FEATURED}}', fb).replace('{{TILES}}', tb).replace('{{HSEARCH}}', hs)
     if '{{TOOLCARDS}}' in body:
         body = body.replace('{{TOOLCARDS}}', finder(lang) + tool_cards(lang, feature="ship-on-map/"))
     if sect in TOOL_BY and '<!--norelated-->' not in body:
         body = body + related(sect, lang)
     if '{{GUIDES}}' in body:
         body = body.replace('{{GUIDES}}', guide_list(lang, 3))
-    body = body.replace('{{P}}', p).replace('{{ASOF}}', AS_OF).replace('{{NTOOLS}}', str(len(TOOLS)))
+    if '{{HOLDIR}}' in body:
+        body = body.replace('{{HOLDIR}}', hol_dir(lang))
+    if '{{HOLOPTS}}' in body:
+        body = body.replace('{{HOLOPTS}}', hol_opts(lang))
+    body = body.replace('{{HOLLIB}}', HOL_CHECKED)
+    body = body.replace('{{P}}', p).replace('{{ASOF}}', AS_OF).replace('{{NTOOLS}}', str(len(LISTED)))
     if body.lstrip().startswith("<!--full-->"):
         main = body
     else:
@@ -273,11 +414,15 @@ def page(path, title, desc, body, lang="en"):
             cat = "guide" if sect.startswith("guides/") else CATS.get(sect)
             badges = (f'<span class="badge cat">{t["cats"][cat]}</span>' if cat else "") + "".join(f'<span class="badge">{b}</span>' for b in t["gbadges" if cat == "guide" else "badges"]) if cat else ""
             crumbs = f'<div class="crumbs"><a href="{home}index.html">NavalTool</a> / ' + ((f'<a href="{home}guides/">{t["cats"][cat]}</a>' if cat == "guide" else f'{t["cats"][cat]}') if cat else (("All tools" if lang == "en" else "전체 도구") if sect == "tools/" else t["site"])) + '</div>'
+            if sect.startswith("port-holidays/") and sect != "port-holidays/":
+                crumbs = f'<div class="crumbs"><a href="{home}index.html">NavalTool</a> / <a href="{home}port-holidays/">{TOOL_BY["port-holidays/"][6 if lang == "en" else 7][0]}</a></div>'
             head = (f'<section class="pagehead"><div class="wrap">{crumbs}<h1>{m.group(1)}</h1>'
                     + (f'<p class="lead">{m.group(2)}</p>' if m.group(2) else "")
                     + (f'<div class="badges">{badges}</div>' if badges else "") + '</div></section>\n')
-        main = head + f'<div class="wrap">\n{body}\n</div>'
-    toollinks = "".join(f'<a href="{home}{tl[0]}">{tl[6 if lang == "en" else 7][0]}</a>' for tl in TOOLS)
+        main = head + f'<div class="wrap">\n{group_tabs(sect, lang)}{body}\n</div>'
+    og_img = og_image(sect, lang)
+    ld = ld_json(out, path, sect, title, desc, lang)
+    toollinks = "".join(f'<a href="{home}{tl[0]}">{tl[6 if lang == "en" else 7][0]}</a>' for tl in LISTED)
     PAGES[out] = f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -294,7 +439,17 @@ def page(path, title, desc, body, lang="en"):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url_of(out)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{"article" if sect.startswith("guides/") and sect != "guides/" else "website"}">
+<meta property="og:site_name" content="NavalTool">
+<meta property="og:locale" content="{"ko_KR" if lang == "ko" else "en_US"}">
+<meta property="og:image" content="https://{SITE}/{og_img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="https://{SITE}/{og_img}">
+<script type="application/ld+json">{ld}</script>
 <link rel="stylesheet" href="{p}assets/style.css">
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
@@ -308,7 +463,7 @@ gtag('js',new Date());gtag('config','{GA_ID}');
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="logo" href="{home}index.html">{LOGO}<span>Naval<b>Tool</b></span></a>
+<div class="brandbox"><a class="logo" href="{home}index.html">{LOGO}<span>Naval<b>Tool</b></span></a><a class="krbadge" href="/korea/" title="Korea this week: events, festivals and travel tips"><svg class="krf" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#fff"/><path d="M10.5 10a4.5 4.5 0 0 1 9 0a2.25 2.25 0 0 1-4.5 0a2.25 2.25 0 0 0-4.5 0z" fill="#cd2e3a"/><path d="M19.5 10a4.5 4.5 0 0 1-9 0a2.25 2.25 0 0 1 4.5 0a2.25 2.25 0 0 0 4.5 0z" fill="#0047a0"/><g stroke="#000" stroke-width="1"><path d="M4 4.5l3-2.5M4.8 5.4l3-2.5M5.6 6.3l3-2.5M22 2.5l3 2.5M21.2 3.4l3 2.5M20.4 4.3l3 2.5M4 15.5l3 2.5M4.8 14.6l3 2.5M5.6 13.7l3 2.5M22 17.5l3-2.5M21.2 16.6l3-2.5M20.4 15.7l3-2.5"/></g></svg><span>Korea<em> this week</em></span></a></div>
 <button class="menu-btn" aria-label="{t["menu"]}" aria-expanded="false">&#9776;</button>
 <nav>{nav}{toggle}</nav>
 </div></header>
@@ -388,6 +543,89 @@ def guide_list(lang, n=None):
         out += f'<a href="{{{{P}}}}{pre}guides/{slug}/"><b>{ti}</b><span>{de}</span><span class="go">{GL[lang][4]}</span></a>'
     return out + '</div>'
 
+# ---- port holidays (data from _build/make-holidays.py, committed) ----
+HOL = _json.loads((ROOT / "_build" / "holidays-meta.json").read_text())
+HOLC = HOL["countries"]
+HOL_CHECKED = "December 2026"
+WD = {"en": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], "ko": ["일", "월", "화", "수", "목", "금", "토"]}
+WDF = {"en": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "ko": ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"]}
+MON = {"en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "ko": [f"{i}월" for i in range(1, 13)]}
+HOL_POP = ["CN", "US", "SG", "KR", "JP", "NL", "DE", "AE", "IN", "SA", "BR", "GB", "VN", "TR", "EG", "AU"]
+def hname(cc, lang): return HOLC[cc]["en" if lang == "en" else "ko"]
+def hol_sorted(lang): return sorted(HOLC, key=lambda c: hname(c, lang).lower())
+def wk_text(wk, lang):
+    order = sorted(wk, key=lambda d: (d - 1) % 7)  # Mon-first order, so Fri+Sat and Sat+Sun read naturally
+    names = [WDF[lang][d] for d in order]
+    return (" and ".join(names) if lang == "en" else "·".join(names)) if names else ("none" if lang == "en" else "없음")
+def hol_names_js(lang):
+    return "<script>window.PHN=" + _json.dumps({c: [hname(c, lang), HOLC[c]["slug"], HOLC[c]["weekend"]] for c in HOLC}, ensure_ascii=False) + "</script>"
+def hol_dir(lang):
+    pre = "{{P}}" + ("" if lang == "en" else "ko/")
+    ph = "Filter countries…" if lang == "en" else "나라 찾기…"
+    out = f'<input type="search" class="ph-dfind" id="phFind" placeholder="{ph}" aria-label="{ph}"><div class="ph-dir">'
+    for c in hol_sorted(lang):
+        k = (HOLC[c]["en"] + " " + HOLC[c]["ko"] + " " + c).lower()
+        out += f'<a href="{pre}port-holidays/{HOLC[c]["slug"]}/" data-k="{k}">{hname(c, lang)}</a>'
+    return out + '</div>'
+for _l in ("en", "ko"):  # names for the smart search (fetched by port-holidays.js)
+    (ROOT / "assets" / "holidays" / f"names-{_l}.json").write_text(_json.dumps(
+        {c: [hname(c, _l), HOLC[c]["slug"], HOLC[c]["weekend"], hname(c, "ko" if _l == "en" else "en")] for c in HOLC}, ensure_ascii=False, separators=(",", ":")))
+def hol_opts(lang):
+    return "".join(f'<option value="{c}">{hname(c, lang)}</option>' for c in hol_sorted(lang))
+def hol_page(cc, lang):
+    m = HOLC[cc]; en = lang == "en"; nm = hname(cc, lang)
+    data = _json.loads((ROOT / "assets" / "holidays" / f"{cc.lower()}.json").read_text())
+    ys = [str(y) for y in HOL["years"]]
+    y0, yN = ys[0], ys[-1]
+    n0 = m["n"][y0]
+    wk = wk_text(m["weekend"], lang)
+    pre = "{{P}}" + ("" if en else "ko/")
+    if en:
+        title = f"{nm} Public Holidays {y0}, {ys[1]}, {yN} - Port & Shipping Calendar | NavalTool"
+        desc = f"All {n0} national public holidays in {nm} in {y0} with dates for {ys[1]} and {yN}, weekend days ({wk}) and a calendar download. For port calls, laytime and shipping schedules."
+        h1 = f"{nm} Public Holidays {y0}-{yN}"
+        lead = f"National public holidays in {nm} for {y0}, {ys[1]} and {yN}, with the weekend days, for planning port calls, laytime and deliveries."
+    else:
+        title = f"{nm} 공휴일 {y0}~{yN} - 항구·해운 달력 | NavalTool"
+        desc = f"{nm}의 {y0}년 법정 공휴일 {n0}일과 {ys[1]}, {yN}년 날짜, 주말 요일({wk}), 달력 파일. 입항, 정박 기간, 해운 일정 계획용."
+        h1 = f"{nm} 공휴일 {y0}~{yN}"
+        lead = f"{nm}의 {y0}, {ys[1]}, {yN}년 법정 공휴일과 주말 요일. 입항, 정박 기간, 배송 일정 계획에 쓰세요."
+    L = (("Weekend", "Holidays in " + y0, "Next holiday", "Download calendar (.ics)", "Use in laytime calculator →", "Date", "Day", "Holiday", "weekend", "Year calendar", "Holiday", "Weekend")
+         if en else ("주말", y0 + "년 공휴일", "다음 공휴일", "달력 파일 받기 (.ics)", "정박 기간 계산기에서 쓰기 →", "날짜", "요일", "공휴일", "주말", "연간 달력", "공휴일", "주말"))
+    b = f'<h1>{h1}</h1>\n<p class="lead">{lead}</p>\n'
+    b += f'<div class="card ph-country" id="phCountry" data-cc="{cc}" data-hroot="{{{{P}}}}assets/holidays/">'
+    b += f'<div class="ph-find"><input type="search" id="phJump" placeholder="{"Find another country or port, e.g. Rotterdam" if en else "다른 나라·항구 찾기, 예: 로테르담"}" autocomplete="off" aria-label="{"Find a country" if en else "나라 찾기"}"></div>'
+    b += f'<div class="ph-stats">{"".join(f"<div class=stat><b{x}>{v}</b><span>{l}</span></div>" for v, l, x in ((wk, L[0], ""), (n0, L[1], ""), ("…", L[2], " id=phNext")))}</div>'
+    b += f'<div class="ph-act"><button type="button" class="ghost" id="phIcs">{L[3]}</button><a class="btn sea" href="{pre}laytime-calculator/?hc={cc}">{L[4]}</a><a class="btn ghost" href="{pre}port-holidays/#c={",".join([cc] + [c for c in ("CN", "SG", "US", "NL", "KR") if c != cc][:3])}">{"Compare with other countries" if en else "다른 나라와 겹쳐 보기"}</a></div>'
+    b += '<div class="chips ph-tabs" role="tablist">' + "".join(f'<button type="button" data-y="{y}"{" class=on" if y == y0 else ""}>{y}</button>' for y in ys) + '</div>'
+    b += f'<h3>{L[9]}</h3><div class="ph-cal" id="phCal" aria-hidden="true"></div><div class="ph-leg"><span class="ho"></span>{L[10]} <span class="we"></span>{L[11]}</div><div class="ph-daybox" id="phCalDay" aria-live="polite"></div><div id="phBreaks"></div>'
+    for y in ys:
+        rows = ""
+        for r in data["years"][y]:
+            d = __import__("datetime").date.fromisoformat(r[0]); w = (d.weekday() + 1) % 7
+            name = (r[2] if not en and len(r) > 2 and r[2] else r[1])
+            dl = f"{MON[lang][d.month - 1]} {d.day}" if en else f"{d.month}월 {d.day}일"
+            tag = f' <span class="ph-wk">{L[8]}</span>' if w in m["weekend"] else ""
+            rows += f'<tr><td>{dl}</td><td>{WD[lang][w]}</td><td>{name}{tag}</td></tr>'
+        b += f'<section class="ph-year" data-y="{y}"{"" if y == y0 else " hidden"}><h2>{nm} {y}</h2><div class="tablewrap"><table><tr><th>{L[5]}</th><th>{L[6]}</th><th>{L[7]}</th></tr>{rows}</table></div></section>'
+    b += '</div>'
+    if en:
+        b += (f'<div class="callout"><b>Check with your port agent.</b> These are the national public holidays in {nm}. Ports may also close for local holidays, '
+              'work some holidays on overtime, or keep their own hours. Dates marked "estimated" depend on the moon and can move by a day or two.</div>')
+        b += (f'<h2>Port calls and laytime in {nm}</h2><p>The weekend in {nm} is {wk}. Under SHEX terms Sundays and holidays do not count as laytime; under FHEX terms Fridays and holidays do not. '
+              f'When a holiday falls just before a weekend, the port can stop for three days or more, so check the dates against your ETA.</p>')
+        b += f'<p>Compare {nm} with the other countries on your route in the <a href="{pre}port-holidays/">port holiday calendar</a>, or read <a href="{pre}guides/laytime-demurrage-basics/">laytime and demurrage basics</a>.</p>'
+    else:
+        b += (f'<div class="callout"><b>대리점에 꼭 확인하세요.</b> {nm}의 나라 전체 법정 공휴일입니다. 항구는 지역 공휴일에 쉬거나, 일부 공휴일에 할증 근무로 작업하거나, '
+              '자체 근무 시간을 따를 수 있습니다. "estimated"(추정) 표시 날짜는 달 관측에 따라 하루 이틀 바뀔 수 있습니다.</div>')
+        b += (f'<h2>{nm} 입항과 정박 기간</h2><p>{nm}의 주말은 {wk}입니다. SHEX 조건에서는 일요일과 공휴일이, FHEX 조건에서는 금요일과 공휴일이 정박 기간에서 빠집니다. '
+              '공휴일이 주말 바로 앞에 붙으면 항구가 사흘 넘게 멈출 수 있으니 도착 예정일과 비교해 보세요.</p>')
+        b += f'<p><a href="{pre}port-holidays/">항구 공휴일 달력</a>에서 항로의 다른 나라와 비교하거나 <a href="{pre}guides/laytime-demurrage-basics/">정박 기간과 체선료 기초</a>를 읽어 보세요.</p>'
+    pop = [c for c in HOL_POP if c != cc and c in HOLC][:12]
+    b += f'<h2>{"Other major shipping countries" if en else "주요 해운 국가"}</h2><div class="ph-dir">' + "".join(f'<a href="{pre}port-holidays/{HOLC[c]["slug"]}/">{hname(c, lang)}</a>' for c in pop) + '</div>'
+    b += '<script src="{{P}}assets/js/port-holidays.js"></script>'
+    return title, desc, b
+
 page("index.html", "NavalTool - Free Maritime Calculators: Sea Distance, Container Load & Ship Design",
      "Free maritime calculators: sea distance between ports, container load and CBM with 3D plan, ECA fuel and EU ETS planning, swept path, hull coefficients and ship speed-power.",
      load("index.html"))
@@ -395,6 +633,9 @@ for tl in TOOLS:
     for lang in ("en", "ko"):
         name, d, title, desc = tl[6 if lang == "en" else 7]
         page(tl[0] + "index.html", title, desc, load(("" if lang == "en" else "ko/") + tl[1]), lang)
+for cc in HOLC:
+    for lang in ("en", "ko"):
+        page(f"port-holidays/{HOLC[cc]['slug']}/index.html", *hol_page(cc, lang), lang)
 TL = {"en": ("All tools", "All Free Maritime Calculators - Shipping, Cargo & Ship Design | NavalTool", "Every NavalTool calculator in one place: sea distance, container load, ECA and fuel planning, swept path, hull coefficients, speed and power, unit conversion.", "Free calculators for shipping, cargo and ship design. Every tool runs in your browser and shows its formulas."),
       "ko": ("전체 도구", "전체 무료 해양 계산기 - 해운, 화물, 선박 설계 | NavalTool", "해상 거리, 컨테이너 적재, ECA·연료 계획, 회전 궤적, 선형 계수, 속력·마력, 단위 변환까지 NavalTool의 모든 계산기.", "해운, 화물, 선박 설계를 위한 무료 계산기입니다. 모두 브라우저에서 계산하고 공식을 공개합니다.")}
 for lang in ("en", "ko"):
@@ -402,7 +643,7 @@ for lang in ("en", "ko"):
     body = f'<h1>{h}</h1>\n<p class="lead">{lead}</p>\n'
     body += finder(lang)
     for cat in ("reg", "roro", "crew", "design", "util"):
-        body += f'<section class="tgroup"><h2>{T[lang]["cats"][cat]}</h2>' + tool_cards(lang, [t[0] for t in TOOLS if t[2] == cat]) + '</section>'
+        body += f'<section class="tgroup"><h2>{T[lang]["cats"][cat]}</h2>' + tool_cards(lang, [t[0] for t in LISTED if t[2] == cat]) + '</section>'
     page("tools/index.html", title, desc, body, lang)
 page("about.html", "About - NavalTool", "About NavalTool", load("about.html"))
 page("privacy.html", "Privacy Policy - NavalTool", "NavalTool privacy policy", load("privacy.html"))
@@ -436,4 +677,6 @@ urls = ["https://%s/%s" % (SITE, p[:-10] if p.endswith("index.html") else p) for
 urls += ["https://%s/korea/%s" % (SITE, f.name.replace("index.html", "")) for f in sorted((ROOT / "korea").glob("*.html"))]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+(ROOT / "_build" / "og-tools.json").write_text(_json.dumps(
+    [{"path": t[0], "icon": ICONS.get(t[3], ""), "en": t[6][:2], "ko": t[7][:2]} for t in TOOLS], ensure_ascii=False))
 print("built", len(PAGES), "pages")

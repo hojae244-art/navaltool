@@ -1,0 +1,41 @@
+<h1>세계 항구 공휴일 달력: 240여 개 나라 공휴일</h1>
+<p class="lead">나라마다 공휴일과 주말에 항구·관공서가 쉬는 날을 확인하세요. 항로의 나라와 기간을 고르면 모든 공휴일을 한 차트로 보여 주고, 나라를 누르면 2026~2028년 전체 목록이 나옵니다.</p>
+<div class="card ph-plan" id="phPlan" data-hroot="{{P}}assets/holidays/">
+<div class="step"><i>1</i><span>항로의 나라</span></div>
+<div class="ph-find"><input id="phAdd" type="search" placeholder="나라·항구 검색: 중국, UAE, 부산, 로테르담…" autocomplete="off" aria-label="나라·항구 검색: 중국, UAE, 부산, 로테르담…"></div>
+<div class="chips ph-selc" id="phSel" aria-live="polite"></div>
+<div class="chips"><span class="hint">빠른 선택:</span><button type="button" data-set="CN,KR,JP,SG,US">아시아~미주</button><button type="button" data-set="CN,SG,AE,NL,DE">아시아~유럽</button><button type="button" data-set="SA,AE,QA,IN,EG">중동</button><button type="button" data-set="BR,US,NL,ES,ZA">대서양</button><button type="button" data-set="">비우기</button></div>
+<div class="grid ph-ctl">
+<div><label for="phFrom">시작일</label><input id="phFrom" type="date"></div>
+<div><label for="phDays">기간</label><select id="phDays"><option value="14">2주</option><option value="30" selected>30일</option><option value="60">60일</option><option value="90">90일</option></select></div>
+</div>
+<div class="step"><i>2</i><span>누가 쉬는지 보기</span></div>
+<div class="ph-sum" id="phSum"></div>
+<div class="chips ph-view" role="tablist"><button type="button" data-v="cal" class="on">달력</button><button type="button" data-v="line">타임라인</button></div>
+<div id="phOut"><div class="msg">공휴일 자료를 불러오는 중…</div></div>
+<div class="ph-daybox" id="phDay" aria-live="polite"></div>
+<div id="phBreaks"></div>
+<div class="step"><i>3</i><span>작업일 더하기</span></div>
+<div class="grid ph-ctl">
+<div><label for="phWs">시작일</label><input id="phWs" type="date"></div>
+<div><label for="phWn">더할 작업일 수</label><input id="phWn" type="number" value="10" min="1" max="250"></div>
+</div>
+<p class="hint">시작일 다음 날부터 나라별 주말과 공휴일을 빼고 셉니다.</p>
+<div id="phWork"></div>
+<details class="ph-listd"><summary>이 기간의 공휴일 전체</summary><div id="phList2"></div></details>
+</div>
+<div class="callout"><b>대리점에 꼭 확인하세요.</b> 이 달력은 나라 전체의 법정 공휴일과 주말만 보여 줍니다. 항구에 따라 지역 공휴일에 쉬기도 하고, 일부 공휴일에는 할증 근무로 작업하기도 하며, 주말이 다를 수도 있습니다. "estimated"(추정)로 표시된 이슬람 공휴일은 달 관측에 따라 하루 이틀 바뀝니다. 정박 기간 제외일은 항상 대리점과 용선 계약서로 확인하세요.</div>
+<h2>전체 나라</h2>
+<p>나라를 누르면 2026, 2027, 2028년 전체 목록, 연간 달력, 휴대폰·아웃룩 달력에 넣는 파일을 볼 수 있습니다.</p>
+{{HOLDIR}}
+<h2>항구 공휴일이 중요한 이유</h2>
+<p>선적항이나 양하항이 공휴일이면 하역, 세관, 도선이 멈출 수 있고, SHEX나 FHEX 조건에서는 정박 기간으로 계산되지 않습니다. 춘절, 이드 알피트르, 크리스마스 전날 도착한 배는 며칠씩 기다리기도 합니다. 운항 담당자는 이런 달력으로 도착 시점을 정하고, 정박 기간 계산서를 검토하고, 화주에게 지연을 미리 알립니다.</p>
+<ul>
+<li><b>중국:</b> 춘절(1월 말~2월 중 약 1주)과 10월 초 국경절 연휴에는 공장, 육상 운송, 항구가 느려집니다.</li>
+<li><b>중동:</b> 이드 알피트르와 이드 알아드하는 사흘 이상 쉽니다. 금요일·토요일이 주말인 나라도 있습니다.</li>
+<li><b>한국:</b> 설날과 추석은 사흘 연휴이고 대체 공휴일이 자주 붙습니다.</li>
+<li><b>유럽·미주:</b> 크리스마스부터 새해까지, 부활절이 가장 큰 공백입니다.</li>
+</ul>
+<p>시간 계산이 필요하면 <a href="{{P}}ko/laytime-calculator/">정박 기간 계산기</a>에서 나라를 고르면 공휴일이 자동으로 들어갑니다.</p>
+<p class="small">공휴일 자료: 오픈소스 python-holidays 프로젝트(MIT 라이선스), {{HOLLIB}} 기준. 주말 요일도 같은 자료를 따릅니다.</p>
+<script src="{{P}}assets/js/port-holidays.js"></script>

@@ -3,7 +3,10 @@ name: Korea this week - daily data refresh
 on:
   schedule:
     - cron: "0 20 * * *"   # 05:00 KST every day
-  workflow_dispatch: {}    # "Run workflow" button for a manual refresh
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["_korea/fetch_data.py"]    # "Run workflow" button for a manual refresh
 
 permissions:
   contents: write
@@ -31,6 +34,7 @@ jobs:
           KOPIS_API_KEY: ${{ secrets.KOPIS_API_KEY }}
           TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python _korea/fetch_data.py
       - name: Commit if changed
         run: |

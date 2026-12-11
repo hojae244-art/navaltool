@@ -1,0 +1,41 @@
+<h1>Port Holiday Calendar: Public Holidays in 240+ Countries</h1>
+<p class="lead">Check which days ports and offices in each country close for public holidays and weekends. Pick the countries on your route and a date window to see every holiday on one chart, then open any country for its full 2026-2028 list.</p>
+<div class="card ph-plan" id="phPlan" data-hroot="{{P}}assets/holidays/">
+<div class="step"><i>1</i><span>Countries on your route</span></div>
+<div class="ph-find"><input id="phAdd" type="search" placeholder="Search a country or port: China, UAE, Busan, Rotterdam…" autocomplete="off" aria-label="Search a country or port: China, UAE, Busan, Rotterdam…"></div>
+<div class="chips ph-selc" id="phSel" aria-live="polite"></div>
+<div class="chips"><span class="hint">Quick picks:</span><button type="button" data-set="CN,KR,JP,SG,US">Asia-US</button><button type="button" data-set="CN,SG,AE,NL,DE">Asia-Europe</button><button type="button" data-set="SA,AE,QA,IN,EG">Middle East</button><button type="button" data-set="BR,US,NL,ES,ZA">Atlantic</button><button type="button" data-set="">Clear</button></div>
+<div class="grid ph-ctl">
+<div><label for="phFrom">From</label><input id="phFrom" type="date"></div>
+<div><label for="phDays">Window</label><select id="phDays"><option value="14">2 weeks</option><option value="30" selected>30 days</option><option value="60">60 days</option><option value="90">90 days</option></select></div>
+</div>
+<div class="step"><i>2</i><span>See who is closed</span></div>
+<div class="ph-sum" id="phSum"></div>
+<div class="chips ph-view" role="tablist"><button type="button" data-v="cal" class="on">Calendar</button><button type="button" data-v="line">Timeline</button></div>
+<div id="phOut"><div class="msg">Loading holiday data…</div></div>
+<div class="ph-daybox" id="phDay" aria-live="polite"></div>
+<div id="phBreaks"></div>
+<div class="step"><i>3</i><span>Add working days</span></div>
+<div class="grid ph-ctl">
+<div><label for="phWs">Start date</label><input id="phWs" type="date"></div>
+<div><label for="phWn">Working days to add</label><input id="phWn" type="number" value="10" min="1" max="250"></div>
+</div>
+<p class="hint">Counts forward from the start date, skipping each country's weekends and public holidays.</p>
+<div id="phWork"></div>
+<details class="ph-listd"><summary>All holidays in this window</summary><div id="phList2"></div></details>
+</div>
+<div class="callout"><b>Check with your port agent.</b> This calendar lists national public holidays, plus weekend days. Some ports also close for local or regional holidays, work through some national ones on overtime, or follow a different weekend. Islamic holidays marked "estimated" move by a day or two once the moon is sighted. Always confirm laytime exceptions with the agent and the charter party.</div>
+<h2>All countries</h2>
+<p>Open a country for its full list for 2026, 2027 and 2028, a year calendar and a download for your phone or Outlook calendar.</p>
+{{HOLDIR}}
+<h2>Why port holidays matter</h2>
+<p>A public holiday at the load or discharge port can stop cargo work, customs and pilots, and under SHEX or FHEX terms it does not count as laytime. A ship arriving the day before Chinese New Year, Eid al-Fitr or Christmas can wait several days. Planners use a calendar like this to time arrivals, to check a laytime statement and to warn customers about delays.</p>
+<ul>
+<li><b>China:</b> Spring Festival (about a week in late January or February) and Golden Week in early October slow factories, trucking and ports.</li>
+<li><b>Middle East:</b> Eid al-Fitr and Eid al-Adha last three days or more. Some countries keep a Friday-Saturday weekend.</li>
+<li><b>Korea:</b> Seollal and Chuseok are three-day holidays and moved holidays are common.</li>
+<li><b>Europe and the Americas:</b> Christmas to New Year and Easter are the main gaps.</li>
+</ul>
+<p>Need the hours? The <a href="{{P}}laytime-calculator/">laytime calculator</a> can fill in a country's holidays for you.</p>
+<p class="small">Holiday data: the open-source python-holidays project (MIT licence), checked {{HOLLIB}}. Weekend days follow the same source.</p>
+<script src="{{P}}assets/js/port-holidays.js"></script>

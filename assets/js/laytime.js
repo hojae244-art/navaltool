@@ -4,12 +4,14 @@
 (function () {
   const { ko, $, num, f, stat } = NT;
   const T = ko ? {
+    hcN: (n, c) => `${c} 공휴일 ${n}일을 넣었어요.`, hc0: (c) => `이 기간에는 ${c} 공휴일이 없어요.`, hcFri: ' 이 나라의 주말은 금요일이 포함돼요. FHEX 조건인지 확인하세요.', hcErr: '공휴일 자료를 불러오지 못했어요.',
     from: '부터', to: '까지', why: '사유', pct: '계산 비율 %', dem: '체선 중에도', del: '삭제', add: '+ 공제 시간 추가',
     fill: '허용 정박 시간과 시작·종료 시각을 입력하세요.', allowed: '허용 정박 기간', used: '사용한 정박 기간', usedSub: '허용 범위 안', onDem: '체선 시간', saved: '절약 시간(조출)',
     demAmt: '체선료', desAmt: '조출료', expired: '정박 기간 만료', start: '정박 기간 시작', none: '만료 안 됨', day: '날짜', counted: '계산된 시간',
     excl: '조건상 제외', ded: '공제', cum: '누적', state: '일별 정박 시간 계산서', legend: ['계산', '조건상 제외', '공제', '체선'],
     rain: '비로 작업 중단', tl: '정박 시간 타임라인', cumT: '누적 사용 시간 vs 허용 시간', lanes: ['턴 타임', '계산', '조건상 제외', '공제', '체선'], cumS: '사용한 시간(누적)', allowS: '허용 정박 기간', yL: '사용한 시간(일)', exp: '만료', nor: 'NOR', done: '완료', desBand: '조출(절약 시간)', cumHint: '선이 평평한 구간은 시간이 계산되지 않은 때예요. 회색 음영은 조건상 제외 시간이에요.', hintDem: ' 빨간 음영은 체선 시간이에요.', hintDes: ' 청록색 음영은 남은 정박 시간(조출)이에요.', d: '일', h: '시간', mi: '분', bad: '종료 시각이 시작 시각보다 빠릅니다.', badRow: '공제 시간의 시작·종료를 확인하세요.', wts: '작업 시간 절약(WTS) 기준', ats: '전체 시간 절약(ATS) 기준', gencon: 'GENCON 방식', projExp: '정박 기간이 만료됐을 시각', total: '전체 계산 시간'
   } : {
+    hcN: (n, c) => `Added ${n} public holiday${n > 1 ? 's' : ''} in ${c}.`, hc0: (c) => `No public holidays in ${c} around these dates.`, hcFri: ' The weekend here includes Friday: check whether your terms are FHEX.', hcErr: 'Could not load the holiday data.',
     from: 'From', to: 'To', why: 'Reason', pct: 'Counts %', dem: 'Also on demurrage', del: 'Remove', add: '+ Add a deduction',
     fill: 'Enter allowed laytime and the start and end times.', allowed: 'Laytime allowed', used: 'Laytime used', usedSub: 'up to the allowance', onDem: 'Time on demurrage', saved: 'Time saved (despatch)',
     demAmt: 'Demurrage', desAmt: 'Despatch', expired: 'Laytime expired', start: 'Laytime commenced', none: 'not expired', day: 'Date', counted: 'Counted',
@@ -201,6 +203,31 @@
     const r1 = new Date(d.getTime() + 30 * 3600e3);
     addRow({ f: iso(r1), t: iso(new Date(r1.getTime() + 7 * 3600e3)), w: T.rain, p: 0, d: false });
   }
+  // port country -> fill in its public holidays around NOR..completion (data made for /port-holidays/)
+  const hcSel = $('hc'), holIn = $('hol');
+  const HB = (document.querySelector('script[src*="laytime.js"]') || {}).src.replace(/js\/laytime\.js.*$/, 'holidays/');
+  let hcData = null;
+  function fillHol() {
+    const c = hcSel.value; if (!c) return;
+    const cname = hcSel.options[hcSel.selectedIndex].text;
+    const go = (d) => {
+      hcData = d;
+      const a = parse($('nor').value), b = parse($('done').value);
+      const lo = a ? a.getTime() - 3 * 864e5 : Date.now(), hi = b ? b.getTime() + 14 * 864e5 : Date.now() + 365 * 864e5;
+      const days = [];
+      Object.keys(d.years).forEach((y) => d.years[y].forEach((r) => { const t = new Date(r[0] + 'T12:00').getTime(); if (t >= lo && t <= hi && !days.includes(r[0])) days.push(r[0]); }));
+      holIn.value = days.join(', '); holIn.dataset.auto = holIn.value;
+      $('hcHint').textContent = (days.length ? T.hcN(days.length, cname) : T.hc0(cname)) + (d.weekend.includes(5) && !/fhex/.test($('terms').value) ? T.hcFri : '');
+      $('calc').click();
+    };
+    if (hcData && hcData.cc === c) go(hcData);
+    else fetch(HB + c.toLowerCase() + '.json').then((r) => r.json()).then(go).catch(() => { $('hcHint').textContent = T.hcErr; });
+  }
+  hcSel.addEventListener('change', fillHol);
+  ['nor', 'done'].forEach((id) => $(id).addEventListener('change', () => { if (hcSel.value && holIn.value === (holIn.dataset.auto || '')) fillHol(); }));
+  const qhc = new URLSearchParams(location.search).get('hc');
+  if (qhc && hcSel.querySelector(`option[value="${qhc.toUpperCase().replace(/[^A-Z]/g, '')}"]`)) { hcSel.value = qhc.toUpperCase(); fillHol(); }
+  else if (hcSel.value && !holIn.value) fillHol();
   body.addEventListener('input', () => $('calc').click());
   body.addEventListener('change', () => $('calc').click());
   NT.share($('share'));
