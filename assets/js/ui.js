@@ -266,3 +266,34 @@ document.querySelectorAll('.pagehead .lead').forEach(function (l) {
   });
   document.addEventListener('click', function (e) { if (!e.target.closest('.hsearch')) box.hidden = true; });
 })();
+
+/* Fold secondary inputs into a "More options" box so each calculator starts short.
+   Fields keep their ids and defaults; they move inside the same section, so tool scripts keep working. */
+(function () {
+  const ko = document.documentElement.lang === 'ko';
+  const slug = location.pathname.replace(/^\/(ko\/)?/, '').split('/')[0];
+  const G = {
+    'tce-calculator': [[['adc', 'brk', 'lterms', 'dterms', 'turn', 'wt'], 'Commissions, laytime terms and waiting', '수수료, 하역 조건, 대기'],
+      [['pi', 'pwL', 'pwD', 'pfuel'], 'Fuel used in port', '항구에서 쓰는 연료'],
+      [['toll', 'misc', 'inc'], 'Canal tolls, other costs and income', '운하 통행료, 기타 비용·수입']],
+    'ukc-squat-calculator': [[['heel', 'wave', 'method', 'rho0'], 'Heel, waves, squat formula and density', '횡경사, 파도, 스쿼트 공식, 밀도'],
+      [['hwt', 'hwh', 'lwt', 'lwh', 'pt'], 'Tide window (high and low water)', '조석 창 (고조·저조)']],
+    'cii-calculator': [[['f_lng', 'f_lpg', 'f_meoh'], 'LNG, LPG and methanol', 'LNG, LPG, 메탄올'],
+      [['xfuel', 'xdist'], 'Exclusions (voyage adjustments)', '제외 항목 (항해 조정)']],
+    'boat-capacity': [[['aw', 'kw', 'batt'], 'Typical weights (change if you know better)', '기본 무게 (알면 바꾸세요)']],
+    'eca-fuel-planner': [[['margin', 'exp', 'kmgo', 'hire'], 'Margin, speed exponent, MGO factor and hire', '여유율, 속력 지수, MGO 계수, 용선료']],
+    'boat-fuel': [[['gph', 'kn'], 'I already know my fuel burn or speed', '연료 소모량이나 속력을 이미 알아요']],
+    'draft-survey-calculator': [[['vsl', 'port'], 'Vessel name and port (for the report)', '선박 이름과 항구 (보고서용)']]
+  }[slug];
+  if (!G) return;
+  G.forEach(([ids, en, kn]) => {
+    const wraps = ids.map((id) => { const el = document.getElementById(id); return el && el.closest('.grid > *'); }).filter(Boolean);
+    if (!wraps.length) return;
+    const grid = wraps[0].parentElement;
+    const d = document.createElement('details'); d.className = 'adv fold';
+    d.innerHTML = `<summary>${ko ? kn : en} <span class="hint">${ko ? '선택' : 'optional'}</span></summary><div class="body"><div class="grid"></div></div>`;
+    grid.after(d);
+    const g2 = d.querySelector('.grid'); wraps.forEach((w) => { const og = w.parentElement; g2.appendChild(w); if (og !== grid && !og.children.length) og.remove(); });
+    if (!grid.children.length) grid.remove();
+  });
+})();
