@@ -1,27 +1,191 @@
 {
- "updated": "2026-12-12 22:18 KST",
+ "updated": "2026-12-13 06:02 KST",
  "errors": [],
  "samples": {
+  "tide": [
+   {
+    "obsvtrNm": "제주",
+    "lot": 126.54305,
+    "lat": 33.5275,
+    "predcDt": "2026-12-13 00:22",
+    "predcTdlvVl": 198.0,
+    "extrSe": "1"
+   },
+   {
+    "obsvtrNm": "제주",
+    "lot": 126.54305,
+    "lat": 33.5275,
+    "predcDt": "2026-12-13 06:54",
+    "predcTdlvVl": 57.0,
+    "extrSe": "2"
+   },
+   {
+    "obsvtrNm": "제주",
+    "lot": 126.54305,
+    "lat": 33.5275,
+    "predcDt": "2026-12-13 13:29",
+    "predcTdlvVl": 246.0,
+    "extrSe": "3"
+   }
+  ],
   "wave": [
    {
-    "baseDate": "20261212",
-    "baseTime": "2000",
+    "baseDate": "20261213",
+    "baseTime": "0500",
     "category": "WAV",
-    "fcstDate": "20261212",
-    "fcstTime": "2100",
+    "fcstDate": "20261213",
+    "fcstTime": "0600",
     "fcstValue": "2",
     "nx": 114,
     "ny": 114
    },
    {
-    "baseDate": "20261212",
-    "baseTime": "2000",
+    "baseDate": "20261213",
+    "baseTime": "0500",
     "category": "WAV",
-    "fcstDate": "20261212",
-    "fcstTime": "2200",
+    "fcstDate": "20261213",
+    "fcstTime": "0700",
     "fcstValue": "2",
     "nx": 114,
     "ny": 114
+   }
+  ],
+  "ferry": [
+   {
+    "psnshp_cd": "F161",
+    "psnshp_nm": "천사1호",
+    "rlvt_ymd": "20261213",
+    "sail_tm": "530",
+    "lcns_seawy_cd": "F08",
+    "lcns_seawy_nm": "목포-상태서리",
+    "nvg_seawy_cd": "45",
+    "nvg_seawy_nm": "목포웅곡(복호포함)",
+    "nvg_drc_cd": "1",
+    "nvg_drc_nm": "정방향",
+    "nvg_stts_cd": "4",
+    "nvg_stts_nm": "출항중",
+    "nvg_stts_chg_dt": "2026-12-13T05:29:23",
+    "portcl_cd": "F000",
+    "portcl_nm": "목포",
+    "emkt_nope": 24,
+    "lvsp_nope": null,
+    "vsl_no": "MPR166206"
+   },
+   {
+    "psnshp_cd": "F161",
+    "psnshp_nm": "천사1호",
+    "rlvt_ymd": "20261213",
+    "sail_tm": "530",
+    "lcns_seawy_cd": "F08",
+    "lcns_seawy_nm": "목포-상태서리",
+    "nvg_seawy_cd": "45",
+    "nvg_seawy_nm": "목포웅곡(복호포함)",
+    "nvg_drc_cd": "1",
+    "nvg_drc_nm": "정방향",
+    "nvg_stts_cd": "2",
+    "nvg_stts_nm": "운항중",
+    "nvg_stts_chg_dt": "2026-12-13T05:37:23",
+    "portcl_cd": "",
+    "portcl_nm": null,
+    "emkt_nope": null,
+    "lvsp_nope": null,
+    "vsl_no": "MPR166206"
+   },
+   {
+    "psnshp_cd": "F163",
+    "psnshp_nm": "천사3호",
+    "rlvt_ymd": "20261213",
+    "sail_tm": "540",
+    "lcns_seawy_cd": "F09",
+    "lcns_seawy_nm": "목포-상태동리",
+    "nvg_seawy_cd": "01",
+    "nvg_seawy_nm": "목포동리(입항-마진)",
+    "nvg_drc_cd": "1",
+    "nvg_drc_nm": "정방향",
+    "nvg_stts_cd": "4",
+    "nvg_stts_nm": "출항중",
+    "nvg_stts_chg_dt": "2026-12-13T05:40:31",
+    "portcl_cd": "F000",
+    "portcl_nm": "목포",
+    "emkt_nope": 37,
+    "lvsp_nope": null,
+    "vsl_no": "MPR176206"
+   },
+   {
+    "psnshp_cd": "F163",
+    "psnshp_nm": "천사3호",
+    "rlvt_ymd": "20261213",
+    "sail_tm": "540",
+    "lcns_seawy_cd": "F09",
+    "lcns_seawy_nm": "목포-상태동리",
+    "nvg_seawy_cd": "01",
+    "nvg_seawy_nm": "목포동리(입항-마진)",
+    "nvg_drc_cd": "1",
+    "nvg_drc_nm": "정방향",
+    "nvg_stts_cd": "2",
+    "nvg_stts_nm": "운항중",
+    "nvg_stts_chg_dt": "2026-12-13T05:48:11",
+    "portcl_cd": "",
+    "portcl_nm": null,
+    "emkt_nope": null,
+    "lvsp_nope": null,
+    "vsl_no": "MPR176206"
+   },
+   {
+    "psnshp_cd": "F97",
+    "psnshp_nm": "도초카훼리",
+    "rlvt_ymd": "20261213",
+    "sail_tm": "550",
+    "lcns_seawy_cd": "F36",
+    "lcns_seawy_nm": "도초-목포",
+    "nvg_seawy_cd": "02",
+    "nvg_seawy_nm": "도초수치가산남강목포",
+    "nvg_drc_cd": "2",
+    "nvg_drc_nm": "역방향",
+    "nvg_stts_cd": "4",
+    "nvg_stts_nm": "출항중",
+    "nvg_stts_chg_dt": "2026-12-13T05:50:40",
+    "portcl_cd": "F029",
+    "portcl_nm": "비금‧도초",
+    "emkt_nope": 14,
+    "lvsp_nope": null,
+    "vsl_no": "MPR146208"
+   }
+  ],
+  "ferry_status_names": [
+   "운항중|2",
+   "출항중|4"
+  ],
+  "stats": [
+   {
+    "seawy_cd": "D02-01",
+    "nvg_ymd": "20261212",
+    "plan_nvg_vsl_cnt": 2,
+    "nvg_vsl_cnt": 1,
+    "plan_nvg_nocs": 4,
+    "nvg_nocs": 2,
+    "trnspt_nope": 0,
+    "nvg_rtrcn_swthrt_nocs": 0
+   },
+   {
+    "seawy_cd": "D04-05",
+    "nvg_ymd": "20261212",
+    "plan_nvg_vsl_cnt": 2,
+    "nvg_vsl_cnt": 1,
+    "plan_nvg_nocs": 5,
+    "nvg_nocs": 4,
+    "trnspt_nope": 0,
+    "nvg_rtrcn_swthrt_nocs": 0
+   },
+   {
+    "seawy_cd": "D05-07",
+    "nvg_ymd": "20261212",
+    "plan_nvg_vsl_cnt": 3,
+    "nvg_vsl_cnt": 2,
+    "plan_nvg_nocs": 6,
+    "nvg_nocs": 4,
+    "trnspt_nope": 0,
+    "nvg_rtrcn_swthrt_nocs": 0
    }
   ]
  }
