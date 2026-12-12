@@ -373,6 +373,13 @@ def main():
     curated = json.loads(CURATED.read_text("utf-8")) if CURATED.exists() else []
     ev = translate(ev) + [dict(c, src="curated") for c in curated if c["end"] >= today.isoformat()]
     ev.sort(key=lambda e: (e["src"] != "curated", e["start"]))
+    # first-seen date, so the page can mark events that are new since a visitor's last visit
+    try:
+        prev = {e["id"]: e.get("fs", "") for e in json.loads(OUT.read_text("utf-8"))["events"]}
+    except Exception:
+        prev = {}
+    for e in ev:
+        e["fs"] = prev.get(e["id"], today.isoformat()) if prev else ""
     OUT.write_text(json.dumps({"updated": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
                                "count": len(ev), "events": ev}, ensure_ascii=False, separators=(",", ":")), "utf-8")
     print(f"wrote {len(ev)} events -> {OUT}")
