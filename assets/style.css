@@ -890,3 +890,9 @@ header.site a.hkofi .cup{width:20px;height:20px}
 @media (max-width:360px){header.site a.hkofi span{display:none}header.site a.hkofi{padding:7px}}
 header.site .brandbox{flex:none}
 @media (min-width:1101px) and (max-width:1180px){header.site a.krbadge em{display:none}}
+details.adv.fold{margin:12px 0 4px}details.adv.fold>summary{font-size:.92rem;padding:10px 14px}details.adv.fold .body{padding:0 14px 14px}
+/* short values get short boxes: numbers and dates never stretch across a whole row */
+.card input[type=number],.card input[type=date],.card input[type=time],.card input[type=datetime-local]{max-width:230px}
+@media(max-width:700px){.card input[type=number],.card input[type=date],.card input[type=time],.card input[type=datetime-local]{max-width:100%}}
+.out-card .stat b{white-space:nowrap;font-size:clamp(1.05rem,1.5vw,1.45rem)}
+main span.f{overflow-wrap:anywhere}
