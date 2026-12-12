@@ -377,6 +377,7 @@ def og_image(sect, lang):
     """Share-preview image: per tool/guide-tool if generated (assets/og, made by _build/make-og.js), else the site card."""
     key = sect.strip("/")
     if key.startswith("port-holidays/"): key = "port-holidays"
+    if key.startswith("sea-distance/"): key = "sea-distance"
     if sect.startswith("guides/") and sect != "guides/":
         g = next((g for g in GUIDES if "guides/" + g[0] + "/" == sect), None)
         key = g[1].strip("/") if g else ""
@@ -431,7 +432,7 @@ def page(path, title, desc, body, lang="en"):
     a, pr, c, note = FOOT[lang]
     if '{{FEATURED}}' in body:
         fb, tb, hs = home_blocks(lang)
-        body = body.replace('{{FEATURED}}', fb).replace('{{TILES}}', tb).replace('{{HSEARCH}}', hs)
+        body = body.replace('{{FEATURED}}', fb).replace('{{TILES}}', tb).replace('{{HSEARCH}}', hs).replace('{{QUICKDIST}}', quick_dist(lang))
     if '{{TOOLCARDS}}' in body:
         body = body.replace('{{TOOLCARDS}}', finder(lang) + tool_cards(lang, feature="ship-on-map/"))
     if sect in TOOL_BY and '<!--norelated-->' not in body:
@@ -440,6 +441,8 @@ def page(path, title, desc, body, lang="en"):
         body = body.replace('{{GUIDES}}', guide_list(lang, 3))
     if '{{HOLDIR}}' in body:
         body = body.replace('{{HOLDIR}}', hol_dir(lang))
+    if '{{ROUTEDIR}}' in body:
+        body = body.replace('{{ROUTEDIR}}', route_dir(lang))
     if '{{HOLOPTS}}' in body:
         body = body.replace('{{HOLOPTS}}', hol_opts(lang))
     body = body.replace('{{HOLLIB}}', HOL_CHECKED)
@@ -456,6 +459,8 @@ def page(path, title, desc, body, lang="en"):
             cat = "guide" if sect.startswith("guides/") else CATS.get(sect)
             badges = (f'<span class="badge cat">{t["cats"][cat]}</span>' if cat else "") + "".join(f'<span class="badge">{b}</span>' for b in t["gbadges" if cat == "guide" else "badges"]) if cat else ""
             crumbs = f'<div class="crumbs"><a href="{home}index.html">NavalTool</a> / ' + ((f'<a href="{home}guides/">{t["cats"][cat]}</a>' if cat == "guide" else f'{t["cats"][cat]}') if cat else (("All tools" if lang == "en" else "전체 도구") if sect == "tools/" else t["site"])) + '</div>'
+            if sect.startswith("sea-distance/") and sect != "sea-distance/":
+                crumbs = f'<div class="crumbs"><a href="{home}index.html">NavalTool</a> / <a href="{home}sea-distance/">{TOOL_BY["sea-distance/"][6 if lang == "en" else 7][0]}</a></div>'
             if sect.startswith("port-holidays/") and sect != "port-holidays/":
                 crumbs = f'<div class="crumbs"><a href="{home}index.html">NavalTool</a> / <a href="{home}port-holidays/">{TOOL_BY["port-holidays/"][6 if lang == "en" else 7][0]}</a></div>'
             head = (f'<section class="pagehead"><div class="wrap">{crumbs}<h1>{m.group(1)}</h1>'
@@ -671,6 +676,104 @@ def hol_page(cc, lang):
     b += '<script src="{{P}}assets/js/port-holidays.js"></script>'
     return title, desc, b
 
+
+# ---------------------------------------------------------------- popular sea routes (/sea-distance/<a>-to-<b>/)
+ROUTES = _json.loads((ROOT / "_build" / "routes.json").read_text())["routes"]
+ROUTE_BY = {(r["a"], r["b"]): r for r in ROUTES}
+def _sd_part(lang):
+    src = load(("" if lang == "en" else "ko/") + "sea-distance.html")
+    i = src.index('<div class="tool split">'); j = src.index('<div class="ad-slot"></div>')
+    k = src.index('<script src="{{P}}assets/js/eca-route-data.js"></script>')
+    return src[i:j], src[k:]
+def _dur(days, en):
+    d = int(days); h = round((days - d) * 24)
+    if h == 24: d, h = d + 1, 0
+    return (f"{d} days {h} h" if h else f"{d} days") if en else (f"{d}일 {h}시간" if h else f"{d}일")
+
+def quick_dist(lang):
+    en = lang == "en"
+    sl = {f'{r["a"]}-{r["b"]}': r["s"] for r in ROUTES}
+    sl.update({f'{r["b"]}-{r["a"]}': r["s"] for r in ROUTES if f'{r["b"]}-{r["a"]}' not in sl})
+    pop = [("SHA", "RTM"), ("PUS", "LAX"), ("SIN", "RTM"), ("PUS", "SHA")]
+    PN = {"SHA": ("Shanghai", "상하이"), "RTM": ("Rotterdam", "로테르담"), "PUS": ("Busan", "부산"), "LAX": ("Los Angeles", "로스앤젤레스"), "SIN": ("Singapore", "싱가포르")}
+    L = 0 if en else 1
+    ex = " · ".join(f'<a href="{{{{P}}}}{"" if en else "ko/"}sea-distance/{sl[a + "-" + b]}/">{PN[a][L]} → {PN[b][L]}</a>' for a, b in pop if a + "-" + b in sl)
+    return (f'<form class="qd" id="qd" data-p="{{{{P}}}}" data-routes=\'{_json.dumps(sl, separators=(",", ":"))}\' autocomplete="off">'
+            f'<b class="qd-t">{"How far by sea?" if en else "배로 얼마나 걸릴까?"}</b><datalist id="qdList"></datalist>'
+            f'<div class="qd-row"><input id="qdA" list="qdList" placeholder="{"From port, e.g. Busan" if en else "출발 항구 (예: 부산)"}" aria-label="{"From" if en else "출발"}">'
+            f'<button type="button" class="ghost" id="qdSwap" aria-label="{"Swap" if en else "바꾸기"}">⇄</button>'
+            f'<input id="qdB" list="qdList" placeholder="{"To port, e.g. Rotterdam" if en else "도착 항구 (예: 로테르담)"}" aria-label="{"To" if en else "도착"}"><button class="sea">{"Go" if en else "계산"}</button></div>'
+            f'<div class="qd-out" id="qdOut" aria-live="polite"></div><div class="qd-ex hint">{"Popular" if en else "인기"}: {ex}</div></form>'
+            '<script src="{{P}}assets/js/quick-dist.js" defer></script>')
+def route_dir(lang):
+    en = lang == "en"; pre = "{{P}}" + ("" if en else "ko/")
+    groups = {}
+    for r in ROUTES: groups.setdefault(r["en" if en else "ko"][0], []).append(r)
+    h = '<div class="rt-dir">'
+    for o, rs in groups.items():
+        h += f'<div><h3>{"From" if en else "출발"} {o}</h3><p>' + " · ".join(f'<a href="{pre}sea-distance/{r["s"]}/">{r["en" if en else "ko"][1]}</a>' for r in rs) + '</p></div>'
+    return h + '</div>'
+def route_page(r, lang):
+    en = lang == "en"; L = 0 if en else 1
+    A, B = r["en"] if en else r["ko"]
+    pre = "{{P}}" + ("" if en else "ko/")
+    nm = r["nm"]; km = round(nm * 1.852); d14 = nm / (14 * 24)
+    VIA = {"suez": ("the Suez Canal", "수에즈 운하"), "panama": ("the Panama Canal", "파나마 운하"), "cape": ("the Cape of Good Hope", "희망봉")}
+    via = VIA[r["via"]][L] if r["via"] else ""
+    gates = [g[L] for g in r["gates"]]
+    if en:
+        title = f"{A} to {B} Distance: {nm:,} nm, Sailing Time & Route | NavalTool"
+        desc = f"Sea distance from {A} to {B} is about {nm:,} nautical miles ({km:,} km)" + (f" via {via}" if via else "") + f": {_dur(d14, True)} at 14 knots. Sailing time at other speeds, route options and ETA."
+        h1 = f"{A} to {B} sea distance"
+        lead = f"About <b>{nm:,} nautical miles</b> ({km:,} km)" + (f" via {via}" if via else "") + f", or <b>{_dur(d14, True)}</b> at 14 knots. Change the speed, departure or route below to get your ETA."
+    else:
+        title = f"{A}에서 {B}까지 해상 거리: {nm:,}해리, 항해 일수·항로 | NavalTool"
+        desc = f"{A}에서 {B}까지 해상 거리는 약 {nm:,}해리({km:,} km)" + (f", {via} 경유" if via else "") + f". 14노트로 {_dur(d14, False)}. 속력별 항해 일수, 경유 항로 비교, 도착 예정일."
+        h1 = f"{A} → {B} 해상 거리"
+        lead = f"약 <b>{nm:,}해리</b>({km:,} km)" + (f", {via} 경유" if via else "") + f". 14노트로 <b>{_dur(d14, False)}</b> 걸려요. 아래에서 속력, 출발일, 항로를 바꿔 도착 예정일을 확인하세요."
+    b = f'<h1>{h1}</h1>\n<p class="lead">{lead}</p>\n'
+    # quick facts
+    b += '<div class="card rt-facts"><div class="grid">' + "".join(f'<div class="stat{" hl" if i == 0 else ""}"><b>{v}</b><span>{l}</span></div>' for i, (v, l) in enumerate([
+        (f"{nm:,} nm", ("Distance" if en else "거리") + f" · {km:,} km"), (_dur(d14, en), "at 14 knots" if en else "14노트 기준"),
+        (_dur(nm / (20 * 24), en), "at 20 knots (fast container ship)" if en else "20노트 기준 (빠른 컨테이너선)"),
+        ((via.replace("the ", "", 1) if en else via) or ("Direct ocean route" if en else "대양 직항"), "Main passage" if en else "주요 경유")])) + '</div>'
+    if gates:
+        b += f'<p class="rt-gates"><b>{"Passes" if en else "지나는 곳"}:</b> ' + " → ".join(gates) + '</p>'
+    # passage comparison
+    alt = r["alt"]
+    if len(alt) > 1:
+        base = min(alt.values())
+        rows = ""
+        for k in ("suez", "panama", "cape"):
+            if k not in alt: continue
+            x = alt[k]; extra = x - base
+            rows += f'<tr{" class=on" if extra == 0 else ""}><td>{VIA[k][L].replace("the ", "", 1) if en else VIA[k][1]}</td><td class="num">{x:,} nm</td><td class="num">{_dur(x / (14 * 24), en)}</td><td class="num">{("+" + f"{extra:,} nm · +" + _dur(extra / (14 * 24), en)) if extra else ("shortest" if en else "최단")}</td></tr>'
+        b += f'<h2>{"Suez, Panama or the Cape?" if en else "수에즈, 파나마, 희망봉 비교"}</h2><div class="tablewrap"><table><tr><th>{"Route via" if en else "경유"}</th><th class="num">{"Distance" if en else "거리"}</th><th class="num">{"At 14 kn" if en else "14노트"}</th><th class="num">{"Extra" if en else "추가"}</th></tr>{rows}</table></div>'
+        if "suez" in alt and "cape" in alt:
+            ex = alt["cape"] - alt["suez"]
+            b += (f'<p class="hint">Avoiding the Red Sea and sailing around the Cape of Good Hope adds about {ex:,} nm, roughly {_dur(ex / (14 * 24), True)} at 14 knots, plus the extra fuel and hire for those days.</p>' if en else
+                  f'<p class="hint">홍해를 피해 희망봉으로 돌아가면 약 {ex:,}해리, 14노트로 {_dur(ex / (14 * 24), False)} 더 걸리고, 그만큼 연료비와 용선료가 늘어요.</p>')
+    # speed table
+    sp = [10, 12, 14, 16, 18, 20, 22]
+    b += f'<h2>{"Sailing time by speed" if en else "속력별 항해 일수"}</h2><div class="tablewrap"><table class="rt-sp"><tr><th>{"Speed" if en else "속력"}</th>' + "".join(f'<th class="num">{v} kn</th>' for v in sp) + f'</tr><tr><td>{"Days at sea" if en else "항해 일수"}</td>' + "".join(f'<td class="num">{nm / (v * 24):.1f}</td>' for v in sp) + '</tr></table></div>'
+    b += f'<p class="hint">{"Time at sea only, without port stays, canal waiting or weather margin. Bulk carriers and tankers usually sail at 11 to 14 knots, container ships at 14 to 20." if en else "항해 시간만이며 정박, 운하 대기, 기상 여유는 빠져 있어요. 벌크선·탱커는 보통 11~14노트, 컨테이너선은 14~20노트로 다녀요."}</p></div>'
+    # interactive calculator, prefilled
+    tool, scripts = _sd_part(lang)
+    b += f'<h2>{"Your ETA, map and stops" if en else "도착 예정일, 지도, 경유지"}</h2>' + tool
+    b += f'<script>window.NT_ROUTE={{from:"{r["a"]}",to:"{r["b"]}"}}</script>'
+    # next steps and related routes
+    rev = ROUTE_BY.get((r["b"], r["a"]))
+    nxt = [(f'{pre}eca-route-planner/#from={r["a"]}&to={r["b"]}', "Fuel, ECA and EU ETS cost on this route" if en else "이 항로의 연료·ECA·EU ETS 비용"),
+           (f'{pre}tce-calculator/', "Voyage earnings (TCE) for a cargo on this route" if en else "이 항로 화물의 항차 수익(TCE)"),
+           (f'{pre}container-tracking/', "Track a container on this route" if en else "이 항로 컨테이너 추적")]
+    b += f'<h2>{"Next steps" if en else "다음 단계"}</h2><div class="rt-next">' + "".join(f'<a href="{u}">{t} →</a>' for u, t in nxt) + '</div>'
+    same = [x for x in ROUTES if x is not r and (x["a"] == r["a"] or x["b"] == r["b"])][:14]
+    b += f'<h2>{"Related routes" if en else "관련 항로"}</h2><p class="rt-rel">' + " · ".join(f'<a href="{pre}sea-distance/{x["s"]}/">{x["en" if en else "ko"][0]} → {x["en" if en else "ko"][1]}</a>' for x in same) + '</p>'
+    b += (f'<p class="hint">Distances come from NavalTool\'s route network (about 150 ports and 60 ocean waypoints, great-circle legs). Expect a few percent difference from commercial distance tables. Not for navigation.</p>' if en else
+          '<p class="hint">거리는 NavalTool 항로망(항구 약 150곳, 대양 경유점 60곳, 대권 항로)으로 계산했어요. 상용 거리표와 몇 % 차이가 날 수 있고, 항해용이 아니에요.</p>')
+    b += '<!--norelated-->' + scripts
+    return title, desc, b
+
 page("index.html", "NavalTool - Free Maritime Calculators: Sea Distance, Container Load & Ship Design",
      "Free maritime calculators: sea distance between ports, container load and CBM with 3D plan, ECA fuel and EU ETS planning, swept path, hull coefficients and ship speed-power.",
      load("index.html"))
@@ -678,6 +781,9 @@ for tl in TOOLS:
     for lang in ("en", "ko"):
         name, d, title, desc = tl[6 if lang == "en" else 7]
         page(tl[0] + "index.html", title, desc, load(("" if lang == "en" else "ko/") + tl[1]), lang)
+for r in ROUTES:
+    for lang in ("en", "ko"):
+        page(f"sea-distance/{r['s']}/index.html", *route_page(r, lang), lang)
 for cc in HOLC:
     for lang in ("en", "ko"):
         page(f"port-holidays/{HOLC[cc]['slug']}/index.html", *hol_page(cc, lang), lang)

@@ -76,7 +76,7 @@
   const pad = (n) => String(n).padStart(2, '0');
   const localISO = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
   $('dep').value = localISO(now);
-  $('from').value = label('SHA'); $('to').value = label('RTM');
+  const NR = window.NT_ROUTE || {}; $('from').value = label(PORTS[NR.from] ? NR.from : 'SHA'); $('to').value = label(PORTS[NR.to] ? NR.to : 'RTM');
   (function read() {
     const q = new URLSearchParams(location.hash.slice(1));
     ['from', 'to'].forEach((k) => { if (q.get(k)) $(k).value = PORTS[q.get(k)] ? label(q.get(k)) : q.get(k); });
