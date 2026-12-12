@@ -337,3 +337,24 @@ document.querySelectorAll('.pagehead .lead').forEach(function (l) {
   if (!html) return;
   box.querySelector('.resume-row').innerHTML = html; box.hidden = false;
 })();
+
+/* Was this useful? vote: one tap, stored on this device, sent to GA as an event (no text, no personal data). */
+(function () {
+  var box = document.querySelector('[data-fbbox]'); if (!box) return;
+  var ko = document.documentElement.lang === 'ko';
+  var seg = location.pathname.replace(/^\/(ko\/)?/, '').split('/')[0].replace('.html', '') || 'home';
+  var key = 'nt_fb_' + seg, msg = box.querySelector('.fbmsg'), link = box.querySelector('.fbl');
+  function show(v) {
+    [].forEach.call(box.querySelectorAll('button'), function (b) { b.classList.toggle('on', b.getAttribute('data-fb') === v); });
+    msg.hidden = false; msg.textContent = box.getAttribute('data-thanks') + (v === 'down' ? ' ' + box.getAttribute('data-why') + ' →' : '');
+    if (v === 'down') link.style.fontWeight = '700';
+  }
+  var saved = null; try { saved = localStorage.getItem(key); } catch (e) {}
+  if (saved) show(saved);
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-fb]'); if (!b) return;
+    var v = b.getAttribute('data-fb'); try { localStorage.setItem(key, v); } catch (er) {}
+    if (window.ntTrack) window.ntTrack('tool_feedback', { vote: v });
+    show(v);
+  });
+})();
