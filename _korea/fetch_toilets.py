@@ -90,6 +90,14 @@ WORDS = [
     ("이마트", " Emart "), ("홈플러스", " Homeplus "), ("다이소", " Daiso "), ("올리브영", " Olive Young "),
     ("맥도날드", " McDonald's "), ("투썸플레이스", " Twosome Place "), ("이디야", " Ediya "), ("메가커피", " Mega Coffee "),
     ("한옥마을", " Hanok Village "), ("고궁", " Palace "), ("식물원", " Botanical Garden "),
+    ("지하층", " Basement "), ("지하", " Basement "), ("출입구", " Entrance "), ("시민청", " Citizens Hall "),
+    ("메디컬센터", " Medical Center "), ("센터", " Center "), ("시네마", " Cinema "), ("영화관", " Cinema "),
+    ("농협", " NongHyup "), ("은행", " Bank "), ("지점", " Branch "), ("본점", " Head Office "), ("본관", " Main Building "),
+    ("별관", " Annex "), ("관리실", " Management Office "), ("공중화장질", " Public Restroom "), ("노인", " Senior "),
+    ("종합", " Complex "), ("체육공원", " Sports Park "), ("하단부", " Lower Area "), ("상부", " Upper Area "),
+    ("휴게소", " Rest Area "), ("휴게실", " Lounge "), ("편의점", " Convenience Store "),
+    ("호텔", " Hotel "), ("마트", " Mart "), ("대학", " University "), ("학교", " School "), ("공사", " Corporation "),
+    ("다리", " Bridge "), ("대교", " Bridge "), ("나들목", " Access Point "), ("선착장", " Pier "), ("하천", " Stream "),
     ("매점", " Kiosk "), ("안내소", " Information Center "), ("관광안내소", " Tourist Information "),
 ]
 WORDS.sort(key=lambda kv: -len(kv[0]))
@@ -101,7 +109,14 @@ STATION = re.compile(r"역(?=$|[\s(\d_\-/·,.]|지하|광장|사거리|앞|출�
 def english_name(ko):
     s = re.sub(r"(\d)가(?=역|\s|$|\()", r"\1-ga ", ko)
     s = re.sub(r"(?<=[A-Za-z0-9])(?=[가-힣])|(?<=[가-힣])(?=[A-Za-z])", " ", s)
+    s = re.sub(r"(\d+)\s*번\s*(출입구|출구)", r" Exit \1 ", s)
+    s = re.sub(r"(\d+)\s*번", r" No.\1 ", s)
+    s = s.replace("출입구", " Entrance ").replace("옆", " side")
+    s = re.sub(r"입구(?!역)", " Entrance ", s)
     s = re.sub(r"([가-힣]{1,4})구(?=\s|$)", lambda m: romanize(m.group(1)).capitalize() + "-gu", s)
+    s = re.sub(r"㈜|\(주\)|주식회사", "", s)
+    s = re.sub(r"([가-힣]{1,4})(\d+)\s*동", lambda m: romanize(m.group(1)).capitalize() + " " + m.group(2) + "-dong ", s)
+    s = re.sub(r"제(\d+)", r"No.\1 ", s)
     s = FLOOR.sub(r" B\1F ", s)
     s = FLOOR2.sub(r" \1F ", s)
     s = STATION.sub(" Station ", s)
