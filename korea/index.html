@@ -39,6 +39,10 @@ h1{font:400 clamp(34px,7vw,52px)/1.05 "Black Han Sans",sans-serif;margin:0}
 .more a{color:var(--red);font-weight:500}
 #talk{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
 #talk h2{font-size:17px;margin:0 0 6px}#talk ol{margin:0;padding-left:20px}#talk li{margin:6px 0}#talk .ko{display:inline;margin-left:6px}#talk .src{font-size:13px;color:var(--mut)}#talk .src a{color:inherit}
+.tag.nw{background:#ffe9a8;color:#5a4200;font-weight:700}
+.sv{float:right;margin:-4px -4px 0 8px;font-size:20px;line-height:1;padding:4px 6px;border-radius:10px;color:#c9cfd8;cursor:pointer}.sv.on{color:#e0245e}.sv:hover{background:var(--soft)}
+.nwbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;padding:10px 12px;border-radius:12px;background:#fff6d6;border:1px solid #f1dc8b;font-size:15px}.nwbar button{font:inherit;font-weight:700;border:0;background:#0b2545;color:#fff;border-radius:999px;padding:6px 12px;cursor:pointer}.nwbar .x{background:none;color:#5a4200;padding:4px 8px;margin-left:auto}
+.svbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}.svbar button{font:inherit;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;cursor:pointer}
 .empty{color:var(--mut);padding:20px;border:1px dashed var(--line);border-radius:14px}
 footer{font-size:13px;color:var(--mut);border-top:1px solid var(--line);margin-top:28px;padding-top:14px}
 footer a{color:inherit}
@@ -84,7 +88,7 @@ footer a{color:inherit}
 .card h3 .n{margin-right:6px;vertical-align:2px}
 .more-btn{justify-self:center;margin:4px 0 8px}
 .lhead select{font:inherit;font-size:14px;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.lhead .ctl{display:flex;gap:6px;align-items:center}
+.lhead .ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.ctl .chip,.count{white-space:nowrap}.lhead{flex-wrap:wrap}
 .why{font-size:12.5px;color:var(--mut);margin:6px 2px 0}
 </style><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <script>
@@ -109,13 +113,14 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <button class="chip s" data-f="tonight">Tonight</button><button class="chip s" data-f="today">Today</button><button class="chip s" data-f="weekend">Weekend</button><button class="chip s" data-f="week" aria-pressed="true">7 days</button><button class="chip s" data-f="all">2 months</button>
 </div>
 <details class="flt"><summary>Filters <span id="fn"></span></summary><div class="row" id="what" role="group" aria-label="Filters">
-<button class="chip s" data-c="picks">Our picks</button><button class="chip s" data-c="free">Free only</button><button class="chip s" data-c="Festival">Festivals</button><button class="chip s" data-c="Lights">Lights</button><button class="chip s" data-c="Market">Markets</button><button class="chip s" data-c="Exhibition">Exhibitions</button><button class="chip s" data-c="show">Shows</button><button class="chip s" data-c="local">+ Local classes &amp; talks</button>
+<button class="chip s" data-c="new">🆕 New</button><button class="chip s" data-c="picks">Our picks</button><button class="chip s" data-c="free">Free only</button><button class="chip s" data-c="Festival">Festivals</button><button class="chip s" data-c="Lights">Lights</button><button class="chip s" data-c="Market">Markets</button><button class="chip s" data-c="Exhibition">Exhibitions</button><button class="chip s" data-c="show">Shows</button><button class="chip s" data-c="local">+ Local classes &amp; talks</button>
 </div></details>
 <div class="strip" id="today" aria-label="Today"><span id="tw">…</span><span id="tc"></span><a href="pharmacies.html">💊 Pharmacies open now</a><a href="toilets.html">🚻 Toilets near you</a><span>☎ Tourist help 1330 · Emergency 119</span></div>
+<div class="nwbar" id="nwbar" hidden></div>
 <section id="picks" hidden aria-label="Top this week"><h2>Top 10 right now</h2><ol class="pl" id="pickrow"></ol><p class="why" id="why"></p></section>
 <div class="wrap">
 <div id="map" role="region" aria-label="Map"></div>
-<div id="lcol"><div class="lhead"><p class="count" id="count">Loading events…</p><span class="ctl"><select id="sort" aria-label="Sort"><option value="pop">Popular</option><option value="end">Ending soon</option><option value="new">Starting soon</option></select><button class="chip s" id="near" type="button">📍 Near me</button></span></div><div class="list" id="list"></div></div>
+<div id="lcol"><div class="lhead"><p class="count" id="count">Loading events…</p><span class="ctl"><select id="sort" aria-label="Sort"><option value="pop">Popular</option><option value="end">Ending soon</option><option value="new">Starting soon</option></select><button class="chip s" id="svbtn" type="button" aria-pressed="false">♥ Saved<span id="svn"></span></button><button class="chip s" id="near" type="button">📍 Near me</button></span></div><div class="list" id="list"></div></div>
 <details id="talkbox" hidden><summary>What Koreans are searching for today</summary><section id="talk" aria-label="What Korea is talking about today"></section></details>
 </div>
 <footer>
@@ -141,6 +146,11 @@ const SHOW=['Circus / magic','Concert','Classical','Korean traditional music','M
 const REG={seoul:[[37.40,126.75],[37.72,127.20]],busan:[[34.95,128.75],[35.40,129.35]],jeju:[[33.1,126.1],[33.6,127.0]],all:[[33.0,124.5],[38.7,131.0]]};let reg='seoul';
 const inReg=o=>{const[[a,b],[c,d]]=REG[reg];return o.lat>=a&&o.lat<=c&&o.lng>=b&&o.lng<=d};
 let E=[],when=(new Date().getHours()>=15?'tonight':'week'),flt=new Set(),sel=null;const marks={};
+const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const SV=new Set(LS.get('nt_kw_saved',[]));const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const lastV=LS.get('nt_kw_last',null),NEWD=lastV&&lastV<iso(t0)?lastV:iso(add(t0,-4));if(lastV!==iso(t0))LS.set('nt_kw_last',iso(t0));
+const isNew=o=>!!o.fs&&o.fs>NEWD&&o.src!=='curated';
+const svn=()=>{$('svn').textContent=SV.size?` (${SV.size})`:''};
 const map=L.map('map',{zoomControl:true}).setView([37.555,126.99],12);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
 const layer=L.layerGroup().addTo(map);
@@ -150,6 +160,7 @@ function win(){const a=t0,w=a.getDay();
  if(when==='week')return[a,add(a,6)];return[a,add(a,60)]}
 function status(o){const s=D(o.start),e=D(o.end);if(t0<s){const n=Math.round((s-t0)/DAY);return{open:0,t:n===1?'Starts tomorrow':`Starts in ${n} days`}}const n=Math.round((e-t0)/DAY);return{open:1,t:n===0?'Last day':n<=7?`Ends in ${n} days`:'On now'}}
 function shown(){const[a,z]=win();return E.filter(o=>inReg(o)&&D(o.start)<=z&&D(o.end)>=a&&(when!=='tonight'||isNight(o))&&(!flt.has('picks')||o.src==='curated')&&(!flt.has('free')||o.free===true)&&(!flt.has('Festival')||o.cat==='Festival')&&(!flt.has('Exhibition')||o.cat==='Exhibition')&&(!flt.has('Lights')||o.cat==='Lights')&&(!flt.has('Market')||o.cat==='Market')&&(!flt.has('show')||SHOW.includes(o.cat))&&(flt.has('local')||!junk(o)))}
+const shown0=shown;shown=function(){if(flt.has('saved'))return E.filter(o=>SV.has(o.id));const v=shown0();return flt.has('new')?v.filter(isNew):v};
 const JUNK=/모집|신청|접수|온라인|교실|수업|강좌|강의|독서|도서관|세미나|워크숍|워크샵|ZOOM|Zoom|설명회|공모|교육|아카데미|특강|참가자|수강|북큐레이션|청소년|초등|중·고등/;
 const tt=o=>String(o.title||o.title_ko||'').replace(/^\s*\[[^\]]{1,30}\]\s*/,'');
 const junk=o=>o.src==='seoul'&&(o.cat==='Class / hands-on'||o.cat==='Other'||JUNK.test((o.title_ko||'')+' '+(o.place_ko||'')));
@@ -165,18 +176,18 @@ const emo=o=>EMO[o.cat]||(SHOW.includes(o.cat)?'🎭':'📍');
 const ph=o=>`<span class="ph">${/^https:\/\//.test(o.img||'')?`<img src="${esc(o.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith('${emo(o)}')">`:emo(o)}</span>`;
 let me=null;const km=o=>{if(!me)return null;const R=6371,dl=(o.lat-me[0])*Math.PI/180,dn=(o.lng-me[1])*Math.PI/180,a=Math.sin(dl/2)**2+Math.cos(me[0]*Math.PI/180)*Math.cos(o.lat*Math.PI/180)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(a))};
 function card(o){const s=status(o),title=o.title||o.title_ko,place=o.place||o.place_ko;
- const tags=[`<span class="tag${s.open?' open':''}">${s.t}</span>`];const d=km(o);if(d!=null)tags.unshift(`<span class="tag dist">${d<1?Math.round(d*1000)+' m':d.toFixed(1)+' km'}</span>`);
+ const tags=[`<span class="tag${s.open?' open':''}">${s.t}</span>`];if(isNew(o))tags.unshift('<span class="tag nw">New</span>');const d=km(o);if(d!=null)tags.unshift(`<span class="tag dist">${d<1?Math.round(d*1000)+' m':d.toFixed(1)+' km'}</span>`);
  if(o.book)tags.push(`<span class="tag${o.book!=='walk'?' book':''}">${BOOK[o.book]||esc(o.book)}</span>`);
  if(isNight(o))tags.push('<span class="tag">After dark</span>');if(o.free===true)tags.push('<span class="tag">Free</span>');else if(o.fee_ko)tags.push('<span class="tag">Paid</span>');
  tags.push(`<span class="tag">${esc(o.cat)}</span>`);if(!o.title&&o.title_ko)tags.push('<span class="tag">Korean listing</span>');
  const gm=`https://www.google.com/maps/search/?api=1&query=${o.lat},${o.lng}`;
  const nm=`https://map.naver.com/p/search/${encodeURIComponent(o.title_ko||place||title)}?c=${o.lng},${o.lat},15,0,0,0,dh`;
- return `<button class="card${o.id===sel?' on':''}" data-id="${esc(o.id)}" id="c-${esc(o.id)}">${ph(o)}<div><h3>${nb(o)}${esc(tt(o))}${o.title&&o.title_ko?`<span class="ko">${esc(o.title_ko)}</span>`:''}</h3><p class="meta">${esc(place)}${o.area?' · '+esc(o.area):''} · ${fmt(D(o.start))}${o.end!==o.start?' to '+fmt(D(o.end)):''}</p><span class="tags">${tags.join('')}</span><span class="more">${o.tip?esc(o.tip)+'<br>':''}${o.station?'Subway: '+esc(o.station)+'<br>':''}${o.times_ko?'Times: '+esc(times(o.times_ko))+'<br>':''}${o.fee_ko?'Fee (Korean): '+esc(o.fee_ko)+'<br>':''}${o.book&&o.book!=='walk'?'<a href="booking-guide.html">How to book without a Korean phone</a><br>':''}<a href="${gm}" target="_blank" rel="noopener">Google Maps</a> · <a href="${nm}" target="_blank" rel="noopener">Naver Map (best in Korea)</a>${/^https?:\/\//.test(o.link||'')?` · <a href="${esc(o.link)}" target="_blank" rel="noopener">Official page</a>`:''}</span></div></button>`}
+ return `<button class="card${o.id===sel?' on':''}" data-id="${esc(o.id)}" id="c-${esc(o.id)}">${ph(o)}<div><span class="sv${SV.has(o.id)?' on':''}" data-sv="${esc(o.id)}" role="checkbox" aria-checked="${SV.has(o.id)}" aria-label="Save" title="Save to your list">${SV.has(o.id)?'♥':'♡'}</span><h3>${nb(o)}${esc(tt(o))}${o.title&&o.title_ko?`<span class="ko">${esc(o.title_ko)}</span>`:''}</h3><p class="meta">${esc(place)}${o.area?' · '+esc(o.area):''} · ${fmt(D(o.start))}${o.end!==o.start?' to '+fmt(D(o.end)):''}</p><span class="tags">${tags.join('')}</span><span class="more">${o.tip?esc(o.tip)+'<br>':''}${o.station?'Subway: '+esc(o.station)+'<br>':''}${o.times_ko?'Times: '+esc(times(o.times_ko))+'<br>':''}${o.fee_ko?'Fee (Korean): '+esc(o.fee_ko)+'<br>':''}${o.book&&o.book!=='walk'?'<a href="booking-guide.html">How to book without a Korean phone</a><br>':''}<a href="${gm}" target="_blank" rel="noopener">Google Maps</a> · <a href="${nm}" target="_blank" rel="noopener">Naver Map (best in Korea)</a>${/^https?:\/\//.test(o.link||'')?` · <a href="${esc(o.link)}" target="_blank" rel="noopener">Official page</a>`:''}</span></div></button>`}
 function render(){const v=shown();v.sort((a,b)=>score(b)-score(a)||D(a.end)-D(b.end));for(const k in rank)delete rank[k];v.forEach((o,i)=>rank[o.id]=i+1);
- if(sortBy==='end')v.sort((a,b)=>D(a.end)-D(b.end));else if(sortBy==='new')v.sort((a,b)=>D(a.start)-D(b.start)||D(a.end)-D(b.end));if(me)v.sort((a,b)=>km(a)-km(b));$('fn').textContent=flt.size?`(${flt.size})`:'';picks(v);
+ if(sortBy==='end')v.sort((a,b)=>D(a.end)-D(b.end));else if(sortBy==='new')v.sort((a,b)=>D(a.start)-D(b.start)||D(a.end)-D(b.end));if(me)v.sort((a,b)=>km(a)-km(b));$('fn').textContent=(flt.size-flt.has('saved'))?`(${flt.size-flt.has('saved')})`:'';picks(v);
  $('count').textContent=`${v.length} event${v.length===1?'':'s'}`;
  const sh=Math.min(v.length,lim,200),selI=sel?v.findIndex(o=>o.id===sel):-1;lim=30;const n2=Math.max(sh,selI+1);
- $('list').innerHTML=v.length?v.slice(0,n2).map(card).join('')+(v.length>n2?`<button class="chip s more-btn" id="morebtn" type="button">Show ${Math.min(30,v.length-n2)} more of ${v.length-n2}</button>`:''):'<p class="empty">Nothing matches. Try a longer date range or fewer filters.</p>';
+ $('list').innerHTML=(flt.has('saved')&&v.length?`<div class="svbar"><b>${v.length} saved</b><button id="svics" type="button">📅 Add all to calendar</button><button id="svcopy" type="button">📋 Copy list</button></div>`:'')+(v.length?v.slice(0,n2).map(card).join('')+(v.length>n2?`<button class="chip s more-btn" id="morebtn" type="button">Show ${Math.min(30,v.length-n2)} more of ${v.length-n2}</button>`:''):(flt.has('saved')?'<p class="empty">Tap ♡ on any event to save it here. Saved events stay on this device.</p>':'<p class="empty">Nothing matches. Try a longer date range or fewer filters.</p>'));
  layer.clearLayers();for(const k in marks)delete marks[k];
  for(const o of [...v].sort((a,b)=>rank[b.id]-rank[a.id])){const r=rank[o.id],big=r<=NUM,c=(o.src==='curated'?' cur':'')+(o.id===sel?' on':'');
   const m=L.marker([o.lat,o.lng],{icon:L.divIcon({className:'',html:big?`<div class="pin${c}">${r}</div>`:`<div class="dot sm${c}"></div>`,iconSize:big?[26,26]:[11,11]}),title:(big?r+'. ':'')+(o.title||o.title_ko),zIndexOffset:big?1000-r:0});m.on('click',()=>pick(o.id,false));m.addTo(layer);marks[o.id]=m}}
@@ -188,6 +199,8 @@ function picks(v){const P=[...v].sort((a,b)=>rank[a.id]-rank[b.id]).slice(0,10);
  $('why').textContent=`Numbers match the map. Ranked by event type, how well-known the venue is, and places we checked${E.some(o=>o.pop!=null)?', plus Korean search interest':''}. Local classes and sign-up notices are hidden (see Filters).`}
 $('pickrow').addEventListener('click',e=>{const c=e.target.closest('button');if(!c)return;pick(c.dataset.id,true);$('map').scrollIntoView({block:'start',behavior:'smooth'})});
 $('sort').addEventListener('change',e=>{sortBy=e.target.value;render()});
+$('svbtn').addEventListener('click',()=>{flt.has('saved')?flt.delete('saved'):flt.add('saved');$('svbtn').setAttribute('aria-pressed',flt.has('saved'));sel=null;render()});
+$('nwbar').addEventListener('click',e=>{if(e.target.id==='nwx'){$('nwbar').hidden=true;return}if(e.target.id==='nwgo'){flt.add('new');when='all';for(const c of $('when').children)c.setAttribute('aria-pressed',c.dataset.f===when);for(const c of $('what').children)c.setAttribute('aria-pressed',flt.has(c.dataset.c));$('nwbar').hidden=true;render();$('lcol').scrollIntoView({behavior:'smooth',block:'start'})}});
 let meMark=null;
 $('near').addEventListener('click',()=>{const b=$('near');if(!navigator.geolocation){b.textContent='Location not available';return}b.textContent='📍 Finding you…';
  navigator.geolocation.getCurrentPosition(p=>{me=[p.coords.latitude,p.coords.longitude];b.textContent='📍 Sorted by distance';b.setAttribute('aria-pressed','true');
@@ -196,7 +209,12 @@ $('near').addEventListener('click',()=>{const b=$('near');if(!navigator.geolocat
 $('where').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;reg=b.dataset.r;for(const c of $('where').children)c.setAttribute('aria-pressed',c===b);sel=null;map.fitBounds(REG[reg]);render()});
 $('when').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;when=b.dataset.f;for(const c of $('when').children)c.setAttribute('aria-pressed',c===b);sel=null;render()});
 $('what').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.c;flt.has(k)?flt.delete(k):flt.add(k);b.setAttribute('aria-pressed',flt.has(k));sel=null;render()});
-$('list').addEventListener('click',e=>{if(e.target.closest('a'))return;if(e.target.id==='morebtn'){const n=$('list').querySelectorAll('.card').length;lim=n+30;const y=scrollY,ly=$('list').scrollTop;render();scrollTo(0,y);$('list').scrollTop=ly;return}const c=e.target.closest('.card');if(c)pick(c.dataset.id,true)});
+$('list').addEventListener('click',e=>{const h=e.target.closest('[data-sv]');if(h){e.stopPropagation();const id=h.dataset.sv;SV.has(id)?SV.delete(id):SV.add(id);LS.set('nt_kw_saved',[...SV]);svn();if(typeof gtag=='function')gtag('event','korea_save',{on:SV.has(id)});h.classList.toggle('on',SV.has(id));h.textContent=SV.has(id)?'♥':'♡';h.setAttribute('aria-checked',SV.has(id));if(flt.has('saved'))render();return}
+ if(e.target.id==='svics'){const L=E.filter(o=>SV.has(o.id)),z=d=>d.replace(/-/g,''),nx=d=>{const x=new Date(d+'T00:00:00');x.setDate(x.getDate()+1);return iso(x).replace(/-/g,'')},ic=t=>String(t||'').replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,' ');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NavalTool//Korea this week//EN',...L.flatMap(o=>['BEGIN:VEVENT','UID:'+o.id+'@navaltool.com','DTSTAMP:'+z(iso(t0))+'T000000Z','DTSTART;VALUE=DATE:'+z(o.start),'DTEND;VALUE=DATE:'+nx(o.end),'SUMMARY:'+ic(tt(o)),'LOCATION:'+ic(o.place||o.place_ko),'DESCRIPTION:'+ic((o.tip||'')+' https://www.google.com/maps/search/?api=1&query='+o.lat+','+o.lng),'END:VEVENT']),'END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='korea-this-week.ics';a.click();return}
+ if(e.target.id==='svcopy'){const L=E.filter(o=>SV.has(o.id)).map(o=>`${tt(o)} · ${o.place||o.place_ko||''} · ${fmt(D(o.start))}${o.end!==o.start?' to '+fmt(D(o.end)):''} · https://www.google.com/maps/search/?api=1&query=${o.lat},${o.lng}`).join('\n');navigator.clipboard&&navigator.clipboard.writeText(L+'\n\nhttps://navaltool.com/korea/');e.target.textContent='Copied ✓';return}
+ if(e.target.closest('a'))return;if(e.target.id==='morebtn'){const n=$('list').querySelectorAll('.card').length;lim=n+30;const y=scrollY,ly=$('list').scrollTop;render();scrollTo(0,y);$('list').scrollTop=ly;return}const c=e.target.closest('.card');if(c)pick(c.dataset.id,true)});
 for(const c of $('when').children)c.setAttribute('aria-pressed',c.dataset.f===when);
 const kst=()=>new Date(Date.now()+(new Date().getTimezoneOffset()+540)*6e4);
 const isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -210,7 +228,7 @@ fetch('data/trends.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(t=
 const dedupe=list=>{const pr={curated:0,seoul:1,kto:2,kopis:3},kept=[];const k=o=>String(o.title||o.title_ko||'').toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z0-9가-힣]/g,'').slice(0,14);
  list.slice().sort((a,b)=>(pr[a.src]??9)-(pr[b.src]??9)).forEach(o=>{if(!kept.some(x=>k(x)===k(o)&&Math.abs(x.lat-o.lat)<.01&&Math.abs(x.lng-o.lng)<.012))kept.push(o)});return kept};
 {const hn=/[#&]near=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/.exec(location.hash);if(hn){me=[+hn[1],+hn[2]];reg=Object.keys(REG).find(k=>k!=='all'&&(([[a,b],[c,d]])=>me[0]>=a&&me[0]<=c&&me[1]>=b&&me[1]<=d)(REG[k]))||'all';for(const c of $('where').children)c.setAttribute('aria-pressed',c.dataset.r===reg);$('near').textContent='📍 Sorted by distance';$('near').setAttribute('aria-pressed','true');meMark=L.circleMarker(me,{radius:8,color:'#fff',weight:3,fillColor:'#0a5cff',fillOpacity:1}).addTo(map);map.setView(me,14)}}
-fetch('data/events.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{E=dedupe(d.events||[]);$('upd').textContent=d.updated?` (last update ${d.updated})`:'';render()}).catch(()=>{$('count').textContent='Could not load events. Please refresh.'});
+fetch('data/events.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{E=dedupe(d.events||[]);$('upd').textContent=d.updated?` (last update ${d.updated})`:'';render();svn();const nn=E.filter(o=>inReg(o)&&isNew(o)&&!junk(o)).length;if(nn){const b=$('nwbar');b.hidden=false;b.innerHTML=`<span>🆕 <b>${nn} new</b> in ${({seoul:'Seoul',busan:'Busan',jeju:'Jeju',all:'Korea'})[reg]} ${lastV?'since your last visit':'this week'}</span><button type="button" id="nwgo">Show them</button><span class="hint">♡ Save events to build your trip list</span><button type="button" class="x" id="nwx" aria-label="Close">✕</button>`}}).catch(()=>{$('count').textContent='Could not load events. Please refresh.'});
 }
 </script>
 <p class="nt-foot" style="text-align:center;font-size:13px;color:#7a8594;margin:28px 0 18px">Korea this week is part of <a href="/">NavalTool</a>, free marine and travel tools · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></p>
