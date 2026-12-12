@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korean Age Calculator, Zodiac and Your Korean Name</title>
+<meta name="description" content="How old are you in Korea? See your Korean age, international age and zodiac sign, find out whether to say oppa, hyeong, nuna or eonni, and get your name in Hangul plus a Korean name with its meaning.">
+<link rel="canonical" href="https://navaltool.com/korea/korean-age.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Korean Age Calculator, Zodiac and Your Korean Name", "url": "https://navaltool.com/korea/korean-age.html", "description": "How old are you in Korea? See your Korean age, international age and zodiac sign, find out whether to say oppa, hyeong, nuna or eonni, and get your name in Hangul plus a Korean name with its meaning.", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0"}}]}</script>
+<meta property="og:title" content="Korean Age Calculator, Zodiac and Your Korean Name"><meta property="og:description" content="How old are you in Korea? See your Korean age, international age and zodiac sign, find out whether to say oppa, hyeong, nuna or eonni, and get your name in Hangul plus a Korean name with its meaning."><meta property="og:url" content="https://navaltool.com/korea/korean-age.html"><meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111418);--ink:light-dark(#16181d,#eceef2);--mut:light-dark(#5d6470,#9aa3b0);--soft:light-dark(#f3f1ea,#1b2027);--red:#d7263d;--jade:light-dark(#0f8a6a,#3fc29b);--line:light-dark(#e3e1da,#2a313a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans KR",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:clamp(18px,4vw,44px) 18px}
+a{color:var(--red)}h1{font:400 clamp(30px,6vw,46px)/1.1 "Black Han Sans",sans-serif;margin:8px 0 10px}
+h2{font-size:21px;margin:30px 0 6px}.mut{color:var(--mut);font-size:15px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:500}.ok{color:var(--jade);font-weight:700}.warn{color:var(--red);font-weight:700}
+.box{background:var(--soft);border-radius:14px;padding:14px 16px;margin:14px 0}
+@media(max-width:600px){thead{display:none}tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}td{border:0;padding:2px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.pc{text-align:left;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--soft);color:var(--ink);font:inherit;cursor:pointer;min-height:44px}.pc .k{display:block;font-size:20px;font-weight:700}.pc .e{display:block;color:var(--mut);font-size:14px;margin-top:4px}#big{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;justify-content:center;padding:24px;z-index:9;text-align:center}#big.on{display:flex}#bk{font-size:clamp(34px,9vw,72px);font-weight:700;line-height:1.25;word-break:keep-all}#be{color:var(--mut);margin-top:14px}#big button,.addr button{margin-top:22px;min-height:48px;border-radius:24px;border:0;background:var(--ink);color:var(--bg);font:500 16px "Noto Sans KR",sans-serif;padding:0 22px;align-self:center}.addr{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.addr input{flex:1 1 220px;min-height:48px;font-size:16px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}.addr button{margin-top:0}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;background:var(--bg)}
+label{display:block;font-size:14px;color:var(--mut);margin:8px 0 4px}
+input,select{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;max-width:260px;min-height:44px}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 6px}
+.tile{background:var(--soft);border-radius:14px;padding:12px 14px}.tile small{display:block;color:var(--mut);font-size:13px}.tile b{font-size:26px;line-height:1.2}.tile span{display:block;font-size:13.5px;color:var(--mut)}
+.tile.hl{background:#16181d;color:#fff}.tile.hl small,.tile.hl span{color:#cfd3da}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}.seg button{font:inherit;border:0;background:none;color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}.seg button[aria-pressed=true]{background:#16181d;color:#fff}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 16px;min-height:44px;background:var(--red);color:#fff;cursor:pointer}.btn.g{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.namecard{border-radius:18px;padding:22px 18px;text-align:center;background:linear-gradient(160deg,#0b2545,#13457a);color:#fff;margin:14px 0}
+.namecard .ko{font:400 clamp(44px,13vw,72px)/1.1 "Black Han Sans",sans-serif;letter-spacing:2px}.namecard .ro{font-size:19px;margin-top:4px}.namecard .me{font-size:15px;color:#cfe0f5;margin-top:10px;line-height:1.5}
+.say{font-size:22px;font-weight:700}.say em{font-style:normal;color:var(--red)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}.tabs a{padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500}
+.saved{font-size:14px;color:var(--mut);margin-top:10px}
+.zo{font-size:34px}
+
+</style><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c,ad_storage:c,ad_user_data:c,ad_personalization:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-J9FYN22C56');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5115778350829365" crossorigin="anonymous"></script>
+</head><body><main>
+<p class="mut"><a href="./">← Korea this week map</a> · <a href="korean-age.html">Korean age & name</a> · <a href="shopping.html">What to buy</a> · <a href="budget.html">Trip budget</a> · <a href="booking-guide.html">Booking</a> · <a href="transport-guide.html">Getting around</a> · <a href="phrases.html">Phrases</a> · <a href="quiet-days.html">Quiet days</a></p>
+
+<h1>Korean age, zodiac and your Korean name</h1>
+<p class="mut">How old are you in Korea, what do you call someone older, and what would your name be in Korean? Everything stays on this device.</p>
+<div class="tabs"><a href="#age">🎂 Korean age</a><a href="#call">🗣 What do I call them?</a><a href="#name">✍️ My Korean name</a></div>
+
+<h2 id="age">How old am I in Korea?</h2>
+<div class="card">
+<div class="row"><div><label for="bd">Your birthday</label><input id="bd" type="date" min="1920-01-01"></div></div>
+<div id="ageOut"></div>
+</div>
+<div class="box"><b>Which age do Koreans actually use?</b><br>Since 28 June 2023 the law and official papers use <b>international age</b>, the same as everywhere else. In everyday talk many people still say the traditional <b>Korean age</b> (1 at birth, plus 1 every New Year's Day), so the question "How old are you?" often means that one. A few rules use <b>year age</b> (this year minus birth year): buying alcohol and cigarettes is allowed from 1 January of the year you turn 19.</div>
+
+<h2 id="call">What do I call them?</h2>
+<div class="card">
+<p class="mut" style="margin-top:0">Koreans compare birth years, not birthdays. Pick yours and theirs.</p>
+<div class="row">
+<div><label>I am</label><div class="seg" id="meG"><button data-v="m" aria-pressed="true">a man</button><button data-v="f">a woman</button></div></div>
+<div><label for="meY">I was born in</label><input id="meY" type="number" min="1930" max="2026" inputmode="numeric" style="max-width:130px"></div>
+</div><div class="row">
+<div><label>They are</label><div class="seg" id="thG"><button data-v="m" aria-pressed="true">a man</button><button data-v="f">a woman</button></div></div>
+<div><label for="thY">They were born in</label><input id="thY" type="number" min="1930" max="2026" inputmode="numeric" style="max-width:130px"></div>
+</div>
+<div id="callOut"></div>
+</div>
+
+<h2 id="name">My Korean name</h2>
+<div class="card">
+<div class="row"><div><label for="nm">Your first name</label><input id="nm" autocomplete="given-name" placeholder="e.g. Emma"></div>
+<div><label>Name style</label><div class="seg" id="nmS"><button data-v="any" aria-pressed="true">Any</button><button data-v="f">Feminine</button><button data-v="m">Masculine</button></div></div></div>
+<div id="nameOut"></div>
+</div>
+<div class="box"><b>How this works.</b> "Written in Hangul" shows how Koreans would spell the sound of your own name. "Your Korean name" picks a family name and a native Korean given name from your name and birthday, so you get the same one every time. The given names are real Korean words with the meanings shown. It is for fun: Koreans choose names with their family, often with Chinese characters.</div>
+<p class="mut">Zodiac signs follow the lunar year, so if you were born in January or early February your sign may be the previous year's.</p>
+
+</main><script>
+
+{const $=id=>document.getElementById(id),LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const S=Object.assign({bd:'',meG:'m',meY:'',thG:'m',thY:'',nm:'',nmS:'any'},LS.get('nt_kw_age',{}));
+const H=new URLSearchParams(location.hash.slice(1));if(H.get('n'))S.nm=H.get('n');if(H.get('b'))S.bd=H.get('b');
+const ZO=[['Monkey','원숭이','🐒'],['Rooster','닭','🐓'],['Dog','개','🐕'],['Pig','돼지','🐖'],['Rat','쥐','🐀'],['Ox','소','🐂'],['Tiger','호랑이','🐅'],['Rabbit','토끼','🐇'],['Dragon','용','🐉'],['Snake','뱀','🐍'],['Horse','말','🐎'],['Sheep','양','🐑']];
+const now=new Date(),Y=now.getFullYear();
+const save=()=>{LS.set('nt_kw_age',S);const q=new URLSearchParams();if(S.nm)q.set('n',S.nm);if(S.bd)q.set('b',S.bd);history.replaceState(null,'',q.toString()?'#'+q:location.pathname)};
+const seg=(id,key,fn)=>{const el=$(id);const set=()=>{for(const b of el.children)b.setAttribute('aria-pressed',b.dataset.v===S[key])};set();el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset.v;set();save();fn()})};
+function age(){const o=$('ageOut');if(!S.bd){o.innerHTML='<p class="mut">Pick your birthday to see all three ages.</p>';return}
+ const [y,m,d]=S.bd.split('-').map(Number);if(!y||y>Y){o.innerHTML='';return}
+ const had=(now.getMonth()+1>m)||(now.getMonth()+1===m&&now.getDate()>=d),intl=Y-y-(had?0:1),kor=Y-y+1,yr=Y-y,z=ZO[y%12];
+ const next=new Date(had?Y+1:Y,m-1,d),days=Math.ceil((next-now)/864e5);
+ const drink=y+19, canDrink=yr>=19;
+ o.innerHTML=`<div class="tiles"><div class="tile hl"><small>Korean age (everyday talk)</small><b>${kor}</b><span>say: ${kor}살 (${kor}-sal)</span></div>
+ <div class="tile"><small>International age (official)</small><b>${intl}</b><span>${days===365||days===366?'birthday today 🎉':'next birthday in '+days+' days'}</span></div>
+ <div class="tile"><small>Year age (alcohol, tobacco rule)</small><b>${yr}</b><span>${canDrink?'can buy alcohol in Korea':'can buy alcohol from 1 Jan '+drink}</span></div>
+ <div class="tile"><small>Zodiac sign (띠)</small><b><span class="zo" style="display:inline">${z[2]}</span> ${z[0]}</b><span>${z[1]}띠 · born in ${y}</span></div></div>
+ <p class="mut">On 1 January ${Y+1} your Korean age becomes <b>${kor+1}</b>, whatever your birthday is. People born in the same year (${String(y).slice(2)}년생) call each other 친구 (chingu, friend).</p>`;
+ if(!S.meY){S.meY=String(y);$('meY').value=S.meY;call()}}
+function call(){const o=$('callOut'),a=+S.meY,b=+S.thY;if(!a||!b){o.innerHTML='<p class="mut">Enter both birth years.</p>';return}
+ let h;if(b<a){const w=S.meG==='m'?(S.thG==='m'?['형','hyeong','older brother']:['누나','nuna','older sister']):(S.thG==='m'?['오빠','oppa','older brother']:['언니','eonni','older sister']);
+  h=`<p class="say">Call them <em>${w[0]}</em> (${w[1]})</p><p class="mut">They are ${a-b} year${a-b>1?'s':''} older by birth year. ${w[0]} means "${w[2]}" and is used for close older friends too, usually after their name: ${S.thG==='m'?'민준':'서연'} ${w[0]}. Until you are close, use their name + 씨 (ssi), or their job title, and speak politely (end sentences with -요).</p>`}
+ else if(b===a)h=`<p class="say">You are <em>동갑</em> (donggap): same age</p><p class="mut">Born in the same year, so you can be 친구 (chingu). Once you both agree, you drop the polite endings and use first names.</p>`;
+ else{const w=S.thG==='m'?'남동생 (namdongsaeng)':'여동생 (yeodongsaeng)';const me=S.thG==='m'?(S.meG==='m'?'형 (hyeong)':'누나 (nuna)'):(S.meG==='m'?'오빠 (oppa)':'언니 (eonni)');
+  h=`<p class="say">Just use their <em>name</em></p><p class="mut">They are ${b-a} year${b-a>1?'s':''} younger: your 동생 (dongsaeng; ${w}). You call them by name, and they may call you ${me}. Stay polite until you know each other.</p>`}
+ o.innerHTML=h}
+// --- names
+const HN={james:'제임스',john:'존',robert:'로버트',michael:'마이클',william:'윌리엄',david:'데이비드',richard:'리처드',joseph:'조셉',thomas:'토마스',charles:'찰스',chris:'크리스',christopher:'크리스토퍼',daniel:'다니엘',matthew:'매튜',anthony:'앤서니',mark:'마크',paul:'폴',steven:'스티븐',andrew:'앤드루',kevin:'케빈',brian:'브라이언',george:'조지',edward:'에드워드',ryan:'라이언',jacob:'제이콥',eric:'에릭',jonathan:'조나단',justin:'저스틴',scott:'스콧',brandon:'브랜든',benjamin:'벤자민',ben:'벤',samuel:'사무엘',sam:'샘',alexander:'알렉산더',alex:'알렉스',patrick:'패트릭',jack:'잭',henry:'헨리',adam:'아담',nathan:'네이선',peter:'피터',noah:'노아',liam:'리암',oliver:'올리버',lucas:'루카스',ethan:'이든',mason:'메이슨',logan:'로건',leo:'레오',max:'맥스',oscar:'오스카',tom:'톰',mike:'마이크',tony:'토니',luke:'루크',jason:'제이슨',aaron:'애런',carlos:'카를로스',juan:'후안',luis:'루이스',jose:'호세',pedro:'페드로',mohammed:'무함마드',muhammad:'무함마드',ali:'알리',omar:'오마르',ahmed:'아흐메드',ivan:'이반',pierre:'피에르',hans:'한스',marco:'마르코',mary:'메리',patricia:'패트리샤',jennifer:'제니퍼',linda:'린다',elizabeth:'엘리자베스',barbara:'바바라',susan:'수잔',jessica:'제시카',sarah:'사라',karen:'캐런',lisa:'리사',nancy:'낸시',betty:'베티',sandra:'산드라',ashley:'애슐리',emily:'에밀리',donna:'도나',michelle:'미셸',carol:'캐럴',amanda:'아만다',melissa:'멜리사',stephanie:'스테파니',rebecca:'레베카',laura:'로라',sharon:'샤론',cynthia:'신시아',amy:'에이미',anna:'안나',emma:'엠마',olivia:'올리비아',ava:'에이바',sophia:'소피아',sofia:'소피아',isabella:'이사벨라',mia:'미아',charlotte:'샬럿',amelia:'아멜리아',harper:'하퍼',evelyn:'에블린',grace:'그레이스',chloe:'클로이',victoria:'빅토리아',lily:'릴리',hannah:'한나',natalie:'나탈리',zoe:'조이',julia:'줄리아',kate:'케이트',katie:'케이티',rachel:'레이첼',nicole:'니콜',maria:'마리아',marie:'마리',alice:'앨리스',lucy:'루시',ella:'엘라',jane:'제인',helen:'헬렌',anne:'앤',ann:'앤',claire:'클레어',diana:'다이애나',eva:'에바',irene:'아이린',jenny:'제니',rose:'로즈',ruby:'루비',sara:'사라',tina:'티나',vanessa:'바네사',yuki:'유키',sakura:'사쿠라',mei:'메이',fatima:'파티마',aisha:'아이샤',ana:'아나',camila:'카밀라',elena:'엘레나',ines:'이네스',nina:'니나',olga:'올가'};
+const V=[['eau','오'],['oo','우'],['ee','이'],['ea','이'],['ae','에'],['ai','에이'],['ay','에이'],['ou','아우'],['ow','오'],['oa','오'],['au','오'],['ie','이'],['ey','이'],['a','아'],['e','에'],['i','이'],['o','오'],['u','우'],['y','이']];
+const CI={b:0x3142,c:0x314b,d:0x3137,f:0x314d,g:0x3131,h:0x314e,j:0x3148,k:0x314b,l:0x3139,m:0x3141,n:0x3134,p:0x314d,q:0x314b,r:0x3139,s:0x3145,t:0x314c,v:0x3142,w:0x3147,x:0x3145,z:0x3148,ch:0x314a,sh:0x3145,th:0x3145,ph:0x314d};
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',JUNG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ',VJ={'아':'ㅏ','에':'ㅔ','이':'ㅣ','오':'ㅗ','우':'ㅜ','으':'ㅡ'};
+function guess(n){n=n.toLowerCase().replace(/[^a-z]/g,'');let out='',i=0;const syl=(c,v,f)=>String.fromCharCode(0xAC00+(CHO.indexOf(c)*21+JUNG.indexOf(v))*28+(f||0));
+ const FIN={n:4,m:16,l:8,ng:21},isV=ch=>!!ch&&'aeiouy'.includes(ch);n=n.replace(/^chr/,'kr').replace(/ck/g,'k').replace(/ph/g,'f').replace(/(.)\1/g,'$1').replace(/([^aeiou])e$/,n.length>3?'$1':'$1e');
+ while(i<n.length){let c='ㅇ',two=n.substr(i,2);if(CI[two]){c=String.fromCharCode(CI[two]);i+=2}else if(CI[n[i]]&&!'aeiouy'.includes(n[i])){c=String.fromCharCode(CI[n[i]]);i++}
+  let vv=null;for(const [p,h] of V){if(n.startsWith(p,i)){vv=h;i+=p.length;break}}
+  if(!vv){out+=syl(c,'ㅡ');continue}
+  const first=vv[0],rest=vv.slice(1);let fin=0;const nx=n.substr(i,2);
+  if(!rest){if(nx==='ng'&&!isV(n[i+2])){fin=21;i+=2}else if(FIN[n[i]]&&!isV(n[i+1])){fin=FIN[n[i]];i++}}
+  out+=syl(c,VJ[first],fin)+rest}
+ return out}
+const FAM=[['김','Kim'],['이','Lee'],['박','Park'],['최','Choi'],['정','Jung'],['강','Kang'],['조','Cho'],['윤','Yoon'],['장','Jang'],['임','Lim'],['한','Han'],['오','Oh'],['서','Seo'],['신','Shin'],['권','Kwon'],['송','Song']];
+const GIV=[['하늘','Haneul','sky','n'],['바다','Bada','sea','n'],['가람','Garam','river','n'],['나래','Narae','wings','f'],['이슬','Iseul','dew','f'],['보람','Boram','something worthwhile','n'],['슬기','Seulgi','wisdom','f'],['한결','Hangyeol','steady, always the same','m'],['누리','Nuri','the world','n'],['마루','Maru','summit, the highest place','m'],['새벽','Saebyeok','dawn','n'],['한별','Hanbyeol','one big star','n'],['은별','Eunbyeol','silver star','f'],['샛별','Saetbyeol','morning star','f'],['단비','Danbi','welcome rain after a dry spell','f'],['봄','Bom','spring','f'],['가을','Gaeul','autumn','n'],['겨울','Gyeoul','winter','n'],['여름','Yeoreum','summer','n'],['미르','Mireu','dragon (old Korean)','m'],['라온','Raon','joyful (old Korean)','n'],['소리','Sori','sound, voice','f'],['노을','Noeul','sunset glow','n'],['여울','Yeoul','the shallows of a stream','f'],['다솜','Dasom','love (old Korean)','f'],['빛나','Bitna','shining','f'],['아름','Areum','beauty','f'],['힘찬','Himchan','full of strength','m'],['나라','Nara','country','f'],['솔','Sol','pine tree','n'],['하람','Haram','precious gift from the sky','n'],['다온','Daon','all good things come','n'],['한솔','Hansol','a tall pine','m'],['보라','Bora','purple','f'],['아라','Ara','sea (poetic)','f'],['두리','Duri','together, the two of us','n'],['한울','Hanul','the great sky','m'],['초롱','Chorong','bright and clear','f'],['푸름','Pureum','the blue-green of sea and forest','n'],['우람','Uram','big and sturdy','m']];
+function hash(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function name(){const o=$('nameOut'),n=S.nm.trim();if(!n){o.innerHTML='<p class="mut">Type your first name.</p>';return}
+ const key=n.toLowerCase().replace(/[^a-z]/g,''),isK=/[가-힣]/.test(n),hg=isK?n:(HN[key]||''),gs=!hg&&key?guess(key):'';
+ const h=hash(key+'|'+S.bd),pool=GIV.filter(g=>S.nmS==='any'||g[3]==='n'||g[3]===S.nmS),fam=FAM[h%FAM.length],g=pool[(h>>>5)%pool.length];
+ const safe=n.replace(/[<>&"]/g,'');
+ o.innerHTML=(hg||gs?`<div class="tiles"><div class="tile"><small>${safe} written in Hangul${hg?'':' (rough guess by sound)'}</small><b>${hg||gs}</b><span>${hg?'how Koreans usually spell it':'ask a Korean friend to check the spelling'}</span></div></div>`:'')+
+ `<div class="namecard" id="nc"><div class="me">Your Korean name</div><div class="ko">${fam[0]}${g[0]}</div><div class="ro">${fam[1]} ${g[1]}</div><div class="me"><b>${g[0]}</b> means "${g[2]}". ${fam[0]} (${fam[1]}) is one of Korea's most common family names.<br>Introduce yourself: 저는 ${fam[0]}${g[0]}입니다 (jeoneun ${fam[1]} ${g[1]} imnida)</div></div>
+ <div class="acts"><button class="btn" id="shr">Share my Korean name</button><button class="btn g" id="again">Try another</button></div><p class="saved">💾 Saved on this device. Open this page again and your name is still here.</p>`;
+ $('shr').onclick=async()=>{const t=`My Korean name is ${fam[0]}${g[0]} (${fam[1]} ${g[1]}): "${g[2]}". What's yours?`,u='https://navaltool.com/korea/korean-age.html#name';try{if(navigator.share){await navigator.share({text:t,url:u})}else{await navigator.clipboard.writeText(t+' '+u);$('shr').textContent='Copied ✓'}}catch(e){}if(typeof gtag=='function')gtag('event','korea_name_share')};
+ $('again').onclick=()=>{S.nmS=S.nmS==='any'?'f':S.nmS==='f'?'m':'any';for(const b of $('nmS').children)b.setAttribute('aria-pressed',b.dataset.v===S.nmS);save();name()}}
+$('bd').value=S.bd;$('bd').max=new Date().toISOString().slice(0,10);$('meY').value=S.meY;$('thY').value=S.thY;$('nm').value=S.nm;
+$('bd').addEventListener('input',e=>{S.bd=e.target.value;save();age();name()});
+$('meY').addEventListener('input',e=>{S.meY=e.target.value;save();call()});$('thY').addEventListener('input',e=>{S.thY=e.target.value;save();call()});
+let t;$('nm').addEventListener('input',e=>{S.nm=e.target.value;clearTimeout(t);t=setTimeout(()=>{save();name()},250)});
+seg('meG','meG',call);seg('thG','thG',call);seg('nmS','nmS',name);age();call();name();}
+
+</script><p class="nt-foot" style="text-align:center;font-size:13px;color:#7a8594;margin:28px 0 18px">Korea this week is part of <a href="/">NavalTool</a>, free marine and travel tools · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></p>
+</body></html>
