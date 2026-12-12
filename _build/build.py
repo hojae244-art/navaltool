@@ -323,7 +323,7 @@ def related(path, lang):
     pre = "" if lang == "en" else "ko/"
     gl = [g for g in GUIDES if g[1] == path]
     gh = "".join(f'<div class="callout"><b>{"Read the guide" if lang == "en" else "해설 글 읽기"}:</b> <a href="{{{{P}}}}{pre}guides/{g[0]}/">{(g[2] if lang == "en" else g[3])[0]}</a></div>' for g in gl)
-    return gh + f'<section class="related"><h2>{"Related tools" if lang == "en" else "관련 도구"}</h2>' + tool_cards(lang, pick) + '</section>' + support_card(lang)
+    return gh + f'<section class="related"><h2>{"Related tools" if lang == "en" else "관련 도구"}</h2>' + tool_cards(lang, pick) + '</section>' + feedback_card(lang) + support_card(lang)
 
 FOOT = {"en": ("About", "Privacy Policy", "Contact",
                "All calculations run in your browser; nothing you enter is sent to a server. Results are estimates for preliminary design and planning only. Always verify against approved stability booklets, sea trial data and class rules."),
@@ -337,6 +337,14 @@ SUPPORT = {"en": ("Support NavalTool on Ko-fi", "Found this useful?", "NavalTool
            "ko": ("Ko-fi로 후원하기", "도움이 되셨나요?", "NavalTool은 개인이 여가 시간에 만드는 무료 사이트입니다. Ko-fi로 커피 한 잔 후원해 주시면 무료 유지와 새 도구 추가에 큰 힘이 됩니다.")}
 def kofi_btn(lang, where):
     return f'<a class="kofi-btn" href="{KOFI_URL}" target="_blank" rel="noopener" data-kofi="{where}">{CUP}<span>{SUPPORT[lang][0]}</span></a>'
+FB = {"en": ("Was this useful?", "👍 Yes", "👎 Not really", "Thanks for the vote.", "What went wrong? Tell us", "Report a wrong value or suggest an idea"),
+      "ko": ("도움이 되셨나요?", "👍 네", "👎 아쉬워요", "의견 고마워요.", "무엇이 아쉬웠는지 알려 주세요", "틀린 값 제보·아이디어 보내기")}
+def feedback_card(lang):
+    q, y, n, th, why, rep = FB[lang]
+    pre = "" if lang == "en" else "ko/"
+    return (f'<aside class="fb" data-fbbox data-thanks="{th}" data-why="{why}"><b>{q}</b>'
+            f'<button type="button" data-fb="up">{y}</button><button type="button" data-fb="down">{n}</button>'
+            f'<span class="fbmsg" hidden></span><a class="fbl" href="{{{{P}}}}{pre}contact.html">{rep}</a></aside>')
 def support_card(lang):
     lbl, q, txt = SUPPORT[lang]
     return f'<aside class="support"><div><b>{q}</b><p>{txt}</p></div>{kofi_btn(lang, "tool")}</aside>'
