@@ -4,6 +4,11 @@
   if (btn && nav) btn.addEventListener('click', function () {
     var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o ? 'true' : 'false');
   });
+  if (btn && nav) document.addEventListener('click', function (e) {
+    if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+  });
+  // Port / list boxes: select the old text on focus so typing replaces it.
+  document.addEventListener('focusin', function (e) { var el = e.target; if (el.tagName === 'INPUT' && el.getAttribute('list') && el.value) { try { el.select(); } catch (x) {} } });
   // Live update: any container with data-live="buttonId" re-runs that button when an input changes.
   document.querySelectorAll('[data-live]').forEach(function (box) {
     var ids = box.getAttribute('data-live').split(' ');
@@ -296,4 +301,39 @@ document.querySelectorAll('.pagehead .lead').forEach(function (l) {
     const g2 = d.querySelector('.grid'); wraps.forEach((w) => { const og = w.parentElement; g2.appendChild(w); if (og !== grid && !og.children.length) og.remove(); });
     if (!grid.children.length) grid.remove();
   });
+})();
+
+/* Saved-on-this-device note on tools, and "Continue where you left off" on the home page. */
+(function () {
+  var ko = document.documentElement.lang === 'ko', LS = window.localStorage;
+  var get = function (k) { try { return LS.getItem(k); } catch (e) { return null; } };
+  var m = location.pathname.match(/^\/(?:ko\/)?([a-z0-9-]+)\/$/);
+  var form = document.querySelector('.tool .card:not(.out-card)');
+  if (m && form) {
+    var key = 'nt_last_' + m[1], shown = false;
+    var note = function (restored) {
+      if (shown || !get(key)) return; shown = true;
+      var p = document.createElement('p'); p.className = 'hint nt-saved';
+      p.innerHTML = '💾 ' + (restored ? (ko ? '<b>지난번 입력값을 불러왔어요.</b> ' : '<b>Your last inputs are back.</b> ') : '') +
+        (ko ? '입력값은 이 기기에 자동 저장돼서 다음에 와도 그대로예요. ' : 'Inputs are saved on this device, so they will be here next time. ') +
+        '<button type="button" class="linkbtn">' + (ko ? '처음 값으로' : 'Reset') + '</button>';
+      p.querySelector('button').addEventListener('click', function () { try { LS.removeItem(key); } catch (e) {} location.href = location.pathname; });
+      form.appendChild(p);
+    };
+    if (window.NT_RESTORED) note(true);
+    form.addEventListener('change', function () { setTimeout(function () { note(false); }, 900); });
+  }
+  var box = document.getElementById('resume'); if (!box) return;
+  var names = {}, list = [], html = '';
+  try { names = JSON.parse(box.getAttribute('data-names')); list = JSON.parse(get('nt_recent') || '[]'); } catch (e) {}
+  var route = get('nt_last_route');
+  list.forEach(function (slug) {
+    if (!names[slug]) return;
+    var sub = slug === 'sea-distance' && route ? route : (get('nt_last_' + slug) ? (ko ? '입력값 저장됨' : 'inputs saved') : '');
+    html += '<a href="' + slug + '/"><b>' + names[slug] + '</b>' + (sub ? '<span>' + sub.replace(/</g, '&lt;') + '</span>' : '') + '</a>';
+  });
+  var sv = []; try { sv = JSON.parse(get('nt_kw_saved') || '[]'); } catch (e) {}
+  if (sv.length) html += '<a href="/korea/"><b>♥ Korea this week</b><span>' + sv.length + (ko ? '개 찜함' : ' saved') + '</span></a>';
+  if (!html) return;
+  box.querySelector('.resume-row').innerHTML = html; box.hidden = false;
 })();

@@ -89,6 +89,7 @@
     if (stops.length > 2) q.set('via', stops.slice(1, -1).join('~'));
     ['speed', 'pass', 'margin', 'unit', 'csuez', 'cpan'].forEach((k) => q.set(k, $(k).value));
     history.replaceState(null, '', '#' + q.toString());
+    if (!window.NT_ROUTE) try { localStorage.setItem('nt_last_route', pname(stops[0]) + ' → ' + pname(stops[stops.length - 1])); } catch (e) {}
   }
 
   function route(stops, pass) {
