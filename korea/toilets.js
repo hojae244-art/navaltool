@@ -193,16 +193,19 @@ function render() {
       L.marker(p, {icon: L.divIcon({className: '', iconSize: [0, 0], html: `<span class="ring">${txt}</span>`}), interactive: false, keyboard: false}).addTo(rings);
     }
   }
-  const list = vis.slice(0, 30), maxD = Math.max(800, ...list.map(x => x.d));
+  const lim = matchMedia('(max-width:899px)').matches && !tMore ? 8 : 30;
+  const list = vis.slice(0, lim), maxD = Math.max(800, ...list.map(x => x.d));
   $('lh').textContent = list.length ? TX.showing(list.length, ref ? (me && ref === me ? TX.fromMe : (ref.label || TX.fromCenter)) : TX.fromCenter) : '';
   $('list').innerHTML = list.map(x => `<button class="row ${x.st.s}" data-i="${x.t.i}"><span class="bar" style="--w:${Math.max(4, x.d / maxD * 100).toFixed(1)}%"></span>
     <span class="r1"><b>${esc(nameMain(x.t))}</b><em>${fmtD(x.d)} · ${TX.walk(walkMin(x.d))}</em></span>
     <span class="r2"><span class="sd ${x.st.s}"></span>${esc(x.st.label)}${icons(x.t) ? ' · ' + icons(x.t) : ''}${x.t.c === 'metro' ? ' · 🚇' : ''}</span>
-    ${nameSub(x.t) ? `<span class="r3" lang="ko">${esc(nameSub(x.t))}</span>` : ''}</button>`).join('') || `<p class="mut">${TX.noneHere}</p>`;
+    ${nameSub(x.t) ? `<span class="r3" lang="ko">${esc(nameSub(x.t))}</span>` : ''}</button>`).join('') + (vis.length > lim && lim < 30 ? `<button type="button" class="more" id="tmore">${KO ? '더 보기' : 'Show more'} (${Math.min(30, vis.length) - lim})</button>` : '') || `<p class="mut">${TX.noneHere}</p>`;
   window._list = list.map(x => x.t);
   if (sel) panel(sel);
   saveHash();
 }
+let tMore = false;
+document.addEventListener('click', e => { if (e.target.id === 'tmore') { tMore = true; render(); } });
 function select(t, fly) {
   sel = t;
   if (fly) map.setView([t.lat, t.lng], Math.max(map.getZoom(), 17)); else render();

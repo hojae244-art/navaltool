@@ -65,7 +65,9 @@ h2{font-size:18px;margin:0 0 8px}
 .cell.typ{box-shadow:inset 0 0 0 2px light-dark(#ffffffaa,#00000066)}
 .cell.closed{background:repeating-linear-gradient(135deg,var(--hatch) 0 4px,transparent 4px 8px);color:var(--ink);border:1.5px solid var(--hatch)}
 .cell .hol{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px #fff}
-.cell .star{position:absolute;right:4px;bottom:3px;font-size:13px;line-height:1}
+.cell .star{position:absolute;right:4px;top:3px;font-size:12px;line-height:1}
+.cell .hol+.star{right:15px}
+.cell .d small{font-size:10px;font-weight:600}
 .L1{background:var(--l1);color:var(--t1)}.L2{background:var(--l2);color:var(--t2)}.L3{background:var(--l3);color:var(--t3)}.L4{background:var(--l4);color:var(--t4)}.L5{background:var(--l5);color:var(--t5)}
 .legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--mut);margin-top:10px;align-items:center}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
@@ -105,7 +107,7 @@ details.how summary{cursor:pointer;font-weight:700}
 footer{color:var(--mut);font-size:13.5px;margin-top:20px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:20px;font-size:14px;z-index:50}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(max-width:420px){.cell{min-height:48px;padding:3px 4px}.cell .m{font-size:9.5px}.tile b{font-size:14.5px}.tile{padding:8px}}
+@media(max-width:420px){.cell{min-height:48px;padding:3px 4px}.cell .m{font-size:9px;letter-spacing:-.2px}.cell .d small{display:block;font-size:9px;line-height:1.1}.tile b{font-size:14.5px}.tile{padding:8px}}
 @media (forced-colors:active){.cell{border:1px solid CanvasText}}
 </style><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <script>
@@ -240,7 +242,7 @@ function renderTiles(){const p=byId[focus];if(!p){$('tiles').innerHTML='';return
  $('tiles').innerHTML=(best?`<div class="tile"><small>${esc(t('t_quiet'))}</small><b>${esc(fmtD(best))}</b><span>${esc(t('lv')[info(p,best).l])}${tp}</span></div>`:'')+(worst?`<div class="tile"><small>${esc(t('t_busy'))}</small><b>${esc(fmtD(worst))}</b><span>${esc(t('lv')[info(p,worst).l])}${tp}</span></div>`:'')+third}
 function cellHTML(p,d,q3,small){const x=info(p,d),k=iso(d),on=day===k;
  const cls=x.closed?'closed':'L'+x.l;const tip=`${fmtD(d)}: ${x.closed?t('closed'):t('lv')[x.l]}${isHol(d)?' · '+t('hol'):''}`;
- const lab=small?`<span class="d">${d.getDate()}</span>`:`<span class="d">${d.getDate()}${d.getDate()===1||d===days()[0]?' '+esc(d.toLocaleDateString(lang==='ko'?'ko-KR':'en-GB',{month:'short'})):''}</span><span class="m">${x.closed?esc(t('closed')):esc(t('lv')[x.l])}</span>`;
+ const lab=small?`<span class="d">${d.getDate()}</span>`:`<span class="d">${d.getDate()}${d.getDate()===1||d===days()[0]?'<small> '+esc(d.toLocaleDateString(lang==='ko'?'ko-KR':'en-GB',{month:'short'}))+'</small>':''}</span><span class="m">${x.closed?esc(t('closed')):esc(t('lv')[x.l])}</span>`;
  return `<button class="cell ${cls}${x.typ&&!x.closed?' typ':''}${on?' on':''}" data-d="${k}" data-id="${esc(p.id)}" title="${esc(tip)}" aria-label="${esc(nm(p)+', '+tip)}">${lab}${isHol(d)?'<i class="hol"></i>':''}${q3.has(k)?'<span class="star" aria-hidden="true">★</span>':''}</button>`}
 function renderView(){const ds=days();$('vcal').setAttribute('aria-pressed',view==='cal');$('vcmp').setAttribute('aria-pressed',view==='cmp');
  if(!sel.length){$('view').innerHTML=`<p class="mut">${esc(t('noplace'))}</p>`;$('calfor').textContent='';return}
