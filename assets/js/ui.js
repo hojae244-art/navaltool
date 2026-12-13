@@ -190,7 +190,7 @@ document.querySelectorAll('.pagehead .lead').forEach(function (l) {
   var KEY = 'nt_recent', list = [];
   try { list = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
   var m = location.pathname.match(/^\/(?:ko\/)?([a-z0-9-]+)\/$/);
-  if (m && document.querySelector('.out-card, .wb-view, #out')) {
+  if (m && document.querySelector('.out-card, .wb-view, #out, [data-recent]')) {
     list = [m[1]].concat(list.filter(function (x) { return x !== m[1]; })).slice(0, 4);
     try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
   }
@@ -329,10 +329,18 @@ document.querySelectorAll('.pagehead .lead').forEach(function (l) {
   var route = get('nt_last_route');
   list.forEach(function (slug) {
     if (!names[slug]) return;
-    var sub = slug === 'sea-distance' && route ? route : (get('nt_last_' + slug) ? (ko ? '입력값 저장됨' : 'inputs saved') : '');
+    var pw = []; if (slug === 'port-week') { try { pw = JSON.parse(get('nt_pw_my') || '[]'); } catch (e) {} }
+    var sub = slug === 'sea-distance' && route ? route : pw.length ? (ko ? '내 항구 ' + pw.length + '곳' : pw.length + (pw.length === 1 ? ' port saved' : ' ports saved')) : (get('nt_last_' + slug) ? (ko ? '입력값 저장됨' : 'inputs saved') : '');
     html += '<a href="' + slug + '/"><b>' + names[slug] + '</b>' + (sub ? '<span>' + sub.replace(/</g, '&lt;') + '</span>' : '') + '</a>';
   });
+  var lp = null; try { lp = JSON.parse(get('nt_last_port') || 'null'); } catch (e) {}
+  if (lp && /^[a-z0-9-]+$/.test(lp.s || '')) html += '<a href="ports/' + lp.s + '/"><b>⚓ ' + String(ko ? lp.ko + '항' : 'Port of ' + lp.en).replace(/</g, '&lt;') + '</b><span>' + (ko ? '마지막으로 본 항구' : 'last port viewed') + '</span></a>';
   var sv = []; try { sv = JSON.parse(get('nt_kw_saved') || '[]'); } catch (e) {}
+  var trip = null; try { trip = JSON.parse(get('nt_kw_trip') || 'null'); } catch (e) {}
+  if (trip && /^\d{4}-\d\d-\d\d$/.test(trip.b || '') && new Date(trip.b + 'T23:59') >= new Date()) {
+    var fd = function (x) { var d = new Date(x + 'T12:00'); return d.toLocaleDateString(ko ? 'ko-KR' : 'en-GB', { day: 'numeric', month: 'short' }); };
+    html += '<a href="/korea/trip-planner.html"><b>🗓 ' + (ko ? '내 한국 여행' : 'My Korea trip') + '</b><span>' + fd(trip.a) + ' – ' + fd(trip.b) + '</span></a>';
+  }
   if (sv.length) html += '<a href="/korea/"><b>♥ Korea this week</b><span>' + sv.length + (ko ? '개 찜함' : ' saved') + '</span></a>';
   if (!html) return;
   box.querySelector('.resume-row').innerHTML = html; box.hidden = false;

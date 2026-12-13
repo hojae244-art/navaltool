@@ -1,0 +1,45 @@
+<h1>항구 2주 일정: 다음 2주에 쉬는 항구 한눈에</h1>
+<p class="lead">주요 항구 약 150곳의 앞으로 며칠을 한 화면에 모았어요. 나라별 공휴일과 주말, 이맘때의 계절 날씨 위험, 다가오는 규제 기한까지. 내 항구를 저장해 두면 매주 월요일 몇 초 만에 확인할 수 있어요.</p>
+<div class="card pw" id="pwRoot" data-recent data-hroot="{{P}}assets/holidays/" data-p="{{P}}">
+<div class="step"><i>1</i><span>어느 항구?</span></div>
+<div class="chips pw-reg" id="pwReg" role="group" aria-label="지역"><button type="button" data-r="all">전체</button><button type="button" data-r="my">★ 내 항구</button><button type="button" data-r="ea">동아시아</button><button type="button" data-r="sea">동남아시아</button><button type="button" data-r="sa">남아시아</button><button type="button" data-r="me">중동</button><button type="button" data-r="eu">유럽·지중해</button><button type="button" data-r="af">아프리카</button><button type="button" data-r="na">북미</button><button type="button" data-r="la">중남미</button><button type="button" data-r="oc">오세아니아</button></div>
+<div class="pw-bar">
+<div class="ph-find pw-find"><label for="pwAdd">내 항구 추가</label><input id="pwAdd" type="search" placeholder="내 항구 추가: 부산, 로테르담, 산투스, 중국…" autocomplete="off" aria-label="내 항구에 항구 추가" aria-autocomplete="list" aria-controls="pwSug" aria-expanded="false" role="combobox"><div class="ph-sugg" id="pwSug" role="listbox" hidden></div></div>
+<div class="grid pw-ctl">
+<div><label for="pwFrom">시작일</label><input id="pwFrom" type="date"></div>
+<div><label for="pwDays">기간</label><select id="pwDays"><option value="7">1주</option><option value="14" selected>2주</option><option value="30">30일</option></select></div>
+<div class="pw-tb"><button type="button" class="btn ghost" id="pwToday">오늘부터</button></div>
+</div>
+</div>
+<div class="chips pw-my" id="pwMy" aria-live="polite"></div>
+<p class="nt-saved pw-saved" id="pwSaved" hidden>💾 내 항구는 이 기기에 저장돼요. 언제든 이 페이지를 열면 다음 2주가 바로 보여요.</p>
+<div class="step"><i>2</i><span>어디가 쉬나</span></div>
+<div class="ph-sum" id="pwSum"></div>
+<div class="chips ph-view" id="pwView" role="group" aria-label="보기"><button type="button" data-v="grid" class="on">표</button><button type="button" data-v="list">날짜별 목록</button></div>
+<div id="pwOut"><div class="msg">공휴일 자료를 불러오는 중…</div></div>
+<div class="ph-daybox pw-day" id="pwDay" aria-live="polite"></div>
+<div class="step"><i>3</i><span>이 항구들의 계절 날씨</span></div>
+<div class="pw-seas" id="pwSeason"></div>
+<div class="step"><i>4</i><span>다가오는 규제 날짜</span></div>
+<ul class="pw-rules" id="pwRules"></ul>
+<p class="hint">EU 규제는 유럽 항구가 포함될 때 보여요. 내 배에 어떤 규제가 해당하는지는 <a href="{{P}}ko/regulation-timeline/">해운 규제 일정</a>에서 확인하세요.</p>
+<div class="ph-act"><button type="button" class="btn" id="pwIcs">공휴일을 내 달력에 넣기 (.ics)</button><button type="button" class="btn ghost" id="pwCopy">이 화면 링크 복사</button></div>
+</div>
+<div class="callout"><b>대리점에 꼭 확인하세요.</b> 이 페이지는 나라의 법정 공휴일과 주말만 보여 줘요. 항구는 공휴일에도 할증 작업을 하거나, 지역 휴일에 쉬거나, 운영 시간이 다를 수 있어요. 이슬람 명절은 추정 날짜라 하루이틀 달라질 수 있어요. 계절 위험은 장기 기후 경향이지 예보가 아니니, 출항 전에는 공식 기상 특보를 확인하세요.</div>
+<h2>이렇게 쓰세요</h2>
+<ul>
+<li><b>월요일 점검:</b> 자주 가는 항구를 추가해 두세요. 이 기기에 기억해 두었다가 다음에 열면 내 항구부터 보여 줘요.</li>
+<li><b>입항일을 정하기 전:</b> 주황색 칸을 누르면 공휴일 이름, 그날 쉬는 다른 나라, 그 나라 공휴일이 채워진 정박 기간 계산기로 가는 버튼이 나와요.</li>
+<li><b>팀과 공유:</b> "링크 복사"는 내 항구와 날짜를 그대로 담아서 동료도 같은 화면을 봐요.</li>
+<li><b>달력:</b> 보이는 항구의 공휴일을 받아 아웃룩, 구글, 애플 캘린더에 넣으세요.</li>
+</ul>
+<h2>색의 뜻</h2>
+<p>주황은 나라의 법정 공휴일, 회색은 그 나라의 주말(중동 여러 나라는 금·토), 연한 파랑은 평일이에요. 기간 안에서 공휴일이 빨리 오는 나라가 위에 오도록 정렬했어요. 기간 안에 공휴일이 없는 나라는 표 아래에 따로 적었어요.</p>
+<p>한 나라의 2026~2028년 전체 공휴일은 <a href="{{P}}ko/port-holidays/">항구 공휴일 달력</a>에서, 항해 일수는 <a href="{{P}}ko/sea-distance/">해상 거리 계산기</a>에서 볼 수 있어요.</p>
+<p class="small">공휴일 자료: 오픈소스 python-holidays(MIT 라이선스). 항구: NavalTool 항로망. 계절 위험: WMO, NOAA, 각국 기상청의 기후 설명을 요약. 규제 날짜: EU·IMO 공식 페이지, 2026년 12월 확인.</p>
+<script src="{{P}}assets/js/navaltool-data.js"></script>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/eca-route-data.js"></script>
+<script src="{{P}}assets/js/port-meta.js"></script>
+<script src="{{P}}assets/js/reg-timeline.js"></script>
+<script src="{{P}}assets/js/port-week.js"></script>
