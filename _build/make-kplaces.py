@@ -7,6 +7,7 @@ import json, math
 from urllib.parse import quote
 from kpage import K, NAV, FOOT, BK, head, esc
 from kplaces_data import A_LIST, TAGS
+from kscreen_data import P as KPL
 
 CITY = {"seoul": "Seoul", "busan": "Busan", "jeju": "Jeju"}
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
@@ -179,6 +180,13 @@ def page(a):
         b += f'</div><p class="more"><a href="trip-planner.html">Plan your days with holidays, crowds and events →</a></p></section>\n'
     else:
         b += '<p class="more"><a href="trip-planner.html">🗓 Plan your days with holidays, crowds and events →</a></p>\n'
+    # K-drama and K-pop places close by
+    kp = sorted(((km(a, {"lat": q[5], "lng": q[6]}), q) for q in KPL), key=lambda t: t[0])
+    kp = [(d, q) for d, q in kp if d <= 2.5][:4]
+    if kp:
+        b += '<section class="sec"><h2>K-drama &amp; K-pop spots nearby</h2><ul class="li">' + "".join(
+            f'<li><span class="ic" aria-hidden="true">{"🎬" if q[1] == "drama" else "🎤"}</span><span class="tx"><b>{esc(q[2])}</b>'
+            f'<small><span class="dist">{dtxt(d)}</span> · {esc(q[8])}</small></span><a class="go" href="kdrama-kpop.html#{q[0]}">On the map</a></li>' for d, q in kp) + '</ul></section>\n'
     # neighbours
     nb = sorted(((km(a, x), x) for x in A_LIST if x is not a and x["city"] == a["city"]), key=lambda t: t[0])[:4]
     b += '<section class="sec"><h2>Nearby neighborhoods</h2><div class="nb">' + "".join(
@@ -213,7 +221,7 @@ def index():
             b += (f'<a href="{a["slug"]}.html" data-k="{esc(key)}" data-c="{ck}" data-t="{" ".join(a["tags"])}"><b>{esc(a["en"])}</b><span class="ko" lang="ko">{esc(a["ko"])}</span>'
                   f'<small>{esc(first)}.</small><span class="tg">{" ".join(TAGS[t][0] for t in a["tags"])}</span></a>')
         b += "</div>\n"
-    b += '<p class="mut">Pick an area to see what is on there this week, how busy it is now, nearby sights and their quiet days, and the nearest stations.</p>\n'
+    b += '<p class="mut">Pick an area to see what is on there this week, how busy it is now, nearby sights and their quiet days, and the nearest stations. Looking for drama scenes and K-pop spots? See <a href="kdrama-kpop.html">K-drama &amp; K-pop places</a>.</p>\n'
     b += BK + "\n</main>\n"
     b += """<script>(()=>{const q=document.getElementById('q'),cc=document.getElementById('cc'),cnt=document.getElementById('cnt');let city='',tag='';
 const CH='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';const cho=s=>[...s].map(c=>{const n=c.charCodeAt(0)-44032;return n>=0&&n<11172?CH[Math.floor(n/588)]:c}).join('');
