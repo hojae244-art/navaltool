@@ -308,20 +308,45 @@ document.querySelectorAll('.pagehead .lead').forEach(function (l) {
   var ko = document.documentElement.lang === 'ko', LS = window.localStorage;
   var get = function (k) { try { return LS.getItem(k); } catch (e) { return null; } };
   var m = location.pathname.match(/^\/(?:ko\/)?([a-z0-9-]+)\/$/);
-  var form = document.querySelector('.tool .card:not(.out-card)');
+  var form = document.querySelector('.tool .card:not(.out-card)') || document.querySelector('main .card:not(.out-card)');
+  /* Tools that keep no state in the address: save their fields here instead (nt_form_<slug>). */
+  var FORMS = { 'hull-coefficients': 1, 'admiralty-coefficient': 1, 'marine-unit-converter': 1, 'eca-fuel-planner': 1 };
+  var fkey = m && FORMS[m[1]] ? 'nt_form_' + m[1] : null, frestored = false;
+  if (fkey && form) {
+    var root = form.closest('.tool') || document.querySelector('main');
+    var fields = function () { return Array.prototype.filter.call(root.querySelectorAll('input,select,textarea'), function (e) { return e.type !== 'button' && e.type !== 'file' && !e.closest('.nt-saved,.fb,.search,header,nav'); }); };
+    var saved = null; try { saved = JSON.parse(get(fkey) || 'null'); } catch (e) {}
+    if (saved && saved.v && location.hash.length < 3) {
+      var add = document.getElementById('add'), guard = 0;
+      while (add && fields().length < saved.v.length && guard++ < 30) add.click();
+      var fl = fields();
+      saved.v.forEach(function (val, i) { var e = fl[i]; if (!e || val === null) return; if (e.type === 'checkbox' || e.type === 'radio') e.checked = !!val; else e.value = val; });
+      var last = fl[saved.l] || fl[0];
+      if (last) { last.dispatchEvent(new Event('input', { bubbles: true })); last.dispatchEvent(new Event('change', { bubbles: true })); }
+      Array.prototype.forEach.call(root.querySelectorAll('[id^="calc"]'), function (b) { if (b.tagName === 'BUTTON') b.click(); });
+      frestored = true;
+    }
+    var fsave = function (ev) {
+      var fl = fields(), i = fl.indexOf(ev.target); if (i < 0) return;
+      try { LS.setItem(fkey, JSON.stringify({ l: i, v: fl.map(function (e) { return e.type === 'checkbox' || e.type === 'radio' ? e.checked : e.value; }) })); } catch (e) {}
+    };
+    root.addEventListener('input', fsave); root.addEventListener('change', fsave);
+  }
   if (m && form) {
-    var key = 'nt_last_' + m[1], shown = false;
+    var key = fkey || 'nt_last_' + m[1], shown = false;
     var note = function (restored) {
       if (shown || !get(key)) return; shown = true;
       var p = document.createElement('p'); p.className = 'hint nt-saved';
       p.innerHTML = '💾 ' + (restored ? (ko ? '<b>지난번 입력값을 불러왔어요.</b> ' : '<b>Your last inputs are back.</b> ') : '') +
         (ko ? '입력값은 이 기기에 자동 저장돼서 다음에 와도 그대로예요. ' : 'Inputs are saved on this device, so they will be here next time. ') +
         '<button type="button" class="linkbtn">' + (ko ? '처음 값으로' : 'Reset') + '</button>';
-      p.querySelector('button').addEventListener('click', function () { try { LS.removeItem(key); } catch (e) {} location.href = location.pathname; });
+      p.querySelector('button').addEventListener('click', function () { try { LS.removeItem(key); LS.removeItem('nt_last_' + m[1]); } catch (e) {} location.href = location.pathname; });
       form.appendChild(p);
     };
-    if (window.NT_RESTORED) note(true);
-    form.addEventListener('change', function () { setTimeout(function () { note(false); }, 900); });
+    if (window.NT_RESTORED || frestored) note(true);
+    var later = function () { setTimeout(function () { note(false); }, 900); };
+    (form.closest('.tool') || document.querySelector('main') || form).addEventListener('change', later);
+    (form.closest('.tool') || document.querySelector('main') || form).addEventListener('input', later);
   }
   var box = document.getElementById('resume'); if (!box) return;
   var names = {}, list = [], html = '';
@@ -330,7 +355,7 @@ document.querySelectorAll('.pagehead .lead').forEach(function (l) {
   list.forEach(function (slug) {
     if (!names[slug]) return;
     var pw = []; if (slug === 'port-week') { try { pw = JSON.parse(get('nt_pw_my') || '[]'); } catch (e) {} }
-    var sub = slug === 'sea-distance' && route ? route : pw.length ? (ko ? '내 항구 ' + pw.length + '곳' : pw.length + (pw.length === 1 ? ' port saved' : ' ports saved')) : (get('nt_last_' + slug) ? (ko ? '입력값 저장됨' : 'inputs saved') : '');
+    var sub = slug === 'sea-distance' && route ? route : pw.length ? (ko ? '내 항구 ' + pw.length + '곳' : pw.length + (pw.length === 1 ? ' port saved' : ' ports saved')) : (get('nt_last_' + slug) || get('nt_form_' + slug) ? (ko ? '입력값 저장됨' : 'inputs saved') : '');
     html += '<a href="' + slug + '/"><b>' + names[slug] + '</b>' + (sub ? '<span>' + sub.replace(/</g, '&lt;') + '</span>' : '') + '</a>';
   });
   var lp = null; try { lp = JSON.parse(get('nt_last_port') || 'null'); } catch (e) {}
