@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>코딩 없이 n8n으로 뉴스 요약 텔레그램 받기 | 비전공자 AI 제작 기록</title>
+<meta name="description" content="비전공자가 n8n으로 매일 아침 뉴스를 AI로 요약해 텔레그램으로 받는 자동화를 만든 기록. 준비물, 흐름, &quot;헤더&quot;에서 막힌 이야기.">
+<link rel="canonical" href="https://navaltool.com/ko/log/post-7.html">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="코딩 없이 n8n으로 뉴스 요약 텔레그램 받기"><meta property="og:description" content="비전공자가 n8n으로 매일 아침 뉴스를 AI로 요약해 텔레그램으로 받는 자동화를 만든 기록. 준비물, 흐름, &quot;헤더&quot;에서 막힌 이야기."><meta property="og:type" content="article">
+<meta property="og:url" content="https://navaltool.com/ko/log/post-7.html"><meta property="og:site_name" content="NavalTool"><meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://navaltool.com/assets/og/default-ko.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "코딩 없이 n8n으로 뉴스 요약 텔레그램 받기", "description": "비전공자가 n8n으로 매일 아침 뉴스를 AI로 요약해 텔레그램으로 받는 자동화를 만든 기록. 준비물, 흐름, \"헤더\"에서 막힌 이야기.", "url": "https://navaltool.com/ko/log/post-7.html", "inLanguage": "ko", "datePublished": "2026-12-13", "author": {"@type": "Organization", "name": "NavalTool"}, "isPartOf": {"@type": "WebSite", "name": "비전공자 AI 제작 기록", "url": "https://navaltool.com/ko/log/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c,ad_storage:c,ad_user_data:c,ad_personalization:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-J9FYN22C56');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5115778350829365" crossorigin="anonymous"></script>
+</head><body>
+<nav><div class="wrap"><a class="logo" href="index.html">비전공자 AI 제작 기록</a><a href="index.html#posts">글</a><a href="index.html#made">만든 것</a><a href="business.html">수익화 검토</a><a href="/ko/">NavalTool</a></div></nav>
+<article>
+<p class="meta">자동화 기록 · 읽는 데 5분</p>
+<h1>매일 아침 뉴스 요약을 텔레그램으로 받기: 코딩 없이 n8n으로 만든 첫 자동화</h1>
+<div class="box"><p><b>요약</b></p><ul>
+<li>2026년 4월, 사이트보다 먼저 만든 첫 자동화입니다.</li>
+<li>"정해진 시간에 뉴스를 가져와서, AI가 요약하고, 텔레그램으로 보낸다"는 네 칸짜리 흐름입니다.</li>
+<li>가장 오래 막힌 곳은 코드가 아니라 "헤더"라는 단어였습니다.</li>
+</ul></div>
+
+<h2>만든 흐름</h2>
+<div class="bars">
+<div class="bar"><span>1. 시간 맞춤</span><i style="width:25%"><span>매일 아침 정해진 시각</span></i></div>
+<div class="bar"><span>2. 뉴스 가져오기</span><i style="width:50%"><span>뉴스 사이트 RSS</span></i></div>
+<div class="bar"><span>3. AI 요약</span><i style="width:75%"><span>Claude API</span></i></div>
+<div class="bar"><span>4. 보내기</span><i style="width:100%"><span>텔레그램 봇</span></i></div>
+</div>
+<p>n8n은 이런 칸(노드)을 화면에서 줄로 이어 붙이는 자동화 도구입니다. 코드를 쓰는 대신 칸마다 설정만 채웁니다.</p>
+
+<h2>준비한 것 세 가지</h2>
+<table class="stack"><thead><tr><th>준비물</th><th>어디서</th><th>비용 (당시 안내 기준)</th></tr></thead><tbody>
+<tr><td>텔레그램 봇</td><td>텔레그램에서 BotFather에게 /newbot</td><td>무료</td></tr>
+<tr><td>n8n 계정</td><td>n8n 클라우드 가입</td><td>무료 플랜, 한 달 실행 횟수 제한 있음</td></tr>
+<tr><td>Claude API 키</td><td>Anthropic 콘솔에서 발급</td><td>가입 때 받은 소액 크레딧으로 시험</td></tr>
+</tbody></table>
+<p class="note">요금과 무료 범위는 바뀔 수 있으니 각 서비스에서 다시 확인하세요. 봇 토큰과 API 키는 비밀번호와 같아서 어디에도 공개하지 않습니다.</p>
+
+<h2>막힌 곳: "헤더가 뭔데, 어디다 넣으라는 거야"</h2>
+<p>AI 요약 칸에는 주소와 함께 "헤더" 세 줄을 넣으라는 안내가 나왔습니다. 무슨 말인지 몰라서 그대로 물었더니, AI가 편지 봉투에 빗대어 설명했습니다.</p>
+<table class="stack"><thead><tr><th>헤더</th><th>봉투에 빗대면</th></tr></thead><tbody>
+<tr><td>x-api-key</td><td>보내는 사람 신분증</td></tr>
+<tr><td>anthropic-version</td><td>우편 규격</td></tr>
+<tr><td>content-type</td><td>안에 든 편지의 형식</td></tr>
+</tbody></table>
+<p>뜻을 듣고 나서도 "그래서 어디에 넣으라는 거야"라고 한 번 더 물었습니다. 답은 HTTP Request 칸 안의 Headers 항목에서 이름과 값을 한 줄씩 세 번 추가하라는 것이었습니다. 모르는 단어가 나오면 넘어가지 말고, 뜻과 위치를 따로 물어보는 게 가장 빨랐습니다.</p>
+
+<h2>결과</h2>
+<p>4월에 만든 뒤로 지금(12월)까지 매일 아침 요약이 정상으로 오고 있습니다.</p>
+
+<h2>나중에 알게 된 것</h2>
+<p>이렇게 순서를 사람이 미리 정해 두는 방식을 "워크플로"라고 부릅니다. 매일 같은 일을 하는 데는 이게 맞습니다. 반대로 순서를 AI가 그때그때 정하는 방식이 "에이전트"이고, 이 사이트를 만든 방식이 그쪽에 가깝습니다. 매일 같은 일은 워크플로로, 판단이 필요한 일은 에이전트로 나누면 고장 났을 때 찾기도 쉽습니다.</p>
+<p><a href="post-8.html">다음 글: 유튜브로 돈을 벌 수 있을까</a></p>
+</article>
+<footer><div class="wrap">회사 업무와 관련된 코드·자료·내용은 싣지 않습니다. 숫자는 기록에 남은 것만 쓰고 출처를 적습니다. <a href="/ko/privacy.html">개인정보처리방침</a> · 연락: <a href="mailto:navaltool.contact@gmail.com">navaltool.contact@gmail.com</a></div></footer>
+<script>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}</script>
+</body></html>
