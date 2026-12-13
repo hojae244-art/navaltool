@@ -32,6 +32,7 @@ ICONS = {
  'clock': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M17 3.5l2.5 2.5"/></svg>',
  'rest': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16M13 13h5M13 16h3"/></svg>',
  'size': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h14l-2 3H4z"/><path d="M2 17h20l-2.5 3H4.5z"/><path d="M5 6v3M9 4v5"/></svg>',
+ 'co2': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-8 5.5 5.5 0 0 1 10.6-1.2A4 4 0 0 1 17.5 18z"/><path d="M10.5 12.2a1.6 1.6 0 1 0 0 2.6M14 11.8a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>',
  'money': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18l-2.5 3.5h-13z"/><circle cx="12" cy="9" r="5.5"/><path d="M13.8 7.2c-.4-.6-1-.9-1.8-.9-1 0-1.8.5-1.8 1.3 0 1.8 3.7 1 3.7 2.8 0 .8-.8 1.4-1.9 1.4-.8 0-1.5-.3-1.9-.9M12 5.3v1M12 11.8v1"/></svg>',
  'ship3d': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15h20l-2.5 4H5z"/><path d="M6 15v-3h9v3M9 12V8h4v4M11 8V4M15 13l4-2"/></svg>',
 }
@@ -147,6 +148,11 @@ TOOLS = [
    "TCE Calculator - Voyage Estimate, Break-Even Freight & Time Charter Equivalent (Free)", "Free TCE calculator for voyage charters: ballast and laden legs from real sea routes, ECA fuel, canal tolls, EU ETS, commissions and port time give TCE per day, break-even freight, a freight × bunker sensitivity table and the best speed. Links to laytime, CII and ECA tools."),
   ("TCE 항차 수익", "항차 일당 수익: 손익분기 운임, 운임이 어디로 가는지, 운임×연료값 변화표, 가장 좋은 속력.",
    "TCE 계산기 - 항차 손익·손익분기 운임·정기용선 환산 일당 (무료)", "무료 항해용선 TCE 계산기: 실제 항로로 공선·만선 거리, ECA 연료, 운하 통행료, EU ETS, 수수료, 항만 시간을 반영해 일당 TCE, 손익분기 운임, 운임×연료값 민감도 표, 최적 속력을 보여 줘요. 정박 기간·CII·ECA 계산기와 연결.")),
+ ("voyage-carbon/", "voyage-carbon.html", "reg", "co2", "n", True,
+  ("Voyage Carbon Cost", "EU ETS allowances, FuelEU Maritime penalty and CII rating for one voyage, with the 2025-2035 cost trend and fuel comparison.",
+   "Voyage Carbon Cost Calculator - EU ETS, FuelEU Maritime Penalty & CII (Free)", "Free voyage carbon cost calculator: pick two ports and a ship, get CO2, EU ETS allowance cost, FuelEU Maritime penalty or surplus and the CII rating, with a 2025-2035 trend, fuel comparison (VLSFO, MGO, LNG) and links to TCE."),
+  ("항차 탄소 비용", "한 항차의 EU ETS 배출권, FuelEU 해운 벌금, CII 등급을 한 번에. 2025~2035 비용 추이와 연료 비교까지.",
+   "항차 탄소 비용 계산기 - EU ETS 배출권·FuelEU 벌금·CII 등급 (무료)", "무료 항차 탄소 비용 계산기: 두 항구와 선박을 고르면 CO2, EU ETS 배출권 비용, FuelEU 해운 벌금 또는 잉여, CII 등급과 2025~2035 추이, VLSFO·MGO·LNG 연료 비교, TCE 연결까지.")),
  ("rest-hours/", "rest-hours.html", "crew", "rest", "n", True,
   ("Rest Hours (MLC/STCW)", "Draw your week of watches and check the 10 h / 77 h rest rules for every 24-hour period.",
    "Seafarer Rest Hours Calculator - MLC 2006 & STCW Compliance Check", "Free MLC and STCW hours of rest checker: draw a week of watches and test 10 hours in any 24, 77 hours in any 7 days, two rest periods and the 14-hour interval."),
@@ -220,6 +226,7 @@ KEYS = {
  "boat-fuel/": "yacht motorboat gallons litres range hull speed trip fuel cost planing 요트 보트 연료 리터 항속 비용 prop slip pitch rpm wot gear ratio outboard sterndrive stainless aluminum prop 프로펠러 피치 슬립 선외기 기어비 rpm boat capacity plate persons weight uscg how many people overload pontoon jon boat 정원 인원 몇 명 적재 과적 보트",
  "cii-calculator/": "carbon intensity imo emissions co2 rating aer 탄소 배출 등급 imo",
  "laytime-calculator/": "charter party demurrage despatch nor shinc shex voyage charter 용선 체선료 조출료 정박",
+ "voyage-carbon/": "voyage carbon cost emissions co2 eu ets emission allowance eua fueleu fuel eu maritime penalty surplus ghg intensity well to wake cii rating carbon price per voyage lng vlsfo mgo decarbonisation 탄소 비용 배출권 배출 이산화탄소 벌금 퓨얼 연료 온실가스 집약도 항차 탄소세 탄소 가격 등급",
  "tce-calculator/": "time charter equivalent voyage estimate estimator calculation profit earnings freight break even breakeven bunker cost voyage charter tc rate worldscale capesize supramax panamax vlcc tanker dry bulk tce 항차 수익 손익 운임 손익분기 정기용선 환산 일당 용선료 연료비 항해용선 벌크 유조선 케이프 수프라 견적",
  "rest-hours/": "seafarer crew watch work hours fatigue mlc stcw 선원 당직 근무 휴식 피로",
  "island-ferry/": "korea korean island ferry boat status cancelled cancellation wave forecast tide times ulleungdo dokdo jeju udo baengnyeong heuksan hongdo 섬 여객선 배편 운항 결항 통제 파고 물때 조석 울릉도 독도 우도 백령도 흑산도 홍도 마라도 섬여행",
@@ -290,7 +297,7 @@ AUD = {
     "trip": (("🧳", "Travel & islands", "Ferries, seasickness, ship sizes"), ("🧳", "여행·섬", "배편, 뱃멀미, 배 크기"),
              ["island-ferry/", "seasickness/", "ship-on-map/", "ship-size-comparison/", "ship-personality/", "sea-distance/"]),
     "work": (("🚢", "Shipping work", "Distance, CII, laytime, rules"), ("🚢", "해운 실무", "거리, CII, 정박기간, 규제"),
-             ["container-tracking/", "sea-distance/", "container-load/", "cii-calculator/", "laytime-calculator/", "tce-calculator/", "ports/", "port-week/", "port-holidays/", "regulation-timeline/", "rest-hours/",
+             ["container-tracking/", "sea-distance/", "container-load/", "cii-calculator/", "laytime-calculator/", "tce-calculator/", "voyage-carbon/", "ports/", "port-week/", "port-holidays/", "regulation-timeline/", "rest-hours/",
               "eca-route-planner/", "eca-fuel-planner/", "swept-path/", "hull-coefficients/", "admiralty-coefficient/", "marine-unit-converter/"]),
     "boat": (("⛵", "Boat owners", "Fuel, propeller, capacity"), ("⛵", "보트", "연료, 프로펠러, 정원"),
              ["boat-fuel/", "boat-propeller-calculator/", "boat-capacity/", "seasickness/", "island-ferry/", "marine-unit-converter/"]),
@@ -475,6 +482,8 @@ def page(path, title, desc, body, lang="en"):
         body = body.replace('{{ROUTEDIR}}', route_dir(lang))
     if '{{PORTDIR}}' in body:
         body = body.replace('{{PORTDIR}}', port_dir(lang))
+    if '{{ROUTESJSON}}' in body:
+        body = body.replace('{{ROUTESJSON}}', _json.dumps({f'{r["a"]}-{r["b"]}': r["s"] for r in ROUTES}, separators=(',', ':')))
     if '{{HOLOPTS}}' in body:
         body = body.replace('{{HOLOPTS}}', hol_opts(lang))
     body = body.replace('{{HOLLIB}}', HOL_CHECKED)
@@ -850,6 +859,7 @@ def route_page(r, lang):
     rev = ROUTE_BY.get((r["b"], r["a"]))
     nxt = [(f'{pre}ports/{PORT_BY[k]["s"]}/', (f'Port of {PORT_BY[k]["en"]}: local time, holidays, rules' if en else f'{PORT_BY[k]["ko"]}항: 현지 시각, 공휴일, 규제')) for k in (r["a"], r["b"]) if k in PORT_BY] + [
            (f'{pre}eca-route-planner/#from={r["a"]}&to={r["b"]}', "Fuel, ECA and EU ETS cost on this route" if en else "이 항로의 연료·ECA·EU ETS 비용"),
+           (f'{pre}voyage-carbon/#from={r["a"]}&to={r["b"]}', "Carbon cost of this voyage: EU ETS, FuelEU, CII" if en else "이 항차의 탄소 비용: EU ETS, FuelEU, CII"),
            (f'{pre}tce-calculator/', "Voyage earnings (TCE) for a cargo on this route" if en else "이 항로 화물의 항차 수익(TCE)"),
            (f'{pre}container-tracking/', "Track a container on this route" if en else "이 항로 컨테이너 추적")]
     b += f'<h2>{"Next steps" if en else "다음 단계"}</h2><div class="rt-next">' + "".join(f'<a href="{u}">{t} →</a>' for u, t in nxt) + '</div>'

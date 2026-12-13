@@ -1,0 +1,53 @@
+<h1>항차 탄소 비용: EU ETS, FuelEU Maritime, CII</h1>
+<p class="lead">두 항구와 배, 연료를 고르면 이 항차의 탄소 비용을 보여 줘요. EU ETS 배출권, FuelEU Maritime 벌금, 참고 CII 등급, 2035년까지 비용이 어떻게 늘어나는지, 탄소까지 넣으면 어떤 연료가 가장 싼지까지.</p>
+<div class="tool split">
+<div class="card" id="vcForm">
+<datalist id="portlist"></datalist>
+<div class="od">
+<div><label for="from">출발</label><input id="from" list="portlist" autocomplete="off" placeholder="항구 (예: 상하이)"></div>
+<button type="button" class="ghost swap" id="swap" aria-label="항구 바꾸기" title="바꾸기">⇄</button>
+<div><label for="to">도착</label><input id="to" list="portlist" autocomplete="off" placeholder="항구 (예: 로테르담)"></div>
+</div>
+<div class="grid" style="margin-top:6px">
+<div><label for="ship">선박</label><select id="ship"></select></div>
+<div><label for="fuel">연료</label><select id="fuel"></select></div>
+<div><label for="year">항해 연도</label><select id="year"></select></div>
+<div><label for="pass">항로</label><select id="pass"><option value="auto">자동 (최단)</option><option value="suez">수에즈 경유</option><option value="cape">희망봉 경유</option><option value="panama">파나마 경유</option></select></div>
+<div><label for="v">속력 (노트)</label><input id="v" type="number" step="0.5" min="5" max="30"></div>
+<div><label for="pd">양쪽 항구 정박 일수<span class="tip" tabindex="0" data-tip="항구에서 쓰는 보조기관 연료예요. EU 항구에서는 EU ETS와 FuelEU에 100% 들어가요.">?</span></label><input id="pd" type="number" step="0.5" min="0"></div>
+</div>
+<details class="adv"><summary>기관, 크기, 가격 <span class="hint">· 연료 소모량, DWT, EUA, 연료 가격</span></summary><div class="body"><div class="grid">
+<div><label for="mref">주기관 연료 (t/일, VLSFO 기준)<span class="tip" tabindex="0" data-tip="아래 기준 속력일 때 값이에요. 다른 속력은 속력의 세제곱으로, 다른 연료는 발열량으로 바꿔 계산해요.">?</span></label><input id="mref" type="number" step="0.5" min="0"></div>
+<div><label for="vref">기준 속력 (노트)</label><input id="vref" type="number" step="0.5" min="5"></div>
+<div><label for="aux">보조기관 (t/일)</label><input id="aux" type="number" step="0.5" min="0"></div>
+<div><label for="cap">CII 용량 (<span id="capU">DWT</span>)</label><input id="cap" type="number" step="1000" min="0"></div>
+<div><label for="eua">EUA 가격 (유로/t CO2)</label><input id="eua" type="number" step="1" min="0"></div>
+<div><label for="fx">1유로당 달러</label><input id="fx" type="number" step="0.01" min="0"></div>
+<div><label for="pV">VLSFO (달러/t)</label><input id="pV" type="number" step="10" min="0"></div>
+<div><label for="pH">HSFO (달러/t)</label><input id="pH" type="number" step="10" min="0"></div>
+<div><label for="pM">MGO (달러/t)</label><input id="pM" type="number" step="10" min="0"></div>
+<div><label for="pL">LNG (달러/t)<span class="tip" tabindex="0" data-tip="톤당 약 620달러가 MMBtu당 13달러 정도예요.">?</span></label><input id="pL" type="number" step="10" min="0"></div>
+</div></div></details>
+<div class="actions"><button class="ghost" id="share">링크 복사</button></div>
+<div class="popular"><span class="hint">예시:</span>
+<button type="button" data-pair="SHA-RTM">상하이 → 로테르담</button><button type="button" data-pair="SIN-PIR">싱가포르 → 피레우스</button><button type="button" data-pair="RTM-HAM">로테르담 → 함부르크</button><button type="button" data-pair="NYNJ-RTM">뉴욕 → 로테르담</button>
+</div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>결과</h2><span class="live">입력하면 바로 바뀌어요</span></div><div id="out"></div></div>
+</div>
+<div class="ad-slot"></div>
+<h2>각 숫자의 뜻</h2>
+<p><b>EU ETS.</b> 해운사는 CO2 1톤마다 EU 배출권(EUA) 1장을 내야 해요. EU·EEA 항구 사이 항해와 그 항구 정박은 100%, EU를 드나드는 항해는 50%가 대상이에요. 적용률은 2024년 40%, 2025년 70%, 2026년부터 100%이고, 2026년부터는 메탄과 아산화질소도 들어가서 메탄 슬립이 있는 LNG 엔진에 영향이 커요.</p>
+<p><b>FuelEU Maritime.</b> 2025년부터 쓰는 에너지의 온실가스 집약도(Well-to-Wake)가 기준 아래여야 해요. 기준값 91.16 gCO2e/MJ보다 2029년까지 2%, 2030년부터 6%, 2035년부터 14.5%, 2040년부터 31%, 2050년에는 80% 낮아야 해요. 기준을 넘으면 모자란 에너지 VLSFO 1톤당 2,400유로를 내요. 성적이 좋은 배와 풀링하거나, 쌓아 둔 여유분을 쓰거나, 바이오 연료를 섞으면 줄일 수 있어요. 일반 VLSFO는 2025년 기준도 조금 넘어요.</p>
+<p><b>CII.</b> IMO 탄소집약도지수는 1년 동안 톤마일당 CO2 그램으로 A~E 등급을 매기고, 요구 수준은 2030년까지 해마다 엄격해져요. 여기 등급은 1년 내내 이 항차와 같다고 본 참고값이에요. 공선 항해와 항구 연료까지 넣은 1년 등급은 <a href="{{P}}ko/cii-calculator/">CII 계산기</a>에서 보세요.</p>
+<h2>계산 방법</h2>
+<p>거리는 <a href="{{P}}ko/sea-distance/">해상 거리 계산기</a>와 같은 항로망으로 구해요. 하루 연료는 주기관 소모량을 속력의 세제곱으로 바꾸고 보조기관을 더한 뒤, 고른 연료의 발열량으로 환산해요. CO2, 메탄, 아산화질소는 FuelEU 부속서 II 기본 계수를 써요(Well-to-Wake 기준 VLSFO 91.4, HSFO 91.7, MGO 90.8 gCO2e/MJ, LNG는 오토 사이클 슬립 3.1%일 때 89.2, 디젤 사이클 슬립 0.2%일 때 76.1). 바이오 연료, 육상 전원, 풍력 보조, 영국 ETS(2026년 7월부터 영국 국내 항해)는 넣지 않았어요.</p>
+<p class="hint">계획용 추정치이고 규제 정산 계산이 아니에요. 실제 값은 검증된 MRV 자료, FuelEU 검증기관, 용선 계약 조건으로 정해져요.</p>
+<script>window.NT_ROUTES={{ROUTESJSON}};</script>
+<script src="{{P}}assets/js/navaltool-data.js"></script>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/eca-route-data.js"></script>
+<script src="{{P}}assets/js/sea-lanes.js"></script>
+<script src="{{P}}assets/js/ntchart.js"></script>
+<script src="{{P}}assets/js/voyage-carbon.js"></script>
+<style>.vc-scope{margin:8px 0 4px;font-size:.92rem}.vc-ghg{margin:4px 0;font-size:.92rem}.vc-ghg .bad{color:#c62828}.vc-ghg .ok{color:#15803d}.vc-cmp tr.on td{background:#eef6fb}.vc-best{display:inline-block;font-size:.7rem;font-weight:700;background:#15803d;color:#fff;border-radius:999px;padding:1px 7px;margin-left:4px}.vc-kpis{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.vc-kpis>.stat:last-child:nth-child(odd){grid-column:1/-1}.vc-cmp td small{display:block;font-size:.74rem;color:#5b6b7b;font-weight:400;margin-top:1px}.vc-cmp .m{display:none}.vc-cmp td.num{white-space:nowrap}@media (max-width:600px){.vc-cmp .h{display:none}.vc-cmp .m{display:table-cell}#vcForm .popular{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}#vcForm .popular button{flex:none}}</style>
