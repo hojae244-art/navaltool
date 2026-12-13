@@ -1061,3 +1061,5 @@ main span.f{overflow-wrap:anywhere}
 .rk-st.pk{background:#e2621f;color:#2e1100}.rk-st.on{background:#fbd3b8;color:#6b3008}.rk-st.sec{background:#c62828;color:#fff}
 .pw-sea.rk-off{opacity:.7;border-left-color:#c3cfdc;background:#f6f8fa}
 .gs-used{margin:22px 0 0;font-size:.88rem;color:var(--muted,#4b5b6b);line-height:1.7}.gs-used b{color:var(--navy-3,#1b3a5c)}
+/* Korean header has one more menu item (제작 기록): keep the compact desktop layout at every width so it stays on one line */
+@media (min-width:1101px){html[lang="ko"] header.site nav a:not(.lang){padding:8px 8px}html[lang="ko"] header.site a.krbadge em{display:none}html[lang="ko"] header.site a.hkofi span{display:none}html[lang="ko"] header.site a.hkofi{padding:7px}html[lang="ko"] header.site .wrap{gap:10px}}
