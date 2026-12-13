@@ -46,7 +46,7 @@
         ukc: ['Under keel clearance at the berth', (c) => `Squat and UKC for a typical ${c} at summer draft. Put in the real drafts and charted depth.`],
         open: 'Open',
       },
-      inT: 'Came from', fromSea: 'Ports and speed came from the Sea Distance calculator. Add the cargo, freight and costs to see the earnings.', fromDs: 'Cargo quantity came from the Draft Survey calculator. The rest is a Supramax example; change the ports, freight and costs.',
+      inT: 'Came from', fromCarbon: 'Ports, speed, laden fuel and the FuelEU penalty (in other voyage costs) came from Voyage Carbon Cost; EU ETS is counted by the box above. Add the cargo and freight to see the earnings.', fromSea: 'Ports and speed came from the Sea Distance calculator. Add the cargo, freight and costs to see the earnings.', fromDs: 'Cargo quantity came from the Draft Survey calculator. The rest is a Supramax example; change the ports, freight and costs.',
       intakeT: 'Will the cargo fit?', intW: 'by deadweight', intV: 'by grain cubic', intOk: (q, i) => `Your ${q} t fits (intake about ${i} t).`, intBad: (q, i, d) => `Your ${q} t is ${d} t more than the ship can lift (about ${i} t). Freight is still worked out on your quantity.`,
       robHint: (t) => `Left empty: about ${t} t (fuel to the discharge port plus 20% reserve).`,
       autoD: (n) => `auto: ${n} nm`, autoE: (n) => `auto: ${n} nm in ECA`, autoC: (d) => `auto: ${d} days`, autoToll: (v) => `auto: ≈ ${v} (rough estimate from ship size)`, noCanal: 'No canal on this route',
@@ -91,7 +91,7 @@
         ukc: ['선석 수심 여유(UKC)', (c) => `일반적인 ${c}의 만재 흘수로 스쿼트와 UKC를 봐요. 실제 흘수와 해도 수심을 넣으세요.`],
         open: '열기',
       },
-      inT: '가져온 값', fromSea: '항구와 속력은 해상 거리 계산기에서 가져왔어요. 화물, 운임, 비용을 넣으면 수익이 나와요.', fromDs: '화물량은 드래프트 서베이 계산기에서 가져왔어요. 나머지는 수프라막스 예시라서 항구, 운임, 비용을 바꿔 주세요.',
+      inT: '가져온 값', fromCarbon: '항구, 속력, 만선 연료, FuelEU 벌금(기타 항차 비용)은 항차 탄소 비용 계산기에서 가져왔어요. EU ETS는 위 체크 상자로 계산돼요. 화물과 운임을 넣으면 수익이 나와요.', fromSea: '항구와 속력은 해상 거리 계산기에서 가져왔어요. 화물, 운임, 비용을 넣으면 수익이 나와요.', fromDs: '화물량은 드래프트 서베이 계산기에서 가져왔어요. 나머지는 수프라막스 예시라서 항구, 운임, 비용을 바꿔 주세요.',
       intakeT: '화물이 다 실릴까?', intW: '재화중량 기준', intV: '그레인 용적 기준', intOk: (q, i) => `${q} t은 실을 수 있어요 (적재 가능량 약 ${i} t).`, intBad: (q, i, d) => `${q} t은 실을 수 있는 양(약 ${i} t)보다 ${d} t 많아요. 운임은 입력한 수량으로 계산했어요.`,
       robHint: (t) => `비워 두면 약 ${t} t (양하항까지 연료 + 여유 20%).`,
       autoD: (n) => `자동: ${n} nm`, autoE: (n) => `자동: ECA ${n} nm`, autoC: (d) => `자동: ${d}일`, autoToll: (v) => `자동: ≈ ${v} (선박 크기로 낸 대략값)`, noCanal: '이 항로에는 운하가 없어요',
@@ -465,7 +465,7 @@
     const H = m.hire > 0, diff = m.tce - m.hire;
     const cls = m.res < 0 ? 'neg' : !H ? '' : diff >= 0 ? 'up' : 'down';
     let h = '';
-    if (srcKind) h += `<p class="hint tce-src">↘ ${srcKind === 'sea' ? T.fromSea : T.fromDs}</p>`;
+    if (srcKind) h += `<p class="hint tce-src">↘ ${srcKind === 'sea' ? T.fromSea : srcKind === 'carbon' ? T.fromCarbon : T.fromDs}</p>`;
     h += `<div class="tce-hero ${cls}"><div><span>${T.tce}</span><b>${usd(m.tce)}</b><small>${T.perDay}</small></div><p>${m.res < 0 ? T.heroNeg : H ? (diff >= 0 ? T.heroAbove : T.heroBelow) + '<br><small>' + T.vsHire(sgn(diff), usd(m.hire)) + '</small>' : '<small>' + T.noHire + '</small>'}</p></div>`;
     const unit = m.lump ? '' : '/t';
     h += '<div class="grid kpis tce-kpis">' + NT.stat(f1(m.days), T.days) + NT.stat(usd(m.res), T.net) + NT.stat(m.lump ? usd(m.be) : '$' + f2(m.be) + unit, T.be + (m.lump ? ` (${T.lump})` : '')) +
@@ -616,7 +616,7 @@
     document.querySelectorAll('[data-preset]').forEach((b) => b.classList.remove('on'));
     if (hp.get('src') === 'sea') { ['open', 'lp', 'dp'].forEach((k) => pk[k].set('')); }
     st.load();
-    srcKind = ['sea', 'draft-survey'].includes(hp.get('src')) ? hp.get('src') : '';
+    srcKind = ['sea', 'draft-survey', 'carbon'].includes(hp.get('src')) ? hp.get('src') : '';
     ['open', 'lp', 'dp'].forEach((k) => { const v = $(k).value; if (!v) return pk[k].set(''); const c = v.match(/^C(m?[\dd]+)_(m?[\dd]+)$/); const r = PORTS[v] ? v : c ? custom(+c[1].replace('m', '-').replace('d', '.'), +c[2].replace('m', '-').replace('d', '.')) : resolve(v); pk[k].set(r || ''); if (!r) $(k + '_t').value = v; });
   } else applyPreset('supra');
   document.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => { applyPreset(b.dataset.preset); calc(); }));

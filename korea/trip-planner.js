@@ -170,6 +170,7 @@
       let x = `<section class="day${h ? ' hol' : ''}" id="d-${k}"><header><b>Day ${i + 1} · ${fmt(d, { weekday: 'long', day: 'numeric', month: 'short' })}</b>` +
         `<select data-day="${k}" aria-label="City on day ${i + 1}">${Object.keys(CITY).map((c2) => `<option value="${c2}"${c2 === city ? ' selected' : ''}>${CITY[c2]}</option>`).join('')}</select>` +
         `<span class="wx" title="${w.fc ? 'Seoul forecast for today' : 'Typical high / low for this month'}">${w.ic} ${w.t} <small>${w.n}</small></span></header>`;
+      if (k === iso(today)) x += '<p class="small">📍 In Korea today? <a href="now.html">See what is on and open near you right now →</a></p>';
       if (h) { x += `<p class="note hn">🎌 <b>${esc(h.en)}</b> <span lang="ko">${esc(h.ko || '')}</span>. ${holNote(h)}</p>`; lines.push(`Holiday: ${h.en}`); }
       KSEASONS.filter((s) => s[4].includes(city) && inSeason(s, d) && !seenSeason.has(s[0] + city)).forEach((s) => { seenSeason.add(s[0] + city); x += `<p class="note">${s[1]} ${esc(s[5])}</p>`; });
       if (i === 0) x += `<p class="note tip">✈️ <b>Arrival day.</b> Get a T-money card at the airport convenience store and top it up with cash. ${kl('arex', 'AREX train ticket')} · ${kl('air', 'airport transfer')} · ${kl('esim', 'eSIM')} · ${kl('tm', 'T-money card')} <small class="ad">affiliate links</small></p>`;

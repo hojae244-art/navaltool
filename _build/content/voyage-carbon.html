@@ -1,0 +1,53 @@
+<h1>Voyage Carbon Cost: EU ETS, FuelEU Maritime and CII</h1>
+<p class="lead">Pick two ports, a ship and a fuel to see what the voyage costs in carbon: EU ETS allowances, the FuelEU Maritime penalty and an indicative CII rating, how the cost grows to 2035, and which fuel is cheapest once carbon is counted.</p>
+<div class="tool split">
+<div class="card" id="vcForm">
+<datalist id="portlist"></datalist>
+<div class="od">
+<div><label for="from">From</label><input id="from" list="portlist" autocomplete="off" placeholder="Port, e.g. Shanghai"></div>
+<button type="button" class="ghost swap" id="swap" aria-label="Swap ports" title="Swap">⇄</button>
+<div><label for="to">To</label><input id="to" list="portlist" autocomplete="off" placeholder="Port, e.g. Rotterdam"></div>
+</div>
+<div class="grid" style="margin-top:6px">
+<div><label for="ship">Ship</label><select id="ship"></select></div>
+<div><label for="fuel">Fuel</label><select id="fuel"></select></div>
+<div><label for="year">Year of the voyage</label><select id="year"></select></div>
+<div><label for="pass">Route</label><select id="pass"><option value="auto">Auto (shortest)</option><option value="suez">Via Suez</option><option value="cape">Via Cape of Good Hope</option><option value="panama">Via Panama</option></select></div>
+<div><label for="v">Speed (knots)</label><input id="v" type="number" step="0.5" min="5" max="30"></div>
+<div><label for="pd">Days at berth, each end<span class="tip" tabindex="0" data-tip="Auxiliary engine fuel in port. In EU ports it counts 100% for EU ETS and FuelEU.">?</span></label><input id="pd" type="number" step="0.5" min="0"></div>
+</div>
+<details class="adv"><summary>Engine, size and prices <span class="hint">· consumption, DWT, EUA, fuel prices</span></summary><div class="body"><div class="grid">
+<div><label for="mref">Main engine fuel (t/day, VLSFO)<span class="tip" tabindex="0" data-tip="At the reference speed below. Other speeds scale with the cube of speed; other fuels by calorific value.">?</span></label><input id="mref" type="number" step="0.5" min="0"></div>
+<div><label for="vref">at reference speed (kn)</label><input id="vref" type="number" step="0.5" min="5"></div>
+<div><label for="aux">Auxiliary engines (t/day)</label><input id="aux" type="number" step="0.5" min="0"></div>
+<div><label for="cap">Capacity for CII (<span id="capU">DWT</span>)</label><input id="cap" type="number" step="1000" min="0"></div>
+<div><label for="eua">EUA price (EUR/t CO2)</label><input id="eua" type="number" step="1" min="0"></div>
+<div><label for="fx">USD per EUR</label><input id="fx" type="number" step="0.01" min="0"></div>
+<div><label for="pV">VLSFO (USD/t)</label><input id="pV" type="number" step="10" min="0"></div>
+<div><label for="pH">HSFO (USD/t)</label><input id="pH" type="number" step="10" min="0"></div>
+<div><label for="pM">MGO (USD/t)</label><input id="pM" type="number" step="10" min="0"></div>
+<div><label for="pL">LNG (USD/t)<span class="tip" tabindex="0" data-tip="About $620/t is $13 per MMBtu.">?</span></label><input id="pL" type="number" step="10" min="0"></div>
+</div></div></details>
+<div class="actions"><button class="ghost" id="share">Copy link</button></div>
+<div class="popular"><span class="hint">Try:</span>
+<button type="button" data-pair="SHA-RTM">Shanghai → Rotterdam</button><button type="button" data-pair="SIN-PIR">Singapore → Piraeus</button><button type="button" data-pair="RTM-HAM">Rotterdam → Hamburg</button><button type="button" data-pair="NYNJ-RTM">New York → Rotterdam</button>
+</div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>Result</h2><span class="live">Updates as you type</span></div><div id="out"></div></div>
+</div>
+<div class="ad-slot"></div>
+<h2>What each number means</h2>
+<p><b>EU ETS.</b> Shipping companies surrender one EU allowance (EUA) per tonne of CO2: 100% of emissions on voyages between EU/EEA ports and at berth in them, 50% on voyages into or out of the EU. The share phased in at 40% for 2024 and 70% for 2025, and is 100% from 2026, when methane and nitrous oxide are added too, which matters for LNG engines with methane slip.</p>
+<p><b>FuelEU Maritime.</b> From 2025 the greenhouse gas intensity of the energy used, measured well to wake, must stay below a limit: 2% under the 91.16 gCO2e/MJ reference until 2029, 6% from 2030, 14.5% from 2035, 31% from 2040 and 80% by 2050. A ship over the limit pays EUR 2,400 for every tonne of VLSFO-equivalent energy it is short, unless it pools with a better ship, uses banked surplus or blends in biofuel. Plain VLSFO is already slightly over the 2025 limit.</p>
+<p><b>CII.</b> The IMO Carbon Intensity Indicator rates a ship A to E on grams of CO2 per tonne-mile over a year, with the required level tightening every year to 2030. The rating here assumes the whole year looks like this voyage; use the <a href="{{P}}cii-calculator/">CII calculator</a> for a full year with ballast legs and port fuel.</p>
+<h2>How it is calculated</h2>
+<p>The distance comes from the same route network as the <a href="{{P}}sea-distance/">Sea Distance Calculator</a>. Fuel per day is the main engine consumption scaled with the cube of speed plus the auxiliary engines, converted to the chosen fuel by calorific value. CO2, methane and nitrous oxide use the FuelEU Annex II default factors (VLSFO 91.4, HSFO 91.7, MGO 90.8 gCO2e/MJ well to wake; LNG 89.2 with Otto-cycle slip of 3.1% and 76.1 with diesel-cycle slip of 0.2%). Biofuels, shore power, wind assistance and the UK ETS (domestic UK voyages from July 2026) are not included.</p>
+<p class="hint">Estimates for planning, not a compliance calculation. Verified MRV data, the FuelEU verifier and your charter party terms decide the real figures.</p>
+<script>window.NT_ROUTES={{ROUTESJSON}};</script>
+<script src="{{P}}assets/js/navaltool-data.js"></script>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/eca-route-data.js"></script>
+<script src="{{P}}assets/js/sea-lanes.js"></script>
+<script src="{{P}}assets/js/ntchart.js"></script>
+<script src="{{P}}assets/js/voyage-carbon.js"></script>
+<style>.vc-scope{margin:8px 0 4px;font-size:.92rem}.vc-ghg{margin:4px 0;font-size:.92rem}.vc-ghg .bad{color:#c62828}.vc-ghg .ok{color:#15803d}.vc-cmp tr.on td{background:#eef6fb}.vc-best{display:inline-block;font-size:.7rem;font-weight:700;background:#15803d;color:#fff;border-radius:999px;padding:1px 7px;margin-left:4px}.vc-kpis{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.vc-kpis>.stat:last-child:nth-child(odd){grid-column:1/-1}.vc-cmp td small{display:block;font-size:.74rem;color:#5b6b7b;font-weight:400;margin-top:1px}.vc-cmp .m{display:none}.vc-cmp td.num{white-space:nowrap}@media (max-width:600px){.vc-cmp .h{display:none}.vc-cmp .m{display:table-cell}#vcForm .popular{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}#vcForm .popular button{flex:none}}</style>
