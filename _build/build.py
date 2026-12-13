@@ -1043,6 +1043,8 @@ for path, html in PAGES.items():
 urls = ["https://%s/%s" % (SITE, p[:-10] if p.endswith("index.html") else p) for p in PAGES]
 # Korea this week (/korea/) is hand-written static HTML, not generated here
 urls += ["https://%s/korea/%s" % (SITE, f.name.replace("index.html", "")) for f in sorted((ROOT / "korea").glob("*.html"))]
+# The Korean build log (/ko/log/) is hand-written static HTML too
+urls += ["https://%s/ko/log/%s" % (SITE, f.name.replace("index.html", "")) for f in sorted((ROOT / "ko" / "log").glob("*.html"))]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 (ROOT / "_build" / "og-tools.json").write_text(_json.dumps(
