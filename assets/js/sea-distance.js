@@ -172,6 +172,7 @@
           return `<tr${isB ? ' class="best"' : ''}><td>${T.pass[o.p]}${isB ? ' · ' + T.fastest : ''}</td><td class="num">${dfmt(o.r.total)}</td><td class="num">${dur(t)}</td><td class="num">${isB ? '-' : '+' + dur(t - best)}</td></tr>`; }).join('') + '</table></div>';
       if (uniq.some((o) => canalDays(o.r) > 0)) h += `<p class="hint">${T.canalNote}</p>`;
     }
+    h += riskHTML(res, dep, V, m);
     // days vs speed curve
     h += `<h3>${T.curve}</h3><div id="sdCurve"></div><p class="hint">${T.curveHint}</p>`;
     // speed table
@@ -182,6 +183,35 @@
     h += `<p class="hint">${T.note} ${T.mapNote}</p>`;
     out.innerHTML = h;
     drawCharts(res, uniq, V, seaD, tripD, stay);
+  }
+  /* Seasonal hazards and security areas on the route, dated for this departure (port-meta.js routeRisks). */
+  function riskHTML(res, dep, V, m) {
+    if (!window.routeRisks) return '';
+    const ko = LANG === 'ko', pts = res.samples.map((x) => x.p), run = [0];
+    for (let i = 1; i < pts.length; i++) run.push(run[i - 1] + dist(pts[i - 1], pts[i]));
+    const hits = routeRisks(pts).filter((x) => x.i1 > x.i0 || x.i0 === 0 || x.i1 === pts.length - 1 || x.r.id === 'sgstrait');
+    if (!hits.length) return '';
+    const at = (i) => new Date(dep.getTime() + run[i] / V / 24 * m * 864e5);
+    const fd = (d) => d.toLocaleDateString(ko ? 'ko-KR' : 'en-GB', { day: 'numeric', month: 'short' });
+    const MS = ko ? ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'] : ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+    const L = ko ? { h: '출발일 기준 날씨·보안 위험', pk: '절정 시기', on: '시기 중', off: '시기 아님', sec: '보안', n: (a, b) => `가는 길 ${b}곳 중 이 날짜에 해당하는 곳 ${a}곳`, note: '계절은 장기 기후 경향이에요. 보안 내용은 2026년 12월 기준이니 UKMTO, JMIC, 보험사에 확인하세요. 날짜는 운하 대기와 경유지 정박을 빼고 계산한 대략값이에요.' }
+      : { h: 'Weather and security on your dates', pk: 'peak season', on: 'in season', off: 'out of season', sec: 'security', n: (a, b) => `${a} of ${b} areas on the way are in season or need attention on these dates`, note: 'Seasons are long-term climate patterns. Security notes reflect December 2026: check UKMTO, JMIC and your insurer. Dates are approximate and leave out canal waiting and port stays.' };
+    const rows = hits.map((x) => {
+      const d0 = at(x.i0), d1 = at(x.i1), ms = new Set();
+      for (let t = new Date(d0.getFullYear(), d0.getMonth(), 1); t <= d1; t.setMonth(t.getMonth() + 1)) ms.add(t.getMonth() + 1);
+      const st = x.r.sec ? 'sec' : [...ms].some((q) => x.r.pk.includes(q)) ? 'pk' : [...ms].some((q) => x.r.m.includes(q)) ? 'on' : 'off';
+      return { x, d0, d1, st };
+    });
+    const ord = { pk: 0, sec: 1, on: 2, off: 3 };
+    rows.sort((a, b) => ord[a.st] - ord[b.st] || a.x.i0 - b.x.i0);
+    const act = rows.filter((r) => r.st !== 'off').length;
+    let o = `<h3>${L.h}</h3><p class="hint sd-sub">${L.n(act, rows.length)}</p><div class="pp-seas sd-risk">`;
+    rows.forEach(({ x, d0, d1, st }) => {
+      const t = x.r[ko ? 'ko' : 'en'], span = fd(d0) === fd(d1) ? fd(d0) : `${fd(d0)} – ${fd(d1)}`;
+      const strip = x.r.sec ? '' : '<div class="pp-strip">' + MS.map((q, i) => `<i class="${x.r.pk.includes(i + 1) ? 'pk' : x.r.m.includes(i + 1) ? 'on' : ''}">${ko ? i + 1 : q}</i>`).join('') + '</div>';
+      o += `<div class="pw-sea${x.r.sec ? ' rk-sec' : ''}${st === 'off' ? ' rk-off' : ''}"><b>${x.r.icon} ${esc(t[0])}</b><small><span class="rk-st ${st}">${L[st]}</span> ${span}</small>${st === 'off' ? '' : `<p>${esc(t[1])}</p>`}${strip}</div>`;
+    });
+    return o + `</div><p class="hint">${L.note}</p>`;
   }
   function drawCharts(res, uniq, V, seaD, tripD, stay) {
     if (!window.NTChart) return;

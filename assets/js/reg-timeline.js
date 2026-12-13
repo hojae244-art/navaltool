@@ -63,6 +63,8 @@
       en: ['Cyber resilience for newbuilds (IACS UR E26/E27)', 'Ships contracted for construction on or after 1 July 2024 must meet class rules on cyber resilience of the ship and its onboard systems.', 'For newbuilds, plan network segregation and the cyber asset inventory with the yard and class.'],
       ko: ['신조선 사이버 복원력(IACS UR E26/E27)', '2024년 7월 1일 이후 건조 계약 선박은 선박과 탑재 시스템의 사이버 복원력 선급 규칙을 지켜야 해요.', '신조선은 조선소·선급과 네트워크 분리, 사이버 자산 목록을 계획하세요.'], src: 'https://iacs.org.uk/' },
   ];
+  window.NT_REGS = R; // shared with Port Week Ahead
+  if (!document.getElementById('rtForm')) return;
   const CAT = { co2: ['#257de0', 'Carbon & fuel', '탄소·연료'], air: ['#f47230', 'Air & ECAs', '대기·배출규제해역'], env: ['#6a4ce2', 'Ballast & recycling', '평형수·재활용'], safe: ['#00b894', 'Safety', '안전'] };
   const T = ko ? {
     applies: '내 배에 적용되는 규제', next: '다음 기한', cost: (y) => `${y}년 EU 탄소 비용(추정)`, inD: (n) => (n === 0 ? '오늘' : `${n}일 뒤`), all: '전체 보기', mine: '내 배만',

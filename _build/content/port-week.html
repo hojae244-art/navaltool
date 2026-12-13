@@ -1,0 +1,45 @@
+<h1>Port Week Ahead: Which Ports Close in the Next 2 Weeks</h1>
+<p class="lead">One view for the days ahead at about 150 major ports: public holidays and weekends by country, the seasonal weather risks of this time of year and the rule deadlines coming up. Save your own ports and check them in a few seconds every Monday.</p>
+<div class="card pw" id="pwRoot" data-recent data-hroot="{{P}}assets/holidays/" data-p="{{P}}">
+<div class="step"><i>1</i><span>Which ports?</span></div>
+<div class="chips pw-reg" id="pwReg" role="group" aria-label="Region"><button type="button" data-r="all">All</button><button type="button" data-r="my">★ My ports</button><button type="button" data-r="ea">East Asia</button><button type="button" data-r="sea">SE Asia</button><button type="button" data-r="sa">South Asia</button><button type="button" data-r="me">Middle East</button><button type="button" data-r="eu">Europe &amp; Med</button><button type="button" data-r="af">Africa</button><button type="button" data-r="na">N. America</button><button type="button" data-r="la">Latin America</button><button type="button" data-r="oc">Oceania</button></div>
+<div class="pw-bar">
+<div class="ph-find pw-find"><label for="pwAdd">Add my port</label><input id="pwAdd" type="search" placeholder="Add my port: Busan, Rotterdam, Santos, China…" autocomplete="off" aria-label="Add a port to my ports" aria-autocomplete="list" aria-controls="pwSug" aria-expanded="false" role="combobox"><div class="ph-sugg" id="pwSug" role="listbox" hidden></div></div>
+<div class="grid pw-ctl">
+<div><label for="pwFrom">From</label><input id="pwFrom" type="date"></div>
+<div><label for="pwDays">Window</label><select id="pwDays"><option value="7">1 week</option><option value="14" selected>2 weeks</option><option value="30">30 days</option></select></div>
+<div class="pw-tb"><button type="button" class="btn ghost" id="pwToday">Today</button></div>
+</div>
+</div>
+<div class="chips pw-my" id="pwMy" aria-live="polite"></div>
+<p class="nt-saved pw-saved" id="pwSaved" hidden>💾 Your ports are saved on this device. Open this page any time to see their next two weeks.</p>
+<div class="step"><i>2</i><span>Who is closed</span></div>
+<div class="ph-sum" id="pwSum"></div>
+<div class="chips ph-view" id="pwView" role="group" aria-label="View"><button type="button" data-v="grid" class="on">Grid</button><button type="button" data-v="list">List by day</button></div>
+<div id="pwOut"><div class="msg">Loading holiday data…</div></div>
+<div class="ph-daybox pw-day" id="pwDay" aria-live="polite"></div>
+<div class="step"><i>3</i><span>Weather season at these ports</span></div>
+<div class="pw-seas" id="pwSeason"></div>
+<div class="step"><i>4</i><span>Rule dates coming up</span></div>
+<ul class="pw-rules" id="pwRules"></ul>
+<p class="hint">EU rules are listed when a European port is in view. See which rules apply to your ship in the <a href="{{P}}regulation-timeline/">regulation timeline</a>.</p>
+<div class="ph-act"><button type="button" class="btn" id="pwIcs">Add holidays to my calendar (.ics)</button><button type="button" class="btn ghost" id="pwCopy">Copy link to this view</button></div>
+</div>
+<div class="callout"><b>Confirm with your port agent.</b> This page shows national public holidays and weekend days. Ports often work some holidays on overtime, close for local ones, or keep different hours. Islamic holiday dates are estimates and move by a day or two. Seasonal risks are long-term climate patterns, not a forecast: check the official weather warnings before you sail.</div>
+<h2>How to use it</h2>
+<ul>
+<li><b>Monday check:</b> add the ports you call or ship through. The page remembers them on this device and opens on your ports next time.</li>
+<li><b>Before you fix an arrival:</b> tap an orange day to see the holiday name, which other countries are closed that day and open the laytime calculator with that country's holidays filled in.</li>
+<li><b>Share with the team:</b> "Copy link" keeps your ports and dates, so a colleague sees the same view.</li>
+<li><b>Calendar:</b> download the holidays of the ports in view and import them to Outlook, Google or Apple Calendar.</li>
+</ul>
+<h2>What the colours mean</h2>
+<p>Orange is a national public holiday, grey is that country's weekend (Friday and Saturday in much of the Middle East) and light blue is a normal working day. Countries are sorted by their first holiday in the window, so the ones that matter soonest are at the top. Countries with no holiday in the window are listed under the chart.</p>
+<p>For a single country's full list for 2026-2028, use the <a href="{{P}}port-holidays/">port holiday calendar</a>. To see how many days a voyage takes, try the <a href="{{P}}sea-distance/">sea distance calculator</a>.</p>
+<p class="small">Holiday data: the open-source python-holidays project (MIT licence). Ports: NavalTool's route network. Seasons summarise WMO, NOAA and national weather service climate descriptions. Rule dates: EU and IMO official pages, checked December 2026.</p>
+<script src="{{P}}assets/js/navaltool-data.js"></script>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/eca-route-data.js"></script>
+<script src="{{P}}assets/js/port-meta.js"></script>
+<script src="{{P}}assets/js/reg-timeline.js"></script>
+<script src="{{P}}assets/js/port-week.js"></script>
