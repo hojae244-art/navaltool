@@ -351,7 +351,7 @@ def related(path, lang):
     pre = "" if lang == "en" else "ko/"
     gl = [g for g in GUIDES if g[1] == path]
     gh = "".join(f'<div class="callout"><b>{"Read the guide" if lang == "en" else "해설 글 읽기"}:</b> <a href="{{{{P}}}}{pre}guides/{g[0]}/">{(g[2] if lang == "en" else g[3])[0]}</a></div>' for g in gl)
-    return gl_used(path, lang) + gh + f'<section class="related"><h2>{"Related tools" if lang == "en" else "관련 도구"}</h2>' + tool_cards(lang, pick) + '</section>' + feedback_card(lang) + support_card(lang)
+    return gl_used(path, lang) + gh + f'<section class="related"><h2>{"Related tools" if lang == "en" else "관련 도구"}</h2>' + tool_cards(lang, pick) + '</section>' + xls_card(path, lang, "tool") + feedback_card(lang) + support_card(lang)
 
 FOOT = {"en": ("About", "Privacy Policy", "Contact",
                "All calculations run in your browser; nothing you enter is sent to a server. Results are estimates for preliminary design and planning only. Always verify against approved stability booklets, sea trial data and class rules."),
@@ -373,6 +373,37 @@ def feedback_card(lang):
     return (f'<aside class="fb" data-fbbox data-thanks="{th}" data-why="{why}"><b>{q}</b>'
             f'<button type="button" data-fb="up">{y}</button><button type="button" data-fb="down">{n}</button>'
             f'<span class="fbmsg" hidden></span><a class="fbl" href="{{{{P}}}}{pre}contact.html">{rep}</a></aside>')
+# Paid Excel versions sold on Gumroad (side income). Tool path -> product key.
+SHOP = "https://navaltool.gumroad.com/l/"
+XLS = {
+ "voyage": ("voyage-estimator-laytime", "$49",
+   ("Voyage Estimator, Laytime & ECA Fuel", "Voyage result and TCE per leg, laytime time sheet with demurrage/despatch, ECA fuel split and EU ETS cost."),
+   ("항차 손익·레이타임·ECA 연료", "구간별 항차 손익과 TCE, 체선료·조출료까지 나오는 레이타임 시트, ECA 연료 분할, EU ETS 비용.")),
+ "carbon": ("ship-carbon-cost-ets-fueleu-cii", "$35",
+   ("Ship Carbon Cost: EU ETS, FuelEU & CII", "One year of fuel in, out come your EU allowance bill, FuelEU penalty and CII rating to 2030."),
+   ("선박 탄소 비용: EU ETS·FuelEU·CII", "1년 연료량을 넣으면 EU 배출권 비용, FuelEU 벌금, 2030년까지 CII 등급이 한 번에.")),
+ "design": ("ship-preliminary-design-toolkit", "$29",
+   ("Ship Preliminary Design Toolkit", "Form coefficients, Holtrop-Mennen resistance and power curve, admiralty estimates, GM and steel weight."),
+   ("선박 초기설계 툴킷", "선형 계수, Holtrop-Mennen 저항·유효마력 곡선, 어드미럴티 추정, GM, 강재 중량.")),
+}
+XLS_OF = {"laytime-calculator/": "voyage", "tce-calculator/": "voyage", "eca-fuel-planner/": "voyage", "eca-route-planner/": "voyage",
+          "sea-distance/": "voyage", "cii-calculator/": "carbon", "voyage-carbon/": "carbon", "regulation-timeline/": "carbon",
+          "hull-coefficients/": "design", "admiralty-coefficient/": "design", "warship-builder/": "design"}
+XLS_T = {"en": ("Excel version", "Prefer a spreadsheet you can keep?", "Get the Excel file", "or all 3 toolkits for $89",
+                "Editable .xlsx with every formula visible and an English PDF manual. Tested, no macros, 30-day refund."),
+         "ko": ("엑셀 버전", "파일로 두고 쓰고 싶다면?", "엑셀 파일 보기", "또는 3종 묶음 $89",
+                "모든 수식이 보이는 .xlsx와 영문 PDF 설명서. 검증 완료, 매크로 없음, 30일 환불. (영문 파일)")}
+def xls_card(path, lang, where):
+    k = XLS_OF.get(path)
+    if not k:
+        return ""
+    slug, price, en, ko = XLS[k]
+    name, what = en if lang == "en" else ko
+    tag, q, btn, bun, note = XLS_T[lang]
+    return (f'<aside class="xls"><div><span class="xtag">{tag}</span><b>{q}</b>'
+            f'<p><strong>{name}</strong> – {what}</p><p class="xnote">{note}</p></div>'
+            f'<div class="xact"><a class="xbtn" href="{SHOP}{slug}" target="_blank" rel="noopener" data-xls="{k}-{where}">{btn} · {price}</a>'
+            f'<a class="xbun" href="{SHOP}maritime-excel-bundle" target="_blank" rel="noopener" data-xls="bundle-{where}">{bun}</a></div></aside>')
 def support_card(lang):
     lbl, q, txt = SUPPORT[lang]
     return f'<aside class="support"><div><b>{q}</b><p>{txt}</p></div>{kofi_btn(lang, "tool")}</aside>'
@@ -1110,7 +1141,7 @@ for lang in ("en", "ko"):
     for slug, tool, en, ko in GUIDES:
         ti, de = en if lang == "en" else ko
         src = ("guides/" if lang == "en" else "ko/guides/") + slug + ".html"
-        page(f"guides/{slug}/index.html", f"{ti} | NavalTool", de, load(src), lang)
+        page(f"guides/{slug}/index.html", f"{ti} | NavalTool", de, load(src) + xls_card(tool, lang, "guide"), lang)
 
 
 KO = [
