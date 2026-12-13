@@ -61,7 +61,7 @@ b += nav + "\n"
 b += ('<h1>Near me, right now</h1>\n<p class="mut">Wherever you are in Seoul, Busan or Jeju: what\'s on near you today, how busy the sights around you are this hour, '
       'the nearest open pharmacy and toilet, and what\'s closed today.</p>\n')
 b += ('<div class="card here" id="here"><div class="row"><button type="button" class="b p" id="gps">📍 Use my location</button>'
-      '<span class="nm" id="hereName">Pick where you are</span></div>'
+      '<span class="nm" id="hereName">Pick where you are</span><a id="hereAbout" href="neighborhoods.html" hidden>About this area →</a></div>'
       f'<div class="areas" id="areas" aria-label="Areas">{chips}</div>'
       '<p class="saved mut" id="hereSaved" hidden>💾 Your last place is remembered on this device. <button type="button" class="linkish" id="forget">Forget</button></p>'
       '<div class="stat" id="stat"></div></div>\n')

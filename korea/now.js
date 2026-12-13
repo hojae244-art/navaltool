@@ -65,8 +65,8 @@
       b.setAttribute('aria-pressed', String(b.dataset.a === h.a));
       if (b.dataset.a === h.a) { const box = $('areas'); box.scrollLeft = Math.max(0, b.offsetLeft - box.offsetLeft - (box.clientWidth - b.offsetWidth) / 2); }
     }
-    if (save) { LS.set('nt_kw_here', { a: h.a, name: h.name, lat: +h.lat.toFixed(4), lng: +h.lng.toFixed(4), t: Date.now() }); here.saved = true; }
-    if (h.a && h.a !== 'gps' && !sample) history.replaceState(null, '', '#a=' + h.a); else if (location.hash) history.replaceState(null, '', location.pathname);
+    if (save) { LS.set('nt_kw_here', { a: h.a, nb: h.nb || null, name: h.name, lat: +h.lat.toFixed(4), lng: +h.lng.toFixed(4), t: Date.now() }); here.saved = true; }
+    if (h.a === 'll') { /* keep the shared #ll= link */ } else if (h.a && h.a !== 'gps' && !sample) history.replaceState(null, '', '#a=' + h.a); else if (location.hash) history.replaceState(null, '', location.pathname);
     render();
   }
   chips.forEach((b) => b.addEventListener('click', () => { gpsNote = ''; setHere(AREA[b.dataset.a], true); track('area'); }));
@@ -80,7 +80,7 @@
       let near = null, nd = 1.6;
       for (const a of Object.values(AREA)) { const d = km(p, a); if (d < nd) { near = a; nd = d; } }
       gpsNote = '';
-      setHere({ a: 'gps', name: near ? `You, near ${near.name}` : 'Your location', lat: p.lat, lng: p.lng }, true);
+      setHere({ a: 'gps', nb: near ? near.a : null, name: near ? `You, near ${near.name}` : 'Your location', lat: p.lat, lng: p.lng }, true);
       track('gps');
     }, () => {
       $('gps').textContent = '📍 Use my location';
@@ -283,6 +283,9 @@
     const now = kst(), city = cityOf(here), t = now.getHours();
     $('hereName').textContent = sample ? `Showing ${here.name} as an example` : here.name;
     $('hereSaved').hidden = !here.saved;
+    const ab = AREA[here.a] ? here.a : here.nb && AREA[here.nb] ? here.nb : null;
+    $('hereAbout').hidden = !ab;
+    if (ab) { $('hereAbout').href = `${ab}.html`; $('hereAbout').textContent = `About ${AREA[ab].name.replace(/^Busan: /, '')} →`; }
     $('stat').innerHTML = (gpsNote ? `<span class="warn">⚠️ ${esc(gpsNote)}</span>` : '') + statusStrip(now, city);
     $('ev').innerHTML = events(now);
     $('cr').innerHTML = crowds(now);
@@ -300,7 +303,9 @@
 
   // start: shared link (#a=area) beats the saved place, which beats the example area
   const ha = /[#&]a=([a-z]+)/.exec(location.hash), sv = LS.get('nt_kw_here', null);
-  if (ha && AREA[ha[1]]) setHere({ ...AREA[ha[1]], chosen: true, saved: !!(sv && sv.a === ha[1]) }, false);
+  const hl = /[#&]ll=(3[3-8]\.\d+),(12[4-9]\.\d+|13[01]\.\d+)/.exec(location.hash), hn = /[#&]n=([^&]+)/.exec(location.hash);
+  if (hl) setHere({ a: 'll', name: hn ? decodeURIComponent(hn[1]).slice(0, 40) : 'This spot', lat: +hl[1], lng: +hl[2], chosen: true }, false);
+  else if (ha && AREA[ha[1]]) setHere({ ...AREA[ha[1]], chosen: true, saved: !!(sv && sv.a === ha[1]) }, false);
   else if (sv && typeof sv.lat === 'number' && inKorea(sv)) setHere({ ...sv, saved: true }, false);
   else setHere(AREA.myeongdong, false);
 

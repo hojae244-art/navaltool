@@ -1,0 +1,312 @@
+"""Neighborhood data for the Korea this week neighborhood pages (korea/<slug>.html), used by make-kplaces.py.
+Hand-written, December 2026. Keep facts that do not change often: what the area is like, stations and lines,
+what to do, one practical tip, seasons. Prices, hours and shop names change: leave them out or say "check".
+
+A(slug, en, ko, city, lat, lng, tags, blurb, best, stations, todo, tip, season, aka)
+  tags: shop food night history art nature kpop market view
+  stations: [(station name, lines)]  lines in short form: "2", "4", "AREX", "Shinbundang", "Busan Line 1"
+  season: [(month numbers, note)]
+"""
+
+TAGS = {"shop": ("🛍", "Shopping"), "food": ("🍜", "Food"), "night": ("🌙", "Nightlife"), "history": ("🏯", "History"),
+        "art": ("🎨", "Cafés & art"), "nature": ("🌳", "Parks & nature"), "kpop": ("🎤", "K-pop"), "market": ("🧺", "Markets"),
+        "view": ("🌅", "Views"), "beach": ("🏖", "Beach")}
+
+A_LIST = []
+
+
+def A(slug, en, ko, city, lat, lng, tags, blurb, best, stations, todo, tip, season=(), aka=""):
+    A_LIST.append(dict(slug=slug, en=en, ko=ko, city=city, lat=lat, lng=lng, tags=tags.split(), blurb=blurb, best=best,
+                       stations=stations, todo=todo, tip=tip, season=list(season), aka=aka))
+
+
+# ---------------------------------------------------------------- Seoul
+A("myeongdong", "Myeongdong", "명동", "seoul", 37.5609, 126.9858, "shop food night",
+  "Seoul's busiest shopping street for visitors: Korean skincare shops on every corner, department stores and a street-food row that fills the main lanes in the evening.",
+  "Late afternoon into the evening, when the food stalls set up.",
+  [("Myeongdong", "4"), ("Euljiro 1-ga", "2")],
+  ["Compare skincare prices between shops; most offer tax refunds on the spot.", "Eat your way down the street-food stalls in the evening.",
+   "Walk up to Myeongdong Cathedral, then on to Namsan for the view."],
+  "Street-food stalls here cost more than elsewhere in Seoul. Check the price board before you order.",
+  [((11, 12), "Department-store light shows and window displays in November and December.")], "myeong-dong mdong")
+A("insadong", "Insadong", "인사동", "seoul", 37.5740, 126.9850, "history art shop",
+  "An old street of tea houses, galleries and craft shops, a short walk from the palaces. Good for gifts: hanji paper, ceramics and calligraphy brushes.",
+  "Late morning or afternoon on a weekday; the main street is pedestrian-only on weekends and gets crowded.",
+  [("Anguk", "3"), ("Jonggak", "1")],
+  ["Browse the spiral shops of Ssamziegil.", "Sit in a traditional tea house in the side alleys.", "Combine with Bukchon and Changdeokgung on foot."],
+  "Most shops sell the same souvenirs; craft shops in the side alleys have better quality.",
+  aka="insa-dong ssamziegil")
+A("bukchon", "Bukchon Hanok Village", "북촌 한옥마을", "seoul", 37.5826, 126.9836, "history view",
+  "Hillside lanes of traditional hanok houses between Gyeongbokgung and Changdeokgung. People live here, so it is quiet by rule.",
+  "10:00 to 17:00: in the busiest lanes visitors are only allowed in during these hours.",
+  [("Anguk", "3")],
+  ["Walk the photo lanes of Bukchon-ro 11-gil early in the visiting hours.", "Visit Changdeokgung and its Secret Garden next door (book the garden tour).",
+   "Rent a hanbok nearby: it gets you into the palaces for free."],
+  "In the busiest lanes (the red zone), visitors may only enter from 10:00 to 17:00, with fines of ₩100,000 outside those hours (since March 2025). Keep your voice down.",
+  aka="bukchon hanok")
+A("seochon", "Gyeongbokgung & Seochon", "경복궁·서촌", "seoul", 37.5788, 126.9707, "history art food",
+  "The main royal palace and, just west of it, Seochon: small galleries, old markets and cafés with a slower feel than Insadong.",
+  "Open the day at the palace (the guard ceremony runs at 10:00 and 14:00), then lunch in Seochon.",
+  [("Gyeongbokgung", "3")],
+  ["See the royal guard changing ceremony at Gwanghwamun gate.", "Eat lunch at Tongin Market with its brass-coin lunch box.",
+   "Walk up to Suseong-dong Valley at the foot of Inwangsan."],
+  "Gyeongbokgung is closed on Tuesdays. Wearing hanbok gets you in for free.",
+  [((4,), "Cherry blossoms around the palace walls in early April."), ((10, 11), "Autumn leaves on the palace grounds.")],
+  "gyeongbok seochon tongin")
+A("hongdae", "Hongdae", "홍대", "seoul", 37.5563, 126.9236, "night kpop shop food",
+  "The student and music district around Hongik University: street buskers, small clubs, live houses, cheap eats and photo booths.",
+  "Evenings, best on Friday and Saturday when the buskers are out.",
+  [("Hongik University", "2, AREX, Gyeongui-Jungang")],
+  ["Catch K-pop dance covers and buskers on the main walking street.", "Shop for indie fashion and stationery.",
+   "Go clubbing or to a live music bar late at night."],
+  "It is a direct ride on AREX from Incheon Airport, so it is an easy first or last night.",
+  aka="hongik hong-dae")
+A("yeonnam", "Yeonnam-dong", "연남동", "seoul", 37.5622, 126.9256, "food art nature",
+  "Café and restaurant streets along the Gyeongui Line Forest Park, a long strip of grass built on an old railway line.",
+  "Afternoons and early evenings; the park fills with picnics on warm weekends.",
+  [("Hongik University", "2, AREX, Gyeongui-Jungang")],
+  ["Picnic on the Gyeongui Line Forest Park lawns.", "Try the small restaurants from all over Asia in the back streets.", "Walk to Hongdae in ten minutes."],
+  "Popular cafés take names on a waiting list (often a tablet at the door). Put your name down, then walk around.",
+  [((4, 5, 9, 10), "Best park weather for picnics.")], "yeonnam")
+A("mangwon", "Mangwon & Hapjeong", "망원·합정", "seoul", 37.5560, 126.9056, "market food nature",
+  "A local neighbourhood with Mangwon Market, cheap snacks and the Han River a few minutes away. A calmer base next to Hongdae.",
+  "Afternoon for the market, then sunset by the river.",
+  [("Mangwon", "6"), ("Hapjeong", "2, 6")],
+  ["Graze through Mangwon Market (croquettes, fried chicken, tteokbokki).", "Rent a bike at Mangwon Hangang Park.", "Watch the sunset by the river."],
+  "Hangang parks have convenience stores with instant ramyeon machines: a classic Korean picnic.",
+  [((4, 5, 9, 10), "Best weather for the riverside.")], "mangwon hapjeong")
+A("sinchon", "Sinchon & Ewha", "신촌·이대", "seoul", 37.5598, 126.9424, "food night shop",
+  "University streets around Yonsei and Ewha: cheap restaurants, bars, karaoke and budget fashion shops.",
+  "Evenings for food and bars; Ewha's campus is lovely in the afternoon.",
+  [("Sinchon", "2"), ("Ewha Womans University", "2")],
+  ["See Ewha's sunken campus building and Yonsei's old stone halls.", "Eat Korean barbecue or chicken on a student budget.", "Sing in a coin karaoke room."],
+  "University campuses are open to walk through, but keep away from lecture buildings during term.",
+  aka="sinchon ewha yonsei")
+A("itaewon", "Itaewon", "이태원", "seoul", 37.5345, 126.9946, "food night",
+  "Seoul's most international district: food from every continent, rooftop bars and the Gyeongnidan-gil and Haebangchon streets on the hill.",
+  "Dinner and evenings; quiet in the morning.",
+  [("Itaewon", "6"), ("Noksapyeong", "6")],
+  ["Try food from around the world.", "Walk up to Haebangchon for a view and craft beer.", "Visit the Leeum art museum in nearby Hannam-dong."],
+  "Streets are steep: wear good shoes.",
+  aka="itaewon gyeongnidan haebangchon hbc")
+A("hannam", "Hannam-dong", "한남동", "seoul", 37.5370, 127.0010, "art shop food",
+  "Quiet, upmarket streets of designer shops, galleries and cafés, with the Leeum Museum of Art at the top of the hill.",
+  "Weekday afternoons.",
+  [("Hangangjin", "6"), ("Hannam", "Gyeongui-Jungang")],
+  ["See Korean art from celadon to contemporary at Leeum (closed Mondays).", "Browse concept stores and fashion flagships.", "Walk down to Itaewon for dinner."],
+  "Leeum is closed on Mondays and some shows need a timed ticket. Check before you go.",
+  aka="hannam leeum")
+A("gangnam", "Gangnam Station", "강남역", "seoul", 37.4979, 127.0276, "shop food night",
+  "The busy heart of Gangnam: big shopping streets, an underground mall, restaurants and bars that stay busy past midnight.",
+  "Evenings, especially Friday and Saturday.",
+  [("Gangnam", "2, Shinbundang")],
+  ["Shop the Gangnam Station underground mall.", "Eat and drink in the streets north of exit 10 and 11.", "Take Line 2 or Shinbundang onward to COEX or Sinsa."],
+  "After midnight on weekends, taxis are hard to get. Night buses (N routes) run all night.",
+  aka="gangnam station")
+A("garosugil", "Sinsa & Garosu-gil", "신사·가로수길", "seoul", 37.5205, 127.0230, "shop art food",
+  "A ginkgo-lined street of fashion and beauty flagships, with cafés and small restaurants in the side streets (Seroski-gil).",
+  "Afternoons; the ginkgo trees turn bright yellow in November.",
+  [("Sinsa", "3, Shinbundang")],
+  ["Shop Korean fashion and beauty flagships.", "Find quieter cafés in the side streets.", "Cross to Apgujeong or walk to Hangang Park Jamwon."],
+  "Many shops open late (around 11:00), so do not come too early.",
+  [((11,), "Yellow ginkgo trees along the street.")], "sinsa garosu")
+A("apgujeong", "Apgujeong & Cheongdam", "압구정·청담", "seoul", 37.5270, 127.0400, "shop kpop",
+  "Seoul's luxury shopping district: designer flagships, Galleria department store and K-Star Road with its painted bear statues of K-pop groups.",
+  "Afternoons.",
+  [("Apgujeong Rodeo", "Suin-Bundang"), ("Apgujeong", "3"), ("Cheongdam", "7")],
+  ["Walk K-Star Road and find your favourite group's bear statue.", "Window-shop the luxury flagships of Cheongdam.", "Visit a K-beauty salon or clinic (book ahead)."],
+  "Clinics here market to visitors; check reviews and prices in writing before any treatment.",
+  aka="apgujeong cheongdam rodeo k-star road")
+A("coex", "COEX & Samseong", "코엑스·삼성", "seoul", 37.5115, 127.0595, "shop art history",
+  "A giant underground mall with the two-storey Starfield Library, an aquarium and, across the road, Bongeunsa, a Buddhist temple among office towers.",
+  "Any time; good on a rainy or very cold day.",
+  [("Samseong", "2"), ("Bongeunsa", "9")],
+  ["Take photos at Starfield Library.", "Visit Bongeunsa temple (temple stays are available).", "Spend a rainy afternoon in the mall and aquarium."],
+  "The mall is huge: use the store maps and agree a meeting point.",
+  [((5,), "Lantern decorations at Bongeunsa around Buddha's Birthday.")], "coex samseong starfield bongeunsa")
+A("jamsil", "Jamsil", "잠실", "seoul", 37.5112, 127.0981, "view shop nature",
+  "Lotte World theme park, the 555 m Lotte World Tower with its Seoul Sky deck, and Seokchon Lake, ringed by cherry trees.",
+  "Sunset at Seoul Sky; weekdays for Lotte World.",
+  [("Jamsil", "2, 8")],
+  ["See Seoul from the Seoul Sky observation deck.", "Spend a day at Lotte World.", "Walk around Seokchon Lake."],
+  "Lotte World is much busier on weekends and school holidays. Buy tickets online for a discount.",
+  [((4,), "Cherry blossoms around Seokchon Lake in early April (very crowded)."), ((12,), "Christmas market and lights at Lotte World Mall.")],
+  "jamsil lotte world tower seokchon")
+A("seongsu", "Seongsu", "성수", "seoul", 37.5446, 127.0559, "shop art food",
+  "Old shoe and print workshops turned into cafés, design shops and the city's busiest pop-up stores, next to Seoul Forest park.",
+  "Weekday afternoons; weekends have long queues at pop-ups.",
+  [("Seongsu", "2"), ("Seoul Forest", "Suin-Bundang"), ("Ttukseom", "2")],
+  ["Queue for a brand pop-up store (they change every few weeks).", "Café-hop in converted factories.", "Walk in Seoul Forest."],
+  "Pop-ups often need a reservation on Naver or a brand app. Many now accept foreign phone numbers; read the booking guide.",
+  [((4, 5, 10), "Seoul Forest at its best.")], "seongsu seoul forest")
+A("ddp", "Dongdaemun (DDP)", "동대문", "seoul", 37.5665, 127.0092, "shop night history",
+  "Zaha Hadid's curving Dongdaemun Design Plaza, surrounded by fashion malls and wholesale markets that work through the night.",
+  "Evening, when the DDP lights come on and the wholesale markets open.",
+  [("Dongdaemun History & Culture Park", "2, 4, 5"), ("Dongdaemun", "1, 4")],
+  ["See the DDP building and its exhibitions.", "Shop fashion malls and night wholesale markets.", "Walk the old city wall up to Naksan Park."],
+  "Wholesale shops may not sell single items to tourists. Retail malls do.",
+  [((12, 1), "Light shows on the DDP walls in winter.")], "dongdaemun ddp")
+A("gwangjang", "Gwangjang Market", "광장시장", "seoul", 37.5700, 126.9996, "market food history",
+  "One of Seoul's oldest markets, known for its food alley: mung-bean pancakes (bindaetteok), mini gimbap and raw beef (yukhoe).",
+  "Lunch or early evening.",
+  [("Jongno 5-ga", "1"), ("Euljiro 4-ga", "2, 5")],
+  ["Eat bindaetteok fresh from the griddle.", "Try mayak gimbap and yukhoe in the food alley.", "Look at the fabric and vintage clothing floors."],
+  "Some stalls have overcharged tourists in the past. Prices should be on a board: check before you sit down.",
+  aka="gwangjang market")
+A("ikseon", "Ikseon-dong", "익선동", "seoul", 37.5743, 126.9897, "food art history",
+  "A tight maze of 1920s hanok houses filled with cafés, bakeries and small restaurants.",
+  "Weekday mornings or late afternoon; weekends are packed.",
+  [("Jongno 3-ga", "1, 3, 5")],
+  ["Café-hop in hanok houses.", "Eat in the pojangmacha tent bars of Jongno 3-ga at night.", "Walk to Insadong or Changdeokgung."],
+  "Alleys are narrow: walk on one side and do not block doorways for photos.",
+  aka="ikseon")
+A("euljiro", "Euljiro", "을지로", "seoul", 37.5663, 126.9910, "night food art",
+  "Printing shops and tool stores by day, hidden bars and the outdoor beer alley of Nogari Golmok by night. Locals call it Hipjiro.",
+  "After 18:00, when the alleys fill with plastic tables.",
+  [("Euljiro 3-ga", "2, 3"), ("Euljiro 4-ga", "2, 5")],
+  ["Drink beer with dried pollock in Nogari Alley.", "Hunt for hidden bars with no signs.", "Walk along Cheonggyecheon stream."],
+  "Many bars are up unmarked stairs. Look for small signs or Instagram handles on the door.",
+  aka="euljiro hipjiro nogari")
+A("namsan", "Namsan & N Seoul Tower", "남산·N서울타워", "seoul", 37.5512, 126.9882, "view nature",
+  "The wooded hill in the centre of Seoul, with N Seoul Tower on top, walking paths and the best free city views.",
+  "Sunset and after dark.",
+  [("Myeongdong", "4"), ("Hoehyeon", "4")],
+  ["Take the cable car up, or walk the paths through the forest.", "Watch the city lights from the tower terrace.", "Visit Namsangol Hanok Village at the foot."],
+  "The cable car queue is long at sunset. Walking up from Namdaemun takes about 40 minutes.",
+  [((4,), "Cherry blossoms on the Namsan ring road."), ((10, 11), "Autumn colours on the paths.")], "namsan n tower namsangol")
+A("seoulstation", "Namdaemun & Seoul Station", "남대문·서울역", "seoul", 37.5590, 126.9770, "market food history",
+  "Namdaemun, Korea's oldest market, next to Sungnyemun gate and Seoul Station, the hub for KTX trains and the airport railway.",
+  "Morning to afternoon; many market stalls close on Sundays.",
+  [("Seoul Station", "1, 4, AREX, KTX"), ("Hoehyeon", "4")],
+  ["Eat kalguksu in Namdaemun's noodle alley.", "Walk the Seoullo 7017 sky garden over the tracks.", "See Sungnyemun, the old south gate."],
+  "AREX express trains from Seoul Station reach Incheon Airport in about 45 minutes.",
+  aka="namdaemun seoul station seoullo")
+A("yeouido", "Yeouido", "여의도", "seoul", 37.5219, 126.9245, "nature shop view",
+  "The island of offices and the National Assembly, with Seoul's biggest riverside park, cherry-blossom roads and The Hyundai Seoul mall.",
+  "Spring and autumn evenings by the river.",
+  [("Yeouido", "5, 9"), ("Yeouinaru", "5")],
+  ["Picnic at Yeouido Hangang Park.", "Take a Han River cruise.", "Shop and eat at The Hyundai Seoul."],
+  "On cherry-blossom and fireworks days the stations are packed; leave early or walk to the next station.",
+  [((4,), "Cherry blossoms on Yunjung-ro in early April."), ((10,), "Seoul International Fireworks Festival in early October.")],
+  "yeouido hangang the hyundai")
+A("yongsan", "Yongsan", "용산", "seoul", 37.5298, 126.9648, "history kpop shop",
+  "Home to the National Museum of Korea and the War Memorial, electronics markets, and HYBE's headquarters, which draws BTS fans.",
+  "Daytime for the museums.",
+  [("Yongsan", "1, Gyeongui-Jungang, KTX"), ("Sinyongsan", "4"), ("Ichon", "4, Gyeongui-Jungang")],
+  ["Spend half a day at the free National Museum of Korea.", "Visit the War Memorial of Korea.", "Walk past HYBE's building and the new Yongsan Park."],
+  "The National Museum is free and stays open until 21:00 on Wednesdays and Saturdays (as of 2026).",
+  aka="yongsan hybe national museum")
+A("daehangno", "Daehangno (Hyehwa)", "대학로", "seoul", 37.5822, 127.0019, "art night history",
+  "Seoul's theatre district, with over a hundred small stages, Marronnier Park and the mural lanes of Ihwa on the hill above.",
+  "Evenings for a show; afternoons for Naksan Park.",
+  [("Hyehwa", "4")],
+  ["See a non-verbal show or musical.", "Walk the city wall in Naksan Park at sunset.", "Explore the Ihwa mural village (quietly: people live there)."],
+  "Most plays are in Korean. Look for non-verbal shows or musicals with subtitles.",
+  aka="daehangno hyehwa marronnier naksan ihwa")
+A("mullae", "Mullae", "문래", "seoul", 37.5179, 126.8949, "art food night",
+  "An old metalworking district where welding shops share the lanes with artist studios, bars and small restaurants.",
+  "Late afternoon to evening, after the workshops close.",
+  [("Mullae", "2")],
+  ["Wander the lanes between metal shops and studios.", "Eat and drink in converted workshops.", "Combine with a Han River walk."],
+  "Workshops are working businesses: do not walk in or photograph workers without asking.",
+  aka="mullae")
+A("banpo", "Banpo Hangang Park", "반포한강공원", "seoul", 37.5106, 126.9958, "nature view night",
+  "The riverside park with the Moonlight Rainbow Fountain on Banpo Bridge and the floating Sebitseom islands.",
+  "Evening, for the fountain shows (April to October).",
+  [("Express Bus Terminal", "3, 7, 9"), ("Sinbanpo", "9")],
+  ["Watch the Moonlight Rainbow Fountain show.", "Order fried chicken delivered to the park.", "Shop the giant underground mall at the bus terminal."],
+  "The fountain runs only from April to October, with several shows each evening.",
+  [((4, 5, 6, 7, 8, 9, 10), "Rainbow Fountain shows every evening.")], "banpo rainbow fountain sebitseom")
+A("noryangjin", "Noryangjin Fish Market", "노량진 수산시장", "seoul", 37.5133, 126.9406, "market food",
+  "Seoul's big seafood market: choose live fish and seafood downstairs, then have it prepared at a restaurant upstairs.",
+  "Lunch or dinner; the auction is very early in the morning.",
+  [("Noryangjin", "1, 9")],
+  ["Pick your seafood on the market floor.", "Have it cut as sashimi or cooked as a stew upstairs.", "Try live octopus if you dare."],
+  "Ask the price per kilo and check the scale. Restaurants charge a table fee on top for cooking what you bring.",
+  aka="noryangjin fish market")
+# ---------------------------------------------------------------- Busan
+A("haeundae", "Haeundae", "해운대", "busan", 35.1587, 129.1604, "beach view food night",
+  "Busan's famous beach of hotels and towers, with Dongbaek Island at one end and the Blueline Park coastal train at the other.",
+  "Morning walks, sunset, and winter evenings for the light festival.",
+  [("Haeundae", "Busan Line 2"), ("Jung-dong", "Busan Line 2")],
+  ["Walk the coastal path around Dongbaek Island.", "Ride the Haeundae Blueline Park sky capsule or beach train.", "Eat at Haeundae Market."],
+  "Sky capsule tickets sell out; book online, especially at sunset.",
+  [((6, 7, 8), "Beach season with lifeguards (crowded)."), ((11, 12, 1), "Haeundae Light Festival along the beach.")], "haeundae blueline dongbaek")
+A("gwangalli", "Gwangalli", "광안리", "busan", 35.1532, 129.1186, "beach night view",
+  "A beach facing the lit-up Gwangan Bridge, lined with seafood restaurants, cafés and bars, with drone shows over the water.",
+  "After dark, when the bridge lights up; Saturday evenings for the drone show.",
+  [("Gwangan", "Busan Line 2"), ("Geumnyeonsan", "Busan Line 2")],
+  ["Watch the drone show over the beach (usually Saturday evenings).", "Eat raw fish at the Millak waterfront.", "Have a drink with the bridge view."],
+  "The free drone show runs on Saturdays at 19:00 and 21:00 from October to February (20:00 and 22:00 from March to September) and is cancelled in rain or strong wind.",
+  [((11,), "Busan Fireworks Festival over the bridge (usually November).")], "gwangalli gwangan bridge millak")
+A("seomyeon", "Seomyeon", "서면", "busan", 35.1578, 129.0600, "shop food night",
+  "Busan's downtown: underground shopping streets, Jeonpo Café Street and the pork-soup alley famous for dwaeji gukbap.",
+  "Evenings.",
+  [("Seomyeon", "Busan Lines 1, 2"), ("Jeonpo", "Busan Line 2")],
+  ["Eat dwaeji gukbap (pork and rice soup).", "Café-hop on Jeonpo Café Street.", "Shop the underground arcades and Lotte department store."],
+  "Seomyeon is the main transfer station between Busan Lines 1 and 2, so it is a handy base.",
+  aka="seomyeon jeonpo")
+A("nampo", "Nampo & Jagalchi", "남포동·자갈치", "busan", 35.0979, 129.0337, "market food history view",
+  "Busan's old port downtown: Jagalchi Fish Market, BIFF Square street food, Gukje Market and Busan Tower in Yongdusan Park.",
+  "Daytime for the markets, evening for the street food.",
+  [("Nampo", "Busan Line 1"), ("Jagalchi", "Busan Line 1")],
+  ["Eat at Jagalchi Fish Market.", "Try ssiat hotteok (seed-filled pancakes) at BIFF Square.", "See the port from Busan Tower."],
+  "Agree the price before seafood is cooked, as at any fish market.",
+  [((10,), "Busan International Film Festival (BIFF) in October.")], "nampo jagalchi biff gukje")
+A("gamcheon", "Gamcheon Culture Village", "감천문화마을", "busan", 35.0975, 129.0106, "art view history",
+  "A hillside of pastel houses and stairways turned into an open-air gallery, with views over the port.",
+  "Morning, before the tour buses.",
+  [("Toseong", "Busan Line 1 (then a short bus or taxi up the hill)")],
+  ["Buy a stamp map and follow the art trail.", "Take a photo with the Little Prince statue.", "Look out over the port from the rooftop cafés."],
+  "About 7,000 people live here. Keep quiet and do not go into private alleys.",
+  aka="gamcheon")
+A("busanstation", "Busan Station & Chinatown", "부산역·차이나타운", "busan", 35.1151, 129.0403, "food history view",
+  "The KTX terminus, with Chinatown and Texas Street opposite, and the 168 Stairs of Choryang above.",
+  "Daytime.",
+  [("Busan Station", "Busan Line 1, KTX")],
+  ["Eat dumplings in Chinatown.", "Climb the 168 Stairs on Choryang Ibagu-gil for the harbour view.", "Leave your bags in station lockers and explore."],
+  "KTX trains from Seoul take about 2.5 hours. Lockers fill up on weekends; luggage services at the station help.",
+  aka="busan station chinatown choryang ibagu")
+A("gijang", "Haedong Yonggungsa & Osiria", "해동용궁사·오시리아", "busan", 35.1884, 129.2233, "history view nature",
+  "A Buddhist temple on the rocks above the sea, and the Osiria resort area nearby with Lotte World Adventure Busan.",
+  "Early morning or sunrise at the temple.",
+  [("Osiria", "Donghae Line (then a bus or taxi)")],
+  ["See Haedong Yonggungsa temple by the sea.", "Spend a day at Lotte World Adventure Busan.", "Walk the coastal path to Ilgwang or Songjeong."],
+  "The temple gets very busy at midday and on weekends; go early.",
+  [((1,), "Sunrise crowds at the temple on New Year's Day.")], "gijang haedong yonggungsa osiria")
+# ---------------------------------------------------------------- Jeju
+A("jejucity", "Jeju City", "제주시", "jeju", 33.5120, 126.5280, "market food night",
+  "The island's main town, close to the airport: Dongmun Market's night market, black-pork restaurants and Yongduam rock on the coast.",
+  "Your first or last evening on the island.",
+  [("No subway: buses and taxis; the airport is 10 to 15 minutes away", "")],
+  ["Eat at Dongmun Market's night market.", "Have Jeju black-pork barbecue.", "See Yongduam (Dragon Head Rock) at sunset."],
+  "There is no subway on Jeju. For more than a day or two, a rental car or Kakao T taxis are the easiest way around.",
+  aka="jeju city dongmun yongduam")
+A("aewol", "Aewol", "애월", "jeju", 33.4634, 126.3097, "art view beach",
+  "A coastal stretch west of Jeju City lined with sea-view cafés, black lava rocks and some of the island's best sunsets.",
+  "Late afternoon to sunset.",
+  [("No subway: buses or a car along the coast road", "")],
+  ["Drive or cycle the Aewol coastal road.", "Watch the sunset from a sea-view café.", "Continue west to Hyeopjae Beach."],
+  "Buses are infrequent along the coast. Check the last bus back or drive.",
+  aka="aewol hyeopjae")
+A("seogwipo", "Seogwipo", "서귀포", "jeju", 33.2496, 126.5640, "market nature food",
+  "The south-coast town with Olle Market, waterfalls that drop straight to the sea and the start of several Olle walking trails.",
+  "Daytime for the waterfalls, evening for the market.",
+  [("No subway: airport limousine buses run to Seogwipo", "")],
+  ["Walk to Jeongbang and Cheonjiyeon waterfalls.", "Eat at Maeil Olle Market.", "Walk a section of the Jeju Olle trail."],
+  "Seogwipo is warmer than Jeju City in winter; tangerine season runs from November to January.",
+  [((11, 12, 1), "Tangerine picking season.")], "seogwipo olle cheonjiyeon jeongbang")
+A("seongsan", "Seongsan Ilchulbong", "성산일출봉", "jeju", 33.4580, 126.9425, "nature view beach",
+  "A volcanic crater rising straight from the sea at the island's eastern tip (a UNESCO site), and the ferry port for Udo island.",
+  "Sunrise at the top, or early morning before the groups.",
+  [("No subway: buses or a car, about 1 hour from Jeju City", "")],
+  ["Climb Seongsan Ilchulbong for sunrise (about 25 minutes up).", "Take the ferry to Udo island.", "Watch the haenyeo women divers come ashore."],
+  "Ferries to Udo stop in strong wind. Check the morning of your trip.",
+  [((1,), "Sunrise festival around New Year's Day."), ((3, 4), "Yellow canola flowers around the peak.")], "seongsan ilchulbong udo")
+A("jungmun", "Jungmun Resort", "중문 관광단지", "jeju", 33.2490, 126.4120, "beach nature view",
+  "The resort area of big hotels, Jungmun Beach, the Jusangjeolli basalt cliffs and the Cheonjeyeon waterfalls.",
+  "Daytime for the cliffs and falls; sunset on the beach.",
+  [("No subway: airport limousine buses stop at the resort hotels", "")],
+  ["See the hexagonal basalt columns of Jusangjeolli.", "Walk to Cheonjeyeon falls.", "Swim or surf at Jungmun Beach in summer."],
+  "Jungmun Beach has strong waves; swim only in the flagged area when lifeguards are on duty.",
+  [((7, 8), "Beach season.")], "jungmun jusangjeolli cheonjeyeon")
