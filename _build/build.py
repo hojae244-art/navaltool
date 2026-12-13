@@ -219,7 +219,7 @@ CATS = {t[0]: t[2] for t in TOOLS}
 # Header menu = most-used tools (GA4 "Pages and screens", last checked 2026-12-12). Edit this list to change it.
 TOPNAV = ["sea-distance/", "container-load/", "game/", "warship-builder/"]
 NAVNAME = {"game/": ("Boat Game", "보트 게임")}
-NAV = {lang: [(h, NAVNAME[h][lang != "en"] if h in NAVNAME else TOOL_BY[h][6 if lang == "en" else 7][0]) for h in TOPNAV] + [("tools/", "All tools" if lang == "en" else "전체 도구"), ("guides/", "Guides" if lang == "en" else "가이드")] for lang in ("en", "ko")}
+NAV = {lang: [(h, NAVNAME[h][lang != "en"] if h in NAVNAME else TOOL_BY[h][6 if lang == "en" else 7][0]) for h in TOPNAV] + [("tools/", "All tools" if lang == "en" else "전체 도구"), ("guides/", "Guides" if lang == "en" else "가이드")] + ([("log/", "제작 기록")] if lang == "ko" else []) for lang in ("en", "ko")}
 
 # Extra search words for the tool finder (both languages; the name and description are searched too).
 KEYS = {
