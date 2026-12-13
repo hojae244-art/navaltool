@@ -157,6 +157,9 @@
     if (fEnd && ds.some((d) => d > fEnd)) al.push(`📈 The crowd forecast covers days up to ${fmt(fEnd)}. Later days use the usual weekly pattern; come back closer to your trip for the real forecast.`);
     else if (!fEnd) al.push('📈 Crowd levels use the usual weekly pattern (weekends and holidays busiest).');
     if (evHorizon && ds.some((d) => d > evHorizon)) al.push(`🎟️ Events are listed about two months ahead, so days after ${fmt(evHorizon)} may show few events for now.`);
+    const MNS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+    const ms = [...new Set(ds.map((d) => d.getMonth()))].slice(0, 2);
+    al.push('📖 Month guide: ' + ms.map((m) => `<a href="${MNS[m]}.html">Korea in ${MNS[m][0].toUpperCase() + MNS[m].slice(1)}</a>`).join(' · ') + ' (festivals, what to pack, seasons).');
     $('warn').innerHTML = al.map((x) => `<p>${x}</p>`).join('');
     $('warn').hidden = !al.length;
     // day cards
