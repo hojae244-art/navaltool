@@ -6,7 +6,8 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..'), OUT = path.join(ROOT, 'assets/og');
 const tools = JSON.parse(fs.readFileSync(path.join(__dirname, 'og-tools.json'), 'utf8'));
 const NOSHOT = new Set(['ship-on-map/', 'game/']); // map tiles / heavy WebGL: use the big icon instead
-const SHOTSEL = { 'port-week/': '.pw-scroll' }; // pages whose result is not in .out-card
+const SHOTSEL = { 'port-week/': '.pw-scroll', 'ports/': '#ppRoot' }; // pages whose result is not in .out-card
+const SHOTURL = { 'ports/': 'ports/rotterdam/' }; // directory pages: show one example page instead
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const LOGO = '<svg viewBox="0 0 32 32" width="54" height="54"><rect width="32" height="32" rx="8" fill="#0e9aa7"/><path d="M6 19h20l-3 5H9z" fill="#fff"/><path d="M10 19v-5h8v5M18 15h4v4" stroke="#fff" stroke-width="2" fill="none"/><path d="M4 27c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1 2 1 4 1" stroke="#9be7ee" stroke-width="1.6" fill="none"/></svg>';
 
@@ -45,7 +46,7 @@ function card({ title, desc, icon, shot, lang }) {
       let shot = null;
       if (!NOSHOT.has(t.path)) {
         try {
-          await page.goto(`http://localhost:8765/${lang === 'ko' ? 'ko/' : ''}${t.path}`, { waitUntil: 'load' });
+          await page.goto(`http://localhost:8765/${lang === 'ko' ? 'ko/' : ''}${SHOTURL[t.path] || t.path}`, { waitUntil: 'load' });
           await page.waitForTimeout(t.path.includes('globe') || t.path.includes('warship') ? 2500 : 700);
           await page.evaluate(() => { document.querySelectorAll('#consent,.consent,.cookie,.rpill').forEach((e) => e.remove()); });
           if (SHOTSEL[t.path]) await page.waitForSelector(SHOTSEL[t.path], { timeout: 6000 }).catch(() => {});

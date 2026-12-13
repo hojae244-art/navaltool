@@ -333,6 +333,8 @@ document.querySelectorAll('.pagehead .lead').forEach(function (l) {
     var sub = slug === 'sea-distance' && route ? route : pw.length ? (ko ? '내 항구 ' + pw.length + '곳' : pw.length + (pw.length === 1 ? ' port saved' : ' ports saved')) : (get('nt_last_' + slug) ? (ko ? '입력값 저장됨' : 'inputs saved') : '');
     html += '<a href="' + slug + '/"><b>' + names[slug] + '</b>' + (sub ? '<span>' + sub.replace(/</g, '&lt;') + '</span>' : '') + '</a>';
   });
+  var lp = null; try { lp = JSON.parse(get('nt_last_port') || 'null'); } catch (e) {}
+  if (lp && /^[a-z0-9-]+$/.test(lp.s || '')) html += '<a href="ports/' + lp.s + '/"><b>⚓ ' + String(ko ? lp.ko + '항' : 'Port of ' + lp.en).replace(/</g, '&lt;') + '</b><span>' + (ko ? '마지막으로 본 항구' : 'last port viewed') + '</span></a>';
   var sv = []; try { sv = JSON.parse(get('nt_kw_saved') || '[]'); } catch (e) {}
   var trip = null; try { trip = JSON.parse(get('nt_kw_trip') || 'null'); } catch (e) {}
   if (trip && /^\d{4}-\d\d-\d\d$/.test(trip.b || '') && new Date(trip.b + 'T23:59') >= new Date()) {

@@ -38,6 +38,8 @@
   const fD = (d, o) => d.toLocaleDateString(loc, o || { weekday: 'short', month: 'short', day: 'numeric' });
   const flag = (cc) => String.fromCodePoint(...[...cc].map((c) => 127397 + c.charCodeAt(0)));
   const pname = (k) => (ko ? PORTS[k].ko : PORTS[k].en);
+  // same slug rule as _build/make-ports.js -> /ports/<slug>/
+  const plink = (k) => `<a href="${P}${ko ? 'ko/' : ''}ports/${PORTS[k].en.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}/">${esc(pname(k))}</a>`;
   const today = new Date(); today.setHours(0, 0, 0, 0);
 
   /* ---------- state ---------- */
@@ -55,39 +57,7 @@
   }
   const keep = () => history.replaceState(null, '', '#' + new URLSearchParams({ s: st.s, d: st.d, r: st.r, v: st.v }).toString());
 
-  /* Korean names for the most common holidays (the data has English names only); the rest stay in English. */
-  const HKO = {
-    "New Year's Day": '신정', 'New Year Holidays': '신년 연휴', "New Year's Eve": '12월 31일(섣달그믐)', 'Christmas Day': '크리스마스', 'Christmas Eve': '크리스마스이브',
-    'Second Day of Christmas': '크리스마스 다음 날', "Saint Stephen's Day": '크리스마스 다음 날', 'Boxing Day': '박싱데이',
-    'Eid al-Adha': '이드 알아드하(희생절)', 'Eid al-Fitr': '이드 알피트르(라마단 끝)', 'Day of Arafah': '아라파의 날', 'Islamic New Year': '이슬람 새해', 'Ashura': '아슈라',
-    "Prophet's Birthday": '예언자 탄신일', "Prophet Muhammad's Birthday": '예언자 탄신일', "Isra' and Mi'raj": '이스라와 미라지',
-    'Labor Day': '노동절', 'Labour Day': '노동절', 'May Day': '노동절', 'International Labor Day': '노동절', "Workers' Day": '노동절', "International Workers' Day": '노동절', 'National Labor Day': '노동절',
-    'Good Friday': '성금요일', 'Maundy Thursday': '성목요일', 'Easter Sunday': '부활절', 'Easter': '부활절', 'Easter Monday': '부활절 월요일', 'Ascension Day': '예수 승천일',
-    'Pentecost': '오순절', 'Pentecost Monday': '오순절 월요일', 'Whit Monday': '오순절 월요일', 'Corpus Christi': '성체 성혈 대축일', 'Assumption Day': '성모 승천일',
-    "All Saints' Day": '만성절', "All Souls' Day": '위령의 날', 'Immaculate Conception': '성모 무염시태 대축일', 'Epiphany': '주현절',
-    'Independence Day': '독립기념일', 'National Independence Day': '독립기념일', 'National Day': '국경일', 'Constitution Day': '헌법의 날', 'Republic Day': '공화국의 날',
-    'Liberation Day': '해방의 날', 'Victory Day': '전승기념일', 'Revolution Day': '혁명기념일', 'Unity Day': '통합의 날', 'Freedom Day': '자유의 날', "Martyrs' Day": '순교자의 날',
-    'Chinese New Year': '춘절(음력 설)', 'Chinese New Year (Spring Festival)': '춘절(음력 설)', "Chinese New Year's Eve": '춘절 전날', 'Lunar New Year': '음력 설',
-    'Tomb-Sweeping Day': '청명절', 'Dragon Boat Festival': '단오절', 'Mid-Autumn Festival': '중추절', 'Vesak Day': '베삭(부처님 오신 날)', 'Diwali': '디왈리',
-    'Songkran Festival': '송끄란(태국 새해)', 'Nowruz': '노루즈(페르시아 새해)', 'Nowruz Holiday': '노루즈 연휴', "Children's Day": '어린이날', "Mother's Day": '어머니날',
-    'Midsummer Day': '하지 축일', 'Midsummer Eve': '하지 전야', 'Memorial Day': '메모리얼 데이', 'Thanksgiving': '추수감사절', 'Thanksgiving Day': '추수감사절',
-    'Martin Luther King Jr. Day': '마틴 루서 킹 데이', "Washington's Birthday": '대통령의 날', 'Columbus Day': '콜럼버스의 날', 'Veterans Day': '재향군인의 날', 'Juneteenth National Independence Day': '준틴스',
-    'Korean New Year': '설날', 'The day preceding Korean New Year': '설날 전날', 'The second day of Korean New Year': '설날 다음날', 'Independence Movement Day': '삼일절',
-    "Buddha's Birthday": '부처님 오신 날', 'Chuseok': '추석', 'The day preceding Chuseok': '추석 전날', 'The second day of Chuseok': '추석 다음날',
-    'National Foundation Day': '개천절', 'Hangul Day': '한글날',
-  };
-  const HKR = { 'Liberation Day': '광복절', 'Memorial Day': '현충일', "Children's Day": '어린이날' };
-  function hk(n, cc) {
-    if (!ko) return n;
-    let suf = '';
-    n = n.replace(/ \(estimated\)$/, () => { suf += ' (추정)'; return ''; }).replace(/ \(observed\)$/, () => { suf += ' (대체)'; return ''; });
-    if (/^Day off/.test(n)) return '대체 휴무일' + suf;
-    if (/^(Alternative|Substitute) holiday/i.test(n)) return '대체공휴일' + suf;
-    if (cc === 'KR' && HKR[n]) return HKR[n] + suf;
-    if (HKO[n]) return HKO[n] + suf;
-    const m = n.match(/^(.*) Holidays?$/); if (m && HKO[m[1]]) return HKO[m[1]] + ' 연휴' + suf;
-    return n + suf;
-  }
+  const hk = (n, cc) => (ko ? holKo(n, cc) : n);
   /* ---------- data ---------- */
   let H = null, N = null; // H[cc] = {ymd: name}, N[cc] = [name, slug, weekend, other name]
   const getJ = (f) => fetch(BASE + f).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
@@ -203,7 +173,7 @@
     const ports = C[cc] || [];
     box.innerHTML = `<h3>${flag(cc)} ${esc(N[cc][0])} · ${fD(d, { weekday: 'long', month: 'long', day: 'numeric' })}</h3>` +
       `<p><span class="ph-tag ${ho ? 'ho' : we ? 'we' : 'ok'}">${ho ? T.hol : we ? T.we : T.wk}</span> ${ho ? esc(ho) : ''}</p>` +
-      `<p class="small">${T.affects}: ${esc(ports.map(pname).join(', '))}</p>` +
+      `<p class="small">${T.affects}: ${ports.map(plink).join(', ')}</p>` +
       `<div class="ph-act"><a class="btn ghost" href="${P}${ko ? 'ko/' : ''}port-holidays/${N[cc][1]}/">${T.cal}</a><a class="btn ghost" href="${P}${ko ? 'ko/' : ''}laytime-calculator/?hc=${cc}">${T.lay}</a></div>` +
       (off.length ? `<p class="small"><b>${T.closedOn}:</b> ${off.map((c) => `${flag(c)} ${esc(N[c][0])} (${esc(H[c][k])})`).join(', ')}</p>` : '') +
       (wk.length ? `<p class="small"><b>${T.weOnly}:</b> ${wk.map((c) => `${flag(c)} ${esc(N[c][0])}`).join(', ')}</p>` : '');

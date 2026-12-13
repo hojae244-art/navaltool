@@ -10,6 +10,7 @@ ICONS = {
  'timeline': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9M3 12h14M3 18h7"/><circle cx="15" cy="6" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="13" cy="18" r="2"/></svg>',
  'calendar': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M14.5 13.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3"/></svg>',
  'portweek': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/><circle cx="16" cy="17" r="1.2" fill="currentColor"/></svg>',
+ 'anchor': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 11h8"/><path d="M4 14a8 8 0 0 0 16 0"/><path d="M4 14l-1.5 1.5M20 14l1.5 1.5"/></svg>',
  'prop': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M12 10c-1-3-.5-6 1.5-7 1.5 2 .5 5-1.5 7zM13.7 13c3 .5 5.3 2.5 5 4.7-2.4.3-4.6-2-5-4.7zM10.3 13c-2.4 1.8-5.4 2.2-6.8.4 1.4-2 4.5-2 6.8-.4z"/></svg>',
  'people': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="2.3"/><circle cx="16" cy="7" r="2.3"/><path d="M4 13a4 3 0 0 1 8 0M12 13a4 3 0 0 1 8 0"/><path d="M2 16h20l-2.5 4h-15z"/></svg>',
  'wave': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14l-2 4H7z"/><path d="M9 12V9h5v3"/><path d="M2 20c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/><path d="M19 4c-1 1-1 2 0 3M21 3c-1.6 1.6-1.6 3.4 0 5"/></svg>',
@@ -71,6 +72,11 @@ TOOLS = [
    "Shipping Regulation Timeline 2024-2035 - What Applies to My Ship? | NavalTool", "Free shipping regulation timeline: enter ship type, GT and trade to see which IMO and EU rules apply (EU ETS, FuelEU, CII, ECAs, Hong Kong Convention), your next deadlines and an estimate of EU carbon costs to 2035."),
   ("해운 규제 일정", "내 배에 적용되는 IMO·EU 규제, 시작일, 다음 기한, 2035년까지 연도별 EU 탄소 비용.",
    "해운 규제 일정 2024~2035 - 내 배에 적용되는 규제는? | NavalTool", "무료 해운 규제 일정표: 선종, 총톤수, 항로를 넣으면 EU ETS, FuelEU, CII, ECA, 홍콩협약 등 적용 규제와 다음 기한, 2035년까지 EU 탄소 비용 추정을 보여 줍니다.")),
+ ("ports/", "ports.html", "reg", "anchor", "", True,
+  ("Port Directory", "150 major ports: local time, next holidays, distances to the main hubs, ECA and EU rules, seasonal risks.",
+   "Port Directory - Local Time, Holidays, Distances & Rules for 150 Ports | NavalTool", "Free port information pages for about 150 major ports: local time now, the next public holidays, sea distances to Shanghai, Singapore and Rotterdam, emission control area and EU rules, and seasonal weather risks."),
+  ("항구 정보", "주요 항구 150곳: 현지 시각, 다가오는 공휴일, 주요 항구까지 거리, ECA·EU 규제, 계절 위험.",
+   "항구 정보 - 주요 항구 150곳의 현지 시각, 공휴일, 거리, 규제 | NavalTool", "무료 항구 정보: 주요 항구 약 150곳의 지금 현지 시각, 다가오는 공휴일, 상하이·싱가포르·로테르담까지 해상 거리, 배출규제해역과 EU 규제, 계절 날씨 위험.")),
  ("port-week/", "port-week.html", "reg", "portweek", "", True,
   ("Port Week Ahead", "Which of 150 major ports close in the next 2 weeks: holidays, weekends, seasonal weather risks and rule dates. Save your ports.",
    "Port Week Ahead - Which Ports Are Closed in the Next 2 Weeks? | NavalTool", "Free port planner: public holidays and weekends at about 150 major ports for the next 1-4 weeks, seasonal risks (typhoon, monsoon, fog, ice) and upcoming IMO and EU rule dates. Save your ports, share the view, export to your calendar."),
@@ -218,6 +224,7 @@ KEYS = {
  "rest-hours/": "seafarer crew watch work hours fatigue mlc stcw 선원 당직 근무 휴식 피로",
  "island-ferry/": "korea korean island ferry boat status cancelled cancellation wave forecast tide times ulleungdo dokdo jeju udo baengnyeong heuksan hongdo 섬 여객선 배편 운항 결항 통제 파고 물때 조석 울릉도 독도 우도 백령도 흑산도 홍도 마라도 섬여행",
  "regulation-timeline/": "imo eu regulation rules deadline timeline compliance ets fueleu cii eexi eca sulphur hong kong convention ihm ballast d-2 solas net-zero mepc 규제 일정 기한 배출권 탄소 황 평형수 재활용 국제해사기구 넷제로",
+ "ports/": "port directory port information local time port of busan shanghai singapore rotterdam holiday distance eca sulphur eu ets seasonal risk typhoon 항구 정보 항구 목록 현지 시각 부산항 공휴일 거리 배출규제 황 규제 계절 태풍",
  "port-week/": "port week ahead next two weeks 2 weeks closed ports holiday weekend this week next week typhoon monsoon fog ice season rule deadline schedule planner busan shanghai singapore rotterdam 항구 일정 2주 다음주 이번주 쉬는 항구 공휴일 주말 태풍 몬순 안개 결빙 계절 규제 기한 입항 계획",
  "port-holidays/": "public holiday bank holiday calendar port closed chinese new year eid ramadan christmas golden week weekend friday shex fhex laytime national day 공휴일 휴일 항구 춘절 설날 추석 이드 라마단 크리스마스 국경절 주말 달력",
  "seasickness/": "seasick motion sickness nausea cruise ferry cabin waves rough sea which cabin best month 멀미 뱃멀미 크루즈 여객선 객실 파도 울릉도 제주 배멀미",
@@ -283,7 +290,7 @@ AUD = {
     "trip": (("🧳", "Travel & islands", "Ferries, seasickness, ship sizes"), ("🧳", "여행·섬", "배편, 뱃멀미, 배 크기"),
              ["island-ferry/", "seasickness/", "ship-on-map/", "ship-size-comparison/", "ship-personality/", "sea-distance/"]),
     "work": (("🚢", "Shipping work", "Distance, CII, laytime, rules"), ("🚢", "해운 실무", "거리, CII, 정박기간, 규제"),
-             ["container-tracking/", "sea-distance/", "container-load/", "cii-calculator/", "laytime-calculator/", "tce-calculator/", "port-week/", "port-holidays/", "regulation-timeline/", "rest-hours/",
+             ["container-tracking/", "sea-distance/", "container-load/", "cii-calculator/", "laytime-calculator/", "tce-calculator/", "ports/", "port-week/", "port-holidays/", "regulation-timeline/", "rest-hours/",
               "eca-route-planner/", "eca-fuel-planner/", "swept-path/", "hull-coefficients/", "admiralty-coefficient/", "marine-unit-converter/"]),
     "boat": (("⛵", "Boat owners", "Fuel, propeller, capacity"), ("⛵", "보트", "연료, 프로펠러, 정원"),
              ["boat-fuel/", "boat-propeller-calculator/", "boat-capacity/", "seasickness/", "island-ferry/", "marine-unit-converter/"]),
@@ -395,6 +402,7 @@ def og_image(sect, lang):
     key = sect.strip("/")
     if key.startswith("port-holidays/"): key = "port-holidays"
     if key.startswith("sea-distance/"): key = "sea-distance"
+    if key.startswith("ports/"): key = "ports"
     if sect.startswith("guides/") and sect != "guides/":
         g = next((g for g in GUIDES if "guides/" + g[0] + "/" == sect), None)
         key = g[1].strip("/") if g else ""
@@ -423,6 +431,11 @@ def ld_json(out, path, sect, title, desc, lang):
                 "image": "https://" + SITE + "/" + og_image(sect, lang),
                 "author": {"@type": "Organization", "name": "NavalTool", "url": "https://" + SITE + "/"},
                 "publisher": {"@type": "Organization", "name": "NavalTool", "url": "https://" + SITE + "/"}}
+    elif sect.startswith("ports/"):
+        pl = url_of("ports/" if lang == "en" else "ko/ports/")
+        crumbs += [{"@type": "ListItem", "position": 2, "name": TOOL_BY["ports/"][6 if lang == "en" else 7][0], "item": pl},
+                   {"@type": "ListItem", "position": 3, "name": title.split(":")[0], "item": url}]
+        main = {"@type": "WebPage", "name": title.split(" | ")[0], "url": url, "description": desc, "inLanguage": lang}
     elif sect.startswith("port-holidays/"):
         pl = url_of("port-holidays/" if lang == "en" else "ko/port-holidays/")
         crumbs += [{"@type": "ListItem", "position": 2, "name": TOOL_BY["port-holidays/"][6 if lang == "en" else 7][0], "item": pl},
@@ -460,6 +473,8 @@ def page(path, title, desc, body, lang="en"):
         body = body.replace('{{HOLDIR}}', hol_dir(lang))
     if '{{ROUTEDIR}}' in body:
         body = body.replace('{{ROUTEDIR}}', route_dir(lang))
+    if '{{PORTDIR}}' in body:
+        body = body.replace('{{PORTDIR}}', port_dir(lang))
     if '{{HOLOPTS}}' in body:
         body = body.replace('{{HOLOPTS}}', hol_opts(lang))
     body = body.replace('{{HOLLIB}}', HOL_CHECKED)
@@ -480,6 +495,8 @@ def page(path, title, desc, body, lang="en"):
                 crumbs = f'<div class="crumbs"><a href="{home}index.html">NavalTool</a> / <a href="{home}sea-distance/">{TOOL_BY["sea-distance/"][6 if lang == "en" else 7][0]}</a></div>'
             if sect.startswith("port-holidays/") and sect != "port-holidays/":
                 crumbs = f'<div class="crumbs"><a href="{home}index.html">NavalTool</a> / <a href="{home}port-holidays/">{TOOL_BY["port-holidays/"][6 if lang == "en" else 7][0]}</a></div>'
+            if sect.startswith("ports/") and sect != "ports/":
+                crumbs = f'<div class="crumbs"><a href="{home}index.html">NavalTool</a> / <a href="{home}ports/">{TOOL_BY["ports/"][6 if lang == "en" else 7][0]}</a></div>'
             head = (f'<section class="pagehead"><div class="wrap">{crumbs}<h1>{m.group(1)}</h1>'
                     + (f'<p class="lead">{m.group(2)}</p>' if m.group(2) else "")
                     + (f'<div class="badges">{badges}</div>' if badges else "") + '</div></section>\n')
@@ -689,6 +706,10 @@ def hol_page(cc, lang):
         b += (f'<h2>{nm} 입항과 정박 기간</h2><p>{nm}의 주말은 {wk}입니다. SHEX 조건에서는 일요일과 공휴일이, FHEX 조건에서는 금요일과 공휴일이 정박 기간에서 빠집니다. '
               '공휴일이 주말 바로 앞에 붙으면 항구가 사흘 넘게 멈출 수 있으니 도착 예정일과 비교해 보세요.</p>')
         b += f'<p><a href="{pre}port-holidays/">항구 공휴일 달력</a>에서 항로의 다른 나라와 비교하거나 <a href="{pre}guides/laytime-demurrage-basics/">정박 기간과 체선료 기초</a>를 읽어 보세요.</p>'
+    myp = [x for x in PORTS_L if x["cc"] == cc]
+    if myp:
+        b += f'<h2>{"Ports in " + nm if en else nm + "의 항구"}</h2><p class="rt-rel">' + " · ".join(f'<a href="{pre}ports/{x["s"]}/">{x["en" if en else "ko"]}</a>' for x in myp) + \
+             (f' <span class="hint">Local time, next holidays, distances and fuel rules for each port.</span></p>' if en else ' <span class="hint">항구별 현지 시각, 다가오는 공휴일, 거리, 연료 규제.</span></p>')
     pop = [c for c in HOL_POP if c != cc and c in HOLC][:12]
     b += f'<h2>{"Other major shipping countries" if en else "주요 해운 국가"}</h2><div class="ph-dir">' + "".join(f'<a href="{pre}port-holidays/{HOLC[c]["slug"]}/">{hname(c, lang)}</a>' for c in pop) + '</div>'
     b += '<script src="{{P}}assets/js/port-holidays.js"></script>'
@@ -788,7 +809,8 @@ def route_page(r, lang):
     b += f'<script>window.NT_ROUTE={{from:"{r["a"]}",to:"{r["b"]}"}}</script>'
     # next steps and related routes
     rev = ROUTE_BY.get((r["b"], r["a"]))
-    nxt = [(f'{pre}eca-route-planner/#from={r["a"]}&to={r["b"]}', "Fuel, ECA and EU ETS cost on this route" if en else "이 항로의 연료·ECA·EU ETS 비용"),
+    nxt = [(f'{pre}ports/{PORT_BY[k]["s"]}/', (f'Port of {PORT_BY[k]["en"]}: local time, holidays, rules' if en else f'{PORT_BY[k]["ko"]}항: 현지 시각, 공휴일, 규제')) for k in (r["a"], r["b"]) if k in PORT_BY] + [
+           (f'{pre}eca-route-planner/#from={r["a"]}&to={r["b"]}', "Fuel, ECA and EU ETS cost on this route" if en else "이 항로의 연료·ECA·EU ETS 비용"),
            (f'{pre}tce-calculator/', "Voyage earnings (TCE) for a cargo on this route" if en else "이 항로 화물의 항차 수익(TCE)"),
            (f'{pre}container-tracking/', "Track a container on this route" if en else "이 항로 컨테이너 추적")]
     b += f'<h2>{"Next steps" if en else "다음 단계"}</h2><div class="rt-next">' + "".join(f'<a href="{u}">{t} →</a>' for u, t in nxt) + '</div>'
@@ -802,6 +824,131 @@ def route_page(r, lang):
 page("index.html", "NavalTool - Free Maritime Calculators: Sea Distance, Container Load & Ship Design",
      "Free maritime calculators: sea distance between ports, container load and CBM with 3D plan, ECA fuel and EU ETS planning, swept path, hull coefficients and ship speed-power.",
      load("index.html"))
+
+# ---------- Port pages (/ports/<slug>/): facts from _build/ports.json (node _build/make-ports.js) ----------
+PORTJ = _json.loads((ROOT / "_build" / "ports.json").read_text())
+PORTS_L = PORTJ["ports"]; PORT_BY = {x["k"]: x for x in PORTS_L}
+SEAS_BY = {x["id"]: x for x in PORTJ["seasons"]}
+# National fuel rules worth knowing before a call (checked December 2026; confirm with the agent).
+LOCAL_RULES = {
+    "CN": ("China's domestic emission control area: fuel of at most 0.50% sulphur within 12 nm of the coast, 0.10% on inland rivers and in Hainan waters.",
+           "중국 국내 배출규제해역: 연안 12해리 안에서 황 0.50% 이하 연료, 내륙 하천과 하이난 해역은 0.10%."),
+    "KR": ("Korea's port emission control areas (Busan, Incheon, Ulsan, Yeosu-Gwangyang, Pyeongtaek-Dangjin): fuel of at most 0.10% sulphur while at berth or at anchor.",
+           "한국 항만 배출규제해역(부산, 인천, 울산, 여수·광양, 평택·당진): 정박·묘박 중 황 0.10% 이하 연료."),
+    "HK": ("Hong Kong: fuel of at most 0.50% sulphur in Hong Kong waters.", "홍콩: 홍콩 수역에서 황 0.50% 이하 연료."),
+    "TW": ("Taiwan: fuel of at most 0.50% sulphur in international commercial port areas.", "대만: 국제 상업항 구역에서 황 0.50% 이하 연료."),
+}
+PORT_RULES = {k: ("California: 0.10% sulphur distillate within 24 nm of the coast, and container, reefer and cruise ships must use shore power or an approved capture system at berth.",
+                  "캘리포니아: 연안 24해리 안에서 황 0.10% 경유, 컨테이너선·냉동선·크루즈선은 정박 중 육상전원이나 승인된 배출 포집 장치를 써야 해요.") for k in ("LAX", "LGB", "OAK")}
+PHUBS = {"SHA": ("Shanghai", "상하이"), "SIN": ("Singapore", "싱가포르"), "PUS": ("Busan", "부산"), "JEA": ("Jebel Ali", "제벨알리"), "RTM": ("Rotterdam", "로테르담"),
+         "LAX": ("Los Angeles", "로스앤젤레스"), "NYNJ": ("New York", "뉴욕"), "SSA": ("Santos", "산투스")}
+MON = {"en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "ko": [f"{i}월" for i in range(1, 13)]}
+def port_page(x, lang):
+    en = lang == "en"; L = 0 if en else 1
+    pre = "{{P}}" + ("" if en else "ko/")
+    A = x["en"] if en else x["ko"]; C = hname(x["cc"], lang) if x["cc"] in HOLC else x["cc"]
+    reg = PORTJ["regions"][x["reg"]][L]
+    hubs = [h for h in x["hubs"]][:8]
+    near3 = ", ".join(PORT_BY[h[0]]["en" if en else "ko"] for h in hubs[:3])
+    if en:
+        title = f"Port of {A}, {C}: Local Time, Holidays, Distances & Rules | NavalTool"
+        desc = f"Planning a call at {A}? Local time now, the next public holidays, sea distances to {near3}, emission (ECA) and EU rules, and seasonal weather risks."
+        h1 = f"Port of {A}"; lead = f"{C} · {reg}. Local time, the next holidays, distances and fuel rules for a call at {A}, on one page."
+    else:
+        title = f"{A}항 ({C}): 현지 시각, 공휴일, 거리, 규제 | NavalTool"
+        desc = f"{A}항 입항을 준비하나요? 지금 현지 시각, 다가오는 공휴일, {near3}까지 해상 거리, 배출규제해역(ECA)·EU 규제, 계절 날씨 위험을 한 페이지에."
+        h1 = f"{A}항"; lead = f"{C} · {reg}. {A}항 입항에 필요한 현지 시각, 다가오는 공휴일, 거리, 연료 규제를 한 페이지에 모았어요."
+    hs = HOLC.get(x["cc"], {}).get("slug", "")
+    # strictest fuel sulphur rule at this port, in one glance
+    if x["eca"]:
+        en_ = PORTJ["ecas"][x["eca"][0]]
+        future = en_["sox"] > "2026-12-13"
+        eca_tile = ("0.10% S", (f'{en_["en"]} from {en_["sox"][:7]}' if future else en_["en"]) if en else (f'{en_["ko"]} {en_["sox"][:4]}년 {int(en_["sox"][5:7])}월부터' if future else en_["ko"]))
+    elif x["eu"] or x["cc"] in ("GB", "KR"):
+        eca_tile = ("0.10% S", "at berth (not in an ECA)" if en else "정박 중 (ECA 아님)")
+    elif x["k"] in PORT_RULES:
+        eca_tile = ("0.10% S", "within 24 nm (California)" if en else "연안 24해리 (캘리포니아)")
+    else:
+        eca_tile = ("0.50% S", ("China coastal limit, no ECA" if x["cc"] == "CN" else "global limit, no ECA") if en else ("중국 연안 기준, ECA 아님" if x["cc"] == "CN" else "전 세계 기준, ECA 아님"))
+    b = f'<h1>{h1}</h1>\n<p class="lead">{lead}</p>\n'
+    b += (f'<div class="card pp" id="ppRoot" data-k="{x["k"]}" data-cc="{x["cc"]}" data-tz="{x["tz"]}" data-hroot="{{{{P}}}}assets/holidays/" data-p="{{{{P}}}}" data-en="{x["en"]}" data-ko="{x["ko"]}" data-recent>'
+          f'<div class="grid pp-sum"><div class="stat hl"><b id="ppTime">–</b><span id="ppTz">{"Local time" if en else "현지 시각"}</span></div>'
+          f'<div class="stat"><b id="ppToday">–</b><span>{"Today in" if en else "오늘"} {C}</span></div>'
+          f'<div class="stat"><b id="ppNext">–</b><span id="ppNextL">{"Next public holiday" if en else "다음 공휴일"}</span></div>'
+          f'<div class="stat"><b>{eca_tile[0]}</b><span>{"Fuel sulphur limit" if en else "연료 황 함량 기준"}: {eca_tile[1]}</span></div></div>'
+          f'<h2>{"Next 30 days" if en else "앞으로 30일"}</h2><div id="ppCal" class="pp-cal"><p class="hint">{"Loading holidays…" if en else "공휴일을 불러오는 중…"}</p></div>'
+          f'<div class="ph-leg"><span class="ho"></span>{"Public holiday" if en else "공휴일"}<span class="we"></span>{"Weekend" if en else "주말"}<span class="wk"></span>{"Working day" if en else "평일"}</div>'
+          f'<div class="ph-act"><a class="btn" id="ppStar" href="{pre}port-week/#p={x["k"]}&r=my">{"★ Add to my ports (Port Week Ahead)" if en else "★ 내 항구에 추가 (항구 2주 일정)"}</a>'
+          + (f'<a class="btn ghost" href="{pre}port-holidays/{hs}/">{"All holidays 2026-2028" if en else "2026~2028 전체 공휴일"}</a><a class="btn ghost" href="{pre}laytime-calculator/?hc={x["cc"]}">{"Laytime with these holidays" if en else "이 공휴일로 정박 기간 계산"}</a>' if hs else "")
+          + f'</div><p class="nt-saved" id="ppSaved" hidden>💾 {"Saved on this device. Port Week Ahead uses the same list." if en else "이 기기에 저장됐어요. 항구 2주 일정과 같이 써요."}</p></div>\n')
+    # rules
+    rules = []
+    for z in x["eca"]:
+        e = PORTJ["ecas"][z]; nm = e["en" if en else "ko"]
+        if en:
+            rules.append(f'<b>{nm}</b>: fuel of at most 0.10% sulphur (or a scrubber) ' + (f'from {e["sox"][:7]}' if e["sox"] > "2026-12-13" else f'since {e["sox"][:4]}')
+                         + (f'; Tier III NOx limits for ships built from {e["nox"][:4]}' if e["nox"] else "") + '.')
+        else:
+            rules.append(f'<b>{nm}</b>: 황 0.10% 이하 연료(또는 스크러버) ' + (f'{e["sox"][:4]}년 {int(e["sox"][5:7])}월부터' if e["sox"] > "2026-12-13" else f'{e["sox"][:4]}년부터 적용')
+                         + (f', {e["nox"][:4]}년 이후 건조선은 NOx 3차 기준' if e["nox"] else "") + '.')
+    if not x["eca"]:
+        rules.append("Not in an IMO Emission Control Area: the global 0.50% sulphur cap applies." if en else "IMO 배출규제해역이 아니에요. 전 세계 공통 황 0.50% 상한이 적용돼요.")
+    if x["eu"]:
+        rules.append(("<b>EU/EEA port</b>: 0.10% sulphur fuel at berth for more than 2 hours, EU ETS allowances for CO2 (100% of berth time and voyages between EU ports, 50% of voyages in or out) and FuelEU Maritime on the energy used."
+                      if en else "<b>EU·EEA 항구</b>: 2시간 넘게 정박하면 황 0.10% 연료, CO2에 EU ETS 배출권(정박과 EU 항구 간 항해 100%, 역외 출입 항해 50%), 사용 에너지에 FuelEU Maritime."))
+    if x["cc"] in ("GB",):
+        rules.append("UK: 0.10% sulphur at berth, and UK ETS for domestic voyages from July 2026." if en else "영국: 정박 중 황 0.10%, 2026년 7월부터 국내 항해에 UK ETS.")
+    if x["cc"] in LOCAL_RULES: rules.append(LOCAL_RULES[x["cc"]][L])
+    if x["k"] in PORT_RULES: rules.append(PORT_RULES[x["k"]][L])
+    b += f'<div class="pp-two"><section><h2>{"Fuel and emission rules" if en else "연료·배출 규제"}</h2><ul class="pp-rules">' + "".join(f"<li>{r}</li>" for r in rules) + "</ul>"
+    b += (f'<p class="hint">Cost these on a voyage with the <a href="{pre}eca-route-planner/#from={x["k"]}">ECA route planner</a>, and see what applies to your ship in the <a href="{pre}regulation-timeline/">regulation timeline</a>.</p>' if en else
+          f'<p class="hint">항로의 비용은 <a href="{pre}eca-route-planner/#from={x["k"]}">ECA 항로 계획</a>에서, 내 배에 해당하는 규제는 <a href="{pre}regulation-timeline/">해운 규제 일정</a>에서 확인하세요.</p>')
+    b += '</section><section>'
+    # distances
+    VIA = {"suez": ("Suez", "수에즈"), "panama": ("Panama", "파나마"), "cape": ("Cape of Good Hope", "희망봉"), "": ("", "")}
+    rows = ""; mx = max(h[1] for h in hubs)
+    for h, nm, via in sorted(hubs, key=lambda h: h[1]):
+        rt = ROUTE_BY.get((x["k"], h)); link = f'{pre}sea-distance/{rt["s"]}/' if rt else f'{pre}sea-distance/#from={x["k"]}&to={h}'
+        vt = (f'via {VIA[via][0]}' if en else f'{VIA[via][1]} 경유') if via else ""
+        rows += (f'<tr><td><a href="{link}">{PHUBS[h][L]}</a>{f"<small>{vt}</small>" if vt else ""}</td>'
+                 f'<td class="pp-bar"><span>{nm:,} nm</span><b><i style="width:{max(3, round(nm / mx * 100))}%"></i></b></td><td class="num">{nm / (14 * 24):.1f}</td></tr>')
+    b += (f'<h2>{"Sea distances from" if en else ""} {A}{"" if en else "에서 주요 항구까지"}</h2><div class="tablewrap"><table class="pp-dist"><tr><th>{"To" if en else "도착"}</th><th>{"Distance" if en else "거리"}</th><th class="num">{"Days at 14 kn" if en else "14노트 일수"}</th></tr>{rows}</table></div>'
+          f'<p class="hint">{"Time at sea only. For any other port, speed or ETA use the" if en else "항해 시간만이에요. 다른 항구, 속력, 도착 예정일은"} <a href="{pre}sea-distance/#from={x["k"]}">{"sea distance calculator" if en else "해상 거리 계산기"}</a>{"." if en else "에서 확인하세요."}</p></section></div>')
+    # seasons
+    b += '<div class="pp-two"><section>'
+    if x["sea"]:
+        b += f'<h2>{"Seasonal weather risks" if en else "계절 날씨 위험"}</h2><div class="pp-seas">'
+        for sid in x["sea"]:
+            S_ = SEAS_BY[sid]; t = S_["en" if en else "ko"]
+            strip = "".join(f'<i class="{"pk" if (m + 1) in S_["pk"] else "on" if (m + 1) in S_["m"] else ""}" title="{MON[lang][m]}">{MON[lang][m][0] if en else m + 1}</i>' for m in range(12))
+            b += f'<div class="pw-sea"><b>{S_["icon"]} {t[0]}</b><p>{t[1]}</p><div class="pp-strip" aria-label="{"Months" if en else "달"}">{strip}</div></div>'
+        b += (f'</div><p class="hint">Dark orange is the peak, light orange the season. Long-term climate patterns, not a forecast.</p>' if en else
+              '</div><p class="hint">진한 주황은 절정, 연한 주황은 시기예요. 장기 기후 경향이지 예보가 아니에요.</p>')
+    else:
+        b += (f'<h2>Seasonal weather risks</h2><p>No major seasonal hazard on our list for {A}. Local weather still decides berthing: check the port\'s own notices.</p>' if en else
+              f'<h2>계절 날씨 위험</h2><p>{A}항은 저희 목록의 큰 계절 위험(태풍, 몬순, 결빙 등)에 해당하지 않아요. 접안은 현지 날씨에 따라 달라지니 항만 공지를 확인하세요.</p>')
+    b += '</section><section>'
+    # nearby + next steps
+    b += f'<h2>{"Nearest ports in our network" if en else "가까운 항구"}</h2><p class="rt-rel">' + " · ".join(
+        f'<a href="{pre}ports/{PORT_BY[k]["s"]}/">{PORT_BY[k]["en" if en else "ko"]}</a> <span class="hint">{nm:,} nm</span>' for k, nm in x["near"][:5]) + '</p>'
+    nxt = [(f'{pre}port-week/#p={x["k"]}&r=my', "Watch this port's next two weeks" if en else "이 항구의 다음 2주 보기"),
+           (f'{pre}tce-calculator/', "Voyage earnings (TCE) for a call here" if en else "이 항구 입항 항차 수익(TCE)"),
+           (f'{pre}container-tracking/', "Track a container" if en else "컨테이너 추적"),
+           (f'{pre}ports/', "All ports" if en else "전체 항구")]
+    b += f'<h2>{"Plan the call" if en else "입항 준비"}</h2><div class="rt-next pp-next">' + "".join(f'<a href="{u}">{t} →</a>' for u, t in nxt) + '</div></section></div>'
+    b += (f'<p class="hint">Holidays: python-holidays (national holidays only; ports may work them on overtime or close for local ones). Distances: NavalTool route network, not for navigation. Rules summarised from IMO, EU and national sources, December 2026. Confirm with your port agent.</p>' if en else
+          '<p class="hint">공휴일: python-holidays(법정 공휴일만, 항구는 할증 작업을 하거나 지역 휴일에 쉴 수 있어요). 거리: NavalTool 항로망, 항해용 아님. 규제: IMO·EU·각국 자료 요약, 2026년 12월. 대리점에 꼭 확인하세요.</p>')
+    b += '<!--norelated-->' + ('' if en else '<script src="{{P}}assets/js/port-meta.js"></script>') + '<script src="{{P}}assets/js/port-page.js"></script>'
+    return title, desc, b
+def port_dir(lang):
+    en = lang == "en"; L = 0 if en else 1; pre = "{{P}}" + ("" if en else "ko/")
+    h = ""
+    for r, (ren, rko) in PORTJ["regions"].items():
+        ps = sorted([x for x in PORTS_L if x["reg"] == r], key=lambda x: x["en" if en else "ko"])
+        h += f'<section class="pp-reg"><h3>{ren if en else rko}</h3><div class="ph-dir">' + "".join(
+            f'<a href="{pre}ports/{x["s"]}/" data-p="{x["k"]}" data-k="{(x["en"] + " " + x["ko"] + " " + x["k"] + " " + x["cc"] + " " + (hname(x["cc"], "en") + " " + hname(x["cc"], "ko") if x["cc"] in HOLC else "")).lower()}">{x["en" if en else "ko"]} <span class="hint">{hname(x["cc"], lang) if x["cc"] in HOLC else x["cc"]}</span></a>' for x in ps) + '</div></section>'
+    return h
+
 for tl in TOOLS:
     for lang in ("en", "ko"):
         name, d, title, desc = tl[6 if lang == "en" else 7]
@@ -812,6 +959,9 @@ for r in ROUTES:
 for cc in HOLC:
     for lang in ("en", "ko"):
         page(f"port-holidays/{HOLC[cc]['slug']}/index.html", *hol_page(cc, lang), lang)
+for x in PORTS_L:
+    for lang in ("en", "ko"):
+        page(f"ports/{x['s']}/index.html", *port_page(x, lang), lang)
 TL = {"en": ("All tools", "All Free Maritime Calculators - Shipping, Cargo & Ship Design | NavalTool", "Every NavalTool calculator in one place: sea distance, container load, ECA and fuel planning, swept path, hull coefficients, speed and power, unit conversion.", "Free calculators for shipping, cargo and ship design. Every tool runs in your browser and shows its formulas."),
       "ko": ("전체 도구", "전체 무료 해양 계산기 - 해운, 화물, 선박 설계 | NavalTool", "해상 거리, 컨테이너 적재, ECA·연료 계획, 회전 궤적, 선형 계수, 속력·마력, 단위 변환까지 NavalTool의 모든 계산기.", "해운, 화물, 선박 설계를 위한 무료 계산기입니다. 모두 브라우저에서 계산하고 공식을 공개합니다.")}
 for lang in ("en", "ko"):

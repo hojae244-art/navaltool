@@ -95,4 +95,36 @@ const SEASONS = [
     en: ['Winter swell (Cape of Good Hope)', 'Southern winter lows bring big swell and rogue waves on the Agulhas current. Cape Town and Durban often close for wind; ships rounding the Cape should allow extra days.'],
     ko: ['겨울 너울 (희망봉)', '남반구 겨울 저기압이 큰 너울을 몰고 오고 아굴라스 해류에서는 이상 파랑이 생겨요. 케이프타운과 더반은 바람으로 자주 닫히고, 희망봉을 도는 배는 여유 일수를 잡아야 해요.'] },
 ];
-if (typeof window !== 'undefined') Object.assign(window, { PORT_META, PORT_REGIONS, SEASONS });
+/* Korean names for the most common holidays (the data has English names only); the rest stay in English. */
+const HKO = {
+  "New Year's Day": '신정', 'New Year Holidays': '신년 연휴', "New Year's Eve": '12월 31일(섣달그믐)', 'Christmas Day': '크리스마스', 'Christmas Eve': '크리스마스이브',
+  'Second Day of Christmas': '크리스마스 다음 날', "Saint Stephen's Day": '크리스마스 다음 날', 'Boxing Day': '박싱데이',
+  'Eid al-Adha': '이드 알아드하(희생절)', 'Eid al-Fitr': '이드 알피트르(라마단 끝)', 'Day of Arafah': '아라파의 날', 'Islamic New Year': '이슬람 새해', 'Ashura': '아슈라',
+  "Prophet's Birthday": '예언자 탄신일', "Prophet Muhammad's Birthday": '예언자 탄신일', "Isra' and Mi'raj": '이스라와 미라지',
+  'Labor Day': '노동절', 'Labour Day': '노동절', 'May Day': '노동절', 'International Labor Day': '노동절', "Workers' Day": '노동절', "International Workers' Day": '노동절', 'National Labor Day': '노동절',
+  'Good Friday': '성금요일', 'Maundy Thursday': '성목요일', 'Easter Sunday': '부활절', 'Easter': '부활절', 'Easter Monday': '부활절 월요일', 'Ascension Day': '예수 승천일',
+  'Pentecost': '오순절', 'Pentecost Monday': '오순절 월요일', 'Whit Monday': '오순절 월요일', 'Corpus Christi': '성체 성혈 대축일', 'Assumption Day': '성모 승천일',
+  "All Saints' Day": '만성절', "All Souls' Day": '위령의 날', 'Immaculate Conception': '성모 무염시태 대축일', 'Epiphany': '주현절',
+  'Independence Day': '독립기념일', 'National Independence Day': '독립기념일', 'National Day': '국경일', 'Constitution Day': '헌법의 날', 'Republic Day': '공화국의 날',
+  'Liberation Day': '해방의 날', 'Victory Day': '전승기념일', 'Revolution Day': '혁명기념일', 'Unity Day': '통합의 날', 'Freedom Day': '자유의 날', "Martyrs' Day": '순교자의 날',
+  'Chinese New Year': '춘절(음력 설)', 'Chinese New Year (Spring Festival)': '춘절(음력 설)', "Chinese New Year's Eve": '춘절 전날', 'Lunar New Year': '음력 설',
+  'Tomb-Sweeping Day': '청명절', 'Dragon Boat Festival': '단오절', 'Mid-Autumn Festival': '중추절', 'Vesak Day': '베삭(부처님 오신 날)', 'Diwali': '디왈리',
+  'Songkran Festival': '송끄란(태국 새해)', 'Nowruz': '노루즈(페르시아 새해)', 'Nowruz Holiday': '노루즈 연휴', "Children's Day": '어린이날', "Mother's Day": '어머니날',
+  'Midsummer Day': '하지 축일', 'Midsummer Eve': '하지 전야', 'Memorial Day': '메모리얼 데이', 'Thanksgiving': '추수감사절', 'Thanksgiving Day': '추수감사절',
+  'Martin Luther King Jr. Day': '마틴 루서 킹 데이', "Washington's Birthday": '대통령의 날', 'Columbus Day': '콜럼버스의 날', 'Veterans Day': '재향군인의 날', 'Juneteenth National Independence Day': '준틴스',
+  'Korean New Year': '설날', 'The day preceding Korean New Year': '설날 전날', 'The second day of Korean New Year': '설날 다음날', 'Independence Movement Day': '삼일절',
+  "Buddha's Birthday": '부처님 오신 날', 'Chuseok': '추석', 'The day preceding Chuseok': '추석 전날', 'The second day of Chuseok': '추석 다음날',
+  'National Foundation Day': '개천절', 'Hangul Day': '한글날',
+};
+const HKR = { 'Liberation Day': '광복절', 'Memorial Day': '현충일', "Children's Day": '어린이날' };
+function holKo(n, cc) {
+  let suf = '';
+  n = n.replace(/ \(estimated\)$/, () => { suf += ' (추정)'; return ''; }).replace(/ \(observed\)$/, () => { suf += ' (대체)'; return ''; });
+  if (/^Day off/.test(n)) return '대체 휴무일' + suf;
+  if (/^(Alternative|Substitute) holiday/i.test(n)) return '대체공휴일' + suf;
+  if (cc === 'KR' && HKR[n]) return HKR[n] + suf;
+  if (HKO[n]) return HKO[n] + suf;
+  const m = n.match(/^(.*) Holidays?$/); if (m && HKO[m[1]]) return HKO[m[1]] + ' 연휴' + suf;
+  return n + suf;
+}
+if (typeof window !== 'undefined') Object.assign(window, { PORT_META, PORT_REGIONS, SEASONS, holKo });
