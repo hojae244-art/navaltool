@@ -95,6 +95,56 @@ const SEASONS = [
     en: ['Winter swell (Cape of Good Hope)', 'Southern winter lows bring big swell and rogue waves on the Agulhas current. Cape Town and Durban often close for wind; ships rounding the Cape should allow extra days.'],
     ko: ['겨울 너울 (희망봉)', '남반구 겨울 저기압이 큰 너울을 몰고 오고 아굴라스 해류에서는 이상 파랑이 생겨요. 케이프타운과 더반은 바람으로 자주 닫히고, 희망봉을 도는 배는 여유 일수를 잡아야 해요.'] },
 ];
+/* Route risks: where each seasonal hazard happens at sea (boxes [west, south, east, north] in degrees; east may pass 180
+   for boxes across the date line), two open-sea seasons with no port of their own, and security areas that apply all year.
+   Security notes summarise the situation in December 2026; they change fast, so pages point to UKMTO, JMIC and insurers. */
+const SEA_ZONES = {
+  typhoon: [[105, 5, 160, 35]], nemonsoon: [[105, 5, 122, 24]], fog: [[119, 31, 127, 40]], bohai: [[117, 37, 122.5, 41]],
+  swmonsoon: [[50, 5, 95, 22]], nio: [[50, 5, 100, 24]], shamal: [[47, 23, 57, 30.5]], hurricane: [[-98, 10, -50, 38]],
+  epac: [[-120, 8, -85, 23]], spac: [[140, -30, 185, -8], [105, -25, 130, -10]], nwinter: [[-60, 40, 10, 63]],
+  ice: [[17, 58, 31, 66], [-70, 45, -55, 52]], cape: [[10, -42, 35, -31]], npwinter: [[145, 35, 235, 58]], sio: [[40, -30, 100, -5]],
+};
+const OPEN_SEASONS = [
+  { id: 'npwinter', m: [10, 11, 12, 1, 2, 3], pk: [12, 1, 2], icon: '🌬️', p: [],
+    en: ['Winter storms (North Pacific)', 'Great-circle routes between Asia and North America meet deep Aleutian lows with very high seas. Many ships take a more southerly route in winter, adding a day or more.'],
+    ko: ['겨울 폭풍 (북태평양)', '아시아와 북미 사이 대권 항로는 깊은 알류샨 저기압과 아주 높은 파도를 만나요. 겨울에는 남쪽으로 돌아가는 배가 많고, 하루 이상 더 걸려요.'] },
+  { id: 'sio', m: [11, 12, 1, 2, 3, 4], pk: [1, 2, 3], icon: '🌀', p: [],
+    en: ['Cyclone season (South Indian Ocean)', 'Tropical cyclones near Madagascar, Mauritius, Réunion and north-west Australia. Ships rounding the Cape or heading to Australia may need to change course.'],
+    ko: ['사이클론 시즌 (남인도양)', '마다가스카르, 모리셔스, 레위니옹, 호주 북서부 주변에 열대 사이클론이 생겨요. 희망봉을 돌거나 호주로 가는 배는 항로를 바꿔야 할 수 있어요.'] },
+];
+const SEC_RISKS = [
+  { id: 'redsea', icon: '⚠️', z: [[32, 12.3, 44, 30]],
+    en: ['Red Sea and Bab-el-Mandeb', 'After two years of Houthi attacks, container lines started returning in late 2026 and expect a full return in early 2027. Still a Joint War Committee listed area: war-risk cover, the charterer\'s and owner\'s agreement and the latest UKMTO and JMIC advice are needed.'],
+    ko: ['홍해·바브엘만데브', '2년간 후티 반군 공격 뒤 2026년 말부터 컨테이너 선사가 돌아오기 시작했고 2027년 초 완전 복귀를 예상해요. 여전히 JWC 위험 지역이라 전쟁 위험 보험, 선주·용선자 합의, 최신 UKMTO·JMIC 안내가 필요해요.'] },
+  { id: 'aden', icon: '⚠️', z: [[43, 10, 60, 16], [45, -5, 65, 10]],
+    en: ['Gulf of Aden and Somali Basin', 'Somali piracy came back in 2023-2025. Follow BMP Maritime Security, report to UKMTO and keep a watch for small boats; armed guards are common.'],
+    ko: ['아덴만·소말리아 해역', '2023~2025년에 소말리아 해적이 다시 나타났어요. BMP 해양 보안 지침을 따르고 UKMTO에 보고하며 소형 보트를 경계해야 해요. 무장 경비원을 태우는 경우가 많아요.'] },
+  { id: 'hormuz', icon: '⚠️', z: [[48, 23, 58.5, 30.5]],
+    en: ['Persian Gulf and Strait of Hormuz', 'War-risk premiums rose sharply in the 2026 crisis and the area is still listed. Check the latest JMIC advisory and your insurer\'s terms before fixing.'],
+    ko: ['페르시아만·호르무즈 해협', '2026년 위기 때 전쟁 위험 보험료가 크게 올랐고 지금도 위험 지역이에요. 계약 전에 최신 JMIC 안내와 보험 조건을 확인하세요.'] },
+  { id: 'guinea', icon: '⚠️', z: [[-10, -6, 12, 7]],
+    en: ['Gulf of Guinea', 'Armed robbery and crew kidnapping, mostly off Nigeria. Attacks have fallen since 2021, but it is still the main kidnap area. Follow BMP West Africa.'],
+    ko: ['기니만', '나이지리아 앞바다를 중심으로 무장 강도와 선원 납치가 있어요. 2021년 이후 줄었지만 여전히 납치가 가장 많은 해역이에요. BMP 서아프리카 지침을 따르세요.'] },
+  { id: 'sgstrait', icon: '🔦', z: [[103.4, 1.0, 104.6, 1.5]],
+    en: ['Singapore Strait', 'Frequent petty theft from slow-moving ships at night (ReCAAP reports), rarely violent. Keep deck lighting and an anti-boarding watch.'],
+    ko: ['싱가포르 해협', '밤에 느리게 지나는 배에서 좀도둑 사건이 잦아요(ReCAAP 보고). 폭력은 드물지만 갑판 조명과 승선 방지 당직을 유지하세요.'] },
+  { id: 'blacksea', icon: '⚠️', z: [[27.5, 41, 42, 47]],
+    en: ['Black Sea', 'War risk from the Russia-Ukraine war, including drifting mines in the north-west. A listed area with high war-risk premiums.'],
+    ko: ['흑해', '러시아-우크라이나 전쟁에 따른 전쟁 위험과 북서부의 표류 기뢰가 있어요. 위험 지역이고 전쟁 위험 보험료가 높아요.'] },
+];
+/* Which hazards a route meets: pts = [[lon, lat], ...] in order. Returns [{r, i0, i1}] with the first and last
+   point index inside each area (r is the SEASONS / OPEN_SEASONS / SEC_RISKS entry, r.sec true for security). */
+function routeRisks(pts) {
+  const inBox = (p, b) => { const la = p[1]; if (la < b[1] || la > b[3]) return false; const lo = p[0]; return (lo >= b[0] && lo <= b[2]) || (lo + 360 >= b[0] && lo + 360 <= b[2]); };
+  const all = SEASONS.concat(OPEN_SEASONS).map((r) => ({ r, z: SEA_ZONES[r.id] || [] })).concat(SEC_RISKS.map((r) => ({ r: Object.assign({ sec: true }, r), z: r.z })));
+  const out = [];
+  all.forEach(({ r, z }) => {
+    let i0 = -1, i1 = -1;
+    pts.forEach((p, i) => { if (z.some((b) => inBox(p, b))) { if (i0 < 0) i0 = i; i1 = i; } });
+    if (i0 >= 0) out.push({ r, i0, i1 });
+  });
+  return out.sort((a, b) => a.i0 - b.i0);
+}
 /* Korean names for the most common holidays (the data has English names only); the rest stay in English. */
 const HKO = {
   "New Year's Day": '신정', 'New Year Holidays': '신년 연휴', "New Year's Eve": '12월 31일(섣달그믐)', 'Christmas Day': '크리스마스', 'Christmas Eve': '크리스마스이브',
@@ -127,4 +177,4 @@ function holKo(n, cc) {
   const m = n.match(/^(.*) Holidays?$/); if (m && HKO[m[1]]) return HKO[m[1]] + ' 연휴' + suf;
   return n + suf;
 }
-if (typeof window !== 'undefined') Object.assign(window, { PORT_META, PORT_REGIONS, SEASONS, holKo });
+if (typeof window !== 'undefined') Object.assign(window, { PORT_META, PORT_REGIONS, SEASONS, OPEN_SEASONS, SEC_RISKS, SEA_ZONES, routeRisks, holKo });

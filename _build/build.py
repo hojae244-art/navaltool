@@ -759,6 +759,44 @@ def route_dir(lang):
     for o, rs in groups.items():
         h += f'<div><h3>{"From" if en else "출발"} {o}</h3><p>' + " · ".join(f'<a href="{pre}sea-distance/{r["s"]}/">{r["en" if en else "ko"][1]}</a>' for r in rs) + '</p></div>'
     return h + '</div>'
+def route_risk_block(r, lang):
+    """Seasonal weather and security areas the route crosses (from make-routes.js), with a month-by-month calendar."""
+    if not r.get("risk"): return ""
+    en = lang == "en"; L = "en" if en else "ko"; nm = r["nm"]
+    seas = [(RISK_BY[i], f0, f1) for i, f0, f1 in r["risk"] if i in RISK_BY and not RISK_BY[i].get("sec")]
+    sec = [(RISK_BY[i], f0, f1) for i, f0, f1 in r["risk"] if i in RISK_BY and RISK_BY[i].get("sec")]
+    def when(f0, f1):
+        d0, d1 = f0 * nm / 336, f1 * nm / 336
+        if f0 == 0 and f1 >= 0.99: return "the whole voyage" if en else "항해 내내"
+        if f0 == 0: return (f"from departure to about day {max(1, round(d1))} at 14 kn" if en else f"출발부터 약 {max(1, round(d1))}일째까지 (14노트)")
+        if f1 >= 0.99: return (f"from about day {round(d0)} to arrival" if en else f"약 {round(d0)}일째부터 도착까지")
+        a, z = max(1, round(d0)), max(1, round(d1))
+        return (f"about day {a}" + (f" to {z}" if z > a else "") + " at 14 kn") if en else (f"약 {a}" + (f"~{z}" if z > a else "") + "일째 (14노트)")
+    h = f'<h2>{"Weather and security along the way" if en else "가는 길의 날씨와 보안 위험"}</h2>'
+    if seas:
+        score = [sum(2 if (m + 1) in x["pk"] else 1 if (m + 1) in x["m"] else 0 for x, _, _ in seas) for m in range(12)]
+        lo = min(score); best = [m for m in range(12) if score[m] == lo]
+        mx = max(score) or 1
+        names = ", ".join(MON[lang][m] for m in best)
+        h += (f'<p>{"Calmest months for weather on this route" if en else "이 항로에서 날씨가 가장 무난한 달"}: <b>{names}</b>'
+              + (f' {"(no seasonal hazard on the way)" if en else "(가는 길에 계절 위험 없음)"}' if lo == 0 else "") + '</p>')
+        h += '<div class="pp-strip rk-cal">' + "".join(
+            f'<i class="s{min(3, round(score[m] / mx * 3)) if score[m] else 0}" title="{MON[lang][m]}: {score[m]}">{MON[lang][m][0] if en else m + 1}</i>' for m in range(12)) + '</div>'
+        h += f'<p class="hint">{"Darker months have more seasonal hazards on the way (peak seasons count double)." if en else "진할수록 가는 길에 계절 위험이 많은 달이에요(절정은 두 배로 셈)."}</p><div class="pp-seas">'
+        for x, f0, f1 in seas:
+            t = x[L]
+            strip = "".join(f'<i class="{"pk" if (m + 1) in x["pk"] else "on" if (m + 1) in x["m"] else ""}">{MON[lang][m][0] if en else m + 1}</i>' for m in range(12))
+            h += f'<div class="pw-sea"><b>{x["icon"]} {t[0]}</b><small>{when(f0, f1)}</small><p>{t[1]}</p><div class="pp-strip">{strip}</div></div>'
+        h += '</div>'
+    if sec:
+        h += f'<h3>{"Security" if en else "보안"}</h3><div class="pp-seas">'
+        for x, f0, f1 in sec:
+            t = x[L]
+            h += f'<div class="pw-sea rk-sec"><b>{x["icon"]} {t[0]}</b><small>{when(f0, f1)}</small><p>{t[1]}</p></div>'
+        h += '</div>'
+    h += (f'<p class="hint">Seasons are long-term climate patterns, not a forecast. Security notes reflect December 2026 and change quickly: check UKMTO, JMIC and your insurer before fixing. The calculator below dates each area for your own departure.</p>' if en else
+          '<p class="hint">계절은 장기 기후 경향이지 예보가 아니에요. 보안 내용은 2026년 12월 기준이고 빠르게 바뀌니 계약 전에 UKMTO, JMIC, 보험사에 확인하세요. 아래 계산기에서 출발일을 넣으면 각 해역을 지나는 날짜를 보여 줘요.</p>')
+    return h
 def route_page(r, lang):
     en = lang == "en"; L = 0 if en else 1
     A, B = r["en"] if en else r["ko"]
@@ -799,6 +837,7 @@ def route_page(r, lang):
             ex = alt["cape"] - alt["suez"]
             b += (f'<p class="hint">Avoiding the Red Sea and sailing around the Cape of Good Hope adds about {ex:,} nm, roughly {_dur(ex / (14 * 24), True)} at 14 knots, plus the extra fuel and hire for those days.</p>' if en else
                   f'<p class="hint">홍해를 피해 희망봉으로 돌아가면 약 {ex:,}해리, 14노트로 {_dur(ex / (14 * 24), False)} 더 걸리고, 그만큼 연료비와 용선료가 늘어요.</p>')
+    b += route_risk_block(r, lang)
     # speed table
     sp = [10, 12, 14, 16, 18, 20, 22]
     b += f'<h2>{"Sailing time by speed" if en else "속력별 항해 일수"}</h2><div class="tablewrap"><table class="rt-sp"><tr><th>{"Speed" if en else "속력"}</th>' + "".join(f'<th class="num">{v} kn</th>' for v in sp) + f'</tr><tr><td>{"Days at sea" if en else "항해 일수"}</td>' + "".join(f'<td class="num">{nm / (v * 24):.1f}</td>' for v in sp) + '</tr></table></div>'
@@ -825,6 +864,9 @@ page("index.html", "NavalTool - Free Maritime Calculators: Sea Distance, Contain
      "Free maritime calculators: sea distance between ports, container load and CBM with 3D plan, ECA fuel and EU ETS planning, swept path, hull coefficients and ship speed-power.",
      load("index.html"))
 
+RISK_BY = {x["id"]: x for x in _json.loads(__import__("subprocess").check_output(["node", "-e",
+    "const f=require('fs').readFileSync(process.argv[1],'utf8');const w={};new Function('window',f)(w);console.log(JSON.stringify(w.SEASONS.concat(w.OPEN_SEASONS).concat(w.SEC_RISKS.map(r=>Object.assign({sec:true},r)))))",
+    str(ROOT / "assets/js/port-meta.js")]))}
 # ---------- Port pages (/ports/<slug>/): facts from _build/ports.json (node _build/make-ports.js) ----------
 PORTJ = _json.loads((ROOT / "_build" / "ports.json").read_text())
 PORTS_L = PORTJ["ports"]; PORT_BY = {x["k"]: x for x in PORTS_L}
