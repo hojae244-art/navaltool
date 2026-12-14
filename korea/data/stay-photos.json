@@ -136,17 +136,17 @@
   },
   "namsan": {
    "f": "img/stay/namsan.jpg",
-   "title": "Namsangol Park Seoul Millennium Time Capsule Plaza (남산골공원서울천년타임캡슐광장)",
-   "cid": "4234879",
+   "title": "N Seoul Tower (남산서울타워)",
+   "cid": "264550",
    "w": 720,
-   "h": 479
+   "h": 480
   },
   "noryangjin": {
    "f": "img/stay/noryangjin.jpg",
-   "title": "Noryangjin Underground Drainage Tunnel (노량진 지하 배수로)",
-   "cid": "4225613",
+   "title": "Sayuksin Park (사육신공원)",
+   "cid": "4195078",
    "w": 720,
-   "h": 480
+   "h": 479
   },
   "seochon": {
    "f": "img/stay/seochon.jpg",
@@ -161,6 +161,13 @@
    "cid": "1023956",
    "w": 720,
    "h": 480
+  },
+  "seomyeon": {
+   "f": "img/stay/seomyeon.jpg",
+   "title": "Busan Citizens Park (부산시민공원)",
+   "cid": "4194500",
+   "w": 720,
+   "h": 479
   },
   "seongsan": {
    "f": "img/stay/seongsan.jpg",
@@ -185,17 +192,17 @@
   },
   "yeonnam": {
    "f": "img/stay/yeonnam.jpg",
-   "title": "4233 Maeum Center Yeonnam Branch (4233마음센터 연남점)",
-   "cid": "4233739",
+   "title": "Aiai Yeonnam (아이아이 연남)",
+   "cid": "4198087",
    "w": 720,
    "h": 479
   },
   "yeouido": {
    "f": "img/stay/yeouido.jpg",
-   "title": "ARC.N.BOOK TP Tower Yeouido Branch (아크앤북 TP타워여의도점)",
-   "cid": "4193131",
+   "title": "Yeouido Hangang Park (여의도한강공원)",
+   "cid": "1064767",
    "w": 720,
-   "h": 479
+   "h": 480
   },
   "yongsan": {
    "f": "img/stay/yongsan.jpg",
