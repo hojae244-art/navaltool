@@ -33,7 +33,7 @@ FAILS = [0]
 def call(op, **params):
     CALLS[0] += 1
     q = urllib.parse.urlencode({"serviceKey": KEY, "MobileOS": "ETC", "MobileApp": "NavalToolKorea", "_type": "json", **params})
-    for attempt in range(3):
+    for attempt in range(5):
         try:
             with urllib.request.urlopen(API + op + "?" + q, timeout=30) as r:
                 body = json.loads(r.read().decode("utf-8"))
@@ -41,8 +41,8 @@ def call(op, **params):
             items = items.get("item", []) if isinstance(items, dict) else []
             return items if isinstance(items, list) else [items]
         except Exception as e:  # network hiccup or a non-JSON error page
-            print(f"  {op} failed ({e}), try {attempt + 1}/3")
-            time.sleep(2 + attempt * 3)
+            print(f"  {op} failed ({e}), try {attempt + 1}/5")
+            time.sleep(3 + attempt * 4)
     FAILS[0] += 1
     return []
 
@@ -67,35 +67,43 @@ def near(it, a):
         return False
 
 
-DEEP_PER_AREA = 3  # detailImage2 calls per area at most: the key has a daily call limit
+DEEP_PER_AREA = 4  # detailImage2 calls per area at most: the key has a daily call limit
 
 
 def find(a):
     cfg = CFG.get(a["slug"], {})
+    avoid = {str(x) for x in cfg.get("avoid", [])}
     if cfg.get("pin"):
         for it in call("detailCommon2", contentId=cfg["pin"]):
             got = type1_image(it)
             if got:
                 return got + (str(cfg["pin"]),)
-    cands = []  # nearby items, best first: title matches the keyword, then sights and culture
+    # Collect nearby items for each keyword, most iconic keyword first. An item whose title has the
+    # keyword in it is the landmark itself; anything else is just something that happens to be close.
+    best, rest, seen = [], [], set(avoid)
     for kw in cfg.get("kw", [a["en"]]):
-        items = call("searchKeyword2", keyword=kw, numOfRows=30, pageNo=1, arrange="O")  # O: title order, with images
-        items.sort(key=lambda it: (kw.lower() not in str(it.get("title", "")).lower(),
-                                   str(it.get("contenttypeid")) not in ("76", "78", "79")))
-        cands += [it for it in items if near(it, a)]
-        if any(type1_image(it, deep=False) for it in cands):
+        for it in call("searchKeyword2", keyword=kw, numOfRows=30, pageNo=1, arrange="O"):  # O: title order, with images
+            cid = str(it.get("contentid"))
+            if cid in seen or not near(it, a):
+                continue
+            seen.add(cid)
+            (best if kw.lower() in str(it.get("title", "")).lower() else rest).append(it)
+        if best and type1_image(best[0], deep=False):
             break
-    if not cands:
-        cands = [it for it in call("locationBasedList2", mapX=a["lng"], mapY=a["lat"], radius=1200, numOfRows=30, pageNo=1, arrange="S")
-                 if it.get("firstimage")]
-    seen = set()
-    cands = [it for it in cands if not (str(it.get("contentid")) in seen or seen.add(str(it.get("contentid"))))]
-    for it in cands:  # first pass: the list's own picture, no extra calls
-        got = type1_image(it, deep=False)
+    for group in (best, rest):
+        group.sort(key=lambda it: str(it.get("contenttypeid")) not in ("76", "78", "79", "82"))
+    if not best and not rest:
+        rest = [it for it in call("locationBasedList2", mapX=a["lng"], mapY=a["lat"], radius=1200, numOfRows=30, pageNo=1, arrange="S")
+                if it.get("firstimage") and str(it.get("contentid")) not in avoid]
+    deep = DEEP_PER_AREA
+    for it in best:  # the landmark itself: its list picture, else its other pictures
+        got = type1_image(it, deep=deep > 0)
+        if not got and it.get("contentid"):
+            deep -= 1
         if got:
             return got + (str(it.get("contentid")),)
-    for it in cands[:DEEP_PER_AREA]:  # second pass: the item's other pictures
-        got = type1_image(it)
+    for it in rest:  # anything else close by, list picture only
+        got = type1_image(it, deep=False)
         if got:
             return got + (str(it.get("contentid")),)
     return None
@@ -123,7 +131,9 @@ def main():
     for a in A_LIST:
         s = a["slug"]
         pin = str(CFG.get(s, {}).get("pin", ""))
-        if s in photos and (OUT_DIR / f"{s}.jpg").exists() and not force and (not pin or photos[s].get("cid") == pin):
+        avoid = {str(x) for x in CFG.get(s, {}).get("avoid", [])}
+        if (s in photos and (OUT_DIR / f"{s}.jpg").exists() and not force and (not pin or photos[s].get("cid") == pin)
+                and photos[s].get("cid") not in avoid):
             continue
         print(s, flush=True)
         got = find(a)

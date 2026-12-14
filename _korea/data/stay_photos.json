@@ -1,43 +1,302 @@
-{"_note": "Search words for one photo per neighborhood on korea/where-to-stay.html. fetch_stay_photos.py tries each keyword in TourAPI (English service) and keeps the first result within max_km of the area that has a KOGL Type 1 image. Set pin to a TourAPI contentid to force a photo.",
+{
+ "_note": "Search words for one photo per neighborhood on korea/where-to-stay.html. fetch_stay_photos.py tries each keyword in TourAPI (English service) and keeps the first result within max_km of the area that has a KOGL Type 1 image. Set pin to a TourAPI contentid to force a photo.",
  "areas": {
-  "myeongdong": {"kw": ["Myeong-dong", "Myeongdong"]},
-  "insadong": {"kw": ["Insa-dong", "Insadong", "Ssamziegil"]},
-  "bukchon": {"kw": ["Bukchon Hanok Village", "Bukchon"]},
-  "seochon": {"kw": ["Seochon", "Gyeongbokgung Palace", "Tongin Market"]},
-  "hongdae": {"kw": ["Hongdae", "Hongik University Street", "Hongik"]},
-  "yeonnam": {"kw": ["Gyeongui Line Forest Park", "Yeonnam"]},
-  "mangwon": {"kw": ["Mangwon Market", "Mangwon Hangang Park", "Mangwon"]},
-  "sinchon": {"kw": ["Sinchon", "Ewha Womans University", "Yonsei"]},
-  "itaewon": {"kw": ["Itaewon", "Gyeongridan"]},
-  "hannam": {"kw": ["Leeum", "Hannam"]},
-  "gangnam": {"kw": ["Gangnam Station", "Gangnam"]},
-  "garosugil": {"kw": ["Garosu-gil", "Garosugil", "Sinsa"]},
-  "apgujeong": {"kw": ["Apgujeong", "Cheongdam", "K-Star Road"]},
-  "coex": {"kw": ["Starfield Library", "COEX", "Bongeunsa"]},
-  "jamsil": {"kw": ["Lotte World Tower", "Seokchon Lake", "Lotte World"]},
-  "seongsu": {"kw": ["Seongsu", "Seoul Forest"]},
-  "ddp": {"kw": ["Dongdaemun Design Plaza", "DDP", "Dongdaemun"]},
-  "gwangjang": {"kw": ["Gwangjang Market"]},
-  "ikseon": {"kw": ["Ikseon-dong", "Ikseondong", "Ikseon"]},
-  "euljiro": {"kw": ["Euljiro", "Nogari Alley", "Sewoon"]},
-  "namsan": {"kw": ["N Seoul Tower", "Namsan"]},
-  "seoulstation": {"kw": ["Namdaemun Market", "Sungnyemun", "Seoullo 7017"]},
-  "yeouido": {"kw": ["Yeouido Hangang Park", "Yeouido"]},
-  "yongsan": {"kw": ["National Museum of Korea", "War Memorial of Korea", "Yongsan"]},
-  "daehangno": {"kw": ["Marronnier Park", "Daehangno", "Ihwa Mural Village"]},
-  "mullae": {"kw": ["Mullae", "Mullae Art Village"]},
-  "banpo": {"kw": ["Banpo Bridge", "Moonlight Rainbow Fountain", "Banpo Hangang Park", "Sebitseom"]},
-  "noryangjin": {"kw": ["Noryangjin Fish Market", "Noryangjin"]},
-  "haeundae": {"kw": ["Haeundae Beach", "Haeundae"]},
-  "gwangalli": {"kw": ["Gwangalli Beach", "Gwangan Bridge", "Gwangalli"]},
-  "seomyeon": {"kw": ["Jeonpo Cafe Street", "Seomyeon"]},
-  "nampo": {"kw": ["Jagalchi Market", "BIFF Square", "Busan Tower", "Nampo"]},
-  "gamcheon": {"kw": ["Gamcheon Culture Village", "Gamcheon"]},
-  "busanstation": {"kw": ["Busan Chinatown", "168 Stairs", "Choryang"]},
-  "gijang": {"kw": ["Haedong Yonggungsa", "Osiria"]},
-  "jejucity": {"kw": ["Dongmun Market", "Yongduam Rock", "Jeju Dongmun"]},
-  "aewol": {"kw": ["Aewol", "Gwakji Beach", "Hallim Park"]},
-  "seogwipo": {"kw": ["Cheonjiyeon Falls", "Jeongbang Falls", "Seogwipo Maeil Olle Market"]},
-  "seongsan": {"kw": ["Seongsan Ilchulbong", "Seongsan"]},
-  "jungmun": {"kw": ["Jusangjeolli", "Jungmun Saekdal Beach", "Cheonjeyeon Falls", "Jungmun"]}
- }}
+  "myeongdong": {
+   "kw": [
+    "Myeong-dong",
+    "Myeongdong"
+   ]
+  },
+  "insadong": {
+   "kw": [
+    "Insa-dong",
+    "Insadong",
+    "Ssamziegil"
+   ]
+  },
+  "bukchon": {
+   "kw": [
+    "Bukchon Hanok Village",
+    "Bukchon"
+   ]
+  },
+  "seochon": {
+   "kw": [
+    "Seochon",
+    "Gyeongbokgung Palace",
+    "Tongin Market"
+   ]
+  },
+  "hongdae": {
+   "kw": [
+    "Hongdae",
+    "Hongik University Street",
+    "Hongik"
+   ]
+  },
+  "yeonnam": {
+   "kw": [
+    "Gyeongui Line Forest Park",
+    "Gyeongui Line Book Street",
+    "Yeonnam"
+   ],
+   "avoid": [
+    "4233739"
+   ]
+  },
+  "mangwon": {
+   "kw": [
+    "Mangwon Market",
+    "Mangwon Hangang Park",
+    "Mangwon"
+   ]
+  },
+  "sinchon": {
+   "kw": [
+    "Sinchon",
+    "Ewha Womans University",
+    "Yonsei"
+   ]
+  },
+  "itaewon": {
+   "kw": [
+    "Itaewon",
+    "Gyeongridan"
+   ]
+  },
+  "hannam": {
+   "kw": [
+    "Leeum",
+    "Hannam"
+   ]
+  },
+  "gangnam": {
+   "kw": [
+    "Gangnam Station",
+    "Seonjeongneung",
+    "Gangnam"
+   ]
+  },
+  "garosugil": {
+   "kw": [
+    "Garosu-gil",
+    "Garosugil",
+    "Sinsa"
+   ]
+  },
+  "apgujeong": {
+   "kw": [
+    "Dosan Park",
+    "Apgujeong Rodeo",
+    "Cheongdam",
+    "K-Star Road"
+   ]
+  },
+  "coex": {
+   "kw": [
+    "Starfield Library",
+    "COEX",
+    "Bongeunsa"
+   ]
+  },
+  "jamsil": {
+   "kw": [
+    "Lotte World Tower",
+    "Seokchon Lake",
+    "Lotte World"
+   ]
+  },
+  "seongsu": {
+   "kw": [
+    "Seongsu",
+    "Seoul Forest"
+   ]
+  },
+  "ddp": {
+   "kw": [
+    "Dongdaemun Design Plaza",
+    "DDP",
+    "Dongdaemun"
+   ]
+  },
+  "gwangjang": {
+   "kw": [
+    "Gwangjang Market"
+   ]
+  },
+  "ikseon": {
+   "kw": [
+    "Ikseon-dong",
+    "Ikseondong",
+    "Ikseon"
+   ]
+  },
+  "euljiro": {
+   "kw": [
+    "Euljiro",
+    "Nogari Alley",
+    "Sewoon"
+   ]
+  },
+  "namsan": {
+   "kw": [
+    "N Seoul Tower",
+    "Namsan Seoul Tower",
+    "Namsan Park",
+    "Namsangol Hanok Village"
+   ],
+   "avoid": [
+    "4234879"
+   ]
+  },
+  "seoulstation": {
+   "kw": [
+    "Namdaemun Market",
+    "Sungnyemun",
+    "Seoullo 7017"
+   ]
+  },
+  "yeouido": {
+   "kw": [
+    "Yeouido Hangang Park",
+    "Yeouido Park",
+    "The National Assembly"
+   ],
+   "avoid": [
+    "4193131"
+   ]
+  },
+  "yongsan": {
+   "kw": [
+    "National Museum of Korea",
+    "War Memorial of Korea",
+    "Yongsan"
+   ]
+  },
+  "daehangno": {
+   "kw": [
+    "Marronnier Park",
+    "Daehangno",
+    "Ihwa Mural Village"
+   ]
+  },
+  "mullae": {
+   "kw": [
+    "Mullae",
+    "Mullae Art Village"
+   ]
+  },
+  "banpo": {
+   "kw": [
+    "Banpo Bridge",
+    "Moonlight Rainbow Fountain",
+    "Banpo Hangang Park",
+    "Sebitseom"
+   ]
+  },
+  "noryangjin": {
+   "kw": [
+    "Noryangjin Fisheries Wholesale Market",
+    "Noryangjin Fish Market",
+    "Sayuksin"
+   ],
+   "avoid": [
+    "4225613"
+   ]
+  },
+  "haeundae": {
+   "kw": [
+    "Haeundae Beach",
+    "Haeundae"
+   ]
+  },
+  "gwangalli": {
+   "kw": [
+    "Gwangalli Beach",
+    "Gwangan Bridge",
+    "Gwangalli"
+   ]
+  },
+  "seomyeon": {
+   "kw": [
+    "Jeonpo Cafe Street",
+    "Busan Citizens Park",
+    "Seomyeon"
+   ]
+  },
+  "nampo": {
+   "kw": [
+    "BIFF Square",
+    "Gukje Market",
+    "Jagalchi Market",
+    "Busan Tower"
+   ],
+   "avoid": [
+    "2382544"
+   ]
+  },
+  "gamcheon": {
+   "kw": [
+    "Gamcheon Culture Village",
+    "Gamcheon"
+   ]
+  },
+  "busanstation": {
+   "kw": [
+    "Busan Chinatown",
+    "168 Stairs",
+    "Choryang"
+   ]
+  },
+  "gijang": {
+   "kw": [
+    "Haedong Yonggungsa",
+    "Osiria"
+   ]
+  },
+  "jejucity": {
+   "kw": [
+    "Yongduam Rock",
+    "Dongmun Market",
+    "Jeju Mokgwana",
+    "Iho Taewoo Beach"
+   ]
+  },
+  "aewol": {
+   "kw": [
+    "Aewol",
+    "Gwakji Beach",
+    "Hallim Park",
+    "Hyeopjae Beach"
+   ]
+  },
+  "seogwipo": {
+   "kw": [
+    "Cheonjiyeon Falls",
+    "Jeongbang Falls",
+    "Seogwipo Maeil Olle Market"
+   ]
+  },
+  "seongsan": {
+   "kw": [
+    "Seongsan Ilchulbong",
+    "Gwangchigi Beach",
+    "Udo"
+   ],
+   "avoid": [
+    "4196854"
+   ]
+  },
+  "jungmun": {
+   "kw": [
+    "Jusangjeolli",
+    "Jungmun Saekdal Beach",
+    "Cheonjeyeon Falls",
+    "Yeomiji"
+   ],
+   "avoid": [
+    "4192734"
+   ]
+  }
+ }
+}
