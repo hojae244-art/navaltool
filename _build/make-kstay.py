@@ -38,7 +38,7 @@ def areas():
                     "q": s["quiet"], "n": s["night"], "p": s["price"], "f": s["first"], "fam": s["family"],
                     "air": s["air"], "ktx": a["slug"] in KTX, "st": a["stations"][0][0] if a["stations"] else "",
                     "why": [s["why_en"], s["why_ko"]], "con": [s["con_en"], s["con_ko"]],
-                    "img": p["f"] if p else "", "pt": p.get("title", "") if p else "", "k": klook(a)})
+                    "img": p["f"] if p else "", "pt": p.get("title", "").split(" (")[0] if p else "", "k": klook(a)})
     return out
 
 
@@ -140,7 +140,7 @@ h2{font-size:18px;margin:0 0 8px}
 .card .img .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:40px}
 @media(max-width:600px){.card .img{aspect-ratio:2/1}}
 .card .rk{position:absolute;top:8px;left:8px;background:var(--red);color:#fff;border-radius:14px;padding:2px 10px;font-weight:700;font-size:14px}
-.card .cr{position:absolute;right:6px;bottom:4px;font-size:10px;color:#fff;text-shadow:0 0 3px #000}
+.card .cr{position:absolute;right:6px;bottom:4px;max-width:calc(100% - 12px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;color:#fff;text-shadow:0 0 3px #000}
 .card .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{margin:0;font-size:19px;line-height:1.2}
 .card h3 small{display:block;font-size:13px;color:var(--mut);font-weight:400;margin-top:2px}
