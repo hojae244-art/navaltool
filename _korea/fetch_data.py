@@ -100,10 +100,19 @@ def tour_items(sample, today):
         if not key:
             print("TOUR_API_KEY not set, skipping TourAPI data")
             return []
-        q = urllib.parse.urlencode({"serviceKey": key, "MobileOS": "ETC", "MobileApp": "SeoulThisWeek",
-                                    "_type": "json", "numOfRows": 500, "pageNo": 1,
-                                    "eventStartDate": (today - dt.timedelta(days=120)).strftime("%Y%m%d")})
-        body = get_json("https://apis.data.go.kr/B551011/EngService2/searchFestival2?" + q)
+        # festivals are announced up to a year ahead, so page through the whole list
+        out = []
+        for page in range(1, 5):
+            q = urllib.parse.urlencode({"serviceKey": key, "MobileOS": "ETC", "MobileApp": "SeoulThisWeek",
+                                        "_type": "json", "numOfRows": 500, "pageNo": page,
+                                        "eventStartDate": (today - dt.timedelta(days=120)).strftime("%Y%m%d")})
+            b = get_json("https://apis.data.go.kr/B551011/EngService2/searchFestival2?" + q).get("response", {}).get("body", {})
+            items = b.get("items") or {}
+            items = items.get("item", []) if isinstance(items, dict) else []
+            out += items if isinstance(items, list) else [items]
+            if not items or len(out) >= int(b.get("totalCount") or 0):
+                break
+        return out
     items = body.get("response", {}).get("body", {}).get("items") or {}
     items = items.get("item", []) if isinstance(items, dict) else []
     return items if isinstance(items, list) else [items]
@@ -359,6 +368,8 @@ def main():
     sample = "--sample" in sys.argv
     today = dt.datetime.now(KST).date()
     horizon = today + dt.timedelta(days=60)
+    # festivals (TourAPI) are announced months ahead and planned around, so keep a year of them
+    fest_horizon = today + dt.timedelta(days=365)
     def safe(name, fn):
         try:
             return fn()
@@ -369,7 +380,8 @@ def main():
           + [x for x in map(norm_tour, safe("tourapi", lambda: tour_items(sample, today))) if x]
           + ([] if sample else [x for x in map(norm_tour_kor, safe("tourapi-kor", lambda: tour_kor_items(today))) if x])
           + safe("kopis", lambda: kopis_events(sample, today)))
-    ev = [e for e in ev if e["end"] >= today.isoformat() and e["start"] <= horizon.isoformat()]
+    ev = [e for e in ev if e["end"] >= today.isoformat()
+          and e["start"] <= (fest_horizon if e["src"] == "kto" else horizon).isoformat()]
     curated = json.loads(CURATED.read_text("utf-8")) if CURATED.exists() else []
     ev = translate(ev) + [dict(c, src="curated") for c in curated if c["end"] >= today.isoformat()]
     ev.sort(key=lambda e: (e["src"] != "curated", e["start"]))
