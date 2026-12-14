@@ -12,7 +12,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: [main, korea-stay]
+    branches: [main]
     paths: ["_korea/fetch_stay_photos.py", "_korea/data/stay_photos.json"]
 
 permissions:

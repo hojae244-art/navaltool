@@ -240,6 +240,9 @@
    "kw": [
     "Gamcheon Culture Village",
     "Gamcheon"
+   ],
+   "avoid": [
+    "4236000"
    ]
   },
   "busanstation": {
