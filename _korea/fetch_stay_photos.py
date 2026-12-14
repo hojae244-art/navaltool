@@ -92,18 +92,25 @@ def find(a):
             break
     for group in (best, rest):
         group.sort(key=lambda it: str(it.get("contenttypeid")) not in ("76", "78", "79", "82"))
-    if not best and not rest:
-        rest = [it for it in call("locationBasedList2", mapX=a["lng"], mapY=a["lat"], radius=1200, numOfRows=30, pageNo=1, arrange="S")
-                if it.get("firstimage") and str(it.get("contentid")) not in avoid]
     deep = DEEP_PER_AREA
     for it in best:  # the landmark itself: its list picture, else its other pictures
         got = type1_image(it, deep=deep > 0)
-        if not got and it.get("contentid"):
-            deep -= 1
+        deep -= 1
         if got:
             return got + (str(it.get("contentid")),)
-    for it in rest:  # anything else close by, list picture only
+    for it in rest:  # anything else found by the keywords, list picture only
         got = type1_image(it, deep=False)
+        if got:
+            return got + (str(it.get("contentid")),)
+    # Last try: sights and culture close to the middle of the area (not shops, hotels or restaurants)
+    near_by = [it for it in call("locationBasedList2", mapX=a["lng"], mapY=a["lat"], radius=1500, numOfRows=40, pageNo=1, arrange="S")
+               if it.get("firstimage") and str(it.get("contentid")) not in seen and str(it.get("contenttypeid")) in ("76", "78", "75", "85")]
+    for it in near_by:
+        got = type1_image(it, deep=False)
+        if got:
+            return got + (str(it.get("contentid")),)
+    for it in near_by[:DEEP_PER_AREA]:
+        got = type1_image(it)
         if got:
             return got + (str(it.get("contentid")),)
     return None
