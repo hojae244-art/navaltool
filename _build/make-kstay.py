@@ -358,7 +358,7 @@ $('img').addEventListener('click',async()=>{const R=ranked().slice(0,3),W=1080,H
   const gr=g.createLinearGradient(0,y+h*.35,0,y+h);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.78)');g.fillStyle=gr;g.fillRect(x,y,w,h);g.restore();
   g.fillStyle='#d7263d';g.beginPath();g.arc(x+50,y+50,30,0,7);g.fill();g.fillStyle='#fff';g.font='700 34px "Noto Sans KR",sans-serif';g.textAlign='center';g.fillText(i+1,x+50,y+62);g.textAlign='left';
   let fs=58;do{g.font=`700 ${fs}px "Noto Sans KR",sans-serif`;fs-=2}while(g.measureText(nm(r.a)).width>w-60&&fs>30);g.fillText(nm(r.a),x+30,y+h-80);g.font='500 30px "Noto Sans KR",sans-serif';g.fillText(`${r.pct}% ${t('match')} · ${r.a.t.map(k=>tagL(k)).slice(0,3).join(' · ')}`,x+30,y+h-32)});
- g.fillStyle='#5d6470';g.font='500 28px "Noto Sans KR",sans-serif';g.fillText(t('card_f'),60,H-40);
+ g.fillStyle='#5d6470';g.font='500 28px "Noto Sans KR",sans-serif';g.fillText(t('card_f'),60,H-40);if(ims.some(Boolean)){g.font='400 20px "Noto Sans KR",sans-serif';g.textAlign='right';g.fillText('Photos: KTO (KOGL Type 1)',W-60,H-40);g.textAlign='left'}
  c.toBlob(async b=>{const f=new File([b],'where-to-stay.png',{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
   const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='where-to-stay.png';l.click();setTimeout(()=>URL.revokeObjectURL(u),4000)},'image/png')});
