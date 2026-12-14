@@ -40,7 +40,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add korea/img/stay korea/data/stay-photos.json 2>/dev/null || true
+          python _build/make-kstay.py
+          git add korea/img/stay korea/data/stay-photos.json korea/where-to-stay.html 2>/dev/null || true
           git diff --cached --quiet && echo "no change" && exit 0
           git commit -m "Korea where to stay: neighborhood photos"
           git pull --rebase origin "${GITHUB_REF_NAME}"
