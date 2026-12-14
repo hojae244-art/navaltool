@@ -1,7 +1,9 @@
 # Temporary: screenshots of korea/where-to-stay.html for review (removed before merge)
 name: tmp where-to-stay screenshots
 on:
-  workflow_dispatch:
+  push:
+    branches: [korea-stay]
+    paths: [korea/where-to-stay.html, .github/tmp-shots/**, .github/workflows/tmp-stay-shots.yml]
 permissions:
   contents: write
 jobs:
