@@ -142,8 +142,8 @@ h2{font-size:18px;margin:0 0 8px}
 .card .rk{position:absolute;top:8px;left:8px;background:var(--red);color:#fff;border-radius:14px;padding:2px 10px;font-weight:700;font-size:14px}
 .card .cr{position:absolute;right:6px;bottom:4px;font-size:10px;color:#fff;text-shadow:0 0 3px #000}
 .card .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card h3{margin:0;font-size:19px;line-height:1.2;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.card h3 small{font-size:13px;color:var(--mut);font-weight:400}
+.card h3{margin:0;font-size:19px;line-height:1.2}
+.card h3 small{display:block;font-size:13px;color:var(--mut);font-weight:400;margin-top:2px}
 .meter{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
 .meter .bar{flex:1;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.meter .bar i{display:block;height:100%;background:var(--l4)}
 .meter b{color:var(--ink);font-size:15px}
