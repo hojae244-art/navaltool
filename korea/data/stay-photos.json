@@ -36,12 +36,33 @@
    "w": 720,
    "h": 480
   },
+  "gamcheon": {
+   "f": "img/stay/gamcheon.jpg",
+   "title": "Busan Education History Museum (부산교육역사관)",
+   "cid": "4236000",
+   "w": 720,
+   "h": 538
+  },
+  "gangnam": {
+   "f": "img/stay/gangnam.jpg",
+   "title": "Gangnam (강남)",
+   "cid": "264571",
+   "w": 720,
+   "h": 480
+  },
   "garosugil": {
    "f": "img/stay/garosugil.jpg",
    "title": "Sinsa-dong Garosu-gil Road (신사동 가로수길)",
    "cid": "1323377",
    "w": 720,
    "h": 474
+  },
+  "gijang": {
+   "f": "img/stay/gijang.jpg",
+   "title": "Skyline Luge Busan (스카이라인 루지(부산))",
+   "cid": "3078720",
+   "w": 720,
+   "h": 539
   },
   "gwangalli": {
    "f": "img/stay/gwangalli.jpg",
@@ -99,10 +120,17 @@
    "w": 720,
    "h": 470
   },
+  "jejucity": {
+   "f": "img/stay/jejucity.jpg",
+   "title": "Hotteok (Griddlecake with Sugar Filling) Alley (호떡골목)",
+   "cid": "4196986",
+   "w": 720,
+   "h": 480
+  },
   "jungmun": {
    "f": "img/stay/jungmun.jpg",
-   "title": "Gift Shop Banana Seogwipo Jungmun Branch (선물가게 바나나 서귀포중문점)",
-   "cid": "4192734",
+   "title": "Swiri Hill (쉬리의언덕)",
+   "cid": "4243031",
    "w": 720,
    "h": 480
   },
@@ -171,10 +199,10 @@
   },
   "seongsan": {
    "f": "img/stay/seongsan.jpg",
-   "title": "Jeju Seongsan Port (제주 성산항)",
-   "cid": "4196854",
+   "title": "Umutgae Coast (우뭇개해안)",
+   "cid": "4216119",
    "w": 720,
-   "h": 479
+   "h": 480
   },
   "seongsu": {
    "f": "img/stay/seongsu.jpg",
@@ -192,8 +220,8 @@
   },
   "yeonnam": {
    "f": "img/stay/yeonnam.jpg",
-   "title": "Aiai Yeonnam (아이아이 연남)",
-   "cid": "4198087",
+   "title": "Yeonnam-dong Workshop Street (연남동 공방거리)",
+   "cid": "4194742",
    "w": 720,
    "h": 479
   },
