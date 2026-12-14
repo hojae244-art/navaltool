@@ -36,6 +36,13 @@
    "w": 720,
    "h": 480
   },
+  "gamcheon": {
+   "f": "img/stay/gamcheon.jpg",
+   "title": "Biseok Culture Village (비석문화마을)",
+   "cid": "4238140",
+   "w": 720,
+   "h": 480
+  },
   "gangnam": {
    "f": "img/stay/gangnam.jpg",
    "title": "Gangnam (강남)",
