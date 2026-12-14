@@ -1,120 +1,120 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-15",
  "items": [
   {
-   "term": "배당",
-   "traffic": "5000+",
+   "term": "ai 에이전트",
+   "traffic": "2000+",
    "news": [
     {
-     "title": "대주주 12만원 받을 때 일반주주는 91만원… 소액주주 우대하는 차등배당 기업들",
-     "url": "https://www.hankyung.com/article/202612101920i",
+     "title": "쿠팡·네이버 시대의 종말‥AI 에이전트 패권 전쟁 [분석 이 뉴스]",
+     "url": "https://imnews.imbc.com/news/2026/econo/article/10000187_36932.html",
+     "source": "MBC 뉴스"
+    },
+    {
+     "title": "결제·민원까지 대행…오작동·정보유출 땐 누가 책임지나[1인 1 AI 시대]",
+     "url": "https://www.etoday.co.kr/news/view/2660651",
+     "source": "이투데이"
+    },
+    {
+     "title": "‘AI 비서’들의 천하쟁패…글로벌 빅테크·토종 플랫폼 격돌",
+     "url": "https://www.khan.co.kr/article/202612142054005",
+     "source": "경향신문"
+    }
+   ],
+   "why": "South Koreans are tracking the rise of AI agents handling payments and civil complaints amid fierce competition among domestic and global tech platforms.",
+   "title_en": "AI Agents"
+  },
+  {
+   "term": "삼성중공업",
+   "traffic": "200+",
+   "news": [
+    {
+     "title": "삼성중공업 노동자들 “‘공짜노동’ 특별근로감독” 촉구",
+     "url": "https://www.labortoday.co.kr/news/articleView.html?idxno=238242",
+     "source": "매일노동뉴스"
+    },
+    {
+     "title": "삼성중노조 \"공짜노동 전수조사해 달라\"",
+     "url": "http://www.geojeoneul.com/news/articleView.html?idxno=34554",
+     "source": "거제통영오늘신문"
+    },
+    {
+     "title": "삼성중공업, 반납임금 이어 ‘공짜노동’ 논란…노조, 특별근로감독 청원",
+     "url": "https://www.gjnewsplaza.com/news/articleView.html?idxno=33582",
+     "source": "거제뉴스광장"
+    }
+   ],
+   "why": "Workers at Samsung Heavy Industries are petitioning for special labor inspections, demanding an investigation into allegations of unpaid labor.",
+   "title_en": "Samsung Heavy Industries"
+  },
+  {
+   "term": "주식",
+   "traffic": "2000+",
+   "news": [
+    {
+     "title": "이 대통령 \"韓증시 여전히 저평가…지금이 가장 싸게 살 시점\"",
+     "url": "https://www.hankyung.com/article/202612147435i",
      "source": "한국경제"
     },
     {
-     "title": "“매년 배당금 2배 올려준다…코스피 폭락 질렸다면 이게 딱”",
-     "url": "https://www.joongang.co.kr/article/25485485",
-     "source": "중앙일보"
-    },
-    {
-     "title": "상장사 배당 방식 다변화…감액배당·차등배당·현물배당 확대",
-     "url": "https://isplus.com/article/view/isp202612110117",
-     "source": "일간스포츠"
-    }
-   ],
-   "why": "Listed companies in Korea are diversifying and expanding dividends, including special payouts favoring minority retail investors.",
-   "title_en": "Stock Dividends"
-  },
-  {
-   "term": "황희찬",
-   "traffic": "1000+",
-   "news": [
-    {
-     "title": "[분데스·리뷰] ‘쾅!’ 황희찬 ‘무려 281일’ 걸렸다···득점포 가동→쐐기골 작렬 샬케 04, 함부르크에 3...",
-     "url": "https://sports.khan.co.kr/article/202612120648003",
-     "source": "스포츠경향"
-    },
-    {
-     "title": "‘데뷔골’ 터트리고도 세리머니 자제하는 품격 보였다… 韓 국가대표 황희찬, 친정팀 함부르크 상대 분데스리가 첫 골 작렬→ 팀은 3-1 승리",
-     "url": "https://www.besteleven.com/news/articleView.html?idxno=314832",
-     "source": "www.besteleven.com"
-    },
-    {
-     "title": "샬케 04·프로시노네, 원정서 나란히 승리…경기 결과 종합",
-     "url": "https://news.jkn.co.kr/post/1159796",
-     "source": "재경일보"
-    }
-   ],
-   "why": "South Korean footballer Hwang Hee-chan scored his first Bundesliga goal for Schalke 04 against his former team Hamburg.",
-   "title_en": "Hwang Hee-chan"
-  },
-  {
-   "term": "휘발유",
-   "traffic": "200+",
-   "news": [
-    {
-     "title": "석유 최고가격 리터당 60원 인하…휘발유 1724원·경유 1713원",
-     "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977826",
-     "source": "대한민국 정책브리핑"
-    },
-    {
-     "title": "주유소 기름값 30주째 하락…서울 4주 연속 평균 1천800원대",
-     "url": "https://www.yna.co.kr/view/AKR20261211105800003",
-     "source": "연합뉴스"
-    },
-    {
-     "title": "국제유가 하락에 최고가격제 출구전략 고심…\"단계적 완화 검토\"",
-     "url": "https://www.mt.co.kr/economy/2026/12/11/2026121116350459506",
-     "source": "머니투데이"
-    }
-   ],
-   "why": "Gasoline prices in Korea are trending downward as authorities cut price caps amid falling global crude oil costs.",
-   "title_en": "Gasoline Prices"
-  },
-  {
-   "term": "겨울",
-   "traffic": "500+",
-   "news": [
-    {
-     "title": "쑥떡에 흑임자까지…이색 붕어빵 인기",
-     "url": "https://ichannela.com/news/detail/000000564158.do",
-     "source": "채널A"
-    },
-    {
-     "title": "[쇼츠뉴스] 붕어빵 한 마리가 4200원이라고요?",
-     "url": "https://www.bigtanews.co.kr/article/view/big202612100020",
-     "source": "빅터뉴스"
-    },
-    {
-     "title": "팥붕·슈붕 다음은 ‘피자붕’?…따라가기 힘든 요즘 붕어빵의 세계 [유희태 기자의 ‘있었다’]",
-     "url": "https://www.segye.com/newsView/20261209514149",
-     "source": "세계일보"
-    }
-   ],
-   "why": "Koreans are buzzing about creative winter bungeoppang fillings ranging from mugwort and black sesame to pizza.",
-   "title_en": "Winter Street Food"
-  },
-  {
-   "term": "lpba 당구",
-   "traffic": "200+",
-   "news": [
-    {
-     "title": "“이게 얼마만인가?” 김진아, 이미래 물리치고 LPBA 데뷔 4년6개월 만에 첫 결승行…박정현과 우승 격돌[하림LPBA]",
-     "url": "https://mkbn.mk.co.kr/news/sports/12232157",
-     "source": "mkbn.mk.co.kr"
-    },
-    {
-     "title": "‘캄보디아 특급’ 스롱, ‘여제’ 김가영 꺾고 LPBA 7차투어 4강행",
-     "url": "https://www.donga.com/news/Sports/article/all/20261211/135183718/1",
+     "title": "李 “지금 할 수 있는 것은 북핵-미사일 진전 막는 것”",
+     "url": "https://www.donga.com/news/Politics/article/all/20261215/135200218/2",
      "source": "동아일보"
     },
     {
-     "title": "프로당구 스롱, 김가영에 설욕…‘신흥 강호’ 박정현과 결승행 대결",
-     "url": "https://www.hani.co.kr/arti/sports/sports_general/1291558.html",
-     "source": "한겨레"
+     "title": "[사설] 해외 언론에 \"한국 주식 싸게 살 수 있다\"고 홍보한 대통령",
+     "url": "https://www.chosun.com/opinion/editorial/2026/12/15/GSGREEM37RDVPADJYOWV6QUKMA/",
+     "source": "조선일보"
     }
    ],
-   "why": "Interest is high in the women's professional billiards tournament as players Kim Jin-a and Sroung Pheavy advance.",
-   "title_en": "LPBA Tour Billiards"
+   "why": "The South Korean stock market is trending following presidential remarks asserting that Korean shares remain undervalued and are currently cheap to buy.",
+   "title_en": "Stock Market"
+  },
+  {
+   "term": "신민아",
+   "traffic": "2000+",
+   "news": [
+    {
+     "title": "한국계 미국인 영화인 단체, 이창동·신민아·이성진 시상",
+     "url": "https://imnews.imbc.com/news/2026/world/article/10000371_36925.html",
+     "source": "MBC 뉴스"
+    },
+    {
+     "title": "역시 신민아, 美 시상식 휘잡은 드레스룩의 정석 '고혹의 블랙 드레스+레드립'",
+     "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1025233",
+     "source": "SPOTV NEWS"
+    },
+    {
+     "title": "한국계 미국인 영화인 단체, 이창동·신민아·이성진 시상",
+     "url": "https://www.yna.co.kr/view/AKR20261214090900075",
+     "source": "연합뉴스"
+    }
+   ],
+   "why": "Actress Shin Min-a is trending after being honored by a Korean American film association at an awards ceremony in the United States.",
+   "title_en": "Shin Min-a"
+  },
+  {
+   "term": "부산일보",
+   "traffic": "200+",
+   "news": [
+    {
+     "title": "문청 3000명이 쏟아낸 ‘인고의 글’… 5명 중 1명은 ‘AI 활용’",
+     "url": "https://www.seoul.co.kr/news/life/publication-literature/2026/12/15/20261215014002",
+     "source": "서울신문"
+    },
+    {
+     "title": "반짝이는 문장 속 인간의 마음을 담았다!",
+     "url": "https://www.busan.com/view/busan/view.php?code=2026121416243308763",
+     "source": "부산일보"
+    },
+    {
+     "title": "2027년 영남일보 신춘문예 3천790편 응모 ‘역대 최다’",
+     "url": "https://www.yeongnam.com/web/view.php?key=20261213021306391",
+     "source": "영남일보"
+    }
+   ],
+   "why": "",
+   "title_en": "Busan Ilbo"
   }
  ]
 }
