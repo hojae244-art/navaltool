@@ -191,6 +191,7 @@ def page(a):
     nb = sorted(((km(a, x), x) for x in A_LIST if x is not a and x["city"] == a["city"]), key=lambda t: t[0])[:4]
     b += '<section class="sec"><h2>Nearby neighborhoods</h2><div class="nb">' + "".join(
         f'<a href="{x["slug"]}.html"><b>{esc(x["en"])}</b><small>{dtxt(d)} · {walk(d)}</small></a>' for d, x in nb) + "</div></section>\n"
+    b += f'<p class="more"><a href="where-to-stay.html#c={a["city"]}&amp;p={a["slug"]}">🛏 Thinking of staying here? See whether it suits you, or which area would →</a></p>\n'
     b += BK + "\n"
     b += ('<p class="mut">Written by NavalTool, December 2026. Events: Seoul Open Data Plaza, Korea Tourism Organization, KOPIS and our own checks. '
           'Crowds: Seoul real-time city data and the Korea Tourism Organization forecast. Distances are straight-line; opening hours change, so check before you go.</p>\n')
@@ -206,6 +207,7 @@ def index():
     b += nav_with_links() + "\n"
     b += ('<h1>Neighborhoods</h1>\n<p class="mut">40 areas in Seoul, Busan and Jeju: what each is like, when to go, how to get there, '
           'and what is on there this week.</p>\n')
+    b += '<p class="more stay"><a href="where-to-stay.html">🛏 Not sure where to stay? Tap a few photos and answers and see the 3 areas that suit you →</a></p>\n'
     b += ('<div class="find"><input id="q" type="search" placeholder="Search: shopping, Hongdae, 명동, beach…" aria-label="Search neighborhoods" autocomplete="off"></div>'
           '<div class="chips" id="cc"><button type="button" data-c="" aria-pressed="true">All</button>' +
           "".join(f'<button type="button" data-c="{k}" aria-pressed="false">{v}</button>' for k, v in CITY.items()) +
