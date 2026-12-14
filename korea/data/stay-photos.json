@@ -1,0 +1,236 @@
+{
+ "source": "Korea Tourism Organization, TourAPI (KOGL Type 1)",
+ "photos": {
+  "banpo": {
+   "f": "img/stay/banpo.jpg",
+   "title": "Banpo Bridge Rainbow Fountain (반포대교 달빛무지개분수)",
+   "cid": "1011983",
+   "w": 720,
+   "h": 479
+  },
+  "bukchon": {
+   "f": "img/stay/bukchon.jpg",
+   "title": "Bukchon Hanok Village Gamgodang Street (북촌한옥마을 감고당길)",
+   "cid": "3397100",
+   "w": 720,
+   "h": 1080
+  },
+  "busanstation": {
+   "f": "img/stay/busanstation.jpg",
+   "title": "Choryang Ibagu-gil (초량 이바구길)",
+   "cid": "4194481",
+   "w": 720,
+   "h": 479
+  },
+  "daehangno": {
+   "f": "img/stay/daehangno.jpg",
+   "title": "Ihwa Mural Village (이화벽화마을)",
+   "cid": "4194445",
+   "w": 720,
+   "h": 479
+  },
+  "euljiro": {
+   "f": "img/stay/euljiro.jpg",
+   "title": "Euljiro Nogari Alley (을지로 노가리골목)",
+   "cid": "3013976",
+   "w": 720,
+   "h": 480
+  },
+  "gangnam": {
+   "f": "img/stay/gangnam.jpg",
+   "title": "Gangnam (강남)",
+   "cid": "264571",
+   "w": 720,
+   "h": 480
+  },
+  "garosugil": {
+   "f": "img/stay/garosugil.jpg",
+   "title": "Sinsa-dong Garosu-gil Road (신사동 가로수길)",
+   "cid": "1323377",
+   "w": 720,
+   "h": 474
+  },
+  "gijang": {
+   "f": "img/stay/gijang.jpg",
+   "title": "Skyline Luge Busan (스카이라인 루지(부산))",
+   "cid": "3078720",
+   "w": 720,
+   "h": 539
+  },
+  "gwangalli": {
+   "f": "img/stay/gwangalli.jpg",
+   "title": "Gwangalli Beach (광안리해수욕장)",
+   "cid": "264250",
+   "w": 720,
+   "h": 480
+  },
+  "gwangjang": {
+   "f": "img/stay/gwangjang.jpg",
+   "title": "Gwangjang Market 365 Iljang (광장시장 365일장)",
+   "cid": "4192783",
+   "w": 720,
+   "h": 480
+  },
+  "haeundae": {
+   "f": "img/stay/haeundae.jpg",
+   "title": "Haeundae Beach (해운대해수욕장)",
+   "cid": "264155",
+   "w": 720,
+   "h": 480
+  },
+  "hongdae": {
+   "f": "img/stay/hongdae.jpg",
+   "title": "AK Plaza Hongdae (AK PLAZA 홍대)",
+   "cid": "4188561",
+   "w": 720,
+   "h": 479
+  },
+  "ikseon": {
+   "f": "img/stay/ikseon.jpg",
+   "title": "Ikseon-dong Hanok Street (익선동 한옥거리)",
+   "cid": "2943972",
+   "w": 720,
+   "h": 479
+  },
+  "insadong": {
+   "f": "img/stay/insadong.jpg",
+   "title": "Insadong Cultural Street (인사동 문화의 거리)",
+   "cid": "3075115",
+   "w": 720,
+   "h": 480
+  },
+  "itaewon": {
+   "f": "img/stay/itaewon.jpg",
+   "title": "Itaewon Islamic Street (이태원 이슬람거리)",
+   "cid": "4230527",
+   "w": 720,
+   "h": 479
+  },
+  "jamsil": {
+   "f": "img/stay/jamsil.jpg",
+   "title": "Lotte World Tower SEOUL SKY (롯데월드타워 서울스카이)",
+   "cid": "2493015",
+   "w": 720,
+   "h": 470
+  },
+  "jejucity": {
+   "f": "img/stay/jejucity.jpg",
+   "title": "Hotteok (Griddlecake with Sugar Filling) Alley (호떡골목)",
+   "cid": "4196986",
+   "w": 720,
+   "h": 480
+  },
+  "jungmun": {
+   "f": "img/stay/jungmun.jpg",
+   "title": "Swiri Hill (쉬리의언덕)",
+   "cid": "4243031",
+   "w": 720,
+   "h": 480
+  },
+  "mangwon": {
+   "f": "img/stay/mangwon.jpg",
+   "title": "Mangwon Market (망원시장)",
+   "cid": "2592401",
+   "w": 720,
+   "h": 479
+  },
+  "mullae": {
+   "f": "img/stay/mullae.jpg",
+   "title": "Mullae Neighborhood Park (문래근린공원)",
+   "cid": "4195206",
+   "w": 720,
+   "h": 479
+  },
+  "myeongdong": {
+   "f": "img/stay/myeongdong.jpg",
+   "title": "Myeong-dong (명동)",
+   "cid": "264312",
+   "w": 720,
+   "h": 480
+  },
+  "nampo": {
+   "f": "img/stay/nampo.jpg",
+   "title": "Jagalchi Market (부산 자갈치시장)",
+   "cid": "2382544",
+   "w": 720,
+   "h": 480
+  },
+  "namsan": {
+   "f": "img/stay/namsan.jpg",
+   "title": "N Seoul Tower (남산서울타워)",
+   "cid": "264550",
+   "w": 720,
+   "h": 480
+  },
+  "noryangjin": {
+   "f": "img/stay/noryangjin.jpg",
+   "title": "Sayuksin Park (사육신공원)",
+   "cid": "4195078",
+   "w": 720,
+   "h": 479
+  },
+  "seochon": {
+   "f": "img/stay/seochon.jpg",
+   "title": "Hanok Essay Seochon (한옥에세이 서촌)",
+   "cid": "3304831",
+   "w": 720,
+   "h": 479
+  },
+  "seogwipo": {
+   "f": "img/stay/seogwipo.jpg",
+   "title": "Seogwipo Maeil Olle Market (서귀포매일올레시장)",
+   "cid": "1023956",
+   "w": 720,
+   "h": 480
+  },
+  "seomyeon": {
+   "f": "img/stay/seomyeon.jpg",
+   "title": "Busan Citizens Park (부산시민공원)",
+   "cid": "4194500",
+   "w": 720,
+   "h": 479
+  },
+  "seongsan": {
+   "f": "img/stay/seongsan.jpg",
+   "title": "Umutgae Coast (우뭇개해안)",
+   "cid": "4216119",
+   "w": 720,
+   "h": 480
+  },
+  "seongsu": {
+   "f": "img/stay/seongsu.jpg",
+   "title": "Seoul Forest (서울숲)",
+   "cid": "789696",
+   "w": 720,
+   "h": 479
+  },
+  "sinchon": {
+   "f": "img/stay/sinchon.jpg",
+   "title": "Appenzeller Hall of Yonsei University (서울 연세대학교 아펜젤러관)",
+   "cid": "4188450",
+   "w": 720,
+   "h": 480
+  },
+  "yeonnam": {
+   "f": "img/stay/yeonnam.jpg",
+   "title": "Yeonnam-dong Workshop Street (연남동 공방거리)",
+   "cid": "4194742",
+   "w": 720,
+   "h": 479
+  },
+  "yeouido": {
+   "f": "img/stay/yeouido.jpg",
+   "title": "Yeouido Hangang Park (여의도한강공원)",
+   "cid": "1064767",
+   "w": 720,
+   "h": 480
+  },
+  "yongsan": {
+   "f": "img/stay/yongsan.jpg",
+   "title": "National Museum of Korea (국립중앙박물관)",
+   "cid": "268137",
+   "w": 720,
+   "h": 479
+  }
+ }
+}

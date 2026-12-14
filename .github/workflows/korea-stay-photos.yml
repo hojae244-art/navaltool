@@ -1,0 +1,48 @@
+name: Korea where to stay - neighborhood photos
+
+# One photo per neighborhood from the Korea Tourism Organization (KOGL Type 1), for korea/where-to-stay.html.
+# Photos rarely change: runs when the search words change, on the 1st of each month to fill gaps, or by hand.
+on:
+  schedule:
+    - cron: "40 19 1 * *"   # 1st of the month, 04:40 KST
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Fetch all photos again"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["_korea/fetch_stay_photos.py", "_korea/data/stay_photos.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: korea-map-data
+  cancel-in-progress: false
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Fetch photos
+        env:
+          TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
+        run: python -u _korea/fetch_stay_photos.py ${{ inputs.force && '--force' || '' }}
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          python _build/make-kstay.py
+          git add korea/img/stay korea/data/stay-photos.json korea/where-to-stay.html 2>/dev/null || true
+          git diff --cached --quiet && echo "no change" && exit 0
+          git commit -m "Korea where to stay: neighborhood photos"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
