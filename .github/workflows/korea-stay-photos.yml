@@ -25,6 +25,7 @@ concurrency:
 jobs:
   photos:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,7 +35,7 @@ jobs:
       - name: Fetch photos
         env:
           TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
-        run: python _korea/fetch_stay_photos.py ${{ inputs.force && '--force' || '' }}
+        run: python -u _korea/fetch_stay_photos.py ${{ inputs.force && '--force' || '' }}
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"

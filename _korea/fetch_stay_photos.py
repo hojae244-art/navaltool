@@ -26,7 +26,12 @@ def km(lat1, lng1, lat2, lng2):
     return math.hypot((lng2 - lng1) * 111.32 * math.cos(math.radians(lat1)), (lat2 - lat1) * 110.57)
 
 
+CALLS = [0]
+FAILS = [0]
+
+
 def call(op, **params):
+    CALLS[0] += 1
     q = urllib.parse.urlencode({"serviceKey": KEY, "MobileOS": "ETC", "MobileApp": "NavalToolKorea", "_type": "json", **params})
     for attempt in range(3):
         try:
@@ -38,13 +43,17 @@ def call(op, **params):
         except Exception as e:  # network hiccup or a non-JSON error page
             print(f"  {op} failed ({e}), try {attempt + 1}/3")
             time.sleep(2 + attempt * 3)
+    FAILS[0] += 1
     return []
 
 
-def type1_image(it):
-    """Return (url, title) of a KOGL Type 1 image for a TourAPI item, or None."""
+def type1_image(it, deep=True):
+    """Return (url, title) of a KOGL Type 1 image for a TourAPI item, or None.
+    deep=False only looks at the list item's own picture (no extra API call)."""
     if it.get("firstimage") and str(it.get("cpyrhtDivCd", "")).lower() == "type1":
         return it["firstimage"], it.get("title", "")
+    if not deep:
+        return None
     for im in call("detailImage2", contentId=it.get("contentid"), imageYN="Y", numOfRows=20, pageNo=1):
         if str(im.get("cpyrhtDivCd", "")).lower() == "type1" and im.get("originimgurl"):
             return im["originimgurl"], it.get("title", "")
@@ -58,36 +67,37 @@ def near(it, a):
         return False
 
 
+DEEP_PER_AREA = 3  # detailImage2 calls per area at most: the key has a daily call limit
+
+
 def find(a):
     cfg = CFG.get(a["slug"], {})
-    tried = set()
     if cfg.get("pin"):
         for it in call("detailCommon2", contentId=cfg["pin"]):
             got = type1_image(it)
             if got:
                 return got + (str(cfg["pin"]),)
+    cands = []  # nearby items, best first: title matches the keyword, then sights and culture
     for kw in cfg.get("kw", [a["en"]]):
-        items = call("searchKeyword2", keyword=kw, numOfRows=30, pageNo=1, arrange="O")  # O: title order, images only
+        items = call("searchKeyword2", keyword=kw, numOfRows=30, pageNo=1, arrange="O")  # O: title order, with images
         items.sort(key=lambda it: (kw.lower() not in str(it.get("title", "")).lower(),
                                    str(it.get("contenttypeid")) not in ("76", "78", "79")))
-        for it in items:
-            cid = str(it.get("contentid"))
-            if cid in tried or not near(it, a):
-                continue
-            tried.add(cid)
-            got = type1_image(it)
-            if got:
-                return got + (cid,)
-    # last try: anything with a photo close to the middle of the area
-    items = call("locationBasedList2", mapX=a["lng"], mapY=a["lat"], radius=1200, numOfRows=30, pageNo=1, arrange="S")
-    for it in items:
-        cid = str(it.get("contentid"))
-        if cid in tried or not it.get("firstimage"):
-            continue
-        tried.add(cid)
+        cands += [it for it in items if near(it, a)]
+        if any(type1_image(it, deep=False) for it in cands):
+            break
+    if not cands:
+        cands = [it for it in call("locationBasedList2", mapX=a["lng"], mapY=a["lat"], radius=1200, numOfRows=30, pageNo=1, arrange="S")
+                 if it.get("firstimage")]
+    seen = set()
+    cands = [it for it in cands if not (str(it.get("contentid")) in seen or seen.add(str(it.get("contentid"))))]
+    for it in cands:  # first pass: the list's own picture, no extra calls
+        got = type1_image(it, deep=False)
+        if got:
+            return got + (str(it.get("contentid")),)
+    for it in cands[:DEEP_PER_AREA]:  # second pass: the item's other pictures
         got = type1_image(it)
         if got:
-            return got + (cid,)
+            return got + (str(it.get("contentid")),)
     return None
 
 
@@ -115,8 +125,10 @@ def main():
         pin = str(CFG.get(s, {}).get("pin", ""))
         if s in photos and (OUT_DIR / f"{s}.jpg").exists() and not force and (not pin or photos[s].get("cid") == pin):
             continue
-        print(s)
+        print(s, flush=True)
         got = find(a)
+        if CALLS[0] >= 3 and FAILS[0] == CALLS[0]:
+            sys.exit("Every TourAPI call failed: check that the key is approved for EngService2 (English TourAPI).")
         if not got:
             print("  no Type 1 photo found")
             continue
@@ -130,7 +142,7 @@ def main():
         print(f"  {title} ({cid}) {w}x{h}")
     OUT_JSON.write_text(json.dumps({"source": "Korea Tourism Organization, TourAPI (KOGL Type 1)",
                                     "photos": dict(sorted(photos.items()))}, ensure_ascii=False, indent=1), "utf-8")
-    print(f"{len(photos)} of {len(A_LIST)} neighborhoods have a photo")
+    print(f"{len(photos)} of {len(A_LIST)} neighborhoods have a photo ({CALLS[0]} API calls, {FAILS[0]} failed)")
 
 
 if __name__ == "__main__":
