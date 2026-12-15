@@ -170,14 +170,13 @@ def norm_tour(it):
 
 
 def tour_kor_items(today):
-    """Korean-language TourAPI festivals for Busan and Jeju (far more than the English list).
+    """Korean-language TourAPI festivals nationwide (the Korean list has many more than the English one).
     Needs the Korean TourAPI service (KorService2) approved for the same data.go.kr key."""
     key = os.environ.get("TOUR_API_KEY")
     if not key:
         return []
     # KorService2 dropped the old areaCode filter in practice (it returns 0 items), so fetch every
-    # festival nationwide and keep the ones inside the Busan and Jeju boxes by coordinates.
-    boxes = [(34.95, 35.40, 128.75, 129.35), (33.1, 33.6, 126.1, 127.0)]
+    # festival nationwide; the ones the English list already has are dropped in main().
     out, total, page = [], None, 1
     while page <= 10:
         q = urllib.parse.urlencode({"serviceKey": key, "MobileOS": "ETC", "MobileApp": "NavalTool", "_type": "json",
@@ -190,14 +189,8 @@ def tour_kor_items(today):
         items = items.get("item", []) if isinstance(items, dict) else []
         items = items if isinstance(items, list) else [items]
         total = int(b.get("totalCount") or 0)
-        for it in items:
-            try:
-                x, y = float(it.get("mapx")), float(it.get("mapy"))
-            except (TypeError, ValueError):
-                continue
-            if any(a <= y <= c and lo <= x <= hi for a, c, lo, hi in boxes):
-                out.append(it)
-        print(f"tourapi-kor page {page}: {len(items)} of {total} nationwide ({hdr.get('resultCode')} {hdr.get('resultMsg')}), Busan/Jeju so far {len(out)}")
+        out += items
+        print(f"tourapi-kor page {page}: {len(items)} of {total} nationwide ({hdr.get('resultCode')} {hdr.get('resultMsg')})")
         if not items or page * 500 >= total:
             break
         page += 1
@@ -376,9 +369,14 @@ def main():
         except Exception as err:  # one failing source must not stop the others
             print(f"{name} failed: {err}")
             return []
+    en = [x for x in map(norm_tour, safe("tourapi", lambda: tour_items(sample, today))) if x]
+    # the Korean list repeats most English entries under another id: same start day and place means same festival
+    seen = {(e["start"], round(e["lat"], 2), round(e["lng"], 2)) for e in en}
+    ko = [x for x in map(norm_tour_kor, [] if sample else safe("tourapi-kor", lambda: tour_kor_items(today))) if x]
+    ko = [e for e in ko if (e["start"], round(e["lat"], 2), round(e["lng"], 2)) not in seen]
+    print(f"tourapi: {len(en)} English, {len(ko)} more from the Korean list")
     ev = ([x for x in map(norm_seoul, safe("seoul", lambda: seoul_rows(sample))) if x]
-          + [x for x in map(norm_tour, safe("tourapi", lambda: tour_items(sample, today))) if x]
-          + ([] if sample else [x for x in map(norm_tour_kor, safe("tourapi-kor", lambda: tour_kor_items(today))) if x])
+          + en + ko
           + safe("kopis", lambda: kopis_events(sample, today)))
     ev = [e for e in ev if e["end"] >= today.isoformat()
           and e["start"] <= (fest_horizon if e["src"] == "kto" else horizon).isoformat()]
