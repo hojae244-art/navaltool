@@ -1,120 +1,74 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-16",
  "items": [
   {
-   "term": "배당",
-   "traffic": "5000+",
+   "term": "날씨",
+   "traffic": "200000+",
    "news": [
     {
-     "title": "대주주 12만원 받을 때 일반주주는 91만원… 소액주주 우대하는 차등배당 기업들",
-     "url": "https://www.hankyung.com/article/202612101920i",
-     "source": "한국경제"
+     "title": "[오늘 날씨] 오후 전국 비 소식…강원산지 시간당 1~3㎝ 습설",
+     "url": "https://www.mt.co.kr/society/2026/12/16/2026121517330433841",
+     "source": "머니투데이"
     },
     {
-     "title": "“매년 배당금 2배 올려준다…코스피 폭락 질렸다면 이게 딱”",
-     "url": "https://www.joongang.co.kr/article/25485485",
-     "source": "중앙일보"
-    },
-    {
-     "title": "상장사 배당 방식 다변화…감액배당·차등배당·현물배당 확대",
-     "url": "https://isplus.com/article/view/isp202612110117",
-     "source": "일간스포츠"
-    }
-   ],
-   "why": "Listed companies in Korea are diversifying and expanding dividends, including special payouts favoring minority retail investors.",
-   "title_en": "Stock Dividends"
-  },
-  {
-   "term": "황희찬",
-   "traffic": "1000+",
-   "news": [
-    {
-     "title": "[분데스·리뷰] ‘쾅!’ 황희찬 ‘무려 281일’ 걸렸다···득점포 가동→쐐기골 작렬 샬케 04, 함부르크에 3...",
-     "url": "https://sports.khan.co.kr/article/202612120648003",
-     "source": "스포츠경향"
-    },
-    {
-     "title": "‘데뷔골’ 터트리고도 세리머니 자제하는 품격 보였다… 韓 국가대표 황희찬, 친정팀 함부르크 상대 분데스리가 첫 골 작렬→ 팀은 3-1 승리",
-     "url": "https://www.besteleven.com/news/articleView.html?idxno=314832",
-     "source": "www.besteleven.com"
-    },
-    {
-     "title": "샬케 04·프로시노네, 원정서 나란히 승리…경기 결과 종합",
-     "url": "https://news.jkn.co.kr/post/1159796",
-     "source": "재경일보"
-    }
-   ],
-   "why": "South Korean footballer Hwang Hee-chan scored his first Bundesliga goal for Schalke 04 against his former team Hamburg.",
-   "title_en": "Hwang Hee-chan"
-  },
-  {
-   "term": "휘발유",
-   "traffic": "200+",
-   "news": [
-    {
-     "title": "석유 최고가격 리터당 60원 인하…휘발유 1724원·경유 1713원",
-     "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977826",
-     "source": "대한민국 정책브리핑"
-    },
-    {
-     "title": "주유소 기름값 30주째 하락…서울 4주 연속 평균 1천800원대",
-     "url": "https://www.yna.co.kr/view/AKR20261211105800003",
+     "title": "대구·경북 흐리고 곳에 따라 비 또는 눈…낮 최고 11도",
+     "url": "https://www.yna.co.kr/view/AKR20261216012100053",
      "source": "연합뉴스"
     },
     {
-     "title": "국제유가 하락에 최고가격제 출구전략 고심…\"단계적 완화 검토\"",
-     "url": "https://www.mt.co.kr/economy/2026/12/11/2026121116350459506",
-     "source": "머니투데이"
+     "title": "내일도 눈·비…금요일부터 ‘영하’로",
+     "url": "https://news.kbs.co.kr/news/view.do?ncd=8739338",
+     "source": "KBS 뉴스"
     }
    ],
-   "why": "Gasoline prices in Korea are trending downward as authorities cut price caps amid falling global crude oil costs.",
-   "title_en": "Gasoline Prices"
+   "why": "Rain and snow are forecast across South Korea, with temperatures expected to drop below freezing by Friday.",
+   "title_en": "Weather Forecast"
   },
   {
-   "term": "겨울",
+   "term": "브라이언 마타",
    "traffic": "500+",
    "news": [
     {
-     "title": "쑥떡에 흑임자까지…이색 붕어빵 인기",
-     "url": "https://ichannela.com/news/detail/000000564158.do",
-     "source": "채널A"
+     "title": "'페덱 떠난' 삼성, 日 경험 160km 괴물 외인이 온다…전격 한국行 \"계약 임박, 메디컬 테스트만 남았다\"",
+     "url": "https://www.chosun.com/sports/baseball/2026/12/15/GY2DGOJXMJTDOZTFGU3WEMBRHE/",
+     "source": "조선일보"
     },
     {
-     "title": "[쇼츠뉴스] 붕어빵 한 마리가 4200원이라고요?",
-     "url": "https://www.bigtanews.co.kr/article/view/big202612100020",
-     "source": "빅터뉴스"
+     "title": "'최고 164㎞' 보스턴 특급 유망주, 한국 KBO 온다! \"메디컬 위해 이동 중, KBO 계약 마무리 전망\"",
+     "url": "https://www.mt.co.kr/sports/2026/12/16/2026121517313079289",
+     "source": "머니투데이"
     },
     {
-     "title": "팥붕·슈붕 다음은 ‘피자붕’?…따라가기 힘든 요즘 붕어빵의 세계 [유희태 기자의 ‘있었다’]",
-     "url": "https://www.segye.com/newsView/20261209514149",
-     "source": "세계일보"
+     "title": "요미우리에서 뛴 우완 마타, KBO 무대 노크한다",
+     "url": "https://www.mk.co.kr/news/sports/12234711",
+     "source": "매일경제"
     }
    ],
-   "why": "Koreans are buzzing about creative winter bungeoppang fillings ranging from mugwort and black sesame to pizza.",
-   "title_en": "Winter Street Food"
+   "why": "Former Boston Red Sox pitching prospect Bryan Mata is reportedly traveling to South Korea to finalize a contract with the Samsung Lions.",
+   "title_en": "Bryan Mata"
   },
   {
-   "term": "lpba 당구",
+   "term": "데이터 센터",
    "traffic": "200+",
    "news": [
     {
-     "title": "“이게 얼마만인가?” 김진아, 이미래 물리치고 LPBA 데뷔 4년6개월 만에 첫 결승行…박정현과 우승 격돌[하림LPBA]",
-     "url": "https://mkbn.mk.co.kr/news/sports/12232157",
-     "source": "mkbn.mk.co.kr"
+     "title": "삼성전자가 19조 통 크게 질렀는데…정작 LG전자에 쏠린 눈 [분석+]",
+     "url": "https://www.hankyung.com/article/2026121488786",
+     "source": "한국경제"
     },
     {
-     "title": "‘캄보디아 특급’ 스롱, ‘여제’ 김가영 꺾고 LPBA 7차투어 4강행",
-     "url": "https://www.donga.com/news/Sports/article/all/20261211/135183718/1",
-     "source": "동아일보"
+     "title": "류재철 LG전자 CEO “AI 시대 전력·열 관리가 효율 좌우”…냉각 기술 강조",
+     "url": "https://www.koreadaily.com/article/20261214235001412",
+     "source": "미주중앙일보"
     },
     {
-     "title": "프로당구 스롱, 김가영에 설욕…‘신흥 강호’ 박정현과 결승행 대결",
-     "url": "https://www.hani.co.kr/arti/sports/sports_general/1291558.html",
-     "source": "한겨레"
+     "title": "재계, AIDC·에너지 수직통합 속도…반도체부터 발전·냉각까지",
+     "url": "https://m.ekn.kr/view.php?key=20261214024582679",
+     "source": "에너지경제신문"
     }
    ],
-   "why": "Interest is high in the women's professional billiards tournament as players Kim Jin-a and Sroung Pheavy advance.",
-   "title_en": "LPBA Tour Billiards"
+   "why": "South Korean tech giants Samsung and LG are drawing attention for major investments and cooling technologies powering AI data centers.",
+   "title_en": "AI Data Centers"
   }
  ]
 }
