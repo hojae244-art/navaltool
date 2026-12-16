@@ -1,23 +1,15 @@
 {
- "updated": "2026-12-16 18:54 KST",
- "day": "20261216",
- "weather": {
-  "low": 4.0,
-  "high": 6.0,
-  "rain_chance": 60,
-  "precip": "rain",
-  "precip_from": "13:00"
- },
+ "updated": "2026-12-17 06:29 KST",
+ "day": "20261217",
+ "weather": {},
  "air": {
   "station": "Jung-gu (central Seoul)",
   "time": "2026-12-16 18:00",
   "pm25": "6",
   "pm10": "6",
   "pm25_grade": "Good",
-  "pm10_grade": "Good"
+  "pm10_grade": "Good",
+  "stale": true
  },
- "tips": [
-  "Cold: warm coat and layers.",
-  "Expect rain from about 13:00. Bring an umbrella."
- ]
+ "tips": []
 }
