@@ -1,120 +1,115 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-17",
  "items": [
   {
-   "term": "배당",
-   "traffic": "5000+",
-   "news": [
-    {
-     "title": "대주주 12만원 받을 때 일반주주는 91만원… 소액주주 우대하는 차등배당 기업들",
-     "url": "https://www.hankyung.com/article/202612101920i",
-     "source": "한국경제"
-    },
-    {
-     "title": "“매년 배당금 2배 올려준다…코스피 폭락 질렸다면 이게 딱”",
-     "url": "https://www.joongang.co.kr/article/25485485",
-     "source": "중앙일보"
-    },
-    {
-     "title": "상장사 배당 방식 다변화…감액배당·차등배당·현물배당 확대",
-     "url": "https://isplus.com/article/view/isp202612110117",
-     "source": "일간스포츠"
-    }
-   ],
-   "why": "Listed companies in Korea are diversifying and expanding dividends, including special payouts favoring minority retail investors.",
-   "title_en": "Stock Dividends"
-  },
-  {
-   "term": "황희찬",
-   "traffic": "1000+",
-   "news": [
-    {
-     "title": "[분데스·리뷰] ‘쾅!’ 황희찬 ‘무려 281일’ 걸렸다···득점포 가동→쐐기골 작렬 샬케 04, 함부르크에 3...",
-     "url": "https://sports.khan.co.kr/article/202612120648003",
-     "source": "스포츠경향"
-    },
-    {
-     "title": "‘데뷔골’ 터트리고도 세리머니 자제하는 품격 보였다… 韓 국가대표 황희찬, 친정팀 함부르크 상대 분데스리가 첫 골 작렬→ 팀은 3-1 승리",
-     "url": "https://www.besteleven.com/news/articleView.html?idxno=314832",
-     "source": "www.besteleven.com"
-    },
-    {
-     "title": "샬케 04·프로시노네, 원정서 나란히 승리…경기 결과 종합",
-     "url": "https://news.jkn.co.kr/post/1159796",
-     "source": "재경일보"
-    }
-   ],
-   "why": "South Korean footballer Hwang Hee-chan scored his first Bundesliga goal for Schalke 04 against his former team Hamburg.",
-   "title_en": "Hwang Hee-chan"
-  },
-  {
-   "term": "휘발유",
+   "term": "산트 안드레우 대 발렌시아",
    "traffic": "200+",
    "news": [
     {
-     "title": "석유 최고가격 리터당 60원 인하…휘발유 1724원·경유 1713원",
-     "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977826",
-     "source": "대한민국 정책브리핑"
+     "title": "Mauricio Pochettino Already Doing What Amorim & Carrick Couldn't As Boss Pushes For Major Coup",
+     "url": "https://sports.yahoo.com/soccer/articles/mauricio-pochettino-already-doing-amorim-150436046.html",
+     "source": "Yahoo Sports"
     },
     {
-     "title": "주유소 기름값 30주째 하락…서울 4주 연속 평균 1천800원대",
-     "url": "https://www.yna.co.kr/view/AKR20261211105800003",
-     "source": "연합뉴스"
+     "title": "How Matthijs de Ligt shrugged off Anfield horror show to begin redemption arc",
+     "url": "https://www.the-independent.com/sport/football/matthijs-de-ligt-man-utd-mauricio-pochettino-leipzig-b3099479.html",
+     "source": "The Independent"
     },
     {
-     "title": "국제유가 하락에 최고가격제 출구전략 고심…\"단계적 완화 검토\"",
-     "url": "https://www.mt.co.kr/economy/2026/12/11/2026121116350459506",
-     "source": "머니투데이"
+     "title": "Palmeiras v Ferroviária: 2026 Paulistão Feminino final dates, times and TV",
+     "url": "https://onefootball.com/en/news/palmeiras-v-ferroviaria-2026-paulistao-feminino-final-dates-times-and-tv-43973408",
+     "source": "OneFootball"
     }
    ],
-   "why": "Gasoline prices in Korea are trending downward as authorities cut price caps amid falling global crude oil costs.",
-   "title_en": "Gasoline Prices"
+   "why": ""
   },
   {
-   "term": "겨울",
-   "traffic": "500+",
-   "news": [
-    {
-     "title": "쑥떡에 흑임자까지…이색 붕어빵 인기",
-     "url": "https://ichannela.com/news/detail/000000564158.do",
-     "source": "채널A"
-    },
-    {
-     "title": "[쇼츠뉴스] 붕어빵 한 마리가 4200원이라고요?",
-     "url": "https://www.bigtanews.co.kr/article/view/big202612100020",
-     "source": "빅터뉴스"
-    },
-    {
-     "title": "팥붕·슈붕 다음은 ‘피자붕’?…따라가기 힘든 요즘 붕어빵의 세계 [유희태 기자의 ‘있었다’]",
-     "url": "https://www.segye.com/newsView/20261209514149",
-     "source": "세계일보"
-    }
-   ],
-   "why": "Koreans are buzzing about creative winter bungeoppang fillings ranging from mugwort and black sesame to pizza.",
-   "title_en": "Winter Street Food"
-  },
-  {
-   "term": "lpba 당구",
+   "term": "맨체스터 유나이티드 fc",
    "traffic": "200+",
    "news": [
     {
-     "title": "“이게 얼마만인가?” 김진아, 이미래 물리치고 LPBA 데뷔 4년6개월 만에 첫 결승行…박정현과 우승 격돌[하림LPBA]",
-     "url": "https://mkbn.mk.co.kr/news/sports/12232157",
-     "source": "mkbn.mk.co.kr"
-    },
-    {
-     "title": "‘캄보디아 특급’ 스롱, ‘여제’ 김가영 꺾고 LPBA 7차투어 4강행",
-     "url": "https://www.donga.com/news/Sports/article/all/20261211/135183718/1",
+     "title": "‘부진의 터널’ 맨유, 90년만에 ‘크리스마스 꼴찌’ 위기",
+     "url": "https://www.donga.com/news/Sports/article/all/20261215/135207370/2",
      "source": "동아일보"
     },
     {
-     "title": "프로당구 스롱, 김가영에 설욕…‘신흥 강호’ 박정현과 결승행 대결",
-     "url": "https://www.hani.co.kr/arti/sports/sports_general/1291558.html",
-     "source": "한겨레"
+     "title": "\"맨유 강등되길 원한다\" 퍼거슨과 유럽 제패한 전설의 폭탄 발언...19위 추락한 친정팀 향한 '극약처방'",
+     "url": "https://www.chosun.com/sports/world-football/2026/12/17/GY4TGNZTMQ4TSMZQG4YDAMZXGU/",
+     "source": "조선일보"
+    },
+    {
+     "title": "\"훌륭했던 브루노, 이젠 짐덩어리\" 맨유 전성기 이끌었던 루니, 충격의 작심 발언...\"불평이 끝이 없네\"",
+     "url": "https://www.mt.co.kr/sports/2026/12/16/202612160835770050O",
+     "source": "머니투데이"
     }
    ],
-   "why": "Interest is high in the women's professional billiards tournament as players Kim Jin-a and Sroung Pheavy advance.",
-   "title_en": "LPBA Tour Billiards"
+   "why": ""
+  },
+  {
+   "term": "liverpool vs bournemouth",
+   "traffic": "500+",
+   "news": [
+    {
+     "title": "Youthful Liverpool deliver as Reds ease past Bournemouth",
+     "url": "https://www.bbc.com/sport/football/live/ckj0532ndnrpt",
+     "source": "BBC"
+    },
+    {
+     "title": "'We need to work hard, stick together and use your amazing support to drive us on'",
+     "url": "https://www.liverpoolfc.com/news/van-dijk-bournemouth-carabao-cup-programme-notes",
+     "source": "Liverpool FC"
+    },
+    {
+     "title": "Liverpool injury list: when will Gravenberch, Van Dijk and Ekitike be back?",
+     "url": "https://twaslnews1.twaslnews.com/9726266/",
+     "source": "شبكة تواصل الإخبارية"
+    }
+   ],
+   "why": ""
+  },
+  {
+   "term": "황희찬",
+   "traffic": "500+",
+   "news": [
+    {
+     "title": "韓 축구 호재! 이대로면 '국가대표' 황희찬, 1시즌 만에 PL로 복귀한다...울버햄튼, 2위로 떨어졌지만 여전히 승격 가능성 58%",
+     "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=700867",
+     "source": "인터풋볼"
+    },
+    {
+     "title": "대한민국 국가대표가 어쩌다…황희찬, 샬케 데뷔골 기쁨도 잠시 “당연히 공격진 보강할 것, 그렇게 해야만 한다”",
+     "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=700829",
+     "source": "인터풋볼"
+    },
+    {
+     "title": "[오늘의 영상] 하필 상대가 친정팀이라서",
+     "url": "https://news.kbs.co.kr/news/view.do?ncd=8737187",
+     "source": "KBS 뉴스"
+    }
+   ],
+   "why": ""
+  },
+  {
+   "term": "두산에너빌리티",
+   "traffic": "200+",
+   "news": [
+    {
+     "title": "실트론 인수 나선 두산, 에너빌리티 지분 절반 묶인다…주가 급락 탓 물량 불어",
+     "url": "https://www.investchosun.com/site/data/html_dir/2026/12/16/2026121680062.html",
+     "source": "인베스트조선"
+    },
+    {
+     "title": "'1조 담보' 두산 박정원, 반도체 승부수…‘장남 박상수’ 전면 배치",
+     "url": "https://www.asiatime.co.kr/article/20261216500373",
+     "source": "아시아타임즈"
+    },
+    {
+     "title": "SK실트론 인수용 1조원 실탄 장전한 ㈜두산…연말 자본 재편 ’디테일’ By FinancialPost",
+     "url": "https://kr.investing.com/news/stock-market-news/article-2210039",
+     "source": "Investing.com 한국어"
+    }
+   ],
+   "why": ""
   }
  ]
 }
