@@ -1,32 +1,28 @@
 {
- "updated": "2026-12-17 15:58 KST",
- "errors": [
-  "wave ulleung: <urlopen error timed out>",
-  "wave dokdo: <urlopen error timed out>",
-  "wave jeju: <urlopen error timed out>",
-  "wave udo: <urlopen error timed out>",
-  "wave marado: <urlopen error timed out>",
-  "wave chuja: <urlopen error timed out>",
-  "wave baengnyeong: <urlopen error timed out>",
-  "wave yeonpyeong: <urlopen error timed out>",
-  "wave deokjeok: <urlopen error timed out>",
-  "wave jawol: <urlopen error timed out>",
-  "wave heuksan: <urlopen error timed out>",
-  "wave hongdo: <urlopen error timed out>",
-  "wave gageo: <urlopen error timed out>",
-  "wave geomun: <urlopen error timed out>",
-  "wave cheongsan: <urlopen error timed out>",
-  "wave bogil: <urlopen error timed out>",
-  "wave oeyeon: <urlopen error timed out>",
-  "wave eocheong: <urlopen error timed out>",
-  "wave wido: <urlopen error timed out>",
-  "wave yokji: <urlopen error timed out>",
-  "wave maemul: <urlopen error timed out>",
-  "wave bijin: <urlopen error timed out>",
-  "wave oedo: <urlopen error timed out>",
-  "wave gwanmae: <urlopen error timed out>",
-  "wave geumo: <urlopen error timed out>",
-  "wave imja: <urlopen error timed out>"
- ],
- "samples": {}
+ "updated": "2026-12-17 17:52 KST",
+ "errors": [],
+ "samples": {
+  "wave": [
+   {
+    "baseDate": "20261217",
+    "baseTime": "1700",
+    "category": "WAV",
+    "fcstDate": "20261217",
+    "fcstTime": "1800",
+    "fcstValue": "1.5",
+    "nx": 114,
+    "ny": 114
+   },
+   {
+    "baseDate": "20261217",
+    "baseTime": "1700",
+    "category": "WAV",
+    "fcstDate": "20261217",
+    "fcstTime": "1900",
+    "fcstValue": "1.5",
+    "nx": 114,
+    "ny": 114
+   }
+  ]
+ }
 }
