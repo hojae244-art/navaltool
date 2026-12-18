@@ -539,13 +539,13 @@ def page(path, title, desc, body, lang="en"):
                 body = '<article class="prose">' + body + '</article>'
             cat = "guide" if sect.startswith("guides/") else CATS.get(sect)
             badges = (f'<span class="badge cat">{t["cats"][cat]}</span>' if cat else "") + "".join(f'<span class="badge">{b}</span>' for b in t["gbadges" if cat == "guide" else "badges"]) if cat else ""
-            crumbs = f'<div class="crumbs"><a href="{home}index.html">NavalTool</a> / ' + ((f'<a href="{home}guides/">{t["cats"][cat]}</a>' if cat == "guide" else f'{t["cats"][cat]}') if cat else (("All tools" if lang == "en" else "전체 도구") if sect == "tools/" else t["site"])) + '</div>'
+            crumbs = f'<div class="crumbs"><a href="{home or "./"}">NavalTool</a> / ' + ((f'<a href="{home}guides/">{t["cats"][cat]}</a>' if cat == "guide" else f'{t["cats"][cat]}') if cat else (("All tools" if lang == "en" else "전체 도구") if sect == "tools/" else t["site"])) + '</div>'
             if sect.startswith("sea-distance/") and sect != "sea-distance/":
-                crumbs = f'<div class="crumbs"><a href="{home}index.html">NavalTool</a> / <a href="{home}sea-distance/">{TOOL_BY["sea-distance/"][6 if lang == "en" else 7][0]}</a></div>'
+                crumbs = f'<div class="crumbs"><a href="{home or "./"}">NavalTool</a> / <a href="{home}sea-distance/">{TOOL_BY["sea-distance/"][6 if lang == "en" else 7][0]}</a></div>'
             if sect.startswith("port-holidays/") and sect != "port-holidays/":
-                crumbs = f'<div class="crumbs"><a href="{home}index.html">NavalTool</a> / <a href="{home}port-holidays/">{TOOL_BY["port-holidays/"][6 if lang == "en" else 7][0]}</a></div>'
+                crumbs = f'<div class="crumbs"><a href="{home or "./"}">NavalTool</a> / <a href="{home}port-holidays/">{TOOL_BY["port-holidays/"][6 if lang == "en" else 7][0]}</a></div>'
             if sect.startswith("ports/") and sect != "ports/":
-                crumbs = f'<div class="crumbs"><a href="{home}index.html">NavalTool</a> / <a href="{home}ports/">{TOOL_BY["ports/"][6 if lang == "en" else 7][0]}</a></div>'
+                crumbs = f'<div class="crumbs"><a href="{home or "./"}">NavalTool</a> / <a href="{home}ports/">{TOOL_BY["ports/"][6 if lang == "en" else 7][0]}</a></div>'
             head = (f'<section class="pagehead"><div class="wrap">{crumbs}<h1>{m.group(1)}</h1>'
                     + (f'<p class="lead">{m.group(2)}</p>' if m.group(2) else "")
                     + (f'<div class="badges">{badges}</div>' if badges else "") + '</div></section>\n')
@@ -590,13 +590,13 @@ gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personal
 try{{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{{analytics_storage:c,ad_storage:c,ad_user_data:c,ad_personalization:c}});}}catch(e){{}}
 gtag('js',new Date());gtag('config','{GA_ID}');
 </script>
-<script>/* remember each tool's last inputs on this device */(function(){{try{{var m=location.pathname.match(/^\\/(?:ko\\/)?([a-z0-9-]+)\\/$/);if(!m)return;var k='nt_last_'+m[1];if(location.hash.length<3){{var h=localStorage.getItem(k);if(h){{history.replaceState(null,'',h);window.NT_RESTORED=1}}}}var r=history.replaceState;history.replaceState=function(a,b,u){{r.apply(history,arguments);try{{if(typeof u==='string'&&u.charAt(0)==='#'&&u.length>2)localStorage.setItem(k,u.replace(/([#&])src=[^&]*&?/,'$1').replace(/&$/,''))}}catch(e){{}}}}}}catch(e){{}}}})();</script>
+<script>/* remember each tool's last inputs on this device */(function(){{try{{var m=location.pathname.match(/^\\/(?:ko\\/)?([a-z0-9-]+)\\/$/);if(!m)return;var k='nt_last_'+m[1];if(location.hash.length<3){{var h=localStorage.getItem(k);if(h){{history.replaceState(null,'',h);window.NT_RESTORED=1}}}}['input','change'].forEach(function(e){{document.addEventListener(e,function(){{window.NT_UI=1}},true)}});var r=history.replaceState;history.replaceState=function(a,b,u){{r.apply(history,arguments);try{{if(typeof u==='string'&&u.charAt(0)==='#'&&u.length>2){{var v=u.replace(/([#&])src=[^&]*&?/,'$1').replace(/&$/,'');localStorage.setItem(k,v);if(!window.NT_UI)return;var hk='nt_hist_'+m[1],hs=JSON.parse(localStorage.getItem(hk)||'[]'),now=Date.now();if(window.NT_HN&&hs[0]&&hs[0].u===window.NT_HN)hs.shift();hs=hs.filter(function(x){{return x.u!==v}});window.NT_HN=v;hs.unshift({{u:v,t:now}});localStorage.setItem(hk,JSON.stringify(hs.slice(0,6)))}}}}catch(e){{}}}}}}catch(e){{}}}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_ID}" crossorigin="anonymous"></script>
 </head>
 <body>
 <header class="site"><div class="wrap">
-<div class="brandbox"><a class="logo" href="{home}index.html">{LOGO}<span>Naval<b>Tool</b></span></a><a class="krbadge" href="/korea/" title="Korea this week: events, festivals and travel tips"><svg class="krf" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#fff"/><path d="M10.5 10a4.5 4.5 0 0 1 9 0a2.25 2.25 0 0 1-4.5 0a2.25 2.25 0 0 0-4.5 0z" fill="#cd2e3a"/><path d="M19.5 10a4.5 4.5 0 0 1-9 0a2.25 2.25 0 0 1 4.5 0a2.25 2.25 0 0 0 4.5 0z" fill="#0047a0"/><g stroke="#000" stroke-width="1"><path d="M4 4.5l3-2.5M4.8 5.4l3-2.5M5.6 6.3l3-2.5M22 2.5l3 2.5M21.2 3.4l3 2.5M20.4 4.3l3 2.5M4 15.5l3 2.5M4.8 14.6l3 2.5M5.6 13.7l3 2.5M22 17.5l3-2.5M21.2 16.6l3-2.5M20.4 15.7l3-2.5"/></g></svg><span>Korea<em> this week</em></span></a></div>
+<div class="brandbox"><a class="logo" href="{home or "./"}">{LOGO}<span>Naval<b>Tool</b></span></a><a class="krbadge" href="/korea/" title="Korea this week: events, festivals and travel tips"><svg class="krf" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#fff"/><path d="M10.5 10a4.5 4.5 0 0 1 9 0a2.25 2.25 0 0 1-4.5 0a2.25 2.25 0 0 0-4.5 0z" fill="#cd2e3a"/><path d="M19.5 10a4.5 4.5 0 0 1-9 0a2.25 2.25 0 0 1 4.5 0a2.25 2.25 0 0 0 4.5 0z" fill="#0047a0"/><g stroke="#000" stroke-width="1"><path d="M4 4.5l3-2.5M4.8 5.4l3-2.5M5.6 6.3l3-2.5M22 2.5l3 2.5M21.2 3.4l3 2.5M20.4 4.3l3 2.5M4 15.5l3 2.5M4.8 14.6l3 2.5M5.6 13.7l3 2.5M22 17.5l3-2.5M21.2 16.6l3-2.5M20.4 15.7l3-2.5"/></g></svg><span>Korea<em> this week</em></span></a></div>
 <a class="hkofi" href="{KOFI_URL}" target="_blank" rel="noopener" data-kofi="header" aria-label="{SUPPORT[lang][0]}" title="{SUPPORT[lang][0]}">{CUP}<span>{"Tip" if lang == "en" else "후원"}</span></a>
 <button class="menu-btn" aria-label="{t["menu"]}" aria-expanded="false">&#9776;</button>
 <nav>{nav}{toggle}</nav>
@@ -606,7 +606,7 @@ gtag('js',new Date());gtag('config','{GA_ID}');
 </main>
 <footer class="site"><div class="wrap">
 <div class="fgrid">
-<div><a class="logo" href="{home}index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem">{LOGO.replace('<svg ', '<svg width="26" height="26" ')}<span>NavalTool</span></a><p>{t["blurb"]}</p><p class="small">{note}</p>{kofi_btn(lang, "footer")}</div>
+<div><a class="logo" href="{home or "./"}" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem">{LOGO.replace('<svg ', '<svg width="26" height="26" ')}<span>NavalTool</span></a><p>{t["blurb"]}</p><p class="small">{note}</p>{kofi_btn(lang, "footer")}</div>
 <div class="ftools"><h4>{t["tools"]}</h4><div class="ftl">{toollinks}</div></div>
 <div><h4>{t["site"]}</h4><a href="{home}about.html">{a}</a><a href="{home}privacy.html">{pr}</a><a href="{home}contact.html">{c}</a><a href="#" class="cookie-link">{t["cookies"]}</a><a href="/korea/">Korea this week</a><a href="/ko/log/">{"Build log (in Korean)" if lang == "en" else "제작 기록"}</a></div>
 </div>
@@ -783,8 +783,9 @@ def resume_block(lang):
     en = lang == "en"
     nm = {t[0].strip("/"): t[6 if en else 7][0] for t in TOOLS}
     return (f'<section class="resume" id="resume" hidden data-names=\'{_json.dumps(nm, ensure_ascii=False, separators=(",", ":")).replace(chr(39), "&#39;")}\'>'
-            f'<b>{"Continue where you left off" if en else "이어서 하기"}</b><div class="resume-row"></div>'
-            f'<p class="hint">{"Your last inputs and saved items stay on this device. No sign-up needed." if en else "마지막 입력값과 찜한 항목은 이 기기에 자동 저장돼요. 가입은 필요 없어요."}</p></section>')
+            f'<div class="resume-h"><b>{"Welcome back" if en else "다시 오셨네요"}</b><span>{"Pick up where you left off" if en else "하던 것 이어서 하기"}</span></div>'
+            f'<div class="resume-row"></div>'
+            f'<p class="hint">{"Saved on this device only. No sign-up." if en else "이 기기에만 저장돼요. 가입 필요 없어요."}</p></section>')
 def quick_dist(lang):
     en = lang == "en"
     sl = {f'{r["a"]}-{r["b"]}': r["s"] for r in ROUTES}
@@ -1161,6 +1162,8 @@ for path, html in PAGES.items():
 urls = ["https://%s/%s" % (SITE, p[:-10] if p.endswith("index.html") else p) for p in PAGES]
 # Korea this week (/korea/) is hand-written static HTML, not generated here
 urls += ["https://%s/korea/%s" % (SITE, f.name.replace("index.html", "")) for f in sorted((ROOT / "korea").glob("*.html"))]
+# One Stroke River (/game/ink-river/) is a hand-written single-file game
+urls += ["https://%s/game/ink-river/" % SITE]
 # The Korean build log (/ko/log/) is hand-written static HTML too
 urls += ["https://%s/ko/log/%s" % (SITE, f.name.replace("index.html", "")) for f in sorted((ROOT / "ko" / "log").glob("*.html"))]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

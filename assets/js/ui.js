@@ -35,6 +35,9 @@
     if (k) track('kofi_click', { place: k.getAttribute('data-kofi') });
     var x = e.target.closest && e.target.closest('[data-xls]');
     if (x) track('excel_click', { place: x.getAttribute('data-xls') });
+    // The game screen itself carries no analytics tag, so count a play when someone presses a link that opens it.
+    var g = e.target.closest && e.target.closest('a[href*="game/play/"]');
+    if (g) track('game_start');
   });
   var NAMES = { calc: 'calculate', calcA: 'calculate', calcB: 'calculate', share: 'share_link', csv: 'export_csv',
     print: 'print', png: 'export_png', sample: 'load_sample', play: 'play_animation', add: 'add_leg' };
@@ -320,32 +323,69 @@ document.querySelectorAll('.pagehead .lead').forEach(function (l) {
         (ko ? '입력값은 이 기기에 자동 저장돼서 다음에 와도 그대로예요. ' : 'Inputs are saved on this device, so they will be here next time. ') +
         '<button type="button" class="linkbtn">' + (ko ? '처음 값으로' : 'Reset') + '</button>';
       p.querySelector('button').addEventListener('click', function () { try { LS.removeItem(key); } catch (e) {} location.href = location.pathname; });
+      var hs = []; try { hs = JSON.parse(get('nt_hist_' + m[1]) || '[]'); } catch (e) {}
+      var cur = location.hash, old = hs.filter(function (x) { return x.u !== cur; }).slice(0, 4);
+      if (old.length) {
+        var tl = function (t) { var d = new Date(t), now = new Date(); return d.toDateString() === now.toDateString() ? (ko ? '오늘 ' : 'Today ') + d.toLocaleTimeString(ko ? 'ko-KR' : 'en-GB', { hour: '2-digit', minute: '2-digit' }) : d.toLocaleDateString(ko ? 'ko-KR' : 'en-GB', { day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString(ko ? 'ko-KR' : 'en-GB', { hour: '2-digit', minute: '2-digit' }); };
+        var hd = document.createElement('span'); hd.className = 'nt-hist';
+        // label each with the first input that differs from now, e.g. "Today 14:02 · Cargo 123"
+        var qp = function (h) { var o = {}; h.replace(/^#/, '').split('&').forEach(function (kv) { var a = kv.split('='); if (a[0]) o[a[0]] = decodeURIComponent((a[1] || '').replace(/\+/g, ' ')); }); return o; };
+        var now = qp(cur), lab = function (k) { var el = document.getElementById(k) || document.querySelector('[name="' + k + '"]'), l = el && (document.querySelector('label[for="' + el.id + '"]') || el.closest('label')); var t = l ? l.textContent.replace(/\s+/g, ' ').trim() : k; return t.length > 16 ? t.slice(0, 15) + '…' : t; };
+        var diff = function (h) { var o = qp(h); for (var k in o) if (o[k] !== '' && o[k] !== now[k]) return lab(k) + ' ' + (o[k].length > 10 ? o[k].slice(0, 9) + '…' : o[k]); return ''; };
+        var e2 = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+        hd.innerHTML = '<span>' + (ko ? '🕘 이전 계산:' : '🕘 Earlier:') + '</span>' + old.map(function (x, i) { var df = diff(x.u); return '<button type="button" data-i="' + i + '">' + tl(x.t) + (df ? ' · ' + e2(df) : '') + '</button>'; }).join('');
+        hd.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var u = old[+b.getAttribute('data-i')].u; location.hash = u.slice(1); location.reload(); });
+        p.appendChild(hd);
+      }
       form.appendChild(p);
     };
     if (window.NT_RESTORED) note(true);
     form.addEventListener('change', function () { setTimeout(function () { note(false); }, 900); });
   }
   var box = document.getElementById('resume'); if (!box) return;
-  var names = {}, list = [], html = '';
+  var names = {}, list = [], items = [];
   try { names = JSON.parse(box.getAttribute('data-names')); list = JSON.parse(get('nt_recent') || '[]'); } catch (e) {}
+  var esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var card = function (href, icon, name, sub, hot) { return '<a href="' + href + '"' + (hot ? ' class="hot"' : '') + '><span class="ri">' + icon + '</span><span class="rt"><b>' + esc(name) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</span><span class="rg">→</span></a>'; };
+  var add = function () { items.push(card.apply(null, arguments)); };
+  var ago = function (t) { var d = Math.round((Date.now() - t) / 864e5); return d < 1 ? (ko ? '오늘' : 'today') : d === 1 ? (ko ? '어제' : 'yesterday') : (ko ? d + '일 전' : d + ' days ago'); };
+  // Korea this week first: "N new events since your last visit" is the best reason to come back
+  var kwLast = null; try { kwLast = JSON.parse(get('nt_kw_last') || 'null'); } catch (e) {}
+  var sv = []; try { sv = JSON.parse(get('nt_kw_saved') || '[]'); } catch (e) {}
+  var kwSlot = kwLast || sv.length ? items.push('') - 1 : -1;
+  var trip = null; try { trip = JSON.parse(get('nt_kw_trip') || 'null'); } catch (e) {}
+  if (trip && /^\d{4}-\d\d-\d\d$/.test(trip.b || '') && new Date(trip.b + 'T23:59') >= new Date()) {
+    var fd = function (x) { var d = new Date(x + 'T12:00'); return d.toLocaleDateString(ko ? 'ko-KR' : 'en-GB', { day: 'numeric', month: 'short' }); };
+    add('/korea/trip-planner.html', '🗓', ko ? '내 한국 여행' : 'My Korea trip', fd(trip.a) + ' – ' + fd(trip.b));
+  }
   var route = get('nt_last_route');
   list.forEach(function (slug) {
     if (!names[slug]) return;
     var pw = []; if (slug === 'port-week') { try { pw = JSON.parse(get('nt_pw_my') || '[]'); } catch (e) {} }
-    var sub = slug === 'sea-distance' && route ? route : pw.length ? (ko ? '내 항구 ' + pw.length + '곳' : pw.length + (pw.length === 1 ? ' port saved' : ' ports saved')) : (get('nt_last_' + slug) ? (ko ? '입력값 저장됨' : 'inputs saved') : '');
-    html += '<a href="' + slug + '/"><b>' + names[slug] + '</b>' + (sub ? '<span>' + sub.replace(/</g, '&lt;') + '</span>' : '') + '</a>';
+    var hs = []; try { hs = JSON.parse(get('nt_hist_' + slug) || '[]'); } catch (e) {}
+    var sub = slug === 'sea-distance' && route ? route
+      : pw.length ? (ko ? '내 항구 ' + pw.length + '곳' : pw.length + (pw.length === 1 ? ' port saved' : ' ports saved'))
+      : hs.length > 1 ? (ko ? '계산 ' + hs.length + '개 저장 · ' : hs.length + ' calculations saved · ') + ago(hs[0].t)
+      : hs.length ? (ko ? '입력값 저장됨 · ' : 'inputs saved · ') + ago(hs[0].t)
+      : get('nt_last_' + slug) ? (ko ? '입력값 저장됨' : 'inputs saved') : '';
+    var ic = document.querySelector('a[href="' + slug + '/"] .ticon svg, a[href$="/' + slug + '/"] .ticon svg');
+    add(slug + '/', ic ? ic.outerHTML : '🧮', names[slug], sub);
   });
   var lp = null; try { lp = JSON.parse(get('nt_last_port') || 'null'); } catch (e) {}
-  if (lp && /^[a-z0-9-]+$/.test(lp.s || '')) html += '<a href="ports/' + lp.s + '/"><b>⚓ ' + String(ko ? lp.ko + '항' : 'Port of ' + lp.en).replace(/</g, '&lt;') + '</b><span>' + (ko ? '마지막으로 본 항구' : 'last port viewed') + '</span></a>';
-  var sv = []; try { sv = JSON.parse(get('nt_kw_saved') || '[]'); } catch (e) {}
-  var trip = null; try { trip = JSON.parse(get('nt_kw_trip') || 'null'); } catch (e) {}
-  if (trip && /^\d{4}-\d\d-\d\d$/.test(trip.b || '') && new Date(trip.b + 'T23:59') >= new Date()) {
-    var fd = function (x) { var d = new Date(x + 'T12:00'); return d.toLocaleDateString(ko ? 'ko-KR' : 'en-GB', { day: 'numeric', month: 'short' }); };
-    html += '<a href="/korea/trip-planner.html"><b>🗓 ' + (ko ? '내 한국 여행' : 'My Korea trip') + '</b><span>' + fd(trip.a) + ' – ' + fd(trip.b) + '</span></a>';
-  }
-  if (sv.length) html += '<a href="/korea/"><b>♥ Korea this week</b><span>' + sv.length + (ko ? '개 찜함' : ' saved') + '</span></a>';
-  if (!html) return;
-  box.querySelector('.resume-row').innerHTML = html; box.hidden = false;
+  if (lp && /^[a-z0-9-]+$/.test(lp.s || '')) add('ports/' + lp.s + '/', '⚓', ko ? lp.ko + '항' : 'Port of ' + lp.en, ko ? '마지막으로 본 항구' : 'last port viewed');
+  var kwItem = function (n) {
+    var hot = n > 0, sub = hot ? (ko ? '지난 방문 뒤 새 행사 ' + n + '개' : n + ' new since your last visit') : sv.length ? (ko ? sv.length + '개 찜함' : sv.length + ' saved') : (ko ? '이번 주 행사 지도' : "this week's events map");
+    items[kwSlot] = card('/korea/' + (hot ? '?src=resume_new' : ''), hot ? '🆕' : '🇰🇷', 'Korea this week', sub, hot);
+  };
+  var draw = function () { var h = items.filter(Boolean).slice(0, 5).join(''); if (!h) return; box.querySelector('.resume-row').innerHTML = h; box.hidden = false; };
+  if (kwSlot >= 0) {
+    kwItem(0); draw();
+    // tiny daily file: how many events were first seen on each date
+    if (kwLast) fetch('/korea/data/digest.json').then(function (r) { return r.json(); }).then(function (d) {
+      var n = 0; for (var k in d.fs || {}) if (k > kwLast) n += d.fs[k];
+      if (n) { kwItem(n); draw(); }
+    }).catch(function () {});
+  } else draw();
 })();
 
 /* Was this useful? vote: one tap, stored on this device, sent to GA as an event (no text, no personal data). */
