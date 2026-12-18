@@ -40,7 +40,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #recL li i{font-style:normal;font-size:22px}
 #rec{background:rgba(29,26,23,.35)}
 #scrollImg{cursor:zoom-in}.cap{font-size:14px!important;color:#7a6d60!important;margin-top:-6px}
-@media (min-width:860px) and (min-aspect-ratio:1/1){#end .card{width:auto;max-width:min(1180px,96vw);display:grid;grid-template-columns:auto 340px;column-gap:28px;align-items:center;justify-items:center;align-content:center}#end .card>*{grid-column:2}#end #scrollBox{grid-column:1;grid-row:1/span 12;align-self:center}#end #scrollImg{max-height:calc(100vh - 90px)!important}#end .cap{display:none}}
+@media (min-width:860px) and (min-aspect-ratio:1/1){#end .card{width:auto;max-width:min(1180px,96vw);display:grid;grid-template-columns:auto 420px;column-gap:28px;align-items:center;justify-items:center;align-content:center}#end .card>*{grid-column:2}#end #scrollBox{grid-column:1;grid-row:1/span 12;align-self:center}#end #scrollImg{max-height:calc(100vh - 90px)!important}#end .cap{display:none}#end .card p{font-size:26px!important}#end .fort{font-size:31px!important}#end .fort small{font-size:24px}#end .msg{font-size:21px!important}#end .lnk{font-size:25px}#end #nameI{font-size:25px}#end .row{font-size:25px}}
 #alb{background:rgba(29,26,23,.4)}#albV{background:rgba(20,16,12,.94);pointer-events:auto}#albV.hide{pointer-events:none}
 #albG{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;max-height:28vh;overflow:auto}#albG img{width:100%;display:block;border:1px solid rgba(29,26,23,.25);cursor:pointer}#albG p{grid-column:1/-1;font-size:16px}
 #albW{display:flex;gap:4px;width:100%;justify-content:center}#albW span{flex:1;max-width:42px;aspect-ratio:.66;border:1px dashed rgba(29,26,23,.4);font-size:13px;display:flex;align-items:flex-end;justify-content:center;background:#fcfbf7 center/cover}#albW span.on{border:1px solid rgba(29,26,23,.7);color:#fff;text-shadow:0 0 3px #000}
@@ -442,7 +442,7 @@ function renderPainting(r){const W2=1080,H2=1700,c=document.createElement('canva
  const PCs=[['#fcfbf7','252,251,247'],['#faf6ea','250,246,234'],['#f7f8f6','247,248,246']][R()*3|0],PCf=PCs[0],PCc=PCs[1],gs=()=>(R()+R()+R()-1.5)*1.15,ID=x=>x;
  // 흰 벽에 걸린 흰 판(전시장처럼)
  g.fillStyle='#e8e6e1';g.fillRect(0,0,W2,H2);{const wl=g.createRadialGradient(W2/2,-200,100,W2/2,H2*.4,H2);wl.addColorStop(0,'rgba(255,255,255,.7)');wl.addColorStop(1,'rgba(120,110,100,.12)');g.fillStyle=wl;g.fillRect(0,0,W2,H2)}
- const px=60,py=60,pw=W2-120,ph=H2-250;
+ const px=60,py=60,pw=W2-120,ph=H2-300;
  g.save();g.shadowColor='rgba(40,30,20,.28)';g.shadowBlur=34;g.shadowOffsetY=14;g.fillStyle=PCf;g.fillRect(px,py,pw,ph);g.restore();
  g.save();g.beginPath();g.rect(px,py,pw,ph);g.clip();
  // 한지 결: 아주 옅은 섬유
@@ -592,8 +592,9 @@ function renderPainting(r){const W2=1080,H2=1700,c=document.createElement('canva
  const evK=['newsun','porridge','magpie','fullmoon','iris','crane','koi','turtle','lantern','firefly','sun','crescent'].filter(k=>motifs.has(k)),seasonK=['plum','bamboo','maple','pine'][main];
  const pk=evK.length?evK[R()*evK.length|0]:motifs.has('orchid')&&R()<.5?'orchid':motifs.has('chrys')&&R()<.5?'chrys':seasonK,F=FORT[pk];
  const f1=(EN?F[2+(R()*2|0)]:F[R()*2|0]).replace('{n} lanterns',(r.l||0)==1?'a lantern':'{n} lanterns').replace('{n}',r.l||0),f2=`${T2.lc} ${EN?MOT[pk][5]:MOT[pk][4]} · ${T2.ln} ${1+((r.d||1)*7+(r.l||0)+(ev.koi||0)*3+(ev.crane||0))%9}`;
- g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='rgba(40,34,28,.88)';g.font='46px NB, sans-serif';g.fillText(f1,W2/2,py+ph+70,W2-70);g.font='34px NB, sans-serif';g.fillStyle='rgba(60,50,42,.85)';g.fillText(f2,W2/2,py+ph+122);
- g.font='26px NB, sans-serif';g.fillStyle='rgba(60,50,40,.6)';g.fillText(URL_,W2/2,H2-18);
+ g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='rgba(40,34,28,.88)';g.font='58px NB, sans-serif';let L1=[f1];if(g.measureText(f1).width>W2-90){const sp=[...f1.matchAll(/ /g)].map(m=>m.index);if(sp.length){const c0=sp.reduce((a,b)=>Math.abs(b-f1.length/2)<Math.abs(a-f1.length/2)?b:a);L1=[f1.slice(0,c0),f1.slice(c0+1)]}}
+ const fy=L1.length>1?py+ph+66:py+ph+86;L1.forEach((l,i)=>g.fillText(l,W2/2,fy+i*64,W2-80));g.font='40px NB, sans-serif';g.fillStyle='rgba(60,50,42,.88)';g.fillText(f2,W2/2,fy+(L1.length-1)*64+62);
+ g.font='26px NB, sans-serif';g.fillStyle='rgba(60,50,40,.6)';g.fillText(URL_,W2/2,H2-14);
  motifs.delete('moon');c.fort=[f1,f2];c.motifs=[...motifs];c.panel=[px,py,pw,ph];return c}
 
 // ---------- 두루마리 그림: 지나온 강 한 폭 ----------
