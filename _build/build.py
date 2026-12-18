@@ -539,13 +539,13 @@ def page(path, title, desc, body, lang="en"):
                 body = '<article class="prose">' + body + '</article>'
             cat = "guide" if sect.startswith("guides/") else CATS.get(sect)
             badges = (f'<span class="badge cat">{t["cats"][cat]}</span>' if cat else "") + "".join(f'<span class="badge">{b}</span>' for b in t["gbadges" if cat == "guide" else "badges"]) if cat else ""
-            crumbs = f'<div class="crumbs"><a href="{home}index.html">NavalTool</a> / ' + ((f'<a href="{home}guides/">{t["cats"][cat]}</a>' if cat == "guide" else f'{t["cats"][cat]}') if cat else (("All tools" if lang == "en" else "전체 도구") if sect == "tools/" else t["site"])) + '</div>'
+            crumbs = f'<div class="crumbs"><a href="{home or "./"}">NavalTool</a> / ' + ((f'<a href="{home}guides/">{t["cats"][cat]}</a>' if cat == "guide" else f'{t["cats"][cat]}') if cat else (("All tools" if lang == "en" else "전체 도구") if sect == "tools/" else t["site"])) + '</div>'
             if sect.startswith("sea-distance/") and sect != "sea-distance/":
-                crumbs = f'<div class="crumbs"><a href="{home}index.html">NavalTool</a> / <a href="{home}sea-distance/">{TOOL_BY["sea-distance/"][6 if lang == "en" else 7][0]}</a></div>'
+                crumbs = f'<div class="crumbs"><a href="{home or "./"}">NavalTool</a> / <a href="{home}sea-distance/">{TOOL_BY["sea-distance/"][6 if lang == "en" else 7][0]}</a></div>'
             if sect.startswith("port-holidays/") and sect != "port-holidays/":
-                crumbs = f'<div class="crumbs"><a href="{home}index.html">NavalTool</a> / <a href="{home}port-holidays/">{TOOL_BY["port-holidays/"][6 if lang == "en" else 7][0]}</a></div>'
+                crumbs = f'<div class="crumbs"><a href="{home or "./"}">NavalTool</a> / <a href="{home}port-holidays/">{TOOL_BY["port-holidays/"][6 if lang == "en" else 7][0]}</a></div>'
             if sect.startswith("ports/") and sect != "ports/":
-                crumbs = f'<div class="crumbs"><a href="{home}index.html">NavalTool</a> / <a href="{home}ports/">{TOOL_BY["ports/"][6 if lang == "en" else 7][0]}</a></div>'
+                crumbs = f'<div class="crumbs"><a href="{home or "./"}">NavalTool</a> / <a href="{home}ports/">{TOOL_BY["ports/"][6 if lang == "en" else 7][0]}</a></div>'
             head = (f'<section class="pagehead"><div class="wrap">{crumbs}<h1>{m.group(1)}</h1>'
                     + (f'<p class="lead">{m.group(2)}</p>' if m.group(2) else "")
                     + (f'<div class="badges">{badges}</div>' if badges else "") + '</div></section>\n')
@@ -596,7 +596,7 @@ gtag('js',new Date());gtag('config','{GA_ID}');
 </head>
 <body>
 <header class="site"><div class="wrap">
-<div class="brandbox"><a class="logo" href="{home}index.html">{LOGO}<span>Naval<b>Tool</b></span></a><a class="krbadge" href="/korea/" title="Korea this week: events, festivals and travel tips"><svg class="krf" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#fff"/><path d="M10.5 10a4.5 4.5 0 0 1 9 0a2.25 2.25 0 0 1-4.5 0a2.25 2.25 0 0 0-4.5 0z" fill="#cd2e3a"/><path d="M19.5 10a4.5 4.5 0 0 1-9 0a2.25 2.25 0 0 1 4.5 0a2.25 2.25 0 0 0 4.5 0z" fill="#0047a0"/><g stroke="#000" stroke-width="1"><path d="M4 4.5l3-2.5M4.8 5.4l3-2.5M5.6 6.3l3-2.5M22 2.5l3 2.5M21.2 3.4l3 2.5M20.4 4.3l3 2.5M4 15.5l3 2.5M4.8 14.6l3 2.5M5.6 13.7l3 2.5M22 17.5l3-2.5M21.2 16.6l3-2.5M20.4 15.7l3-2.5"/></g></svg><span>Korea<em> this week</em></span></a></div>
+<div class="brandbox"><a class="logo" href="{home or "./"}">{LOGO}<span>Naval<b>Tool</b></span></a><a class="krbadge" href="/korea/" title="Korea this week: events, festivals and travel tips"><svg class="krf" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#fff"/><path d="M10.5 10a4.5 4.5 0 0 1 9 0a2.25 2.25 0 0 1-4.5 0a2.25 2.25 0 0 0-4.5 0z" fill="#cd2e3a"/><path d="M19.5 10a4.5 4.5 0 0 1-9 0a2.25 2.25 0 0 1 4.5 0a2.25 2.25 0 0 0 4.5 0z" fill="#0047a0"/><g stroke="#000" stroke-width="1"><path d="M4 4.5l3-2.5M4.8 5.4l3-2.5M5.6 6.3l3-2.5M22 2.5l3 2.5M21.2 3.4l3 2.5M20.4 4.3l3 2.5M4 15.5l3 2.5M4.8 14.6l3 2.5M5.6 13.7l3 2.5M22 17.5l3-2.5M21.2 16.6l3-2.5M20.4 15.7l3-2.5"/></g></svg><span>Korea<em> this week</em></span></a></div>
 <a class="hkofi" href="{KOFI_URL}" target="_blank" rel="noopener" data-kofi="header" aria-label="{SUPPORT[lang][0]}" title="{SUPPORT[lang][0]}">{CUP}<span>{"Tip" if lang == "en" else "후원"}</span></a>
 <button class="menu-btn" aria-label="{t["menu"]}" aria-expanded="false">&#9776;</button>
 <nav>{nav}{toggle}</nav>
@@ -606,7 +606,7 @@ gtag('js',new Date());gtag('config','{GA_ID}');
 </main>
 <footer class="site"><div class="wrap">
 <div class="fgrid">
-<div><a class="logo" href="{home}index.html" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem">{LOGO.replace('<svg ', '<svg width="26" height="26" ')}<span>NavalTool</span></a><p>{t["blurb"]}</p><p class="small">{note}</p>{kofi_btn(lang, "footer")}</div>
+<div><a class="logo" href="{home or "./"}" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem">{LOGO.replace('<svg ', '<svg width="26" height="26" ')}<span>NavalTool</span></a><p>{t["blurb"]}</p><p class="small">{note}</p>{kofi_btn(lang, "footer")}</div>
 <div class="ftools"><h4>{t["tools"]}</h4><div class="ftl">{toollinks}</div></div>
 <div><h4>{t["site"]}</h4><a href="{home}about.html">{a}</a><a href="{home}privacy.html">{pr}</a><a href="{home}contact.html">{c}</a><a href="#" class="cookie-link">{t["cookies"]}</a><a href="/korea/">Korea this week</a><a href="/ko/log/">{"Build log (in Korean)" if lang == "en" else "제작 기록"}</a></div>
 </div>

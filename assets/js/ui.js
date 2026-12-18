@@ -35,6 +35,9 @@
     if (k) track('kofi_click', { place: k.getAttribute('data-kofi') });
     var x = e.target.closest && e.target.closest('[data-xls]');
     if (x) track('excel_click', { place: x.getAttribute('data-xls') });
+    // The game screen itself carries no analytics tag, so count a play when someone presses a link that opens it.
+    var g = e.target.closest && e.target.closest('a[href*="game/play/"]');
+    if (g) track('game_start');
   });
   var NAMES = { calc: 'calculate', calcA: 'calculate', calcB: 'calculate', share: 'share_link', csv: 'export_csv',
     print: 'print', png: 'export_png', sample: 'load_sample', play: 'play_animation', add: 'add_leg' };
