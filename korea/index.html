@@ -5,6 +5,10 @@
 <meta name="description" content="What's on in Korea this week for visitors: festivals, winter lights, markets, free exhibitions and shows on one map, with whether you need to book and if you can book without a Korean phone. Updated daily.">
 <link rel="canonical" href="https://navaltool.com/korea/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Korea this week: festivals, lights and events on a map", "url": "https://navaltool.com/korea/", "description": "What's on in Korea this week for visitors: festivals, winter lights, markets, free exhibitions and shows on one map, with whether you need to book and if you can book without a Korean phone. Updated daily.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "NavalTool", "url": "https://navaltool.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "NavalTool", "item": "https://navaltool.com/"}, {"@type": "ListItem", "position": 2, "name": "Korea this week", "item": "https://navaltool.com/korea/"}]}]}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b2545">
+<link rel="apple-touch-icon" href="img/app-180.png">
+<link rel="alternate" type="application/rss+xml" title="Korea this week" href="https://navaltool.com/korea/feed.xml">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -42,6 +46,19 @@ h1{font:400 clamp(34px,7vw,52px)/1.05 "Black Han Sans",sans-serif;margin:0}
 #talk h2{font-size:17px;margin:0 0 6px}#talk ol{margin:0;padding-left:20px}#talk li{margin:6px 0}#talk .ko{display:inline;margin-left:6px}#talk .src{font-size:13px;color:var(--mut)}#talk .src a{color:inherit}
 .tag.nw{background:#ffe9a8;color:#5a4200;font-weight:700}
 .sv{float:right;margin:-4px -4px 0 8px;font-size:20px;line-height:1;padding:4px 6px;border-radius:10px;color:#c9cfd8;cursor:pointer}.sv.on{color:#e0245e}.sv:hover{background:var(--soft)}
+.keep[hidden]{display:none}
+.keep{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:10px 0;padding:10px 12px;border-radius:12px;background:light-dark(#eef5fb,#16222f);border:1px solid light-dark(#cfe0ef,#2a3d52);font-size:15px}
+.keep b{font-weight:700}.keep .kh{flex:1 1 220px}
+.keep button,.keep a.kb{font:inherit;font-weight:700;border:0;background:#0b2545;color:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.keep a.kl{color:inherit;font-weight:600;white-space:nowrap}
+.keep .x{background:none;color:var(--mut);padding:4px 8px;margin-left:auto}
+.keep kbd{font:600 13px system-ui;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;background:var(--card)}
+.weekly{margin-top:22px;padding:16px 18px;border-radius:16px;background:var(--soft);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.weekly h2{font-size:18px;margin:0;flex:1 1 100%}
+.weekly p{margin:0;color:var(--mut);font-size:14px;flex:1 1 100%}
+.weekly a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:500}
+.weekly a:hover{border-color:var(--ink)}
+.weekly a[hidden]{display:none}
 .nwbar[hidden]{display:none}
 .nwbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;padding:10px 12px;border-radius:12px;background:#fff6d6;border:1px solid #f1dc8b;font-size:15px}.nwbar button{font:inherit;font-weight:700;border:0;background:#0b2545;color:#fff;border-radius:999px;padding:6px 12px;cursor:pointer}.nwbar .x{background:none;color:#5a4200;padding:4px 8px;margin-left:auto}
 .svbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}.svbar button{font:inherit;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;cursor:pointer}
@@ -119,12 +136,15 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 </div></details>
 <div class="strip" id="today" aria-label="Today"><span id="tw">…</span><span id="tc"></span><a href="pharmacies.html">💊 Pharmacies open now</a><a href="toilets.html">🚻 Toilets near you</a><span>☎ Tourist help 1330 · Emergency 119</span></div>
 <div class="nwbar" id="nwbar" hidden></div>
+<div class="keep" id="keep" hidden role="region" aria-label="Keep this page"></div>
 <section id="picks" hidden aria-label="Top this week"><h2>Top 10 right now</h2><ol class="pl" id="pickrow"></ol><p class="why" id="why"></p></section>
 <div class="wrap">
 <div id="map" role="region" aria-label="Map"></div>
 <div id="lcol"><div class="lhead"><p class="count" id="count">Loading events…</p><span class="ctl"><select id="sort" aria-label="Sort"><option value="pop">Popular</option><option value="end">Ending soon</option><option value="new">Starting soon</option></select><button class="chip s" id="svbtn" type="button" aria-pressed="false">♥ Saved<span id="svn"></span></button><button class="chip s" id="near" type="button">📍 Near me</button></span></div><div class="list" id="list"></div></div>
 <details id="talkbox" hidden><summary>What Koreans are searching for today</summary><section id="talk" aria-label="What Korea is talking about today"></section></details>
 </div>
+<section class="weekly" id="weekly" aria-labelledby="wkh"><h2 id="wkh">📬 Get it every Friday</h2><p>What's on for the weekend ahead, without coming back to check. Free, no sign-up.</p>
+<a href="weekly-reminder.ics" data-kw="ics" download>📅 Friday reminder (Apple, Outlook)</a><a id="gcal" href="#" data-kw="gcal" target="_blank" rel="noopener">📅 Google Calendar</a><a href="feed.xml" data-kw="rss">📰 RSS feed</a></section>
 <footer>
 <p><b>Blue pins</b> are places we checked ourselves. Red pins come from public data (city events, festivals and theatre listings), refreshed daily<span id="upd"></span>.</p>
 <p>Sources: Seoul Metropolitan Government, Seoul Culture Portal event data (KOGL Type 1); Korea Tourism Organization, TourAPI; KOPIS (Korea Performing Arts Box Office Information System). Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Always confirm dates with the organiser before you go.</p>
@@ -151,7 +171,7 @@ const WH=['tonight','today','weekend','week','all','year'];const keep=()=>{try{l
 let E=[],when=WH.includes(HP[1])?HP[1]:(new Date().getHours()>=15?'tonight':(['weekend','all','year'].includes(ST.w)?ST.w:'week')),flt=new Set(),sel=null;const marks={};
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const SV=new Set(LS.get('nt_kw_saved',[]));const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const lastV=LS.get('nt_kw_last',null),NEWD=lastV&&lastV<iso(t0)?lastV:iso(add(t0,-4));if(lastV!==iso(t0))LS.set('nt_kw_last',iso(t0));
+const lastV=LS.get('nt_kw_last',null);window.KW_PREV_VISIT=lastV&&lastV<iso(t0)?lastV:null;const NEWD=lastV&&lastV<iso(t0)?lastV:iso(add(t0,-4));if(lastV!==iso(t0))LS.set('nt_kw_last',iso(t0));
 const isNew=o=>!!o.fs&&o.fs>NEWD&&o.src!=='curated';
 const svn=()=>{$('svn').textContent=SV.size?` (${SV.size})`:''};
 const map=L.map('map',{zoomControl:true}).setView([37.555,126.99],12);
@@ -234,6 +254,48 @@ const dedupe=list=>{const pr={curated:0,seoul:1,kto:2,kopis:3},kept=[];const k=o
 {const hn=/[#&]near=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/.exec(location.hash);if(hn){me=[+hn[1],+hn[2]];reg=Object.keys(REG).find(k=>k!=='all'&&(([[a,b],[c,d]])=>me[0]>=a&&me[0]<=c&&me[1]>=b&&me[1]<=d)(REG[k]))||'all';for(const c of $('where').children)c.setAttribute('aria-pressed',c.dataset.r===reg);$('near').textContent='📍 Sorted by distance';$('near').setAttribute('aria-pressed','true');meMark=L.circleMarker(me,{radius:8,color:'#fff',weight:3,fillColor:'#0a5cff',fillOpacity:1}).addTo(map);map.setView(me,14)}}
 fetch('data/events.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{E=dedupe(d.events||[]);$('upd').textContent=d.updated?` (last update ${d.updated})`:'';render();svn();{const nc=document.querySelector('#what [data-c="new"]');if(nc&&!E.some(isNew))nc.hidden=true}const nn=E.filter(o=>inReg(o)&&isNew(o)&&!junk(o)&&D(o.start)<=add(t0,60)).length;if(nn){const b=$('nwbar');b.hidden=false;b.innerHTML=`<span>🆕 <b>${nn} new</b> in ${({seoul:'Seoul',busan:'Busan',jeju:'Jeju',all:'Korea'})[reg]} ${lastV?'since your last visit':'this week'}</span><button type="button" id="nwgo">Show them</button><span class="hint">♡ Save events to build your trip list</span><button type="button" class="x" id="nwx" aria-label="Close">✕</button>`}}).catch(()=>{$('count').textContent='Could not load events. Please refresh.'});
 }
+</script>
+<script>
+/* Keep this page one tap away: home-screen install / bookmark hint, weekly reminder links. Shown only after a save or on a return visit, never in the installed app. */
+(function(){
+var $=function(i){return document.getElementById(i)},LS={get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var ga=function(n,p){if(typeof gtag=='function')gtag('event',n,p||{})};
+if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+var app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(app&&!sessionStorage.getItem('kw_app')){sessionStorage.setItem('kw_app','1');ga('kw_app_open')}
+/* Google Calendar: weekly Friday 09:00 in the reader's own time zone, starting next Friday, eight times */
+var t=new Date(),f=new Date(t.getFullYear(),t.getMonth(),t.getDate()+((5-t.getDay()+7)%7||7)),ds=f.getFullYear()+String(f.getMonth()+1).padStart(2,'0')+String(f.getDate()).padStart(2,'0');
+$('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent("Korea this week: what's on this weekend")+'&dates='+ds+'T090000/'+ds+'T091500&recur='+encodeURIComponent('RRULE:FREQ=WEEKLY;COUNT=8')+'&details='+encodeURIComponent('Festivals, lights, markets and shows for the weekend ahead: https://navaltool.com/korea/?src=gcal');
+$('weekly').addEventListener('click',function(e){var a=e.target.closest('[data-kw]');if(a)ga('kw_weekly',{via:a.dataset.kw})});
+var bar=$('keep'),evt=null,shown=false,ua=navigator.userAgent;
+var ios=/iP(hone|ad|od)/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua),mac=/Mac/.test(navigator.platform||ua);
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();evt=e;if(shown)draw(bar.dataset.why)});
+addEventListener('appinstalled',function(){ga('kw_installed');bar.hidden=true;LS.set('nt_kw_keepx',Date.now()+864e5*3650)});
+function draw(why){
+  var lead=why==='save'?'<b>♥ Saved on this device.</b> ':'<b>Welcome back!</b> ';
+  var how=evt?'Put this map on your home screen to find it in one tap. <button type="button" id="kwin">📲 Add to home screen</button>'
+    :ios?'Keep it one tap away: tap the <b>Share</b> button (square with an arrow), then <b>Add to Home Screen</b>.'
+    :android?'Keep it one tap away: open the browser menu <b>⋮</b> and tap <b>Add to Home screen</b>.'
+    :'Bookmark this map: press <kbd>'+(mac?'⌘':'Ctrl')+'</kbd> + <kbd>D</kbd>.';
+  bar.dataset.why=why;
+  bar.innerHTML='<span class="kh">'+lead+how+'</span><a class="kl" href="#weekly">📅 Friday reminder</a><button type="button" class="x" id="kwx" aria-label="Close">✕</button>';
+  bar.hidden=false;
+}
+function show(why){
+  if(shown||app||Date.now()<LS.get('nt_kw_keepx',0))return;
+  shown=true;draw(why);ga('kw_keep_shown',{why:why});
+}
+bar.addEventListener('click',function(e){
+  if(e.target.id==='kwx'){bar.hidden=true;LS.set('nt_kw_keepx',Date.now()+864e5*21);ga('kw_keep_close');return}
+  if(e.target.id==='kwin'&&evt){evt.prompt();evt.userChoice.then(function(c){ga('kw_install_prompt',{outcome:c.outcome});if(c.outcome==='accepted')bar.hidden=true});evt=null}
+  if(e.target.closest('a.kl'))ga('kw_weekly',{via:'keep_bar'});
+});
+/* first ♥ save: the list handler stops propagation, so listen in the capture phase */
+document.addEventListener('click',function(e){if(e.target.closest('[data-sv]'))setTimeout(function(){if(LS.get('nt_kw_saved',[]).length)show('save')},60)},true);
+/* return visit: the main script stores today's date in nt_kw_last, so read the value it had before this visit */
+/* one bar at a time: if the "new since your last visit" bar is up, wait until it is closed or used */
+var prev=window.KW_PREV_VISIT;if(prev)setTimeout(function(){var nw=$('nwbar');if(nw.hidden){show('back');return}new MutationObserver(function(m,o){if(nw.hidden){o.disconnect();setTimeout(function(){show('back')},1500)}}).observe(nw,{attributes:true,attributeFilter:['hidden']})},6000);
+})();
 </script>
 <p class="nt-foot" style="text-align:center;font-size:13px;color:#7a8594;margin:28px 0 18px">Korea this week is part of <a href="/">NavalTool</a>, free marine and travel tools · <a href="/privacy.html">Privacy</a> · <a href="/contact.html">Contact</a></p>
 </body></html>
