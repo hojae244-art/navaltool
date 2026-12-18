@@ -66,7 +66,7 @@ html[lang=en] .ov h1{font-size:clamp(34px,10.5vw,62px)}
 <div class="ov hide" id="end" style="display:none"><div class="card">
   <h1 id="endT" style="font-size:clamp(34px,10vw,60px)">완주</h1>
   <p id="endP"></p>
-  <div id="scrollBox" style="display:none;width:100%;max-height:34vh;overflow-y:auto;border:1.5px solid rgba(29,26,23,.4);border-radius:3px;scrollbar-width:thin"><img id="scrollImg" alt="" style="width:100%;display:block"></div>
+  <div id="scrollBox" style="display:none;width:auto;max-width:100%;overflow:hidden;align-self:center;border:1.5px solid rgba(29,26,23,.4);border-radius:3px;scrollbar-width:thin"><img id="scrollImg" alt="" style="max-height:40vh;max-width:100%;display:block;margin:auto"></div>
   <div class="score" id="endS"></div>
   <div class="row" id="endR"></div>
   <button class="btn" id="again">한 번 더</button>
@@ -238,19 +238,28 @@ const BLUR_OK=(()=>{try{const g=document.createElement('canvas').getContext('2d'
 let blobSp=null;function blob(){if(blobSp)return blobSp;const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const gr=g.createRadialGradient(32,32,2,32,32,32);gr.addColorStop(0,'rgba(29,26,23,.55)');gr.addColorStop(.5,'rgba(29,26,23,.22)');gr.addColorStop(1,'rgba(29,26,23,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return blobSp=c}
 function ribPath(g,P,mul,add,X,Y,jit,sd){const Lp=[],Rp=[];for(let i=0;i<P.length;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)];let dx=b.x-a.x,dy=b.y-a.y;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;const taper=Math.min(1,(i+1)/3,(P.length-i)/2.5);const j1=1+(hash(i*1.31+sd)-.5)*jit,j2=1+(hash(i*2.17+sd+5)-.5)*jit;const w=(P[i].w*mul+add)*(.35+.65*taper)/2;const x=X(P[i].x),y=Y(P[i].y);Lp.push([x-dy*w*j1,y-dx*w*j1]);Rp.push([x+dy*w*j2,y+dx*w*j2])}
  g.beginPath();Lp.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));for(let i=Rp.length-1;i>=0;i--)g.lineTo(Rp[i][0],Rp[i][1]);g.closePath()}
+
+// ---------- 붓: 붓털 가닥마다 먹을 머금고, 바깥 털부터 마름 ----------
+function brush(g,P,X,Y,col,o={}){const n=P.length;if(n<2)return;const nt=o.notaper,N=o.n||22,k=o.k||1,dry=o.dry??1,A=o.a??1,sd=o.sd||1,wm=o.wm||1;
+ const L=[0];for(let i=1;i<n;i++)L.push(L[i-1]+Math.hypot(X(P[i].x)-X(P[i-1].x),Y(P[i].y)-Y(P[i-1].y)));const tot=L[n-1]||1;
+ const NX=[],NY=[];for(let i=0;i<n;i++){const a=P[Math.max(0,i-2)],b=P[Math.min(n-1,i+2)];let dx=X(b.x)-X(a.x),dy=Y(b.y)-Y(a.y);const d=Math.hypot(dx,dy)||1;NX.push(-dy/d);NY.push(dx/d)}
+ // 굵기는 이웃과 고르게(붓 압력은 천천히 변함)
+ const W0=P.map(q=>q.w*k*wm),W=[];let wa=0;for(let i=0;i<n;i++){let s2=0,c2=0;for(let d=-3;d<=3;d++){const q=W0[clamp(i+d,0,n-1)];s2+=q;c2++}const w=s2/c2,u=L[i]/(w*.9+1);let press=u<1?.55+.6*Math.sin(u*1.5708):1+.15*Math.max(0,1-(u-1)*.5),exit=nt?1:clamp((tot-L[i])/(w*2.4+1),0,1);if(nt)press=1;W.push(w*press*(.1+.9*Math.sqrt(exit)));wa+=P[i].w}wa/=n;
+ const PX=i=>X(P[i].x),PY=i=>Y(P[i].y);
+ // 먹 몸통: 옅은 바탕(붓이 머금은 물)
+ g.fillStyle=`rgba(${col},${.34*A})`;g.beginPath();for(let i=0;i<n;i++)i?g.lineTo(PX(i)+NX[i]*W[i]*.47,PY(i)+NY[i]*W[i]*.47):g.moveTo(PX(i)+NX[i]*W[i]*.47,PY(i)+NY[i]*W[i]*.47);for(let i=n-1;i>=0;i--)g.lineTo(PX(i)-NX[i]*W[i]*.47,PY(i)-NY[i]*W[i]*.47);g.closePath();g.fill();
+ // 붓털: 털마다 한 줄로 이어 그림. 바깥 털, 빠른 획일수록 일찍 마름
+ g.lineCap='butt';g.lineJoin='round';const speedDry=clamp(10/wa,.7,2.3);
+ for(let j=0;j<N;j++){const r1=hash(sd+j*1.7),r2=hash(sd+j*3.1+9),r3=hash(sd+j*5.9+2),off=(j/(N-1)*2-1)*(.86+.14*r1),ao=Math.abs(off),load=.85+.25*r2,lw=Math.max(.45,(W[2]||W[0])/N*1.9*(1-.3*ao)),rate=(.12+.88*ao**1.4)*1.5*dry*speedDry/tot,fq=.015+r3*.03,ph=r1*6.28,wob=.06+.08*r3;
+  let run=[],runA=0;const flush=()=>{if(run.length>1){g.strokeStyle=`rgba(${col},${runA/run.length*(.85-.35*ao)*A})`;g.lineWidth=lw;g.beginPath();run.forEach((q,m)=>m?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke()}run=[];runA=0};
+  for(let i=0;i<n;i++){const ink=load-L[i]*rate+(L[i]<(W0[0]||8)*1.2?.6:0),th=.3+.26*Math.sin(L[i]*fq+ph)+.12*Math.sin(L[i]*fq*3.7+ph*2);if(ink<th){flush();continue}const of2=off+wob*Math.sin(L[i]*.02+ph*3),x=PX(i)+NX[i]*W[i]*.5*of2,y=PY(i)+NY[i]*W[i]*.5*of2;run.push([x,y]);runA+=clamp(ink,0,1);if(run.length>=10){const last=run[run.length-1];flush();run.push(last);runA=clamp(ink,0,1)}}flush()}}
 function bake(s){const P=s.pts;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const q of P){x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);y0=Math.min(y0,q.y);y1=Math.max(y1,q.y)}const pad=26;s.ox=x0-pad;s.oy=y1+pad;s.cw=x1-x0+pad*2;s.ch=y1-y0+pad*2;
  const k=S*DPR,X=x=>(x-s.ox),Y=y=>(s.oy-y),sd=P.length*7.3+P[0].x,col=s.red?'184,50,42':'29,26,23';
  const mk=()=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(s.cw*k));c.height=Math.max(1,Math.ceil(s.ch*k));const g=c.getContext('2d');g.scale(k,k);g.lineCap='round';return[c,g]};
  // 번진 테두리(물 머금은 한지)
- const[h,hg]=mk();if(BLUR_OK){hg.filter=`blur(${(5.5*k).toFixed(1)}px)`;hg.fillStyle=`rgba(${col},.6)`;ribPath(hg,P,1.35,9,X,Y,.6,sd);hg.fill();hg.filter=`blur(${(2*k).toFixed(1)}px)`;hg.fillStyle=`rgba(${col},.35)`;ribPath(hg,P,1.12,3,X,Y,.5,sd+1);hg.fill();hg.filter='none'}else{for(let i=0;i<4;i++){hg.fillStyle=`rgba(${col},.12)`;ribPath(hg,P,1.1+i*.15,3+i*3,X,Y,.6,sd+i);hg.fill()}}
- // 모세관: 테두리에서 종이 결 따라 뻗는 잔 선
- hg.strokeStyle=`rgba(${col},.32)`;hg.lineWidth=.6;for(let i=1;i<P.length-1;i++){const a=P[i-1],b=P[i+1];let dx=b.x-a.x,dy=b.y-a.y;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;for(let n=0;n<3;n++){const side=hash(i*9.1+n)<.5?-1:1,w=P[i].w/2,L=3+hash(i*3.7+n*1.3)*7,an=(hash(i*5.3+n)-.5)*1.4;const sx=X(P[i].x)+side*dy*w,sy_=Y(P[i].y)+side*dx*w;const ox=side*dy,oy=side*dx,ca=Math.cos(an),sa=Math.sin(an);hg.beginPath();hg.moveTo(sx,sy_);hg.lineTo(sx+(ox*ca-oy*sa)*L,sy_+(ox*sa+oy*ca)*L);hg.stroke()}}
+ const[h,hg]=mk();if(BLUR_OK){hg.filter=`blur(${(5.5*k).toFixed(1)}px)`;hg.fillStyle=`rgba(${col},.32)`;ribPath(hg,P,1.2,6,X,Y,.6,sd);hg.fill();hg.filter=`blur(${(1.5*k).toFixed(1)}px)`;hg.fillStyle=`rgba(${col},.22)`;ribPath(hg,P,1.05,2,X,Y,.5,sd+1);hg.fill();hg.filter='none'}else{for(let i=0;i<4;i++){hg.fillStyle=`rgba(${col},.12)`;ribPath(hg,P,1.1+i*.15,3+i*3,X,Y,.6,sd+i);hg.fill()}}
  // 먹 몸통: 가장자리는 들쭉날쭉, 가운데가 더 진함
- const[c,g]=mk();g.fillStyle=`rgba(${col},.8)`;ribPath(g,P,1,0,X,Y,.28,sd);g.fill();g.strokeStyle=`rgba(${col},.45)`;g.lineWidth=1.1;g.stroke();g.fillStyle=`rgba(${col},.35)`;ribPath(g,P,.55,0,X,Y,.2,sd+3);g.fill();
- // 먹 고임: 획 시작과 끝, 꺾이는 곳
- for(const i of[0,P.length-1]){g.fillStyle=`rgba(${col},.5)`;g.beginPath();g.arc(X(P[i].x),Y(P[i].y),P[i].w*.42,0,7);g.fill()}
- // 비백: 마른 붓이 지나가며 남긴 흰 결
- g.globalCompositeOperation='destination-out';g.lineWidth=.8;for(const o of[-.3,-.1,.15,.32]){g.strokeStyle=`rgba(0,0,0,${.35+hash(o*10)*.4})`;g.beginPath();let pen=0;for(let i=1;i<P.length-1;i++){const fast=P[i].w<7.5;if(hash(i*3.3+o*10)<(fast?.2:.6)){pen=0;continue}const a=P[i-1],b=P[i+1];let dx=b.x-a.x,dy=b.y-a.y;const d=Math.hypot(dx,dy)||1;const x=X(P[i].x)-dy/d*P[i].w*o,y=Y(P[i].y)-dx/d*P[i].w*o;if(!pen){g.moveTo(x,y);pen=1}else g.lineTo(x,y)}g.stroke()}g.globalCompositeOperation='source-over';
+ const[c,g]=mk();brush(g,P,X,Y,col,{n:26,sd});brush(g,P,X,Y,col,{n:10,sd:sd+5,wm:.45,a:.7});
  s.core=c;s.halo=h}
 function inkClouds(s){const P=s.pts;for(let i=0;i<P.length;i+=2)clouds.push({x:P[i].x+(Math.random()-.5)*4,y:P[i].y,r:P[i].w*1.1+Math.random()*3,t:0,life:2.2+Math.random()*1.4,vx:(Math.random()-.5)*8,red:s.red})}
 
@@ -334,13 +343,75 @@ function finish(win){if(ended)return;ended=1;st='end';if(waterG)waterG.gain.setT
  const sc=Math.round(score+(win?lives*150:0));const nb=!calm()&&sc>best;if(nb){best=sc;try{localStorage.setItem('inkriver.best',best)}catch(e){}}
  lastRun={s:sc,d:today,m:mode,se:seasonAt(boat.y),l:lanterns,c:maxCombo,win:win?1:0,calm:calm()};let rank=0;if(!calm()){runs.push(lastRun);runs.sort((a,b)=>b.s-a.s);runs=runs.slice(0,30);try{localStorage.setItem('inkriver.runs',JSON.stringify(runs))}catch(e){}rank=runs.indexOf(lastRun)+1}
  if(win){}else{pluck(196,.3,2);setTimeout(()=>pluck(174.6,.25,2.4),260)}
- setTimeout(()=>{try{lastScroll=renderScroll(lastRun);$('scrollImg').src=lastScroll.toDataURL('image/jpeg',.82);$('scrollBox').style.display='block'}catch(e){console.log("scrollErr",e.message);lastScroll=null}
+ setTimeout(()=>{try{lastScroll=renderPainting(lastRun);$('scrollImg').src=lastScroll.toDataURL('image/jpeg',.82);$('scrollBox').style.display='block'}catch(e){lastScroll=null}
   $('endT').textContent=calm()?T.calmEnd:win?T.win:T.lose;$('endP').textContent=calm()?T.calmP:win?T.winP:T.loseP(SEASONS[seasonAt(boat.y)].n,Math.round(boat.y/LEN*100));
   $('msg').textContent='';$('endS').innerHTML=calm()?'':`${sc}<small>${nb?T.newBest:T.rank(rank)}</small>`;$('endR').innerHTML=calm()?`${T.lan} <b>${lanterns}</b>`:`${T.lan} <b>${lanterns}</b>&nbsp; ${T.maxC} <b>${maxCombo}</b>`;
-  showOv('end',1);const sb=$('scrollBox');setTimeout(()=>{sb.scrollTop=sb.scrollHeight;const t0=performance.now(),from=sb.scrollHeight;const an=t=>{const k=Math.min(1,(t-t0)/3200);sb.scrollTop=from*(1-k*k*(3-2*k));if(k<1&&st=='end')requestAnimationFrame(an)};setTimeout(()=>requestAnimationFrame(an),500)},80)},win?300:900)}
+  showOv('end',1);const im=$('scrollImg');im.style.transition='none';im.style.clipPath='inset(0 0 100% 0)';requestAnimationFrame(()=>{im.style.transition='clip-path 2.2s ease';im.style.clipPath='inset(0 0 0 0)'})},win?300:900)}
 
 // ---------- 점수 카드 ----------
 const URL_='navaltool.com/game/ink-river/';
+// ---------- 족자 그림: 내가 그은 먹선이 매화·대나무·단풍·소나무가 됨 ----------
+function prng(sd){let x=(sd*9301+49297)%233280||7;return()=>(x=(x*9301+49297)%233280)/233280}
+function renderPainting(r){const W2=1080,H2=1700,c=document.createElement('canvas');c.width=W2;c.height=H2;const g=c.getContext('2d');g.lineCap='round';g.lineJoin='round';
+ const R=prng((r.s||7)+runStrokes.length*31+(r.d||1)%997);
+ // 족자 틀: 비단 + 위아래 나무 축
+ g.fillStyle='#b9a98a';g.fillRect(0,0,W2,H2);for(let i=0;i<260;i++){g.strokeStyle=`rgba(255,255,255,${.03+R()*.04})`;g.lineWidth=1;const y=R()*H2;g.beginPath();g.moveTo(0,y);g.lineTo(W2,y+R()*6-3);g.stroke()}
+ const px=70,py=150,pw=W2-140,ph=H2-300;
+ g.fillStyle='#4a3a2c';g.fillRect(0,0,W2,34);g.fillRect(0,H2-44,W2,44);g.fillStyle='#2e241b';for(const x of[0,W2-30])g.fillRect(x,H2-52,30,60);
+ g.strokeStyle='rgba(40,30,20,.5)';g.lineWidth=2;g.strokeRect(px-6,py-6,pw+12,ph+12);
+ // 한지
+ g.save();g.beginPath();g.rect(px,py,pw,ph);g.clip();g.fillStyle=g.createPattern(paperC,'repeat');g.fillRect(px,py,pw,ph);
+ const gv=g.createRadialGradient(W2/2,py+ph*.45,ph*.2,W2/2,py+ph/2,ph*.75);gv.addColorStop(0,'rgba(255,250,238,.25)');gv.addColorStop(1,'rgba(150,120,80,.18)');g.fillStyle=gv;g.fillRect(px,py,pw,ph);
+ // 계절 고르기: 그은 선이 많은 계절이 주인공
+ const groups=[[],[],[],[]];for(const st2 of runStrokes){const P=st2.p.map(q=>({x:q[0],y:q[1],w:q[2]}));if(P.length<4)continue;let len=0;for(let i=1;i<P.length;i++)len+=Math.hypot(P[i].x-P[i-1].x,P[i].y-P[i-1].y);if(len<25)continue;groups[seasonAt(P[0].y)].push({P,len,red:st2.r})}
+ let main=r.calm?Math.min(3,seasonAt(boat.y)):Math.min(3,r.se),best=-1;for(let i=0;i<4;i++){if(groups[i].length>best){best=groups[i].length;main=i}}
+ const fake=n=>{const out=[];for(let k=0;k<n;k++){const P=[];let x=0,y=0,a=(R()-.5)*.6;for(let i=0;i<28;i++){a+=(R()-.5)*.35;x+=Math.cos(a)*7;y+=Math.sin(a)*7;P.push({x,y,w:8+R()*3})}out.push({P,len:196})}return out};
+ let mainS=groups[main].sort((a,b)=>b.len-a.len).slice(0,4);if(mainS.length<3)mainS=mainS.concat(fake(3-mainS.length));
+ const second=[0,1,2,3].filter(i=>i!=main&&groups[i].length).sort((a,b)=>groups[b].length-groups[a].length)[0];
+ const fromLeft=R()<.5;
+ // 먼 산·안개(바탕)
+ if(BLUR_OK)g.filter='blur(3px)';for(let L=0;L<3;L++){const base=py+ph*(.66+L*.07);g.fillStyle=`rgba(40,44,48,${.10+L*.07})`;g.beginPath();g.moveTo(px,base+40);for(let x=px;x<=px+pw;x+=12){const t=(x-px)/pw;const h=(Math.sin(t*(4+L)+L*1.7+R()*.0)*.5+.5)*(150-L*40)*(.6+.4*Math.sin(t*2.1+L))+R()*6;g.lineTo(x,base-h)}g.lineTo(px+pw,base+60);g.lineTo(px,base+60);g.fill()}g.filter='none';
+ for(let k=0;k<2;k++){const yy=py+ph*(.72+k*.09);const gm=g.createLinearGradient(0,yy-50,0,yy+50);gm.addColorStop(0,'rgba(248,243,232,0)');gm.addColorStop(.5,'rgba(248,243,232,.75)');gm.addColorStop(1,'rgba(248,243,232,0)');g.fillStyle=gm;g.fillRect(px,yy-50,pw,100)}
+ // 강과 종이배
+ g.fillStyle='rgba(110,140,150,.12)';g.fillRect(px,py+ph*.86,pw,ph*.14);g.strokeStyle='rgba(40,52,64,.25)';g.lineWidth=2;for(let k=0;k<9;k++){const x=px+R()*pw,y=py+ph*(.88+R()*.1);g.beginPath();g.moveTo(x-30,y);g.quadraticCurveTo(x,y-6,x+30,y);g.stroke()}
+ g.save();g.translate(fromLeft?px+pw*.7:px+pw*.3,py+ph*.9);g.rotate(1.45);g.drawImage(boatSp,-24,-32,48,64);g.restore();
+ // 달 또는 해
+ {const mx=fromLeft?px+pw*.72:px+pw*.28,my=py+ph*.2;if(r.win&&!r.calm){g.fillStyle='rgba(196,62,46,.88)';g.beginPath();g.arc(mx,my,58,0,7);g.fill()}else{const gm=g.createRadialGradient(mx,my,40,mx,my,120);gm.addColorStop(0,'rgba(255,253,245,.9)');gm.addColorStop(1,'rgba(255,253,245,0)');g.fillStyle=gm;g.beginPath();g.arc(mx,my,120,0,7);g.fill();g.strokeStyle='rgba(120,110,95,.35)';g.lineWidth=2;g.beginPath();g.arc(mx,my,48,0,7);g.stroke()}}
+ // 먹선을 제자리에 놓기: 첫 점을 붙이고, 방향과 길이를 맞춤(흔들림은 그대로)
+ const place=(S0,ax,ay,ang,len,wk)=>{const P=S0.P,p0=P[0],pn=P[P.length-1];const a0=Math.atan2(pn.y-p0.y,pn.x-p0.x),d0=Math.hypot(pn.x-p0.x,pn.y-p0.y)||1,sc=len/d0,ca=Math.cos(ang+a0),sa=Math.sin(ang+a0);const flipY=1;
+  // 화면 y는 아래로, 게임 y는 위로라 뒤집어서 회전
+  const aw=P.reduce((a,q)=>a+q.w,0)/P.length;return P.map(q=>{const dx=(q.x-p0.x)*sc,dy=-(q.y-p0.y)*sc;const rx=dx*Math.cos(ang-(-a0))-dy*Math.sin(ang-(-a0)),ry=dx*Math.sin(ang-(-a0))+dy*Math.cos(ang-(-a0));return{x:ax+rx,y:ay+ry,w:wk*(q.w/aw)}})};
+ const ID=x=>x;
+ const atLen=(P,f)=>{let tot=0;const L=[0];for(let i=1;i<P.length;i++){tot+=Math.hypot(P[i].x-P[i-1].x,P[i].y-P[i-1].y);L.push(tot)}const t=tot*f;let i=1;while(i<P.length-1&&L[i]<t)i++;const a=P[i-1],b=P[i];return{x:b.x,y:b.y,a:Math.atan2(b.y-a.y,b.x-a.x),w:b.w}};
+ const blossom=(x,y,s2,red)=>{g.fillStyle=red?'rgba(200,60,60,.75)':'rgba(236,160,175,.7)';for(let k=0;k<5;k++){const an=k/5*6.283+s2;g.beginPath();g.arc(x+Math.cos(an)*12,y+Math.sin(an)*12,11,0,7);g.fill()}g.strokeStyle='rgba(29,26,23,.7)';g.lineWidth=1.3;for(let k=0;k<5;k++){const an=k/5*6.283+s2;g.beginPath();g.arc(x+Math.cos(an)*12,y+Math.sin(an)*12,11,an+2.2,an+5);g.stroke()}g.fillStyle='#e9c46a';g.beginPath();g.arc(x,y,3,0,7);g.fill();g.strokeStyle='rgba(29,26,23,.8)';g.lineWidth=1;for(let k=0;k<6;k++){const an=k/6*6.283;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(an)*9,y+Math.sin(an)*9);g.stroke()}};
+ const leaf=(x,y,an,len,wd,col='29,26,23',sd=1)=>{const P=[];for(let i=0;i<=14;i++){const t=i/14,bend=Math.sin(t*3.14)*len*.12;P.push({x:x+Math.cos(an)*len*t-Math.sin(an)*bend,y:y+Math.sin(an)*len*t+Math.cos(an)*bend,w:wd*Math.sin(.2+t*2.6)*1.1+1})}brush(g,P,ID,ID,col,{n:10,sd,dry:.5})};
+ const drawMotif=(se,list,big)=>{if(se==1){// 대나무: 아래에서 위로
+   list.slice(0,3).forEach((S0,k)=>{const x=(fromLeft?px+pw*.2:px+pw*.8)+(k-1)*70*(fromLeft?1:-1)+R()*20,P=place(S0,x,py+ph+20,-Math.PI/2+(R()-.5)*.25,ph*(big?.85:.55)*(1-k*.15),big?30:20);
+    let L=0,seg=0;const nodes=[];for(let i=1;i<P.length;i++){L+=Math.hypot(P[i].x-P[i-1].x,P[i].y-P[i-1].y);if(L>110+R()*30){nodes.push(i);L=0}}
+    let s0=0;for(const ni of nodes.concat([P.length-1])){const part=P.slice(s0,ni+1).map(q=>({...q,w:(big?30:20)*(1-k*.15)}));if(part.length>1)brush(g,part,ID,ID,'52,60,50',{n:18,sd:k*10+ni,dry:.35,notaper:1});const q=P[ni];if(ni<P.length-1){g.strokeStyle='rgba(29,26,23,.9)';g.lineWidth=4;g.beginPath();g.moveTo(q.x-16,q.y+2);g.quadraticCurveTo(q.x,q.y-4,q.x+16,q.y+1);g.stroke()}s0=ni}
+    nodes.forEach((ni,m)=>{if(m%2||R()<.3)return;const q=P[ni],sd2=R()<.5?-1:1;for(let l=0;l<3+(R()*2|0);l++)leaf(q.x,q.y,(-Math.PI/2)+sd2*(.5+l*.35)+(R()-.5)*.2,90+R()*60,big?16:12,'24,28,24',ni+l)})})}
+  else{// 가지: 가장자리에서 안쪽으로
+   const ex=fromLeft==(big)?px-10:px+pw+10,dir=ex<W2/2?1:-1;let trunk=null;
+   list.slice(0,4).forEach((S0,k)=>{let P;if(k==0){P=place(S0,ex,py+ph*(big?(se==3?.18:.3):.55),(dir>0?0:Math.PI)+(R()-.3)*.5*dir+(se==3?.15*dir:0),pw*(big?.72:.45),big?44:26);trunk=P}else{const b=atLen(trunk,.25+R()*.5);P=place(S0,b.x,b.y,b.a+(R()<.5?-1:1)*(.5+R()*.4),pw*(big?.32:.22)*(1-k*.12),(big?24:15)*(1-k*.1))}
+    brush(g,P,ID,ID,se==3?'26,24,20':'30,24,20',{n:26,sd:k*7+se,dry:1.1,a:1.25});brush(g,P,ID,ID,'20,18,16',{n:8,sd:k*7+se+3,wm:.4,dry:.6});
+    // 잔가지
+    for(let t=0;t<3;t++){const b=atLen(P,.4+R()*.55),an=b.a+(R()<.5?-1:1)*(.6+R()*.5),ln=40+R()*50;leaf(b.x,b.y,an,ln,6,'40,32,26',t+k*3)}
+    if(se==0){for(let t=0;t<(big?9:5);t++){const b=atLen(P,.2+R()*.8);const ox=(R()-.5)*30,oy=(R()-.5)*24;R()<.75?blossom(b.x+ox,b.y+oy,R()*6,S0.red):(g.fillStyle='rgba(29,26,23,.85)',g.beginPath(),g.arc(b.x+ox,b.y+oy,4+R()*2,0,7),g.fill())}}
+    if(se==2){for(let t=0;t<(big?8:5);t++){const b=atLen(P,.3+R()*.7);const cx2=b.x+(R()-.5)*50,cy2=b.y+(R()-.5)*40,cc=['196,66,44','214,104,52','184,50,42','224,146,58'][t%4];g.fillStyle=`rgba(${cc},.72)`;g.beginPath();for(let q=0;q<10;q++){const an=q/10*6.283+R()*.1,rr=q%2?9:24+R()*6;g.lineTo(cx2+Math.cos(an)*rr,cy2+Math.sin(an)*rr)}g.closePath();g.fill();g.strokeStyle='rgba(120,30,20,.5)';g.lineWidth=1.2;for(let q=0;q<5;q++){const an=q/5*6.283;g.beginPath();g.moveTo(cx2,cy2);g.lineTo(cx2+Math.cos(an)*18,cy2+Math.sin(an)*18);g.stroke()}}}
+    if(se==3){for(let t=0;t<(big?7:4);t++){const b=atLen(P,.3+R()*.7),cx2=b.x+(R()-.5)*20,cy2=b.y-6;g.strokeStyle='rgba(28,40,32,.85)';g.lineWidth=1.6;for(let q=0;q<22;q++){const an=-Math.PI*.95+q/21*Math.PI*.9,ln=26+R()*14;g.beginPath();g.moveTo(cx2,cy2);g.lineTo(cx2+Math.cos(an)*ln,cy2+Math.sin(an)*ln*.8);g.stroke()}g.fillStyle='rgba(255,255,255,.95)';g.strokeStyle='rgba(120,130,140,.55)';g.lineWidth=1.4;g.beginPath();g.ellipse(cx2,cy2-22,26,9,(R()-.5)*.3,Math.PI,0);g.fill();g.stroke()}}})}};
+ drawMotif(main,mainS,true);
+ if(second!==undefined)drawMotif(second,groups[second].sort((a,b)=>b.len-a.len).slice(0,2),false);
+ // 눈(겨울이 주인공일 때)
+ if(main==3){g.fillStyle='rgba(255,255,255,.9)';for(let k=0;k<70;k++){g.beginPath();g.arc(px+R()*pw,py+R()*ph,1.5+R()*2.5,0,7);g.fill()}}
+ // 화제(세로 글씨)와 낙관
+ const tx=fromLeft?px+pw-80:px+80;g.fillStyle=INK;g.textAlign='center';
+ if(EN){g.save();g.translate(tx,py+70);g.rotate(Math.PI/2);g.textAlign='left';g.font='64px NB, sans-serif';g.fillText(T.title,0,20);g.font='34px NB, sans-serif';g.fillStyle='#5a4f44';g.fillText(r.calm?T.calm:(r.m=='day'?T.day:T.freeM)+' '+todayTxt,0,72);g.restore()}
+ else{g.font='70px NB, sans-serif';[...T.title.replace(/ /g,'')].forEach((ch,i)=>g.fillText(ch,tx,py+110+i*78));g.font='32px NB, sans-serif';g.fillStyle='#5a4f44';const dd=new Date(),sub=(r.calm?'쉬어가는강':(r.m=='day'?'오늘의강':'자유강'))+' '+(dd.getMonth()+1)+'월'+dd.getDate()+'일';[...sub].forEach((ch,i)=>g.fillText(ch,tx-74,py+120+i*38))}
+ const sy2=EN?py+560:py+450;g.save();g.translate(tx-30,sy2);g.rotate(.05);g.fillStyle='rgba(184,50,42,.92)';g.fillRect(0,0,64,74);g.fillStyle=PAPER;g.font='30px NB, sans-serif';g.fillText('먹',32,33);g.fillText('배',32,66);g.restore();
+ if(!r.calm){g.font='38px NB, sans-serif';g.fillStyle='#3a332c';g.save();g.translate(tx,sy2+130);EN?(g.rotate(Math.PI/2),g.textAlign='left',g.fillText(r.s+' pts',0,12)):[...String(r.s)+'점'].forEach((ch,i)=>g.fillText(ch,0,i*42));g.restore()}
+ g.restore();
+ g.font='30px NB, sans-serif';g.fillStyle='rgba(40,30,20,.75)';g.textAlign='center';g.fillText(URL_,W2/2,H2-70);return c}
+
 // ---------- 두루마리 그림: 지나온 강 한 폭 ----------
 let lastScroll=null;
 function renderScroll(r){const W2=1080,kx=W2/400,ky=.58,top=560,bot=170,reach=clamp(boat.y,600,LEN+120);const H2=Math.round(top+reach*ky+bot);const c=document.createElement('canvas');c.width=W2;c.height=H2;const g=c.getContext('2d');g.lineCap='round';g.lineJoin='round';
@@ -496,7 +567,7 @@ function drawTrees(){
   cx.save();cx.translate(X,Y);cx.scale(-side*sc,sc);cx.drawImage(sp,0,-150,170,150);cx.restore()}
 }
 function drawStroke(s){if(s.core){const al=strokeAlpha(s),age=tPlay-s.end,L=s.life||LIFE,sp=clamp(age/L,0,1),fd=s.fading?clamp((age-L)/FADE,0,1):0,X=s.ox,Y=sy(s.oy);cx.globalAlpha=(.3+.55*Math.sqrt(sp))*(1-fd*.85);cx.drawImage(s.halo,X,Y-fd*16,s.cw,s.ch);cx.globalAlpha=al;cx.drawImage(s.core,X,Y-fd*6,s.cw,s.ch);cx.globalAlpha=1;return}
- const al=strokeAlpha(s),p=s.pts;if(p.length<2)return;const age=s.end?tPlay-s.end:0,bleed=s.end?clamp((age-LIFE*.4)/(LIFE+FADE),0,1):0;
+ const al=strokeAlpha(s),p=s.pts;if(p.length<2)return;if(!s.end){brush(cx,p,x=>x,y=>sy(y),s.red?'184,50,42':'29,26,23',{n:14,sd:p[0].x});return}const age=s.end?tPlay-s.end:0,bleed=s.end?clamp((age-LIFE*.4)/(LIFE+FADE),0,1):0;
  const rib=(mul,add)=>{const Lp=[],Rp=[];for(let i=0;i<p.length;i++){const a=p[Math.max(0,i-1)],b=p[Math.min(p.length-1,i+1)];let dx=b.x-a.x,dy=b.y-a.y;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;const taper=Math.min(1,(i+1)/3,(p.length-i)/2.5);const w=(p[i].w*mul+add)*(.35+.65*taper)/2;Lp.push([p[i].x-dy*w,sy(p[i].y)-dx*w]);Rp.push([p[i].x+dy*w,sy(p[i].y)+dx*w])}
   cx.beginPath();Lp.forEach((q,i)=>i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));for(let i=Rp.length-1;i>=0;i--)cx.lineTo(Rp[i][0],Rp[i][1]);cx.closePath();cx.fill()};
  const ic=s.red?'184,50,42':'29,26,23';cx.fillStyle=`rgba(${ic},${.1*al})`;rib(1+bleed*1.6,6+bleed*14);
@@ -542,7 +613,7 @@ function frame(t){const dt=Math.min(.05,(t-(last||t))/1000);last=t;
  requestAnimationFrame(frame)}
 document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(AC){document.hidden?AC.suspend():AC.resume()}last=0});
 addEventListener('resize',resize);
-window.__ink={card:()=>cardCanvas(lastRun||{s:1234,d:today,m:'day',se:2,l:5,c:7,win:0}).toDataURL('image/jpeg',.8),get st(){return st},get boat(){return boat},get lives(){return lives},set lives(v){lives=v},get haz(){return haz},stepping(n,dt){for(let i=0;i<n;i++){if(st=='play'||st=='outro'){update(dt);cam=boat.y-VH*.22}}draw()},get runs(){return runs},set mode_(v){mode=v},jump(y){boat.y=y;cam=y-VH*.22}};
+window.__ink={brush:(g,P,o)=>brush(g,P,x=>x,y=>y,'29,26,23',o),card:()=>cardCanvas(lastRun||{s:1234,d:today,m:'day',se:2,l:5,c:7,win:0}).toDataURL('image/jpeg',.8),get st(){return st},get boat(){return boat},get lives(){return lives},set lives(v){lives=v},get haz(){return haz},stepping(n,dt){for(let i=0;i<n;i++){if(st=='play'||st=='outro'){update(dt);cam=boat.y-VH*.22}}draw()},get runs(){return runs},set mode_(v){mode=v},jump(y){boat.y=y;cam=y-VH*.22}};
 resize();
 document.fonts&&document.fonts.load('30px NB').finally(()=>requestAnimationFrame(frame));if(!document.fonts)requestAnimationFrame(frame);
 window.claude?.hot?.snapshot?.(()=>({best}));
