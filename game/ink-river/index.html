@@ -565,7 +565,7 @@ function renderPainting(r){const W2=1080,H2=1700,c=document.createElement('canva
  // ---- 화제: 세로 글씨 여러 줄 + 낙관 ----
  const evP=['crane','koi','turtle','lantern','firefly'].filter(k=>motifs.has(k)),holP=['porridge','magpie','fullmoon','iris','newsun'].find(k=>motifs.has(k));
  const PP=holP?POEMS[holP]:evP.length&&R()<.5?POEMS[evP[R()*evP.length|0]]:POEMS['s'+main][R()*3|0];
- const lines=PP[0],dd=ymdD(r.d||today),subEn=(r.calm?T.calm:(r.m=='day'?"Today's river":T.freeM+' river'))+' · '+(dd.getMonth()+1)+'/'+dd.getDate()+(r.calm?'':' · '+r.s+' pts'),sub=(r.calm?'쉬어가는강':(r.m=='day'?'오늘의강':'자유강'))+(dd.getMonth()+1)+'월'+dd.getDate()+'일'+(r.calm?'':' '+r.s+'점');
+ const lines=PP[0],dd=ymdD(r.d||today),subEn=['January','February','March','April','May','June','July','August','September','October','November','December'][dd.getMonth()]+' '+dd.getDate()+', '+dd.getFullYear(),sk=n=>{const D='일이삼사오육칠팔구';return (n>=20?D[(n/10|0)-1]:'')+(n>=10?'십':'')+(n%10?D[n%10-1]:'')},yy=dd.getFullYear(),sub='갑을병정무기경신임계'[(yy-4)%10]+'자축인묘진사오미신유술해'[(yy-4)%12]+'년'+sk(dd.getMonth()+1)+'월'+sk(dd.getDate())+'일';
  let ink=1;const ch1=(t,x,y,s)=>{ink-=.045;if(ink<.55||R()<.04)ink=1;g.save();g.translate(x+gs()*2,y);g.rotate(gs()*.05);g.font=`${s*(.9+R()*.2)|0}px NB, sans-serif`;g.fillStyle=`rgba(16,14,12,${.6+.4*ink})`;g.fillText(t,0,0);g.restore()};
  g.textAlign='center';g.textBaseline='middle';
  const tx=L_?px+pw-78:px+78,cdir=L_?-1:1;let sealX,sealY;
