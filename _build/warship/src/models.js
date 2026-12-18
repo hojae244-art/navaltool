@@ -202,6 +202,10 @@ export function buildShip(d, r, M) {
     ship.add(mesh(geo, M.sup));
   }
   const at = (obj, x, y = 0, dz = 0) => { obj.position.set(x, deckZ(x) + dz, y); ship.add(obj); return obj; };
+  // movable deck items: the user can drag them along the deck; off[slot] is the shift in metres from the standard spot
+  const off = d.off || {}, placed = [];
+  const tag = (o, slot) => { o.traverse((m) => { m.userData.slot = slot; }); return o; };
+  const reg = (slot, objs, base) => { objs.forEach((o) => tag(o, slot)); placed.push({ slot, objs, base }); };
 
   // zones (metres from the transom)
   const af = d.eq.AF || 'none';
@@ -289,16 +293,16 @@ export function buildShip(d, r, M) {
     if (af !== 'uav') at(helicopter(M), x0 + aftLen * 0.5);
     else at(drone(M), x0 + aftLen * 0.5);
   } else if (af !== 'none') {
-    const o = equip(af, M, anim, wAt(x0 + aftLen / 2), true); if (o) at(o, x0 + aftLen * 0.55);
+    const xs = x0 + aftLen * 0.55, x = xs + (off.AF || 0), o = equip(af, M, anim, wAt(x), true); if (o) { at(o, x); reg('AF', [o], xs); }
   }
   // fore deck items
   const xA = xb + (L - xb) * (small ? 0.42 : 0.4), xB = xb + Math.max(2.5, (L - xb) * 0.11);
-  if (d.eq.A && d.eq.A !== 'none') { const o = equip(d.eq.A, M, anim, wAt(xA)); if (o) at(o, xA); }
+  if (d.eq.A && d.eq.A !== 'none') { const x = xA + (off.A || 0), o = equip(d.eq.A, M, anim, wAt(x)); if (o) { at(o, x); reg('A', [o], xA); } }
   if (d.eq.B && d.eq.B !== 'none') {
-    const o = equip(d.eq.B, M, anim, wAt(xB)); const it = ITEMS[d.eq.B];
+    const x = xB + (off.B || 0), o = equip(d.eq.B, M, anim, wAt(x)); const it = ITEMS[d.eq.B];
     if (o) {
-      if (it.kind !== 'vls') { const pl = Math.max(2.5, it.len * 0.7); ship.add(mesh(prism({ x0: xB - pl / 2, x1: xB + pl / 2, yb: Math.min(wAt(xB), 2.6), z0: deckZ(xB) - 0.2, z1: deckZ(xB) + 1.6, fx: 0.5 }), M.sup)); at(o, xB, 0, 1.6); }
-      else at(o, xB + it.len * 0.25);
+      if (it.kind !== 'vls') { const pl = Math.max(2.5, it.len * 0.7), plin = mesh(prism({ x0: x - pl / 2, x1: x + pl / 2, yb: Math.min(wAt(x), 2.6), z0: deckZ(x) - 0.2, z1: deckZ(x) + 1.6, fx: 0.5 }), M.sup); ship.add(plin); at(o, x, 0, 1.6); reg('B', [o, plin], xB); }
+      else { at(o, x + it.len * 0.25); reg('B', [o], xB); }
     }
   }
   if (d.eq.BR && d.eq.BR !== 'none') { const o = equip(d.eq.BR, M, anim, wh); if (o) { o.position.set(small ? xb - 1.2 : xb - 2.6, brTop, 0); ship.add(o); } }
@@ -307,9 +311,9 @@ export function buildShip(d, r, M) {
   ['M1', 'M2'].forEach((k) => {
     const id = d.eq[k]; if (!id || id === 'none') return;
     const it = ITEMS[id], len = Math.max(it.len, 3);
-    const xc = mx - len / 2; mx -= len + 1.5;
-    if (id === 'bay') { at(container(M), xc, -1.4).rotation.y = 0; at(container(M), xc, 1.4); return; }
-    const o = equip(id, M, anim, wAt(xc)); if (o) at(o, xc);
+    const xs = mx - len / 2, xc = xs + (off[k] || 0); mx -= len + 1.5;
+    if (id === 'bay') { const a = at(container(M), xc, -1.4), b = at(container(M), xc, 1.4); reg(k, [a, b], xs); return; }
+    const o = equip(id, M, anim, wAt(xc)); if (o) { at(o, xc); reg(k, [o], xs); }
   });
   // ship sides
   const sd = Array.isArray(d.eq.SD) ? d.eq.SD : [];
@@ -349,7 +353,29 @@ export function buildShip(d, r, M) {
     const p = new THREE.Mesh(new THREE.PlaneGeometry(w, hgt), new THREE.MeshStandardMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
     p.position.set(-0.03, Math.min(D * 0.86, T + (D - T) * 0.6), 0); p.rotation.y = -Math.PI / 2; ship.add(p);
   }
-  ship.userData = { anim, mastTop, xa, xb, length: L };
+  // layout check: deck items must not overlap each other, the deckhouse, the hangar or the flight deck, or hang off the bow
+  const zones = [{ id: 'house', a: xa, b: xb }];
+  if (hangLen > 0) zones.push({ id: 'hangar', a: fdEnd, b: hangEnd });
+  if (af === 'heli' || af === 'helideck' || af === 'uav') zones.push({ id: 'flight', a: x0, b: fdEnd });
+  const box = new THREE.Box3(), items = placed.map((q) => {
+    box.makeEmpty(); q.objs.forEach((o) => box.expandByObject(o));
+    return { slot: q.slot, base: q.base, a: box.min.x, b: box.max.x, w: Math.max(Math.abs(box.min.z), Math.abs(box.max.z)), objs: q.objs, bad: [] };
+  });
+  items.forEach((it, i) => {
+    zones.forEach((z) => { if (!(it.slot === 'AF' && z.id === 'flight') && it.a < z.b - 0.3 && it.b > z.a + 0.3) it.bad.push(z.id); });
+    items.forEach((o, j) => { if (j !== i && it.a < o.b - 0.2 && it.b > o.a + 0.2) it.bad.push('item:' + o.slot); });
+    const xm = (it.a + it.b) / 2;
+    if (it.b > main.stemX(deckZ(Math.min(L, it.b))) - 0.3 || it.w > deckW(Math.min(L * 0.999, it.b)) + 0.4 || it.a < 0.2) it.bad.push('edge');
+    void xm;
+  });
+  const conflicts = items.filter((it) => it.bad.length);
+  conflicts.forEach((it) => {
+    const g = new THREE.Box3(); it.objs.forEach((o) => g.expandByObject(o));
+    const sz = g.getSize(new THREE.Vector3()), c = g.getCenter(new THREE.Vector3());
+    const m = new THREE.Mesh(new THREE.BoxGeometry(sz.x + 0.4, sz.y + 0.4, sz.z + 0.4), new THREE.MeshBasicMaterial({ color: 0xff3b30, transparent: true, opacity: 0.32, depthWrite: false }));
+    m.position.copy(c); m.userData.slot = it.slot; m.userData.warn = true; ship.add(m);
+  });
+  ship.userData = { anim, mastTop, xa, xb, length: L, items: items.map(({ objs, ...rest }) => rest), conflicts: conflicts.map((it) => ({ slot: it.slot, bad: it.bad })), deckZ };
   return ship;
 }
 
