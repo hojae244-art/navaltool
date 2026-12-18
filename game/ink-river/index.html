@@ -39,11 +39,13 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #recL li span{flex:1;text-align:left;color:#3a332c}
 #recL li i{font-style:normal;font-size:22px}
 #rec{background:rgba(29,26,23,.35)}
-#alb{background:rgba(29,26,23,.4)}#albV{background:rgba(20,16,12,.82);pointer-events:auto}#albV.hide{pointer-events:none}
+#scrollImg{cursor:zoom-in}.cap{font-size:14px!important;color:#7a6d60!important;margin-top:-6px}
+@media (min-width:860px) and (min-aspect-ratio:1/1){#end .card{width:auto;max-width:min(1180px,96vw);display:grid;grid-template-columns:auto 340px;column-gap:28px;align-items:center;justify-items:center;align-content:center}#end .card>*{grid-column:2}#end #scrollBox{grid-column:1;grid-row:1/span 12;align-self:center}#end #scrollImg{max-height:calc(100vh - 90px)!important}#end .cap{display:none}}
+#alb{background:rgba(29,26,23,.4)}#albV{background:rgba(20,16,12,.94);pointer-events:auto}#albV.hide{pointer-events:none}
 #albG{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;max-height:28vh;overflow:auto}#albG img{width:100%;display:block;border:1px solid rgba(29,26,23,.25);cursor:pointer}#albG p{grid-column:1/-1;font-size:16px}
 #albW{display:flex;gap:4px;width:100%;justify-content:center}#albW span{flex:1;max-width:42px;aspect-ratio:.66;border:1px dashed rgba(29,26,23,.4);font-size:13px;display:flex;align-items:flex-end;justify-content:center;background:#fcfbf7 center/cover}#albW span.on{border:1px solid rgba(29,26,23,.7);color:#fff;text-shadow:0 0 3px #000}
 #albM{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;font-size:15px;max-height:22vh;overflow:auto}#albM span{padding:2px 8px;border:1px solid rgba(29,26,23,.5);border-radius:12px;background:rgba(255,255,255,.5)}#albM span.no{opacity:.5;border-style:dashed}#albM small{display:block;font-size:11px;line-height:1.1}
-#albVs{max-width:100vw;overflow-x:auto;padding:0 8px}#albVi{display:block;margin:auto;max-width:94vw;max-height:76vh;box-shadow:0 6px 30px rgba(0,0,0,.45)}#albVf{color:#fbf8ef!important;font-size:18px;max-width:90vw}#albVf small{display:block;font-size:14px;opacity:.8}
+#albVs{max-width:100vw;overflow-x:auto;padding:0 8px}#albVi{display:block;margin:auto;max-width:96vw;max-height:86vh;box-shadow:0 6px 30px rgba(0,0,0,.45)}#albVf{color:#fbf8ef!important;font-size:18px;max-width:90vw}#albVf small{display:block;font-size:14px;opacity:.8}
 .fort{font-size:18px!important;color:#2e2822!important;line-height:1.35}.fort small{display:block;font-size:15px;color:#6a5d50}
 .nameRow{display:flex;gap:8px;align-items:center;justify-content:center}#nameI{font:inherit;font-size:20px;width:6.5em;text-align:center;border:0;border-bottom:2px solid rgba(29,26,23,.45);background:rgba(255,255,255,.55);padding:4px;color:#1d1a17}
 #bestRow{flex-wrap:wrap;justify-content:center;gap:4px 18px}#bestRow>span{white-space:nowrap}
@@ -74,11 +76,11 @@ html[lang=en] .ov h1{font-size:clamp(30px,9vw,56px);white-space:normal;flex-wrap
   <h1 id="endT" style="font-size:clamp(34px,10vw,60px)">완주</h1>
   <p id="endP"></p>
   <div id="scrollBox" style="display:none;flex-shrink:0;width:auto;max-width:100%;overflow:hidden;align-self:center;border:1.5px solid rgba(29,26,23,.4);border-radius:3px;scrollbar-width:thin"><img id="scrollImg" alt="" style="max-height:36vh;max-width:100%;display:block;margin:auto"></div>
-  <p class="fort" id="endF"></p><div class="nameRow"><input id="nameI" maxlength="8" autocomplete="off" enterkeyhint="done"><button class="lnk" id="nameB">낙관 찍기</button></div>
+  <p class="cap" id="capT"></p><p class="fort" id="endF"></p><div class="nameRow"><input id="nameI" maxlength="8" autocomplete="off" enterkeyhint="done"><button class="lnk" id="nameB">낙관 찍기</button></div>
   <div class="score" id="endS"></div>
   <div class="row" id="endR"></div>
   <button class="btn" id="again">한 번 더</button>
-  <div class="sub2"><button class="lnk" id="share">그림 공유</button><button class="lnk" id="home">처음으로</button></div>
+  <div class="sub2"><button class="lnk" id="saveB">그림 저장</button><button class="lnk" id="share">그림 공유</button><button class="lnk" id="home">처음으로</button></div>
   <p class="msg" id="msg"></p>
 </div></div>
 <div class="ov hide" id="rec" style="display:none"><div class="card">
@@ -197,8 +199,8 @@ let wipe=null,clouds=[],trail=[],runStrokes=[],runHits=[],runLant=[],birds=[],tu
 const today=(()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()})();
 const todayTxt=(()=>{const d=new Date();return (d.getMonth()+1)+'/'+d.getDate()})();
 // ---------- 화첩·소재·풀이·명절 ----------
-const T2=EN?{alb:'Album',stamp:'Stamp',nameP:'Your name',pages:n=>`${n} paintings`,got:(a,b)=>`motifs collected ${a}/${b}`,folding:'View folding screen',week:n=>`last 7 days ${n}/7`,onlyDay:"Only the first Today's River of each day goes into the album.",saved:"Saved to your album as today's painting.",practice:"Practice run. Today's painting is already in your album.",empty:"No paintings yet. Finish a Today's River.",lc:'Lucky color:',ln:'Lucky number:',screen:'Your last 7 days',hold:'Press and hold the picture to save it.'}
- :{alb:'화첩',stamp:'낙관 찍기',nameP:'이름(4자)',pages:n=>`그림 ${n}장`,got:(a,b)=>`모은 소재 ${a}/${b}`,folding:'병풍 보기',week:n=>`최근 7일 ${n}/7`,onlyDay:'오늘의 강 첫 판만 화첩에 담겨요.',saved:'오늘의 그림으로 화첩에 담았어요.',practice:'연습 판이에요. 오늘의 그림은 이미 화첩에 있어요.',empty:'아직 그림이 없어요. 오늘의 강을 끝까지 가 보세요.',lc:'행운의 색',ln:'행운의 숫자',screen:'최근 7일 병풍',hold:'그림을 길게 누르면 저장할 수 있어요.'};
+const T2=EN?{saveB:'Save painting',savedPic:'Saved to your device (Downloads).',tapBig:'Tap the painting to see it big.',alb:'Album',stamp:'Stamp',nameP:'Your name',pages:n=>`${n} paintings`,got:(a,b)=>`motifs collected ${a}/${b}`,folding:'View folding screen',week:n=>`last 7 days ${n}/7`,onlyDay:"Only the first Today's River of each day goes into the album.",saved:"Saved to your album as today's painting.",practice:"Practice run. Today's painting is already in your album.",empty:"No paintings yet. Finish a Today's River.",lc:'Lucky color:',ln:'Lucky number:',screen:'Your last 7 days',hold:'Press and hold the picture to save it.'}
+ :{saveB:'그림 저장',savedPic:'기기에 저장했어요(다운로드 폴더).',tapBig:'그림을 누르면 크게 볼 수 있어요.',alb:'화첩',stamp:'낙관 찍기',nameP:'이름(4자)',pages:n=>`그림 ${n}장`,got:(a,b)=>`모은 소재 ${a}/${b}`,folding:'병풍 보기',week:n=>`최근 7일 ${n}/7`,onlyDay:'오늘의 강 첫 판만 화첩에 담겨요.',saved:'오늘의 그림으로 화첩에 담았어요.',practice:'연습 판이에요. 오늘의 그림은 이미 화첩에 있어요.',empty:'아직 그림이 없어요. 오늘의 강을 끝까지 가 보세요.',lc:'행운의 색',ln:'행운의 숫자',screen:'최근 7일 병풍',hold:'그림을 길게 누르면 저장할 수 있어요.'};
 const MOT={plum:['매화','Plum','봄에 먹선 많이 긋기','draw a lot in spring','붉은색','red'],bamboo:['대나무','Bamboo','여름에 먹선 많이 긋기','draw a lot in summer','초록색','green'],maple:['단풍','Maple','가을에 먹선 많이 긋기','draw a lot in autumn','주황색','orange'],pine:['소나무','Pine','겨울에 먹선 많이 긋기','draw a lot in winter','파란색','blue'],
  orchid:['난초','Orchid','봄·여름 그림에 가끔','sometimes in spring or summer','보라색','purple'],chrys:['국화','Chrysanthemum','가을 그림에 가끔','sometimes in autumn','노란색','yellow'],crane:['학','Crane','강가의 학 곁을 지나기','pass close to a crane','흰색','white'],koi:['잉어','Koi','잉어 먹기','catch a koi','주황색','orange'],turtle:['거북','Turtle','거북 타기','ride a turtle','초록색','green'],
  lantern:['연등','Lanterns','연등 모으기','collect lanterns','분홍색','pink'],firefly:['반딧불','Fireflies','여름 밤 반딧불 모으기','catch fireflies at night','연두색','lime'],sun:['붉은 해','Red sun','오늘의 강·자유 강 완주','finish the river','빨간색','red'],crescent:['초승달','Crescent moon','가끔 뜨는 초승달','a rare crescent moon','남색','indigo'],
@@ -297,6 +299,8 @@ $('albB').textContent=T2.alb;$('albT').textContent=T2.alb;$('nameB').textContent
 $('albB').onclick=e=>{e.stopPropagation();albOpen()};$('albX').onclick=e=>{e.stopPropagation();showOv('alb',0)};$('albS').onclick=e=>{e.stopPropagation();screenOpen()};
 $('albG').onclick=e=>{e.stopPropagation();const k=e.target.dataset&&e.target.dataset.k;if(k==null)return;const a=LS.get('inkriver.album',[])[k];if(a)albShow(a.i,`${a.f||''}<small>${a.f2||''}</small>`)};
 $('albV').onclick=e=>{e.stopPropagation();showOv('albV',0)};
+$('saveB').textContent=T2.saveB;$('capT').textContent=T2.tapBig;$('scrollImg').onclick=e=>{e.stopPropagation();if(lastScroll)albShow(lastScroll.toDataURL('image/jpeg',.9),lastScroll.fort?`${lastScroll.fort[0]}<small>${lastScroll.fort[1]}</small>`:'')};
+$('saveB').onclick=e=>{e.stopPropagation();savePic()};
 ['nameI','nameB'].forEach(i=>['pointerdown','touchstart','mousedown'].forEach(t=>$(i).addEventListener(t,e=>e.stopPropagation())));
 const stampName=()=>{const v=$('nameI').value.trim().slice(0,8);try{localStorage.setItem('inkriver.name',v)}catch(e){}if(lastRun){let m='';try{m=paintRun()}catch(e){}$('msg').textContent=m}$('nameI').blur()};
 $('nameB').onclick=e=>{e.stopPropagation();stampName()};$('nameI').addEventListener('keydown',e=>{e.stopPropagation();if(e.key=='Enter')stampName()});
@@ -508,7 +512,7 @@ function renderPainting(r){const W2=1080,H2=1700,c=document.createElement('canva
  // 겹침 막기: 차지한 자리 목록
  const occ=[],box=(x0,y0,x1,y1)=>occ.push([Math.min(x0,x1),Math.min(y0,y1),Math.max(x0,x1),Math.max(y0,y1)]),free=(x0,y0,x1,y1)=>x0>px+6&&x1<px+pw-6&&y0>py+6&&y1<py+ph-6&&!occ.some(o=>x0<o[2]&&x1>o[0]&&y0<o[3]&&y1>o[1]);
  const pick=(n,gen,bx)=>{for(let t=0;t<n;t++){const c=gen();const q=bx(c);if(free(...q)){box(...q);return c}}return null};
- box(L_?px+pw-480:px,py,L_?px+pw:px+480,EN?py+1010:py+ph*.5);box(mx-mr*1.15,my-mr*1.15,mx+mr*1.15,my+mr*1.15);
+ box(L_?px+pw-560:px,py,L_?px+pw:px+560,EN?py+1090:py+ph*.5);box(mx-mr*1.15,my-mr*1.15,mx+mr*1.15,my+mr*1.15);
  const bX=mid(.55),bY=py+ph*.875;g.save();g.translate(bX,bY);g.rotate(1.45);g.drawImage(boatSp,-20,-26,40,52);g.restore();box(bX-30,bY-24,bX+30,bY+20);
  // ---- 주인공 소재 ----
  const blossom=(x,y,red=1)=>{const cl=red?'196,26,44':'214,90,120';const n=R()<.4?1:2+(R()*2|0);for(let k=0;k<n;k++){const bx=x+gs()*12,by=y+gs()*10,s=8+R()*7;wash(poly(bx,by,s,s*.9,8),cl,{layers:9,a:.17,edge:.35,ec:'150,10,30',v:.45})}g.fillStyle='rgba(20,16,14,.9)';for(let k=0;k<3;k++){g.beginPath();g.arc(x+gs()*7,y+gs()*7,1.4+R()*1.4,0,7);g.fill()}};
@@ -573,7 +577,7 @@ function renderPainting(r){const W2=1080,H2=1700,c=document.createElement('canva
   ['한','획','뱃','길'].forEach((t,i)=>{ink=1;ch1(t,tx,py+120+i*104,96)});
   lines.forEach((l,j)=>{ink=1;const x=tx+cdir*(110+j*60);[...l].forEach((t,i)=>ch1(t,x,py+130+j*24+i*54,50))});
   const sx=tx+cdir*(110+lines.length*60+16);g.font='30px NB, sans-serif';g.fillStyle='rgba(60,52,44,.85)';[...sub.replace(/ /g,'')].forEach((t,i)=>g.fillText(t,sx,py+170+i*34));sealX=sx-26;sealY=py+170+sub.replace(/ /g,'').length*34+12}
- if(EN){g.textAlign=L_?'right':'left';const ax=L_?px+pw-50:px+50;let yy=py+760;g.fillStyle='rgba(50,44,38,.9)';g.font='36px NB, sans-serif';g.fillText(T.title,ax,yy);yy+=52;g.font='30px NB, sans-serif';g.fillStyle='rgba(60,52,44,.82)';PP[1].forEach(l=>{g.fillText(l,ax,yy);yy+=40});g.font='25px NB, sans-serif';g.fillText(subEn,ax,yy+14);g.textAlign='center'}
+ if(EN){g.textAlign=L_?'right':'left';const ax=L_?px+pw-50:px+50;let yy=py+760;g.fillStyle='rgba(50,44,38,.9)';g.font='46px NB, sans-serif';g.fillText(T.title,ax,yy);yy+=62;g.font='38px NB, sans-serif';g.fillStyle='rgba(50,44,38,.88)';PP[1].forEach(l=>{g.fillText(l,ax,yy,520);yy+=50});g.font='31px NB, sans-serif';g.fillText(subEn,ax,yy+16);g.textAlign='center'}
  // 낙관 둘: 글 끝에 네모, 위에 길쭉한 두인
  const seal=(x,y,w,h,txt,round)=>{g.save();g.translate(x,y);g.rotate(gs()*.04);g.fillStyle='rgba(190,36,32,.9)';round?(g.beginPath(),g.ellipse(w/2,h/2,w/2,h/2,0,0,7),g.fill()):g.fillRect(0,0,w,h);g.fillStyle='rgba(252,251,247,.95)';g.font=`${w*.42|0}px NB, sans-serif`;g.textAlign='center';g.textBaseline='middle';[...txt].forEach((t,i)=>g.fillText(t,w/2,h*(i+.5)/txt.length));
   for(let k=0;k<30;k++){g.fillStyle=`rgba(252,251,247,${.3+R()*.5})`;g.beginPath();g.arc(R()*w,R()*h,.8+R()*1.6,0,7);g.fill()}g.restore()};
@@ -588,8 +592,8 @@ function renderPainting(r){const W2=1080,H2=1700,c=document.createElement('canva
  const evK=['newsun','porridge','magpie','fullmoon','iris','crane','koi','turtle','lantern','firefly','sun','crescent'].filter(k=>motifs.has(k)),seasonK=['plum','bamboo','maple','pine'][main];
  const pk=evK.length?evK[R()*evK.length|0]:motifs.has('orchid')&&R()<.5?'orchid':motifs.has('chrys')&&R()<.5?'chrys':seasonK,F=FORT[pk];
  const f1=(EN?F[2+(R()*2|0)]:F[R()*2|0]).replace('{n} lanterns',(r.l||0)==1?'a lantern':'{n} lanterns').replace('{n}',r.l||0),f2=`${T2.lc} ${EN?MOT[pk][5]:MOT[pk][4]} · ${T2.ln} ${1+((r.d||1)*7+(r.l||0)+(ev.koi||0)*3+(ev.crane||0))%9}`;
- g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='rgba(40,34,28,.88)';g.font='36px NB, sans-serif';g.fillText(f1,W2/2,py+ph+62,W2-80);g.font='28px NB, sans-serif';g.fillStyle='rgba(70,60,50,.8)';g.fillText(f2,W2/2,py+ph+108);
- g.font='26px NB, sans-serif';g.fillStyle='rgba(60,50,40,.6)';g.fillText(URL_,W2/2,H2-26);
+ g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='rgba(40,34,28,.88)';g.font='46px NB, sans-serif';g.fillText(f1,W2/2,py+ph+70,W2-70);g.font='34px NB, sans-serif';g.fillStyle='rgba(60,50,42,.85)';g.fillText(f2,W2/2,py+ph+122);
+ g.font='26px NB, sans-serif';g.fillStyle='rgba(60,50,40,.6)';g.fillText(URL_,W2/2,H2-18);
  motifs.delete('moon');c.fort=[f1,f2];c.motifs=[...motifs];c.panel=[px,py,pw,ph];return c}
 
 // ---------- 두루마리 그림: 지나온 강 한 폭 ----------
@@ -643,11 +647,12 @@ function cardCanvas(r){const c=document.createElement('canvas');c.width=1080;c.h
  g.font='44px NB, sans-serif';g.fillStyle='#3a332c';g.fillText(`${T.lan} ${r.l}   ·   ${T.maxC} ${r.c}`,540,900);
  g.save();g.translate(860,1060);g.rotate(.06);g.fillStyle=RED;g.fillRect(0,0,110,130);g.fillStyle=PAPER;g.font='52px NB, sans-serif';g.fillText('먹',55,58);g.fillText('배',55,114);g.restore();
  g.drawImage(boatSp,500,1040,80,104);g.font='40px NB, sans-serif';g.fillStyle='#5a4f44';g.fillText(URL_,540,1250);return c}
+async function savePic(){const c=lastScroll;if(!c)return;try{const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.93));const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`one-stroke-river-${(lastRun&&lastRun.d)||today}.jpg`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('msg').textContent=T2.savedPic}catch(e){albShow(c.toDataURL('image/jpeg',.9),T2.hold)}}
 async function shareCard(){const r=lastRun;if(!r)return;const ft=lastScroll&&lastScroll.fort?lastScroll.fort[0]+'\n':'';const txt=ft+r.calm?`${T.title} · ${T.calm} · ${T.calmEnd}\nhttps://${URL_}`:`${T.title} · ${r.m=='day'?T.day+' '+todayTxt:T.freeM} · ${r.s} · ${r.win?T.win:T.reached+' '+SEASONS[r.se].n}\nhttps://${URL_}`;
  const msg=t=>$('msg').textContent=t;
  try{const c=lastScroll||cardCanvas(r);const blob=await new Promise(res=>c.toBlob(res,'image/png'));const file=new File([blob],'one-stroke-river.png',{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:txt});return}
-  if(navigator.share){await navigator.share({text:txt});return}
+  if(lastScroll){await savePic();try{await navigator.clipboard.writeText(txt)}catch(e){}return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='one-stroke-river.png';document.body.appendChild(a);a.click();a.remove();msg(T.saved)}catch(e){if(e&&e.name=='AbortError')return;try{await navigator.clipboard.writeText(txt);msg(T.copied)}catch(e2){msg(txt)}}}
 
 // ---------- 그리기 ----------
