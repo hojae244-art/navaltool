@@ -33,7 +33,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
 try{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{analytics_storage:c,ad_storage:c,ad_user_data:c,ad_personalization:c});}catch(e){}
 gtag('js',new Date());gtag('config','G-J9FYN22C56');
 </script>
-<script>/* remember each tool's last inputs on this device */(function(){try{var m=location.pathname.match(/^\/(?:ko\/)?([a-z0-9-]+)\/$/);if(!m)return;var k='nt_last_'+m[1];if(location.hash.length<3){var h=localStorage.getItem(k);if(h){history.replaceState(null,'',h);window.NT_RESTORED=1}}var r=history.replaceState;history.replaceState=function(a,b,u){r.apply(history,arguments);try{if(typeof u==='string'&&u.charAt(0)==='#'&&u.length>2)localStorage.setItem(k,u.replace(/([#&])src=[^&]*&?/,'$1').replace(/&$/,''))}catch(e){}}}catch(e){}})();</script>
+<script>/* remember each tool's last inputs on this device */(function(){try{var m=location.pathname.match(/^\/(?:ko\/)?([a-z0-9-]+)\/$/);if(!m)return;var k='nt_last_'+m[1];if(location.hash.length<3){var h=localStorage.getItem(k);if(h){history.replaceState(null,'',h);window.NT_RESTORED=1}}['input','change'].forEach(function(e){document.addEventListener(e,function(){window.NT_UI=1},true)});var r=history.replaceState;history.replaceState=function(a,b,u){r.apply(history,arguments);try{if(typeof u==='string'&&u.charAt(0)==='#'&&u.length>2){var v=u.replace(/([#&])src=[^&]*&?/,'$1').replace(/&$/,'');localStorage.setItem(k,v);if(!window.NT_UI)return;var hk='nt_hist_'+m[1],hs=JSON.parse(localStorage.getItem(hk)||'[]'),now=Date.now();if(window.NT_HN&&hs[0]&&hs[0].u===window.NT_HN)hs.shift();hs=hs.filter(function(x){return x.u!==v});window.NT_HN=v;hs.unshift({u:v,t:now});localStorage.setItem(hk,JSON.stringify(hs.slice(0,6)))}}catch(e){}}}catch(e){}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J9FYN22C56"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5115778350829365" crossorigin="anonymous"></script>
 </head>
@@ -49,7 +49,6 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <div class="wrap">
 
 <div class="actions" style="margin:14px 0"><a class="btn sea" href="../../game/play/?lang=ko">▶ 바로 시작</a></div>
-<div class="ink-promo" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:18px 0;padding:16px 18px;border-radius:14px;background:#f5efe2;border:1.5px solid #1d1a17;color:#1d1a17"><div style="flex:1 1 240px"><b style="font-size:1.15rem">새 게임: 한 획 뱃길</b><p style="margin:4px 0 0">손가락 하나로 하는 수묵화 게임이에요. 강을 떠내려가는 종이배 앞에 먹선을 그어 바위와 소용돌이를 피하고 봄·여름·가을·겨울을 지나요. 매일 모두 같은 강, 한 판 약 1분.</p></div><a class="btn" style="background:#1d1a17;color:#f5efe2" href="../../game/ink-river/?lang=ko">▶ 한 획 뱃길 하기</a></div>
 <p><img src="../../assets/img/island-voyage-ko.jpg" alt="마지막 항해 플레이 화면: 레이더 미니맵을 단 순찰정이 로우폴리 섬 사이를 달리는 모습" width="1200" height="554" loading="lazy" style="max-width:100%;height:auto;border-radius:14px"></p>
 <div class="ad-slot"></div>
 <h2>이야기</h2>

@@ -590,7 +590,7 @@ gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personal
 try{{var c=localStorage.getItem('nt_consent');if(c)gtag('consent','update',{{analytics_storage:c,ad_storage:c,ad_user_data:c,ad_personalization:c}});}}catch(e){{}}
 gtag('js',new Date());gtag('config','{GA_ID}');
 </script>
-<script>/* remember each tool's last inputs on this device */(function(){{try{{var m=location.pathname.match(/^\\/(?:ko\\/)?([a-z0-9-]+)\\/$/);if(!m)return;var k='nt_last_'+m[1];if(location.hash.length<3){{var h=localStorage.getItem(k);if(h){{history.replaceState(null,'',h);window.NT_RESTORED=1}}}}var r=history.replaceState;history.replaceState=function(a,b,u){{r.apply(history,arguments);try{{if(typeof u==='string'&&u.charAt(0)==='#'&&u.length>2)localStorage.setItem(k,u.replace(/([#&])src=[^&]*&?/,'$1').replace(/&$/,''))}}catch(e){{}}}}}}catch(e){{}}}})();</script>
+<script>/* remember each tool's last inputs on this device */(function(){{try{{var m=location.pathname.match(/^\\/(?:ko\\/)?([a-z0-9-]+)\\/$/);if(!m)return;var k='nt_last_'+m[1];if(location.hash.length<3){{var h=localStorage.getItem(k);if(h){{history.replaceState(null,'',h);window.NT_RESTORED=1}}}}['input','change'].forEach(function(e){{document.addEventListener(e,function(){{window.NT_UI=1}},true)}});var r=history.replaceState;history.replaceState=function(a,b,u){{r.apply(history,arguments);try{{if(typeof u==='string'&&u.charAt(0)==='#'&&u.length>2){{var v=u.replace(/([#&])src=[^&]*&?/,'$1').replace(/&$/,'');localStorage.setItem(k,v);if(!window.NT_UI)return;var hk='nt_hist_'+m[1],hs=JSON.parse(localStorage.getItem(hk)||'[]'),now=Date.now();if(window.NT_HN&&hs[0]&&hs[0].u===window.NT_HN)hs.shift();hs=hs.filter(function(x){{return x.u!==v}});window.NT_HN=v;hs.unshift({{u:v,t:now}});localStorage.setItem(hk,JSON.stringify(hs.slice(0,6)))}}}}catch(e){{}}}}}}catch(e){{}}}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_ID}" crossorigin="anonymous"></script>
 </head>
@@ -783,8 +783,9 @@ def resume_block(lang):
     en = lang == "en"
     nm = {t[0].strip("/"): t[6 if en else 7][0] for t in TOOLS}
     return (f'<section class="resume" id="resume" hidden data-names=\'{_json.dumps(nm, ensure_ascii=False, separators=(",", ":")).replace(chr(39), "&#39;")}\'>'
-            f'<b>{"Continue where you left off" if en else "이어서 하기"}</b><div class="resume-row"></div>'
-            f'<p class="hint">{"Your last inputs and saved items stay on this device. No sign-up needed." if en else "마지막 입력값과 찜한 항목은 이 기기에 자동 저장돼요. 가입은 필요 없어요."}</p></section>')
+            f'<div class="resume-h"><b>{"Welcome back" if en else "다시 오셨네요"}</b><span>{"Pick up where you left off" if en else "하던 것 이어서 하기"}</span></div>'
+            f'<div class="resume-row"></div>'
+            f'<p class="hint">{"Saved on this device only. No sign-up." if en else "이 기기에만 저장돼요. 가입 필요 없어요."}</p></section>')
 def quick_dist(lang):
     en = lang == "en"
     sl = {f'{r["a"]}-{r["b"]}': r["s"] for r in ROUTES}

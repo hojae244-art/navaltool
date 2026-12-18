@@ -6,7 +6,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["_korea/fetch_data.py"]    # "Run workflow" button for a manual refresh
+    paths: ["_korea/fetch_data.py", "_korea/make_feed.py"]    # "Run workflow" button for a manual refresh
 
 permissions:
   contents: write
@@ -36,11 +36,13 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python _korea/fetch_data.py
+      - name: Weekly digest (RSS feed and new-event counts for the home page)
+        run: python _korea/make_feed.py
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          for f in korea/data/events.json _korea/data/translations.json _korea/data/kopis_places.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in korea/data/events.json korea/feed.xml korea/data/digest.json korea/weekly-reminder.ics _korea/data/translations.json _korea/data/kopis_places.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet && echo "no change" && exit 0
           git commit -m "Korea this week: daily data refresh"
           git pull --rebase origin main
