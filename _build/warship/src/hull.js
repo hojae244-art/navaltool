@@ -57,10 +57,10 @@ export function buildParts(kind, L, B, D) {
 }
 
 // Hydrostatics at draught T (measured from the main hull baseline).
-export function hydro(parts, T) {
+export function hydro(parts, T, NX = 70, NZ = 36) {
   let V = 0, Mz = 0, Mx = 0, Awp = 0, It = 0, Il = 0, S = 0, LwlMax = 0, BwlMax = 0, xa = 1e9, xf = -1e9;
   for (const p of parts) {
-    const nx = 70, nz = 36, dx = p.L / nx, Tl = T - p.z0;
+    const nx = NX, nz = NZ, dx = p.L / nx, Tl = T - p.z0;
     if (Tl <= 0) continue;
     let aw = 0, mxw = 0, ixx = 0, ixl = 0;
     let lwlA = 1e9, lwlF = -1e9, bmax = 0;
@@ -157,9 +157,9 @@ export function hullMesh(parts, T, paint, mats) {
 }
 
 // Hydrostatic table: properties at evenly spaced draughts, interpolated by displacement.
-export function hydroTable(parts, Dmax, n = 44) {
+export function hydroTable(parts, Dmax, n = 44, nx = 70, nz = 36) {
   const rows = [];
-  for (let i = 1; i <= n; i++) rows.push(hydro(parts, (Dmax * i) / n));
+  for (let i = 1; i <= n; i++) rows.push(hydro(parts, (Dmax * i) / n, nx, nz));
   return rows;
 }
 export function solveTab(rows, disp) {

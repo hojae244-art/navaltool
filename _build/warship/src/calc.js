@@ -37,7 +37,7 @@ export function compute(d) {
     (Array.isArray(v) ? v : [v]).forEach((id) => { if (id && id !== 'none' && ITEMS[id]) eq.push({ slot: k, id, ...ITEMS[id] }); });
   }
   const eqW = eq.reduce((s, e) => s + e.w, 0), eqKW = eq.reduce((s, e) => s + e.kw, 0), eqCrew = eq.reduce((s, e) => s + e.crew, 0);
-  const tab = hydroTable(parts, d.D * 1.25);
+  const tab = d._fast ? hydroTable(parts, d.D * 1.25, 18, 28, 14) : hydroTable(parts, d.D * 1.25);
   let disp = Math.max(5, 0.42 * LBD * 1.025 * 0.5), h = null, r = null;
   for (let it = 0; it < 9; it++) {
     h = solveTab(tab, disp);
@@ -111,5 +111,10 @@ function checks(d, r) {
   const avOk = af === 'heli' ? d.L >= 90 && d.B >= 12.5 : af === 'helideck' ? d.L >= 70 : af === 'uav' ? d.L >= 38 : true;
   add('aviation', avOk, af);
   add('fuel', r.fuel / r.disp < 0.25, r.fuel / r.disp, r.fuel / r.disp > 0.18);
+  // open deck space: every deck-mounted item plus 2 m access around it must fit in about 62% of the length
+  // (the rest is bow, deckhouse and stern). Mast, bridge-roof, hangar-roof, side and sonar items use no deck length.
+  const need = r.eq.filter((e) => ['A', 'B', 'M1', 'M2', 'AF'].includes(e.slot)).reduce((s, e) => s + e.len + 2, 0);
+  const avail = 0.62 * d.L * (d.hull === 'mono' ? 1 : 1.1);
+  add('space', need <= avail, { need, avail }, need > 0.9 * avail);
   return out;
 }
