@@ -1134,6 +1134,7 @@ for lang in ("en", "ko"):
     page("tools/index.html", title, desc, body, lang)
 page("about.html", "About - NavalTool", "About NavalTool", load("about.html"))
 page("privacy.html", "Privacy Policy - NavalTool", "NavalTool privacy policy", load("privacy.html"))
+page("game/privacy.html", "The Last Voyage Privacy Policy - NavalTool", "Privacy policy for The Last Voyage game on the web and Android", load("game-privacy.html"))
 page("contact.html", "Contact - NavalTool", "Contact NavalTool", load("contact.html"))
 
 for lang in ("en", "ko"):
@@ -1149,6 +1150,7 @@ KO = [
  ("index.html", "NavalTool - 무료 해양 계산기: 해상 거리, 컨테이너 적재, 선박 설계", "무료 해양 계산기: 항구 간 해상 거리, 컨테이너 적재·CBM 3D, ECA 연료·EU ETS, 회전 궤적, 선형 계수, 속력·마력.", "ko/index.html"),
  ("about.html", "소개 - NavalTool", "NavalTool 소개", "ko/about.html"),
  ("privacy.html", "개인정보처리방침 - NavalTool", "NavalTool 개인정보처리방침", "ko/privacy.html"),
+ ("game/privacy.html", "마지막 항해 개인정보처리방침 - NavalTool", "웹과 안드로이드 게임 마지막 항해의 개인정보처리방침", "ko/game-privacy.html"),
  ("contact.html", "문의 - NavalTool", "NavalTool 문의", "ko/contact.html"),
 ]
 for path, t, d, src in KO:
