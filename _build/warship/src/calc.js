@@ -1,6 +1,7 @@
 // Concept-stage weight, power, fuel and stability estimate.
 import { ITEMS, PROP } from './data.js';
 import { buildParts, hydroTable, solveTab } from './hull.js';
+import { formCoefs, holtrop } from './resist.js';
 
 const RHO = 1025, NU = 1.19e-6, G = 9.81;
 
@@ -22,8 +23,18 @@ export function resistance(h, Vkn, kind) {
   return { Fn, Cf, Cw, Ct, R, PE: R * V / 1000 }; // PE in kW
 }
 
+// Monohulls: Holtrop–Mennen up to Fn 0.55 (it responds to the drawn lines: Cp, LCB, entrance angle, transom),
+// blended into the empirical model by Fn 0.7, where Holtrop is no longer valid. Multihulls: empirical model.
+export function resistanceAt(parts, h, Vkn, kind) {
+  const e = resistance(h, Vkn, kind);
+  if (kind !== 'mono') return Object.assign(e, { method: 'emp' });
+  const V = Vkn * 0.5144, H = holtrop(V, formCoefs(parts, h)), PH = (H.R * V) / 1000;
+  const t = Math.min(1, Math.max(0, (e.Fn - 0.55) / 0.15));
+  return Object.assign(e, { PE: PH * (1 - t) + e.PE * t, R: H.R * (1 - t) + e.R * t, method: t === 0 ? 'holtrop' : t === 1 ? 'emp' : 'blend' });
+}
+
 export function compute(d) {
-  const parts = buildParts(d.hull, d.L, d.B, d.D);
+  const parts = buildParts(d.hull, d.L, d.B, d.D, d.lines);
   const P = PROP[d.prop];
   const Beff = d.hull === 'cat' ? 0.72 * d.B : d.hull === 'tri' ? 0.45 * d.B : d.B;
   const LBD = d.L * Beff * d.D;
@@ -41,7 +52,7 @@ export function compute(d) {
   let disp = Math.max(5, 0.42 * LBD * 1.025 * 0.5), h = null, r = null;
   for (let it = 0; it < 9; it++) {
     h = solveTab(tab, disp);
-    const rMax = resistance(h, d.vmax, d.hull), rCr = resistance(h, d.vcr, d.hull);
+    const rMax = resistanceAt(parts, h, d.vmax, d.hull), rCr = resistanceAt(parts, h, d.vcr, d.hull);
     const Pinst = (rMax.PE / P.eta) * 1.15; // 15% margin
     const Pcr = (rCr.PE / P.eta) * 1.15;
     const crewBase = d.crewless ? 0 : Math.round(6 + 0.018 * disp);

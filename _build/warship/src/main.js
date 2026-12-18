@@ -1,8 +1,14 @@
 // Warship Builder: UI, state and wiring.
+import * as THREE from 'three';
 import { ITEMS, SLOTS, PROP, HULLS, PAINTS, PRESETS } from './data.js';
 import { compute } from './calc.js';
 import { buildShip, makeMaterials } from './models.js';
 import { createScene } from './scene.js';
+import { performance as perfOf, speedCurve, speedAtPower, standardTwin } from './perf.js';
+import { findSizes } from './size.js';
+import { createLinesEditor, encodeLines, decodeLines } from './lines.js';
+import { CHALLENGES, judge, bests, saveBest } from './challenge.js';
+import { svgSpeedPower, svgGZ } from './charts.js';
 
 const ko = document.documentElement.lang === 'ko';
 const L = (o) => (ko ? o.ko : o.en);
@@ -22,6 +28,23 @@ const T = ko ? {
     aviation: [(r, c) => c.val && c.val !== 'none' ? '항공 시설 크기가 선체에 맞습니다.' : '항공 시설 없음', (r, c) => c.val === 'heli' ? '헬기 갑판과 격납고는 길이 90 m, 폭 12.5 m 이상이 필요합니다.' : c.val === 'helideck' ? '헬기 갑판은 길이 70 m 이상이 필요합니다.' : '무인기 갑판은 길이 38 m 이상이 필요합니다.'],
     fuel: [(r, c) => `연료가 배수량의 ${f(c.val * 100, 1)}%${c.warn ? ' (많은 편)' : ''}`, (r, c) => `연료가 배수량의 ${f(c.val * 100, 1)}%: 너무 많습니다. 항속 거리나 순항 속력을 줄이세요.`]
   },
+  X: {
+    space: [(r, c) => `갑판 공간: ${f(c.val.need)} m / 약 ${f(c.val.avail)} m 사용`, (r, c) => `갑판 공간 부족: 장비에 ${f(c.val.need)} m가 필요한데 약 ${f(c.val.avail)} m뿐입니다. 배를 늘리거나 장비를 줄이세요.`],
+    layout: [() => '갑판 배치: 겹치는 장비 없음', (r, c) => `${c.val} 3D에서 끌어서 옮기거나 "자동 배치"를 누르세요.`],
+    imo: [() => '큰 각도 복원성(GZ)이 IMO 기준 6개를 모두 만족합니다.', (r, c) => `큰 각도 복원성이 IMO 기준을 못 맞춥니다: ${c.val}. 폭이나 깊이를 늘리세요.`]
+  },
+  shortX: { space: '갑판 공간 부족', layout: '장비 겹침', imo: 'IMO 복원성 미달' },
+  where: { house: '상부구조', hangar: '격납고', flight: '비행갑판', edge: '갑판 밖' },
+  imoN: { a30: '0~30° 면적', a40: '0~40° 면적', a3040: '30~40° 면적', gz30: '30° 이상에서 GZ', amax: '최대 GZ 각도', gm: '초기 GM' },
+  lnPlan: '수선 모양 (위에서)', lnPlanHint: '점을 위아래로 끌기', lnProf: '옆모습', lnProfHint: '선수 경사·선수 현호·선미 들림', lnBody: '정면 선도 (단면)', lnBodyHint: '점을 좌우로 끌기: 단면 비대도·플레어',
+  lnAft: '선미', lnFwd: '선수', lnStern: '선미', lnBow: '선수', lnAftSt: '선미 쪽 단면', lnFwdSt: '선수 쪽 단면',
+  sp: '속력–마력 곡선', spYou: '내 함형', spStd: '표준 함형', spInst: '설치 출력', spAt: '속력', spNeed: '필요 출력', perfT: '기본 성능', perfStd: '표준 함형', perfYou: '내 함형',
+  pf: { disp: '만재 배수량', T: '흘수', cb: '방형계수 Cb', cp: '주형계수 Cp', cm: '중앙단면계수 Cm', S: '침수 표면적', Pt: '최고 속력 필요 출력', vSame: '같은 엔진으로 낼 수 있는 속력', fuel: '항속에 필요한 연료', gm: 'GM', gz: '최대 GZ (각도)', roll: '횡동요 주기', imo: 'IMO 복원성', pass: '통과', fail: '미달' },
+  gzT: '복원력 곡선 (GZ)', gzNote: '상부구조와 침수각은 넣지 않은 보수적 추정입니다. 군함은 해군별 기준을 따르며, 여기서는 IMO 2008 IS Code 일반 기준으로 비교합니다.', gzVan: '복원력 소실각',
+  method: { holtrop: 'Holtrop–Mennen 저항 추정', blend: 'Holtrop–Mennen → 고속 경험식으로 이어 붙임', emp: '경험식 저항 추정 (다동선·고속)' },
+  sz: { btn: '크기 찾기', run: '찾는 중…', none: '조건을 모두 만족하는 크기를 220 m 안에서 찾지 못했습니다. 속력이나 항속 거리를 낮추거나 장비를 줄여 보세요.', use: '이 크기로', slender: '날씬형', balanced: '균형형', stable: '안정형', uses: (d) => `기준: 최고 ${d.vmax}노트, 항속 ${f(d.range)} nm, 지금 고른 장비 (다른 탭에서 바꿀 수 있음)` },
+  ch: { pick: '도전 과제를 고르세요', on: '도전 중', rules: '규칙', checks: '점검 모두 통과', score: '점수', best: '내 최고 기록', none: '기록 없음', save: '기록 저장', saved: '새 최고 기록 저장됨!', notBest: '기존 최고 기록이 더 좋습니다', share: '도전장 링크 복사', card: '점수 카드 PNG', quit: '도전 그만하기', invalid: '아직 규칙이나 점검을 못 맞췄습니다', copied: '링크 복사됨 ✓', shareText: (n, sc) => `NavalTool 함정 만들기 도전 "${n}"에서 ${sc}를 기록했어요. 이겨 보세요:` },
+  dg: { tip: '3D 화면에서 장비를 끌어 앞뒤로 옮길 수 있습니다. 빨간 상자는 겹친 곳입니다.', auto: '자동 배치', sel: '선택한 장비', reset: '원래 자리', fwd: '앞으로', aft: '뒤로', done: '닫기' },
   note: '개념 설계 수준의 추정입니다. 실제 함정 설계나 특정 함정의 성능이 아닙니다.', photoOn: '사진 모드 끄기', photoOff: '사진 모드', saved: 'PNG 저장됨',
   slotsTitle: '무장·센서', sideHint: '여러 개 선택', short: { sink: '과적', freeboard: '건현 부족', gm: '복원성(GM) 부족', power: '출력 과다', speed: '속력 과다', aviation: '헬기 갑판 공간 부족', fuel: '연료 과다' }, k: { disp: '배수량', T: '흘수', P: '출력', allOk: '점검 7개 모두 통과. 결과 탭에서 자세히 보기' }
 } : {
@@ -37,11 +60,30 @@ const T = ko ? {
     aviation: [(r, c) => c.val && c.val !== 'none' ? 'Aviation facilities fit the hull.' : 'No aviation facilities', (r, c) => c.val === 'heli' ? 'A helicopter deck with hangar needs at least 90 m length and 12.5 m beam.' : c.val === 'helideck' ? 'A helicopter deck needs at least 70 m length.' : 'A UAV deck needs at least 38 m length.'],
     fuel: [(r, c) => `Fuel is ${f(c.val * 100, 1)}% of displacement${c.warn ? ' (on the heavy side)' : ''}`, (r, c) => `Fuel is ${f(c.val * 100, 1)}% of displacement, too much. Reduce range or cruise speed.`]
   },
+  X: {
+    space: [(r, c) => `Deck space: ${f(c.val.need)} of about ${f(c.val.avail)} m used`, (r, c) => `Not enough deck: the equipment needs ${f(c.val.need)} m but only about ${f(c.val.avail)} m is free. Lengthen the ship or remove items.`],
+    layout: [() => 'Deck layout: nothing overlaps', (r, c) => `${c.val} Drag it on the 3D ship or press "Auto-arrange".`],
+    imo: [() => 'Large-angle stability (GZ) meets all 6 IMO criteria.', (r, c) => `Large-angle stability fails the IMO criteria: ${c.val}. Add beam or depth.`]
+  },
+  shortX: { space: 'not enough deck', layout: 'items overlap', imo: 'fails IMO stability' },
+  where: { house: 'the deckhouse', hangar: 'the hangar', flight: 'the flight deck', edge: 'the deck edge' },
+  imoN: { a30: 'area 0–30°', a40: 'area 0–40°', a3040: 'area 30–40°', gz30: 'GZ at 30° or more', amax: 'angle of max. GZ', gm: 'initial GM' },
+  lnPlan: 'Waterline (top view)', lnPlanHint: 'drag the dots up or down', lnProf: 'Profile (side view)', lnProfHint: 'bow rake, sheer, stern rise', lnBody: 'Body plan (sections)', lnBodyHint: 'drag sideways: section fullness and flare',
+  lnAft: 'Stern', lnFwd: 'Bow', lnStern: 'Stern', lnBow: 'Bow', lnAftSt: 'aft sections', lnFwdSt: 'forward sections',
+  sp: 'Speed–power curve', spYou: 'Your lines', spStd: 'Standard lines', spInst: 'Installed power', spAt: 'Speed', spNeed: 'Power needed', perfT: 'Basic performance', perfStd: 'Standard', perfYou: 'Your lines',
+  pf: { disp: 'Full-load displacement', T: 'Draught', cb: 'Block coefficient Cb', cp: 'Prismatic coefficient Cp', cm: 'Midship coefficient Cm', S: 'Wetted surface', Pt: 'Power for top speed', vSame: 'Speed with the same engines', fuel: 'Fuel for the range', gm: 'GM', gz: 'Max. GZ (angle)', roll: 'Roll period', imo: 'IMO stability', pass: 'pass', fail: 'fail' },
+  gzT: 'Righting-arm curve (GZ)', gzNote: 'Conservative: superstructure and downflooding are not included. Navies use their own standards; this compares against the IMO 2008 IS Code general criteria.', gzVan: 'vanishing angle',
+  method: { holtrop: 'Holtrop–Mennen resistance', blend: 'Holtrop–Mennen blended into a high-speed empirical model', emp: 'empirical resistance (multihull / high speed)' },
+  sz: { btn: 'Find sizes', run: 'Searching…', none: 'No size up to 220 m meets everything. Lower the speed or range, or remove some equipment.', use: 'Use this size', slender: 'Slender', balanced: 'Balanced', stable: 'Stable', uses: (d) => `Uses: top speed ${d.vmax} kn, range ${f(d.range)} nm and the equipment you picked (change them in the other tabs)` },
+  ch: { pick: 'Pick a challenge', on: 'Challenge on', rules: 'Rules', checks: 'All design checks pass', score: 'Score', best: 'My best', none: 'no record yet', save: 'Save my score', saved: 'New best saved!', notBest: 'Your earlier best is better', share: 'Copy challenge link', card: 'Score card PNG', quit: 'Leave challenge', invalid: 'Rules or checks not met yet', copied: 'Link copied ✓', shareText: (n, sc) => `I scored ${sc} in the "${n}" challenge on NavalTool Warship Builder. Beat it:` },
+  dg: { tip: 'Drag equipment on the 3D ship to move it fore and aft. Red boxes show clashes.', auto: 'Auto-arrange', sel: 'Selected', reset: 'Standard spot', fwd: 'Forward', aft: 'Aft', done: 'Close' },
   note: 'Concept-stage estimate. Not the design or performance of any real ship.', photoOn: 'Exit photo mode', photoOff: 'Photo mode', saved: 'PNG saved',
   slotsTitle: 'Weapons & sensors', sideHint: 'pick any', short: { sink: 'overloaded', freeboard: 'low freeboard', gm: 'low stability (GM)', power: 'too much power', speed: 'too fast', aviation: 'no room for aviation', fuel: 'too much fuel' }, k: { disp: 'displacement', T: 'draught', P: 'power', allOk: 'All 7 checks pass. See Results for details' }
 };
 
 // ---------- state ----------
+const MOVABLE = ['A', 'B', 'M1', 'M2', 'AF'];
+let chal = null; // active challenge id
 const FIELDS = ['hull', 'L', 'B', 'D', 'vmax', 'vcr', 'range', 'prop', 'paint', 'name', 'num'];
 let d = JSON.parse(JSON.stringify(PRESETS.frigate));
 d.name = ko ? '한바다' : 'Sea Guardian'; d.num = '151';
@@ -49,19 +91,29 @@ function readHash() {
   if (location.hash.length < 3) return false;
   const p = new URLSearchParams(location.hash.slice(1));
   if (p.has('p') && PRESETS[p.get('p')]) d = JSON.parse(JSON.stringify(PRESETS[p.get('p')]));
-  FIELDS.forEach((k) => { if (p.has(k)) d[k] = ['hull', 'prop', 'paint', 'name', 'num'].includes(k) ? p.get(k) : +p.get(k); });
+  // slot B is stored as sB (older links used B for both the beam and the slot: a number is the beam)
+  FIELDS.forEach((k) => { if (!p.has(k)) return; const v = ['hull', 'prop', 'paint', 'name', 'num'].includes(k) ? p.get(k) : +p.get(k); if (typeof v === 'string' || isFinite(v)) d[k] = v; });
   d.crewless = p.get('u') === '1';
   if (!p.has('name')) d.name = ko ? '한바다' : 'Sea Guardian';
   if (!p.has('num')) d.num = '151';
   d.eq = {};
-  SLOTS.forEach((s) => { if (p.has(s.id)) d.eq[s.id] = s.multi ? p.get(s.id).split('.').filter(Boolean) : p.get(s.id); });
+  const sk = (id) => (id === 'B' ? 'sB' : id);
+  SLOTS.forEach((s) => { const k = p.has(sk(s.id)) ? sk(s.id) : s.id; if (p.has(k) && !(s.id === 'B' && k === 'B' && isFinite(+p.get(k)))) d.eq[s.id] = s.multi ? p.get(k).split('.').filter(Boolean) : p.get(k); });
+  const ln = decodeLines(p.get('ln')); if (ln) d.lines = ln; else delete d.lines;
+  d.off = {};
+  (p.get('o') || '').split('_').forEach((t) => { const m = t.match(/^([A-Z0-9]+)(-?\d+(?:\.\d+)?)$/); if (m && MOVABLE.includes(m[1])) d.off[m[1]] = +m[2]; });
+  if (p.has('ch') && CHALLENGES[p.get('ch')]) chal = p.get('ch');
   return true;
 }
 function writeHash() {
   const p = new URLSearchParams();
   FIELDS.forEach((k) => p.set(k, d[k] ?? ''));
   if (d.crewless) p.set('u', '1');
-  SLOTS.forEach((s) => { const v = d.eq[s.id]; if (v && (!Array.isArray(v) || v.length)) p.set(s.id, Array.isArray(v) ? v.join('.') : v); });
+  SLOTS.forEach((s) => { const v = d.eq[s.id]; if (v && (!Array.isArray(v) || v.length)) p.set(s.id === 'B' ? 'sB' : s.id, Array.isArray(v) ? v.join('.') : v); });
+  if (d.lines) p.set('ln', encodeLines(d.lines));
+  const o = Object.entries(d.off || {}).filter(([, v]) => Math.abs(v) > 0.05).map(([k, v]) => k + (Math.round(v * 10) / 10)).join('_');
+  if (o) p.set('o', o);
+  if (chal) p.set('ch', chal);
   history.replaceState(null, '', '#' + p.toString());
 }
 
@@ -97,64 +149,317 @@ function fromForm() {
 
 // ---------- results ----------
 const COLS = { struct: '#1d4e89', outfit: '#5b8fc7', mach: '#0e9aa7', elec: '#7cc6cc', equip: '#c2410c', accom: '#f4b942', margin: '#94a3b8', fuel: '#334155', other: '#cbd5e1' };
-function showResults(r) {
+const slotName = (id) => { const sl = SLOTS.find((q) => q.id === id); return sl ? L(sl) : id; };
+const ckText = (c, r) => (T.ck[c.id] || T.X[c.id])[c.ok ? 0 : 1](r, c);
+const ckShort = (c) => T.short[c.id] || T.shortX[c.id];
+let lastPerf = null, lastTwin = null, spCurves = null;
+function perfBlock(r, P, twin) {
+  const lab = { x: 'kn', y: 'MW', title: T.sp, inst: T.spInst + ' ' + f(r.Pinst / 1000, 1) + ' MW' };
+  const vTop = Math.max(d.vmax * 1.2, d.vmax + 4);
+  spCurves = [{ pts: speedCurve(d, r, vTop), cls: 'c-you' }];
+  if (twin) spCurves.unshift({ pts: speedCurve(d, twin.r, vTop), cls: 'c-std' });
+  const ch = svgSpeedPower(spCurves, { inst: r.Pinst, vcr: d.vcr, vmax: d.vmax }, lab);
+  let h = `<h3>${T.sp}</h3><div class="wb-legend">${twin ? `<span><i style="background:#94a3b8"></i>${T.spStd}</span>` : ''}<span><i style="background:#0e9aa7"></i>${T.spYou}</span><span><i style="background:#c2410c"></i>${T.spInst}</span></div>`;
+  h += `<div class="wb-chartbox" id="spBox">${ch.svg}</div>`;
+  h += `<label class="wb-read">${T.spAt} <b id="spV">${f(d.vmax)}</b> kn <input type="range" id="spR" min="4" max="${Math.round(vTop)}" step="0.5" value="${d.vmax}"> <span id="spOut"></span></label>`;
+  h += `<p class="hint">${T.method[r.rMax.method] || ''}</p>`;
+  // performance table
+  const row = (k, a, b) => `<tr><th>${k}</th>${twin ? `<td>${b}</td>` : ''}<td><b>${a}</b></td></tr>`;
+  const t = twin;
+  const ok = (st) => (st.imo.pass ? `<span class="wb-ok">✓ ${T.pf.pass}</span>` : `<span class="wb-bad">✕ ${T.pf.fail}</span>`);
+  h += `<h3>${T.perfT}</h3><table class="wb-perf"><thead><tr><th></th>${t ? `<th>${T.perfStd}</th>` : ''}<th>${t ? T.perfYou : ''}</th></tr></thead><tbody>`;
+  h += row(T.pf.disp, f(r.disp) + ' t', t && f(t.r.disp) + ' t');
+  h += row(T.pf.T, f(r.h.T, 2) + ' m', t && f(t.r.h.T, 2) + ' m');
+  h += row(T.pf.cb, f(P.coefs.Cb, 3), t && f(t.coefs.Cb, 3));
+  h += row(T.pf.cp, f(P.coefs.Cp, 3), t && f(t.coefs.Cp, 3));
+  h += row(T.pf.cm, f(P.coefs.Cm, 3), t && f(t.coefs.Cm, 3));
+  h += row(T.pf.S, f(r.h.S) + ' m²', t && f(t.r.h.S) + ' m²');
+  h += row(T.pf.Pt, f(r.Pinst / 1000, 1) + ' MW', t && f(t.r.Pinst / 1000, 1) + ' MW');
+  if (t) h += row(T.pf.vSame, f(speedAtPower(d, r, t.r.Pinst), 1) + ' kn', f(d.vmax, 1) + ' kn');
+  h += row(T.pf.fuel, f(r.fuel) + ' t', t && f(t.r.fuel) + ' t');
+  h += row(T.pf.gm, f(r.GM, 2) + ' m', t && f(t.r.GM, 2) + ' m');
+  h += row(T.pf.gz, `${f(P.st.imo.maxGz, 2)} m (${f(P.st.imo.maxDeg)}°)`, t && `${f(t.st.imo.maxGz, 2)} m (${f(t.st.imo.maxDeg)}°)`);
+  h += row(T.pf.roll, f(P.roll, 1) + ' s', t && f(t.roll, 1) + ' s');
+  h += row(T.pf.imo, ok(P.st), t && ok(t.st));
+  h += '</tbody></table>';
+  return h;
+}
+function gzBlock(r, P) {
+  const imo = P.st.imo;
+  let h = `<h3>${T.gzT} ${imo.pass ? '<span class="wb-ok">✓</span>' : '<span class="wb-bad">✕</span>'}</h3>`;
+  h += `<div class="wb-legend"><span><i style="background:#0e9aa7"></i>GZ</span><span><i style="background:#c2410c"></i>GM</span><span><i style="background:#94a3b8"></i>0.2 m</span></div>`;
+  h += `<div class="wb-chartbox">${svgGZ(P.st.gz, r.GM, imo, { x: '°', y: 'GZ m', title: T.gzT })}</div><ul class="wb-checklist wb-imo">`;
+  imo.items.forEach((q) => { h += `<li class="${q.ok ? 'ok' : 'bad'}">${T.imoN[q.id]}: <b>${f(q.val, q.d)} ${q.unit}</b> (≥ ${f(q.min, q.d)})</li>`; });
+  h += `</ul><p class="hint">${imo.vanish ? T.gzVan + ' ' + f(imo.vanish) + '° · ' : ''}${T.gzNote}</p>`;
+  return h;
+}
+function showResults(r, P, twin) {
   const st = (v, l, hl) => `<div class="stat${hl ? ' hl' : ''}"><b>${v}</b><span>${l}</span></div>`;
+  const n = r.checks.length;
   let h = '<div class="grid kpis">' + st(f(r.disp) + ' t', T.disp, true) + st(f(r.h.T, 2) + ' m', T.draught) + st(f(r.Pinst / 1000, 1) + ' MW', T.power) +
     st(d.crewless ? T.unmanned : f(r.crew), T.crew) + st(f(r.GM, 2) + ' m', T.gm) + st(f(r.fuel) + ' t', T.fuel) + '</div>';
   h += `<p class="hint" style="margin-top:8px">${T.light} ${f(r.light)} t · ${T.cb} ${f(r.Cb, 3)} · ${T.lwl} ${f(r.h.Lwl, 1)} m · ${T.fn} ${f(r.Fn, 2)} · ${T.cruise} ${f(r.Pcr / 1000, 2)} MW · ${T.elec} ${r.nGen} × ${f(r.genEach)} kW · ${T.endur} ${f(r.endurance, 1)}</p>`;
   const fails = r.checks.filter((c) => !c.ok).length;
-  h += `<h3>${T.checks} ${fails ? `<span class="wb-bad">✕ ${fails}</span>` : '<span class="wb-ok">✓</span>'}</h3><ul class="wb-checklist">`;
-  r.checks.forEach((c) => { const fn = T.ck[c.id][c.ok ? 0 : 1]; h += `<li class="${c.ok ? (c.warn ? 'warn' : 'ok') : 'bad'}">${fn(r, c)}</li>`; });
+  const ckTitle = ko ? `점검 ${n}개` : `${n} checks`;
+  h += `<h3>${ckTitle} ${fails ? `<span class="wb-bad">✕ ${fails}</span>` : '<span class="wb-ok">✓</span>'}</h3><ul class="wb-checklist">`;
+  r.checks.forEach((c) => { h += `<li class="${c.ok ? (c.warn ? 'warn' : 'ok') : 'bad'}">${ckText(c, r)}</li>`; });
   h += '</ul>';
+  if (P) h += perfBlock(r, P, twin) + gzBlock(r, P);
   const G = { struct: r.W.struct, outfit: r.W.outfit, mach: r.W.mach, elec: r.W.elec, equip: r.W.equip, accom: r.W.accom, margin: r.W.margin, fuel: r.dwt.fuel, other: r.dw - r.dwt.fuel };
   const tot = Object.values(G).reduce((a, b) => a + b, 0);
   h += `<h3>${T.wb}</h3><div class="wb-bar">` + Object.entries(G).map(([k, v]) => `<span style="width:${(v / tot) * 100}%;background:${COLS[k]}" title="${T.groups[k]}: ${f(v)} t"></span>`).join('') + '</div>';
   h += '<div class="wb-legend">' + Object.entries(G).map(([k, v]) => `<span><i style="background:${COLS[k]}"></i>${T.groups[k]} <b>${f(v)} t</b></span>`).join('') + '</div>';
   h += `<p class="hint">${T.note}</p>`;
   $('out').innerHTML = h;
+  wireSpeedReader(r, twin);
   // Always-visible summary above the tabs: key numbers and the first problem to fix.
   const bad = r.checks.find((c) => !c.ok);
   const kp = (v, l) => `<span><b>${v}</b>${l}</span>`;
+  const allOk = ko ? `점검 ${n}개 모두 통과. 결과 탭에서 자세히 보기` : `All ${n} checks pass. See Results for details`;
   $('kpi').innerHTML = '<div class="wb-kpis">' + kp(f(r.disp) + ' t', T.k.disp) + kp(f(r.h.T, 2) + ' m', T.k.T) + kp(f(r.Pinst / 1000, 1) + ' MW', T.k.P) + kp(f(r.GM, 2) + ' m', 'GM') + '</div>' +
-    (bad ? `<div class="wb-fix bad">✕ ${T.ck[bad.id][1](r, bad)}</div>` : `<div class="wb-fix ok">✓ ${T.k.allOk}</div>`);
+    (bad ? `<div class="wb-fix bad">✕ ${ckText(bad, r)}</div>` : `<div class="wb-fix ok">✓ ${allOk}</div>`);
   const okN = r.checks.filter((c) => c.ok).length;
-  $('badge').innerHTML = `<b>${escapeHtml(d.name || '')}${d.num ? ' · ' + escapeHtml(d.num) : ''}</b><span>${f(r.disp)} t · ${f(d.L)} m · ${f(d.vmax)} kn · <em class="${okN === 7 ? 'ok' : 'bad'}">${okN === 7 ? '✓' : '✕'} ${okN}/7</em></span>` + (bad ? `<i class="wb-bfix">✕ ${T.short[bad.id]}</i>` : '');
+  $('badge').innerHTML = `<b>${escapeHtml(d.name || '')}${d.num ? ' · ' + escapeHtml(d.num) : ''}</b><span>${f(r.disp)} t · ${f(d.L)} m · ${f(d.vmax)} kn · <em class="${okN === n ? 'ok' : 'bad'}">${okN === n ? '✓' : '✕'} ${okN}/${n}</em></span>` + (bad ? `<i class="wb-bfix">✕ ${ckShort(bad)}</i>` : '');
+  showChallenge(r);
+}
+function wireSpeedReader(r, twin) {
+  const rg = $('spR'); if (!rg || !spCurves) return;
+  const box = $('spBox'), svg = box.querySelector('svg');
+  const vmaxC = spCurves[0].pts[spCurves[0].pts.length - 1].v;
+  const at = (pts, v) => { let i = 0; while (i < pts.length - 2 && pts[i + 1].v < v) i++; const a = pts[i], b = pts[i + 1]; return a.P + ((b.P - a.P) * (v - a.v)) / (b.v - a.v); };
+  const upd = () => {
+    const v = +rg.value; $('spV').textContent = f(v, 1);
+    const you = at(spCurves[spCurves.length - 1].pts, v), std = twin ? at(spCurves[0].pts, v) : null;
+    $('spOut').innerHTML = `${T.spNeed} <b>${f(you / 1000, 1)} MW</b>` + (std != null ? ` · ${T.spStd} ${f(std / 1000, 1)} MW` : '');
+    const ch = svgSpeedPower(spCurves, { inst: r.Pinst, vcr: d.vcr, vmax: d.vmax }, { x: '', y: '', title: '', inst: '' });
+    const dot = svg.querySelector('.c-dot'), dot2 = svg.querySelector('.c-dot2');
+    dot.setAttribute('cx', ch.X(Math.min(v, vmaxC))); dot.setAttribute('cy', ch.Y(you / 1000));
+    if (std != null) { dot2.setAttribute('cx', ch.X(Math.min(v, vmaxC))); dot2.setAttribute('cy', ch.Y(std / 1000)); }
+  };
+  rg.addEventListener('input', upd); upd();
 }
 function escapeHtml(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); }
 
 // ---------- 3D ----------
 const host = $('view');
-let S3 = null, mats = null, matsKey = '';
+let S3 = null, mats = null, matsKey = '', shipObj = null, lastR = null;
 try { S3 = createScene(host, host.dataset.root || '../'); } catch (e) { host.classList.add('nogl'); }
+
+function placeShip(r) {
+  if (!S3) return null;
+  if (matsKey !== d.paint) { mats = makeMaterials(d.paint, PAINTS); matsKey = d.paint; }
+  shipObj = buildShip(d, r, mats);
+  S3.setShip(shipObj, { L: d.L, B: d.B, D: d.D, T: r.h.T });
+  if (selSlot) markSel();
+  return shipObj;
+}
+function layoutCheck(r, ship) {
+  r.checks = r.checks.filter((c) => c.id !== 'layout');
+  if (!ship) return;
+  const cf = ship.userData.conflicts || [];
+  const what = (b) => (b.startsWith('item:') ? slotName(b.slice(5)) : T.where[b] || b);
+  const msg = cf.length ? cf.slice(0, 1).map((c) => (ko ? `${slotName(c.slot)} ↔ ${c.bad.map(what).join(', ')} 겹침.` : `${slotName(c.slot)} clashes with ${c.bad.map(what).join(', ')}.`)).join(' ') : '';
+  r.checks.push({ id: 'layout', ok: !cf.length, val: msg, warn: false });
+}
 
 let firstView = true;
 function rebuild() {
   const r = compute(d);
-  showResults(r);
+  lastR = r;
+  d._T = r.h.T;
+  // large-angle stability as a check, plus the performance card (and the standard-lines twin when lines are drawn)
+  const P = perfOf(d, r);
+  const bad = P.st.imo.items.filter((q) => !q.ok).map((q) => T.imoN[q.id]).join(', ');
+  r.checks.push({ id: 'imo', ok: P.st.imo.pass, val: bad, warn: false });
+  let twin = null;
+  if (d.lines) { const tr = standardTwin(d); twin = perfOf(Object.assign({}, d, { lines: undefined }), tr); }
+  lastPerf = P; lastTwin = twin;
+  const ship = placeShip(r);
+  layoutCheck(r, ship);
+  showResults(r, P, twin);
   writeHash();
-  if (!S3) return;
-  if (matsKey !== d.paint) { mats = makeMaterials(d.paint, PAINTS); matsKey = d.paint; }
-  const ship = buildShip(d, r, mats);
-  S3.setShip(ship, { L: d.L, B: d.B, D: d.D, T: r.h.T });
-  if (firstView) { S3.view('hero'); firstView = false; }
+  if (linesEd) { linesEd.draw(); linesEd.setCoefs(coefLine(P, twin)); }
+  if (S3 && firstView) { S3.view('hero'); firstView = false; }
+}
+function coefLine(P, twin) {
+  const c = P.coefs;
+  const one = `Cb ${f(c.Cb, 3)} · Cp ${f(c.Cp, 3)} · Cm ${f(c.Cm, 3)} · ${ko ? '필요 출력' : 'power'} <b>${f(P.r.Pinst / 1000, 1)} MW</b>`;
+  if (!twin) return one;
+  const dp = (P.r.Pinst / twin.r.Pinst - 1) * 100;
+  return one + ` <span class="${dp <= 0 ? 'wb-ok' : 'wb-bad'}">(${dp <= 0 ? '' : '+'}${f(dp, 1)}% ${ko ? '표준 대비' : 'vs standard'})</span>`;
 }
 let tm;
 const schedule = () => { clearTimeout(tm); tm = setTimeout(rebuild, 120); };
 
-$('form').addEventListener('input', () => { fromForm(); schedule(); });
-$('form').addEventListener('change', () => { fromForm(); schedule(); });
+$('form').addEventListener('input', (e) => { if (e.target.closest('#sizer, #chal, #lines')) return; fromForm(); schedule(); });
+$('form').addEventListener('change', (e) => {
+  if (e.target.closest('#sizer, #chal, #lines')) return;
+  if (e.target.id === 'hull') delete d.lines;
+  fromForm(); schedule();
+});
 $('presets').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-p]'); if (!b) return;
   const keep = { name: d.name, num: d.num };
-  d = JSON.parse(JSON.stringify(PRESETS[b.dataset.p])); Object.assign(d, keep);
+  d = JSON.parse(JSON.stringify(PRESETS[b.dataset.p])); Object.assign(d, keep); d.off = {};
   document.querySelectorAll('#presets button').forEach((x) => x.classList.toggle('on', x === b));
   toForm(); firstView = true; rebuild();
 });
+
+// ---------- hull lines ----------
+let linesEd = null;
+if ($('lines')) {
+  linesEd = createLinesEditor($('lines'), () => d, (ln, end) => {
+    d.lines = ln;
+    if (end) { rebuild(); return; }
+    // while dragging: redraw the 3D hull quickly with the last weights, full numbers when the finger lifts
+    if (lastR && S3) { const r = compute(Object.assign({}, d, { _fast: true })); placeShip(r); }
+  }, T);
+  const rs = $('linesReset');
+  if (rs) rs.addEventListener('click', () => { delete d.lines; rebuild(); });
+}
+
+// ---------- drag equipment on the 3D ship ----------
+let selSlot = null, dragging = null;
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+function hitSlot(e) {
+  const rc = S3.renderer.domElement.getBoundingClientRect();
+  ndc.set(((e.clientX - rc.left) / rc.width) * 2 - 1, -((e.clientY - rc.top) / rc.height) * 2 + 1);
+  ray.setFromCamera(ndc, S3.camera);
+  const hits = shipObj ? ray.intersectObject(shipObj, true) : [];
+  const h = hits.find((q) => q.object.userData.slot && MOVABLE.includes(q.object.userData.slot));
+  return h ? h.object.userData.slot : null;
+}
+function deckX(e, y) {
+  const rc = S3.renderer.domElement.getBoundingClientRect();
+  ndc.set(((e.clientX - rc.left) / rc.width) * 2 - 1, -((e.clientY - rc.top) / rc.height) * 2 + 1);
+  ray.setFromCamera(ndc, S3.camera);
+  const pl = new THREE.Plane(new THREE.Vector3(0, 1, 0), -y), pt = new THREE.Vector3();
+  return ray.ray.intersectPlane(pl, pt) ? pt.x + d.L / 2 : null;
+}
+function markSel() {
+  const box = $('sel'); if (!box) return;
+  if (!selSlot || !shipObj || !(shipObj.userData.items || []).some((q) => q.slot === selSlot)) { box.hidden = true; selSlot = null; return; }
+  const id = d.eq[selSlot]; box.hidden = false;
+  box.querySelector('b').textContent = `${slotName(selSlot)} · ${L(ITEMS[id] || ITEMS.none)}`;
+}
+if (S3) {
+  const cv = S3.renderer.domElement;
+  cv.addEventListener('pointerdown', (e) => {
+    const slot = hitSlot(e); if (!slot) return;
+    const it = shipObj.userData.items.find((q) => q.slot === slot);
+    const y = shipObj.userData.deckZ((it.a + it.b) / 2) - (d._T || 0);
+    const x0 = deckX(e, y); if (x0 == null) return;
+    dragging = { slot, y, x0, off0: (d.off || {})[slot] || 0, moved: false, id: e.pointerId };
+    selSlot = slot; markSel();
+    S3.controls.enabled = false; cv.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  let raf = 0;
+  cv.addEventListener('pointermove', (e) => {
+    if (!dragging) { cv.style.cursor = hitSlot(e) ? 'move' : ''; return; }
+    const x = deckX(e, dragging.y); if (x == null) return;
+    d.off = d.off || {};
+    d.off[dragging.slot] = Math.max(-d.L, Math.min(d.L, dragging.off0 + (x - dragging.x0)));
+    dragging.moved = true;
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; const sh = placeShip(lastR); layoutCheck(lastR, sh); });
+  });
+  const end = () => { if (!dragging) return; const mv = dragging.moved; dragging = null; S3.controls.enabled = true; if (mv) rebuild(); };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+}
+const nudge = (dx) => { if (!selSlot) return; d.off = d.off || {}; d.off[selSlot] = ((d.off[selSlot] || 0) + dx); rebuild(); };
+if ($('sel')) {
+  $('selFwd').addEventListener('click', () => nudge(1));
+  $('selAft').addEventListener('click', () => nudge(-1));
+  $('selReset').addEventListener('click', () => { if (selSlot && d.off) delete d.off[selSlot]; rebuild(); });
+  $('selClose').addEventListener('click', () => { selSlot = null; markSel(); });
+}
+const autoBtn = $('autoArr');
+if (autoBtn) autoBtn.addEventListener('click', () => { d.off = {}; selSlot = null; markSel(); rebuild(); });
+
+// ---------- find a size ----------
+function sizerInfo() { const el = $('szInfo'); if (el) el.textContent = T.sz.uses(d); }
+if ($('szGo')) {
+  $('szGo').addEventListener('click', async () => {
+    const btn = $('szGo'), out = $('szOut'); btn.disabled = true; btn.textContent = T.sz.run;
+    out.innerHTML = '<div class="wb-prog"><i id="szBar"></i></div>';
+    const base = JSON.parse(JSON.stringify(d)); delete base.off;
+    const res = await findSizes(base, (p) => { const b = $('szBar'); if (b) b.style.width = Math.round(p * 100) + '%'; });
+    btn.disabled = false; btn.textContent = T.sz.btn;
+    if (!res.length) { out.innerHTML = `<p class="wb-bad">${T.sz.none}</p>`; return; }
+    out.innerHTML = '<div class="wb-sizes">' + res.map((h, i) => `<div class="wb-size"><b>${T.sz[h.shape]}</b><span>${f(h.d.L)} × ${f(h.d.B, 1)} × ${f(h.d.D, 1)} m</span><span>${f(h.r.disp)} t · ${f(h.r.Pinst / 1000, 1)} MW · GM ${f(h.r.GM, 2)} m</span><button type="button" class="ghost" data-sz="${i}">${T.sz.use}</button></div>`).join('') + '</div>';
+    out.querySelectorAll('[data-sz]').forEach((b) => b.addEventListener('click', () => {
+      const h = res[+b.dataset.sz]; Object.assign(d, { L: h.d.L, B: h.d.B, D: h.d.D }); d.off = {};
+      toForm(); firstView = true; rebuild();
+      if (window.ntTrack) window.ntTrack('wb_size_use');
+    }));
+    if (window.ntTrack) window.ntTrack('wb_size_find');
+  });
+}
+
+// ---------- challenges ----------
+function showChallenge(r) {
+  sizerInfo();
+  const box = $('chal'); if (!box) return;
+  const B = bests();
+  if (!chal) {
+    box.innerHTML = `<p class="hint">${T.ch.pick}</p><div class="wb-chlist">` + Object.entries(CHALLENGES).map(([id, c]) => {
+      const b = B[id];
+      return `<button type="button" class="wb-chbtn" data-ch="${id}"><b>${L(c)}</b><span>${L(c.goal)}</span><em>${T.ch.best}: ${b ? f(b.score, c.d) + ' ' + c.unit : T.ch.none}</em></button>`;
+    }).join('') + '</div>';
+    $('chalBar').hidden = true;
+    return;
+  }
+  const j = judge(chal, d, r), c = j.c, b = B[chal];
+  const sc = f(j.score, c.d) + ' ' + c.unit;
+  box.innerHTML = `<div class="wb-chhead"><b>${L(c)}</b><span>${L(c.goal)}</span></div><ul class="wb-checklist">` +
+    j.rules.map((x) => `<li class="${x.ok ? 'ok' : 'bad'}">${L(x.q)}</li>`).join('') + `<li class="${j.checksOk ? 'ok' : 'bad'}">${T.ch.checks}</li></ul>` +
+    `<div class="wb-chscore"><span>${T.ch.score}</span><b class="${j.valid ? '' : 'off'}">${sc}</b><em>${T.ch.best}: ${b ? f(b.score, c.d) + ' ' + c.unit : T.ch.none}</em></div>` +
+    `<p class="hint">💡 ${L(c.tip)}</p><div class="actions"><button type="button" id="chSave"${j.valid ? '' : ' disabled'}>${T.ch.save}</button><button type="button" class="ghost" id="chShare">${T.ch.share}</button><button type="button" class="ghost" id="chCard"${j.valid ? '' : ' disabled'}>${T.ch.card}</button><button type="button" class="ghost" id="chQuit">${T.ch.quit}</button></div><p class="hint" id="chMsg">${j.valid ? '' : T.ch.invalid}</p>`;
+  const bar = $('chalBar'); bar.hidden = false;
+  bar.innerHTML = `<b>${L(c)}</b> <span class="${j.valid ? 'ok' : 'bad'}">${j.valid ? '✓' : '✕'} ${sc}</span>`;
+  $('chSave').addEventListener('click', () => {
+    const nb = saveBest(chal, j.score, location.hash, d.name);
+    if (nb) showChallenge(r);
+    $('chMsg').textContent = nb ? '🏆 ' + T.ch.saved : T.ch.notBest;
+    if (window.ntTrack) window.ntTrack('wb_challenge_save', { challenge: chal });
+  });
+  $('chShare').addEventListener('click', () => {
+    const txt = T.ch.shareText(L(c), sc) + ' ' + location.href;
+    if (navigator.share) navigator.share({ text: txt }).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    $('chMsg').textContent = T.ch.copied;
+  });
+  $('chCard').addEventListener('click', () => scoreCard(L(c), sc));
+  $('chQuit').addEventListener('click', () => { chal = null; writeHash(); showChallenge(r); });
+}
+if ($('chal')) $('chal').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-ch]'); if (!b) return;
+  chal = b.dataset.ch; const c = CHALLENGES[chal];
+  const keep = { name: d.name, num: d.num };
+  d = JSON.parse(JSON.stringify(PRESETS[c.start])); Object.assign(d, keep, c.fix || {}); d.off = {};
+  toForm(); firstView = true; rebuild();
+  if (window.ntTrack) window.ntTrack('wb_challenge_start', { challenge: chal });
+});
+if ($('chalBar')) $('chalBar').addEventListener('click', () => openTab(1));
+function scoreCard(name, sc) {
+  if (!S3) return;
+  const img = new Image();
+  img.onload = () => {
+    const w = 1200, h = 630, cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d');
+    const k = Math.max(w / img.width, h / img.height); g.drawImage(img, (w - img.width * k) / 2, (h - img.height * k) / 2, img.width * k, img.height * k);
+    const grd = g.createLinearGradient(0, 0, 0, h); grd.addColorStop(0, 'rgba(11,37,69,.85)'); grd.addColorStop(0.45, 'rgba(11,37,69,0)'); g.fillStyle = grd; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#fff'; g.font = '700 34px system-ui,sans-serif'; g.fillText(name, 48, 70);
+    g.font = '800 78px system-ui,sans-serif'; g.fillText(sc, 48, 160);
+    g.font = '600 28px system-ui,sans-serif'; g.fillText(`${d.name || ''} ${d.num ? '· ' + d.num : ''}  ${f(lastR.disp)} t · ${f(d.L)} m · ${f(d.vmax)} kn`, 48, 205);
+    g.font = '600 24px system-ui,sans-serif'; g.fillStyle = 'rgba(255,255,255,.85)'; g.fillText('navaltool.com/warship-builder', 48, h - 36);
+    const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = 'warship-challenge.png'; a.click();
+  };
+  img.src = S3.snapshot(1.5);
+}
 
 // tabs: keep every control one tap away, right under the 3D view
 function openTab(n) {
   document.querySelectorAll('.wb-tabs [data-tab]').forEach((b) => { const on = b.dataset.tab === String(n); b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
   document.querySelectorAll('.wb-pane').forEach((p) => p.classList.toggle('on', p.dataset.pane === String(n)));
+  $('form').hidden = String(n) === '5';
   const panel = document.querySelector('.wb-panel');
   if (panel && panel.scrollHeight > panel.clientHeight) panel.scrollTop = 0;
   // Phone: if the tab bar is pinned under the view, bring the start of the new tab right under it.
