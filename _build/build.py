@@ -493,6 +493,19 @@ def ld_json(out, path, sect, title, desc, lang):
     items = [main] + ([{"@type": "BreadcrumbList", "itemListElement": crumbs}] if len(crumbs) > 1 else [])
     return _json.dumps({"@context": "https://schema.org", "@graph": items}, ensure_ascii=False).replace("</", "<\\/")
 
+# Search engines: keep thin auto-made pages out of the index so Google spends its crawl on the pages that matter (2026-12-19).
+# Pages still open and stay linked; they get noindex and leave the sitemap and the hreflang pairs.
+#  - Korean copies of the auto-made pages (each holiday country, port, route); the Korean directory pages stay indexed
+#  - holiday pages of landlocked countries and tiny territories, in both languages (no sea port to plan for)
+HOL_NOINDEX = set("AF AD AM AT AZ BY BT BO BW BF BI CF TD CZ ET HU KZ XK KG LA LS LI LU MW ML MD MN NE MK NP PY RW SM RS SK SS CH TJ UG UZ VA ZM ZW "
+                  "SZ TM AX CC CX NF NU PN SJ TK EH".split())
+NOINDEX = set()
+def is_noindex(path, lang):
+    parts = path.split("/")
+    if len(parts) == 3 and parts[0] in ("port-holidays", "ports", "sea-distance") and parts[2] == "index.html":
+        if lang == "ko": return True
+        if parts[0] == "port-holidays" and parts[1] in HOL_NOINDEX_SLUGS: return True
+    return False
 def page(path, title, desc, body, lang="en"):
     """path is the English path; Korean pages live under ko/."""
     out = path if lang == "en" else "ko/" + path
@@ -555,6 +568,12 @@ def page(path, title, desc, body, lang="en"):
     og_img = og_image(sect, lang)
     ld = ld_json(out, path, sect, title, desc, lang)
     toollinks = "".join(f'<a href="{home}{tl[0]}">{tl[6 if lang == "en" else 7][0]}</a>' for tl in LISTED)
+    noidx = is_noindex(path, lang)
+    if noidx: NOINDEX.add(out)
+    pair = not is_noindex(path, "en") and not is_noindex(path, "ko")
+    alt_tags = ('\n<meta name="robots" content="noindex, follow">' if noidx else "") + (
+        f'\n<link rel="alternate" hreflang="en" href="{url_of(path)}">\n<link rel="alternate" hreflang="ko" href="{url_of("ko/" + path)}">'
+        f'\n<link rel="alternate" hreflang="x-default" href="{url_of(path)}">' if pair else "")
     PAGES[out] = f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -563,10 +582,7 @@ def page(path, title, desc, body, lang="en"):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#0b2545">
-<link rel="canonical" href="{url_of(out)}">
-<link rel="alternate" hreflang="en" href="{url_of(path)}">
-<link rel="alternate" hreflang="ko" href="{url_of("ko/" + path)}">
-<link rel="alternate" hreflang="x-default" href="{url_of(path)}">
+<link rel="canonical" href="{url_of(out)}">{alt_tags}
 <link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -685,6 +701,7 @@ WD = {"en": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], "ko": ["일", "�
 WDF = {"en": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "ko": ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"]}
 MON = {"en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "ko": [f"{i}월" for i in range(1, 13)]}
 HOL_POP = ["CN", "US", "SG", "KR", "JP", "NL", "DE", "AE", "IN", "SA", "BR", "GB", "VN", "TR", "EG", "AU"]
+HOL_NOINDEX_SLUGS = {HOLC[c]["slug"] for c in HOL_NOINDEX if c in HOLC}
 def hname(cc, lang): return HOLC[cc]["en" if lang == "en" else "ko"]
 def hol_sorted(lang): return sorted(HOLC, key=lambda c: hname(c, lang).lower())
 def wk_text(wk, lang):
@@ -1185,7 +1202,7 @@ for old, new in MOVED.items():
                  f'<meta http-equiv="refresh" content="0; url={u}"><script>location.replace("{u}"+location.hash)</script></head>'
                  f'<body><p>This page moved to <a href="{u}">{u}</a>.</p></body></html>\n')
 
-urls = ["https://%s/%s" % (SITE, p[:-10] if p.endswith("index.html") else p) for p in PAGES]
+urls = ["https://%s/%s" % (SITE, p[:-10] if p.endswith("index.html") else p) for p in PAGES if p not in NOINDEX]
 # Korea this week (/korea/) is hand-written static HTML, not generated here
 urls += ["https://%s/korea/%s" % (SITE, f.name.replace("index.html", "")) for f in sorted((ROOT / "korea").glob("*.html"))]
 # One Stroke River (/game/ink-river/) is a hand-written single-file game
