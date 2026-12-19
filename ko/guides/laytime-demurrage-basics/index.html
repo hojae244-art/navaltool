@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>정박 기간과 체선료 기초: NOR, SHINC, SHEX, 조출료 | NavalTool</title>
+<title>정박 기간(레이타임)과 체선료 계산하는 법: NOR, SHINC, SHEX, 조출료 | NavalTool</title>
 <meta name="description" content="항해용선의 정박 기간 계산법, 약어 뜻, 정박 기간 계산서 검토 순서.">
 <meta name="theme-color" content="#0b2545">
 <link rel="canonical" href="https://navaltool.com/ko/guides/laytime-demurrage-basics/">
@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="ko" href="https://navaltool.com/ko/guides/laytime-demurrage-basics/">
 <link rel="alternate" hreflang="x-default" href="https://navaltool.com/guides/laytime-demurrage-basics/">
 <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="정박 기간과 체선료 기초: NOR, SHINC, SHEX, 조출료 | NavalTool">
+<meta property="og:title" content="정박 기간(레이타임)과 체선료 계산하는 법: NOR, SHINC, SHEX, 조출료 | NavalTool">
 <meta property="og:description" content="항해용선의 정박 기간 계산법, 약어 뜻, 정박 기간 계산서 검토 순서.">
 <meta property="og:url" content="https://navaltool.com/ko/guides/laytime-demurrage-basics/">
 <meta property="og:type" content="article">
@@ -21,10 +21,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="정박 기간과 체선료 기초: NOR, SHINC, SHEX, 조출료 | NavalTool">
+<meta name="twitter:title" content="정박 기간(레이타임)과 체선료 계산하는 법: NOR, SHINC, SHEX, 조출료 | NavalTool">
 <meta name="twitter:description" content="항해용선의 정박 기간 계산법, 약어 뜻, 정박 기간 계산서 검토 순서.">
 <meta name="twitter:image" content="https://navaltool.com/assets/og/laytime-calculator-ko.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "정박 기간과 체선료 기초: NOR, SHINC, SHEX, 조출료", "description": "항해용선의 정박 기간 계산법, 약어 뜻, 정박 기간 계산서 검토 순서.", "url": "https://navaltool.com/ko/guides/laytime-demurrage-basics/", "inLanguage": "ko", "image": "https://navaltool.com/assets/og/laytime-calculator-ko.jpg", "author": {"@type": "Organization", "name": "NavalTool", "url": "https://navaltool.com/"}, "publisher": {"@type": "Organization", "name": "NavalTool", "url": "https://navaltool.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "NavalTool", "item": "https://navaltool.com/ko/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://navaltool.com/ko/guides/"}, {"@type": "ListItem", "position": 3, "name": "정박 기간과 체선료 기초: NOR, SHINC, SHEX, 조출료", "item": "https://navaltool.com/ko/guides/laytime-demurrage-basics/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "정박 기간(레이타임)과 체선료 계산하는 법: NOR, SHINC, SHEX, 조출료", "description": "항해용선의 정박 기간 계산법, 약어 뜻, 정박 기간 계산서 검토 순서.", "url": "https://navaltool.com/ko/guides/laytime-demurrage-basics/", "inLanguage": "ko", "image": "https://navaltool.com/assets/og/laytime-calculator-ko.jpg", "author": {"@type": "Organization", "name": "NavalTool", "url": "https://navaltool.com/"}, "publisher": {"@type": "Organization", "name": "NavalTool", "url": "https://navaltool.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "NavalTool", "item": "https://navaltool.com/ko/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://navaltool.com/ko/guides/"}, {"@type": "ListItem", "position": 3, "name": "정박 기간(레이타임)과 체선료 계산하는 법: NOR, SHINC, SHEX, 조출료", "item": "https://navaltool.com/ko/guides/laytime-demurrage-basics/"}]}]}</script>
 <link rel="stylesheet" href="../../../assets/style.css">
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -45,7 +45,7 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <nav><a href="../../../ko/sea-distance/">해상 거리</a><a href="../../../ko/container-load/">컨테이너 적재</a><a href="../../../ko/game/">보트 게임</a><a href="../../../ko/warship-builder/">나만의 함정 만들기</a><a href="../../../ko/tools/">전체 도구</a><a href="../../../ko/guides/" class="on">가이드</a><a href="../../../ko/excel/">엑셀</a><a href="../../../ko/log/">제작 기록</a><a class="lang" href="../../../guides/laytime-demurrage-basics/" hreflang="en">English</a></nav>
 </div></header>
 <main>
-<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../../../ko/">NavalTool</a> / <a href="../../../ko/guides/">가이드</a></div><h1>정박 기간과 체선료 기초: NOR, SHINC, SHEX, 조출료 쉽게 이해하기</h1><p class="lead">항해용선에서 정박 기간(laytime)을 어떻게 계산하는지, 자주 쓰는 약어는 무슨 뜻인지, 정박 기간 계산서를 한 줄씩 어떻게 검토하는지 순서대로 설명합니다.</p><div class="badges"><span class="badge cat">가이드</span><span class="badge">2026년 12월 갱신</span><span class="badge">출처 표기</span></div></div></section>
+<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="../../../ko/">NavalTool</a> / <a href="../../../ko/guides/">가이드</a></div><h1>정박 기간(레이타임)과 체선료 계산하는 법: NOR, SHINC, SHEX, 조출료</h1><p class="lead">항해용선에서 정박 기간(laytime)을 어떻게 계산하는지, 자주 쓰는 약어는 무슨 뜻인지, 정박 기간 계산서를 한 줄씩 어떻게 검토하는지 순서대로 설명합니다.</p><div class="badges"><span class="badge cat">가이드</span><span class="badge">2026년 12월 갱신</span><span class="badge">출처 표기</span></div></div></section>
 <div class="wrap">
 <article class="prose">
 <p class="meta">2026년 12월 업데이트</p>

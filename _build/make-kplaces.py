@@ -120,13 +120,20 @@ def now_link(a):
     return f'now.html#ll={a["lat"]},{a["lng"]}&amp;n={quote(a["en"])}'
 
 
+# Neighborhood pages share most of their layout, so only the best-known areas stay in search results (2026-12-19);
+# the rest still open and stay linked from neighborhoods.html but carry noindex and leave the sitemap.
+INDEXED = {"myeongdong", "hongdae", "gangnam", "itaewon", "insadong", "bukchon", "seongsu", "gwangjang", "namsan", "jamsil", "yeouido",
+           "haeundae", "gamcheon", "nampo", "gwangalli", "jejucity", "seogwipo", "seongsan"}
+
+
 def page(a):
     c = CITY[a["city"]]
     url = f'https://navaltool.com/korea/{a["slug"]}.html'
     title = f'{a["en"]}, {c}: what to do, what\'s on this week, how to get there | Korea this week'
     desc = f'{a["blurb"]} What\'s on this week, how busy it is now, the nearest stations and practical tips.'[:300]
     b = head(title, desc, url, [{"@type": "ListItem", "position": 3, "name": "Neighborhoods", "item": "https://navaltool.com/korea/neighborhoods.html"},
-                                {"@type": "ListItem", "position": 4, "name": a["en"], "item": url}], CSS, "TouristDestination")
+                                {"@type": "ListItem", "position": 4, "name": a["en"], "item": url}], CSS, "TouristDestination",
+             noindex=a["slug"] not in INDEXED)
     b += nav_with_links() + "\n"
     b += f'<p class="mut"><a href="neighborhoods.html">Neighborhoods</a> › {c}</p>\n'
     b += f'<h1>{esc(a["en"])}<span class="ko" lang="ko">{esc(a["ko"])}</span></h1>\n<p>{esc(a["blurb"])}</p>\n'

@@ -17,7 +17,7 @@ def esc(s):
     return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
-def head(title, desc, url, crumb, extra_css="", ldtype="WebPage"):
+def head(title, desc, url, crumb, extra_css="", ldtype="WebPage", noindex=False):
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": ldtype, "name": title.split(" | ")[0][:110], "description": desc, "url": url, "inLanguage": "en",
          "isPartOf": {"@type": "WebSite", "name": "NavalTool", "url": "https://navaltool.com/"}},
@@ -26,6 +26,7 @@ def head(title, desc, url, crumb, extra_css="", ldtype="WebPage"):
             {"@type": "ListItem", "position": 2, "name": "Korea this week", "item": "https://navaltool.com/korea/"}] + crumb}]}
     return (f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
             f'<title>{esc(title)}</title>\n<meta name="description" content="{esc(desc)}">\n<link rel="canonical" href="{url}">\n'
+            + ('<meta name="robots" content="noindex, follow">\n' if noindex else '') +
             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
             f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website">\n'
             '<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">\n'

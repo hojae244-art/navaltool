@@ -1152,3 +1152,5 @@ main span.f{overflow-wrap:anywhere}
 .xpr{font-size:22px;font-weight:800;color:#0b2545}
 .xbund{margin-top:22px}.xsave{font-size:12px;font-weight:700;color:#fff;background:#e07b00;border-radius:999px;padding:2px 8px}
 .xfaq{margin-top:26px}.xfaq details{border-bottom:1px solid #e6ecf2;padding:10px 0}.xfaq summary{cursor:pointer;font-weight:700}.xfaq p{margin:8px 0 0;line-height:1.55}
+.sd-table .sd-g th{background:var(--line-2,#eef2f6);text-align:left;font-weight:700}
+.sd-more{margin:8px 0}.sd-more summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--accent,#0b6bcb)}
