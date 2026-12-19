@@ -21,7 +21,7 @@ export function formCoefs(parts, h) {
   const Cm = Am / Math.max(1e-6, B * h.T), Cp = vol / Math.max(1e-6, Am * L), Cb = vol / Math.max(1e-6, L * B * h.T);
   const Cwp = Math.min(0.95, (h.Awp / n) / Math.max(1e-6, L * B));
   // LCB as % of Lwl from amidships, positive forward (Holtrop's sign)
-  const xa = p.x0 + Math.max(0, (p.L - L) * 0.02), lcb = ((h.LCB - (xa + L / 2)) / L) * 100;
+  const xa = p.lwlAt ? p.x0 + p.lwlAt(h.T - p.z0)[0] : p.x0 + Math.max(0, (p.L - L) * 0.02), lcb = ((h.LCB - (xa + L / 2)) / L) * 100;
   return { L, B, T: h.T, vol, Am, AT, Cm, Cp, Cb, Cwp, lcb, S: h.S / n };
 }
 

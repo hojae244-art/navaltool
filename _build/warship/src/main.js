@@ -7,6 +7,7 @@ import { createScene } from './scene.js';
 import { performance as perfOf, speedCurve, speedAtPower, standardTwin } from './perf.js';
 import { findSizes } from './size.js';
 import { createLinesEditor, encodeLines, decodeLines } from './lines.js';
+import { createFormEditor, encodeForm, decodeForm } from './formed.js';
 import { CHALLENGES, judge, bests, saveBest } from './challenge.js';
 import { svgSpeedPower, svgGZ } from './charts.js';
 
@@ -37,6 +38,24 @@ const T = ko ? {
   where: { house: '상부구조', hangar: '격납고', flight: '비행갑판', edge: '갑판 밖' },
   imoN: { a30: '0~30° 면적', a40: '0~40° 면적', a3040: '30~40° 면적', gz30: '30° 이상에서 GZ', amax: '최대 GZ 각도', gm: '초기 GM' },
   lnPlan: '수선 모양 (위에서)', lnPlanHint: '점을 위아래로 끌기', lnProf: '옆모습', lnProfHint: '선수 경사·선수 현호·선미 들림', lnBody: '정면 선도 (단면)', lnBodyHint: '점을 좌우로 끌기: 단면 비대도·플레어',
+  fm: {
+    Cp: '주형계수 Cp', CpTip: '배수 부피 ÷ (중앙단면 면적 × 수선 길이). 낮을수록 양 끝이 가늘어져 고속에 유리하지만 배수량이 줄어듭니다.',
+    Cm: '중앙단면계수 Cm', CmTip: '중앙단면 면적 ÷ (폭 × 흘수). 클수록 빌지가 각지고 바닥이 평평해집니다.',
+    lcb: '부심 위치 LCB', lcbTip: '수선 길이 중앙에서 부력 중심까지의 거리, 수선 길이의 %. 앞쪽이 +입니다. 고속선일수록 뒤쪽(−)이 유리합니다.',
+    cwp: '수선면적계수 Cwp', cwpTip: '수선면 면적 ÷ (수선 길이 × 폭). 클수록 초기 복원성(BM)이 커집니다. 자동이면 단면적 곡선에 맞춰 정해집니다.',
+    iE: '선수 입사각', iETip: '선수에서 설계 수선이 중심선과 이루는 반각. 자동이면 Holtrop의 추정식으로 정합니다.',
+    wT: '트랜섬 폭 (수선, ×폭)', wTTip: '선미 끝 설계 수선의 폭을 최대 폭에 대한 비로 나타낸 값입니다.',
+    tT: '트랜섬 잠김 (×흘수)', tTTip: '트랜섬 아래 끝이 수면 아래로 잠긴 깊이를 흘수에 대한 비로 나타낸 값입니다. 고속선일수록 큽니다.',
+    flare: '플레어', auto: '자동', lock: '계수 유지 (점을 끌면 나머지가 맞춰 바뀜)',
+    fit: '속력에 맞추기', clear: '끈 점 지우기', reset: '처음 값으로', csv: '오프셋 표 CSV', obj: '3D 선체 OBJ (라이노용)',
+    pSac: '단면적 곡선', pSacHint: '점을 위아래로: 그 자리 부피', pPlanHint: '점을 위아래로: 수선 폭', pProfHint: '선수 경사·현호·트랜섬·선수 밑', pBodyHint: '점을 좌우로: 단면 비대도',
+    dashed: '점선은 자동 선형', iEs: '입사각', colT: '목표', colD: '설계 수선', colL: '만재 흘수', Tcol: '흘수',
+    cwpMiss: (v) => `이 Cp와 트랜섬으로는 Cwp를 정한 값으로 만들 수 없어 ${v}로 두었습니다. 입사각을 줄이거나 트랜섬 폭을 줄여 보세요.`,
+    fitDone: (fn, cp, lcb) => `프루드 수 ${fn}에 맞춰 Cp ${cp}, LCB ${lcb}%로 바꿨습니다. 공개된 설계 지침의 일반적인 경향이라 출발점으로 쓰세요.`,
+    limit: '계수를 지키면서 바꿀 수 있는 곳까지만 움직였어요. 더 바꾸려면 위의 Cp나 LCB를 직접 바꾸거나 "계수 유지"를 끄세요.',
+    fairOk: '매끈함 점검: 수선 6개 모두 굴곡 없이 이어집니다.', fairBad: (w) => `매끈함 점검: ${w} 높이의 수선에 굴곡이 있습니다. 끈 점을 조금 되돌려 보세요.`
+  },
+  spStd2: '자동 선형', perfStd2: '자동 선형', legacy: '예전 방식',
   lnAft: '선미', lnFwd: '선수', lnStern: '선미', lnBow: '선수', lnAftSt: '선미 쪽 단면', lnFwdSt: '선수 쪽 단면',
   sp: '속력–마력 곡선', spYou: '내 함형', spStd: '표준 함형', spInst: '설치 출력', spAt: '속력', spNeed: '필요 출력', perfT: '기본 성능', perfStd: '표준 함형', perfYou: '내 함형',
   pf: { disp: '만재 배수량', T: '흘수', cb: '방형계수 Cb', cp: '주형계수 Cp', cm: '중앙단면계수 Cm', S: '침수 표면적', Pt: '최고 속력 필요 출력', vSame: '같은 엔진으로 낼 수 있는 속력', fuel: '항속에 필요한 연료', gm: 'GM', gz: '최대 GZ (각도)', roll: '횡동요 주기', imo: 'IMO 복원성', pass: '통과', fail: '미달' },
@@ -69,6 +88,24 @@ const T = ko ? {
   where: { house: 'the deckhouse', hangar: 'the hangar', flight: 'the flight deck', edge: 'the deck edge' },
   imoN: { a30: 'area 0–30°', a40: 'area 0–40°', a3040: 'area 30–40°', gz30: 'GZ at 30° or more', amax: 'angle of max. GZ', gm: 'initial GM' },
   lnPlan: 'Waterline (top view)', lnPlanHint: 'drag the dots up or down', lnProf: 'Profile (side view)', lnProfHint: 'bow rake, sheer, stern rise', lnBody: 'Body plan (sections)', lnBodyHint: 'drag sideways: section fullness and flare',
+  fm: {
+    Cp: 'Prismatic coefficient Cp', CpTip: 'Displaced volume ÷ (midship area × waterline length). Lower means finer ends, better at high speed, but less displacement.',
+    Cm: 'Midship coefficient Cm', CmTip: 'Midship section area ÷ (beam × draught). Higher means a harder bilge and a flatter bottom.',
+    lcb: 'Centre of buoyancy LCB', lcbTip: 'Distance from mid-waterline to the centre of buoyancy, % of waterline length, forward positive. Fast ships favour aft (−).',
+    cwp: 'Waterplane coefficient Cwp', cwpTip: 'Waterplane area ÷ (waterline length × beam). Higher gives more initial stability (BM). On automatic it follows the sectional-area curve.',
+    iE: 'Entrance half-angle', iETip: 'Half-angle of the design waterline at the stem. On automatic it uses the Holtrop estimate.',
+    wT: 'Transom width (waterline, × beam)', wTTip: 'Width of the design waterline at the transom, as a fraction of the beam.',
+    tT: 'Transom immersion (× draught)', tTTip: 'How deep the bottom of the transom sits below the waterline, as a fraction of the draught. Faster ships have more.',
+    flare: 'Flare', auto: 'auto', lock: 'Keep coefficients (dragging a dot re-solves the rest)',
+    fit: 'Fit to speed', clear: 'Clear dragged dots', reset: 'Start values', csv: 'Offset table CSV', obj: '3D hull OBJ (for Rhino)',
+    pSac: 'Sectional-area curve', pSacHint: 'drag up or down: volume there', pPlanHint: 'drag up or down: waterline width', pProfHint: 'bow rake, sheer, transom, forefoot', pBodyHint: 'drag sideways: section fullness',
+    dashed: 'dashed: automatic hull', iEs: 'Entrance', colT: 'Target', colD: 'Design WL', colL: 'Loaded', Tcol: 'Draught',
+    cwpMiss: (v) => `This Cp and transom cannot reach the Cwp you set, so it is ${v}. Try a smaller entrance angle or a narrower transom.`,
+    fitDone: (fn, cp, lcb) => `Set Cp ${cp} and LCB ${lcb}% for Froude number ${fn}. These follow general trends in published design guidance; use them as a starting point.`,
+    limit: 'The dot stopped where the rest of the hull can still keep the coefficients. To go further, change Cp or LCB above, or turn off "Keep coefficients".',
+    fairOk: 'Fairness check: all 6 waterlines run without a wiggle.', fairBad: (w) => `Fairness check: the waterline at ${w} wiggles. Move a dragged dot back a little.`
+  },
+  spStd2: 'Automatic hull', perfStd2: 'Automatic hull', legacy: 'older hull',
   lnAft: 'Stern', lnFwd: 'Bow', lnStern: 'Stern', lnBow: 'Bow', lnAftSt: 'aft sections', lnFwdSt: 'forward sections',
   sp: 'Speed–power curve', spYou: 'Your lines', spStd: 'Standard lines', spInst: 'Installed power', spAt: 'Speed', spNeed: 'Power needed', perfT: 'Basic performance', perfStd: 'Standard', perfYou: 'Your lines',
   pf: { disp: 'Full-load displacement', T: 'Draught', cb: 'Block coefficient Cb', cp: 'Prismatic coefficient Cp', cm: 'Midship coefficient Cm', S: 'Wetted surface', Pt: 'Power for top speed', vSame: 'Speed with the same engines', fuel: 'Fuel for the range', gm: 'GM', gz: 'Max. GZ (angle)', roll: 'Roll period', imo: 'IMO stability', pass: 'pass', fail: 'fail' },
@@ -86,7 +123,7 @@ const MOVABLE = ['A', 'B', 'M1', 'M2', 'AF'];
 let chal = null; // active challenge id
 const FIELDS = ['hull', 'L', 'B', 'D', 'vmax', 'vcr', 'range', 'prop', 'paint', 'name', 'num'];
 let d = JSON.parse(JSON.stringify(PRESETS.frigate));
-d.name = ko ? '한바다' : 'Sea Guardian'; d.num = '151';
+d.name = ko ? '한바다' : 'Sea Guardian'; d.num = '151'; d.hv = 2;
 function readHash() {
   if (location.hash.length < 3) return false;
   const p = new URLSearchParams(location.hash.slice(1));
@@ -100,6 +137,10 @@ function readHash() {
   const sk = (id) => (id === 'B' ? 'sB' : id);
   SLOTS.forEach((s) => { const k = p.has(sk(s.id)) ? sk(s.id) : s.id; if (p.has(k) && !(s.id === 'B' && k === 'B' && isFinite(+p.get(k)))) d.eq[s.id] = s.multi ? p.get(k).split('.').filter(Boolean) : p.get(k); });
   const ln = decodeLines(p.get('ln')); if (ln) d.lines = ln; else delete d.lines;
+  // hv=2: generated hull form (hf = its parameters). Links saved before it existed have no hv and keep the older hull.
+  d.hv = p.get('hv') === '2' ? 2 : 1;
+  const hf = decodeForm(p.get('hf')); if (hf && d.hv === 2) d.form = hf; else delete d.form;
+  if (d.hv === 2) delete d.lines;
   d.off = {};
   (p.get('o') || '').split('_').forEach((t) => { const m = t.match(/^([A-Z0-9]+)(-?\d+(?:\.\d+)?)$/); if (m && MOVABLE.includes(m[1])) d.off[m[1]] = +m[2]; });
   if (p.has('ch') && CHALLENGES[p.get('ch')]) chal = p.get('ch');
@@ -110,7 +151,7 @@ function writeHash() {
   FIELDS.forEach((k) => p.set(k, d[k] ?? ''));
   if (d.crewless) p.set('u', '1');
   SLOTS.forEach((s) => { const v = d.eq[s.id]; if (v && (!Array.isArray(v) || v.length)) p.set(s.id === 'B' ? 'sB' : s.id, Array.isArray(v) ? v.join('.') : v); });
-  if (d.lines) p.set('ln', encodeLines(d.lines));
+  if (d.hv === 2) { p.set('hv', '2'); if (d.form) p.set('hf', encodeForm(d.form)); } else if (d.lines) p.set('ln', encodeLines(d.lines));
   const o = Object.entries(d.off || {}).filter(([, v]) => Math.abs(v) > 0.05).map(([k, v]) => k + (Math.round(v * 10) / 10)).join('_');
   if (o) p.set('o', o);
   if (chal) p.set('ch', chal);
@@ -159,7 +200,8 @@ function perfBlock(r, P, twin) {
   spCurves = [{ pts: speedCurve(d, r, vTop), cls: 'c-you' }];
   if (twin) spCurves.unshift({ pts: speedCurve(d, twin.r, vTop), cls: 'c-std' });
   const ch = svgSpeedPower(spCurves, { inst: r.Pinst, vcr: d.vcr, vmax: d.vmax }, lab);
-  let h = `<h3>${T.sp}</h3><div class="wb-legend">${twin ? `<span><i style="background:#94a3b8"></i>${T.spStd}</span>` : ''}<span><i style="background:#0e9aa7"></i>${T.spYou}</span><span><i style="background:#c2410c"></i>${T.spInst}</span></div>`;
+  const stdName = d.hv === 2 ? T.spStd2 : T.spStd;
+  let h = `<h3>${T.sp}</h3><div class="wb-legend">${twin ? `<span><i style="background:#94a3b8"></i>${stdName}</span>` : ''}<span><i style="background:#0e9aa7"></i>${T.spYou}</span><span><i style="background:#c2410c"></i>${T.spInst}</span></div>`;
   h += `<div class="wb-chartbox" id="spBox">${ch.svg}</div>`;
   h += `<label class="wb-read">${T.spAt} <b id="spV">${f(d.vmax)}</b> kn <input type="range" id="spR" min="4" max="${Math.round(vTop)}" step="0.5" value="${d.vmax}"> <span id="spOut"></span></label>`;
   h += `<p class="hint">${T.method[r.rMax.method] || ''}</p>`;
@@ -167,7 +209,7 @@ function perfBlock(r, P, twin) {
   const row = (k, a, b) => `<tr><th>${k}</th>${twin ? `<td>${b}</td>` : ''}<td><b>${a}</b></td></tr>`;
   const t = twin;
   const ok = (st) => (st.imo.pass ? `<span class="wb-ok">✓ ${T.pf.pass}</span>` : `<span class="wb-bad">✕ ${T.pf.fail}</span>`);
-  h += `<h3>${T.perfT}</h3><table class="wb-perf"><thead><tr><th></th>${t ? `<th>${T.perfStd}</th>` : ''}<th>${t ? T.perfYou : ''}</th></tr></thead><tbody>`;
+  h += `<h3>${T.perfT}</h3><table class="wb-perf"><thead><tr><th></th>${t ? `<th>${d.hv === 2 ? T.perfStd2 : T.perfStd}</th>` : ''}<th>${t ? T.perfYou : ''}</th></tr></thead><tbody>`;
   h += row(T.pf.disp, f(r.disp) + ' t', t && f(t.r.disp) + ' t');
   h += row(T.pf.T, f(r.h.T, 2) + ' m', t && f(t.r.h.T, 2) + ' m');
   h += row(T.pf.cb, f(P.coefs.Cb, 3), t && f(t.coefs.Cb, 3));
@@ -230,7 +272,7 @@ function wireSpeedReader(r, twin) {
   const upd = () => {
     const v = +rg.value; $('spV').textContent = f(v, 1);
     const you = at(spCurves[spCurves.length - 1].pts, v), std = twin ? at(spCurves[0].pts, v) : null;
-    $('spOut').innerHTML = `${T.spNeed} <b>${f(you / 1000, 1)} MW</b>` + (std != null ? ` · ${T.spStd} ${f(std / 1000, 1)} MW` : '');
+    $('spOut').innerHTML = `${T.spNeed} <b>${f(you / 1000, 1)} MW</b>` + (std != null ? ` · ${d.hv === 2 ? T.spStd2 : T.spStd} ${f(std / 1000, 1)} MW` : '');
     const ch = svgSpeedPower(spCurves, { inst: r.Pinst, vcr: d.vcr, vmax: d.vmax }, { x: '', y: '', title: '', inst: '' });
     const dot = svg.querySelector('.c-dot'), dot2 = svg.querySelector('.c-dot2');
     dot.setAttribute('cx', ch.X(Math.min(v, vmaxC))); dot.setAttribute('cy', ch.Y(you / 1000));
@@ -271,14 +313,18 @@ function rebuild() {
   const P = perfOf(d, r);
   const bad = P.st.imo.items.filter((q) => !q.ok).map((q) => T.imoN[q.id]).join(', ');
   r.checks.push({ id: 'imo', ok: P.st.imo.pass, val: bad, warn: false });
+  d._Td = r.Td;
   let twin = null;
-  if (d.lines) { const tr = standardTwin(d); twin = perfOf(Object.assign({}, d, { lines: undefined }), tr); }
+  const edited = d.hv === 2 ? !!d.form : !!d.lines;
+  if (edited) { const tr = standardTwin(d); twin = perfOf(Object.assign({}, d, { lines: undefined, form: undefined }), tr); }
   lastPerf = P; lastTwin = twin;
   const ship = placeShip(r);
   layoutCheck(r, ship);
   showResults(r, P, twin);
   writeHash();
-  if (linesEd) { linesEd.draw(); linesEd.setCoefs(coefLine(P, twin)); }
+  showHullEditor();
+  if (d.hv === 2) { if (formEd) { formEd.draw(); formEd.setResult(r, P.coefs); } }
+  else if (linesEd) { linesEd.draw(); linesEd.setCoefs(coefLine(P, twin)); }
   if (S3 && firstView) { S3.view('hero'); firstView = false; }
 }
 function coefLine(P, twin) {
@@ -291,16 +337,16 @@ function coefLine(P, twin) {
 let tm;
 const schedule = () => { clearTimeout(tm); tm = setTimeout(rebuild, 120); };
 
-$('form').addEventListener('input', (e) => { if (e.target.closest('#sizer, #chal, #lines')) return; fromForm(); schedule(); });
+$('form').addEventListener('input', (e) => { if (e.target.closest('#sizer, #chal, #lines, #hullform')) return; fromForm(); schedule(); });
 $('form').addEventListener('change', (e) => {
-  if (e.target.closest('#sizer, #chal, #lines')) return;
-  if (e.target.id === 'hull') delete d.lines;
+  if (e.target.closest('#sizer, #chal, #lines, #hullform')) return;
+  if (e.target.id === 'hull') { delete d.lines; delete d.form; }
   fromForm(); schedule();
 });
 $('presets').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-p]'); if (!b) return;
   const keep = { name: d.name, num: d.num };
-  d = JSON.parse(JSON.stringify(PRESETS[b.dataset.p])); Object.assign(d, keep); d.off = {};
+  d = JSON.parse(JSON.stringify(PRESETS[b.dataset.p])); Object.assign(d, keep); d.off = {}; d.hv = 2;
   document.querySelectorAll('#presets button').forEach((x) => x.classList.toggle('on', x === b));
   toForm(); firstView = true; rebuild();
 });
@@ -314,9 +360,30 @@ if ($('lines')) {
     // while dragging: redraw the 3D hull quickly with the last weights, full numbers when the finger lifts
     if (lastR && S3) { const r = compute(Object.assign({}, d, { _fast: true })); placeShip(r); }
   }, T);
-  const rs = $('linesReset');
-  if (rs) rs.addEventListener('click', () => { delete d.lines; rebuild(); });
 }
+// generated hull form (new designs) and the switch for links saved with the older hull
+let formEd = null;
+if ($('hullform')) {
+  formEd = createFormEditor($('hullform'), {
+    getD: () => d, T, f,
+    onChange: (F, end) => {
+      if (F) d.form = F; else delete d.form;
+      if (end) { rebuild(); return; }
+      if (lastR && S3) { const r = compute(Object.assign({}, d, { _fast: true })); placeShip(r); }
+    }
+  });
+}
+function showHullEditor() {
+  const legacy = d.hv !== 2;
+  if ($('hullform')) $('hullform').hidden = legacy;
+  if ($('lines')) $('lines').hidden = !legacy;
+  if ($('legacyNote')) $('legacyNote').hidden = !legacy;
+  if ($('formHint')) $('formHint').hidden = legacy;
+}
+const rs = $('linesReset');
+if (rs) rs.addEventListener('click', () => { delete d.lines; delete d.form; rebuild(); });
+const tf = $('toForm');
+if (tf) tf.addEventListener('click', () => { d.hv = 2; delete d.lines; delete d.form; rebuild(); });
 
 // ---------- drag equipment on the 3D ship ----------
 let selSlot = null, dragging = null;
@@ -434,7 +501,7 @@ if ($('chal')) $('chal').addEventListener('click', (e) => {
   const b = e.target.closest('[data-ch]'); if (!b) return;
   chal = b.dataset.ch; const c = CHALLENGES[chal];
   const keep = { name: d.name, num: d.num };
-  d = JSON.parse(JSON.stringify(PRESETS[c.start])); Object.assign(d, keep, c.fix || {}); d.off = {};
+  d = JSON.parse(JSON.stringify(PRESETS[c.start])); Object.assign(d, keep, c.fix || {}); d.off = {}; d.hv = 2;
   toForm(); firstView = true; rebuild();
   if (window.ntTrack) window.ntTrack('wb_challenge_start', { challenge: chal });
 });

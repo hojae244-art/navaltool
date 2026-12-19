@@ -2,6 +2,7 @@
 // Ship axes: x forward from the transom (0) to the bow (L), y to starboard, z up from the baseline.
 // Three.js axes: X = ship x, Y = ship z (up), Z = ship y.
 import * as THREE from 'three';
+import { makeFormPart } from './form.js';
 
 // Stations of the drawn waterline, as a fraction of the length from the transom to the stem.
 export const PLAN_U = [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9];
@@ -76,7 +77,15 @@ export function standardLines(kind, L) {
   return { plan: standardPlan(p.tw), rake: p.rake, cut: p.cut, sheer: p.sheer, flare: p.flare, qAft: p.qAft, qMid: p.qMid, qFwd: p.qFwd };
 }
 
-export function buildParts(kind, L, B, D, lines) {
+// form: { F, Td } builds the main hull(s) from form parameters (form.js); otherwise the older drawn-line hull is used,
+// so links saved before the form hull existed open exactly as they were.
+export function buildParts(kind, L, B, D, lines, form) {
+  if (form && form.F) {
+    const fp = (o) => makeFormPart({ L, D, Td: form.Td, F: form.F, ...o });
+    if (kind === 'cat') { const bh = B * 0.3, off = B / 2 - bh / 2; return [fp({ b: bh, y0: -off }), fp({ b: bh, y0: off })]; }
+    if (kind === 'tri') { const pr = buildParts(kind, L, B, D); pr[0] = fp({ b: Math.min(B * 0.4, L / 8) }); return pr; }
+    return [fp({ b: B })];
+  }
   const small = L < 50;
   const base = small ? { tw: 0.9, rake: 0.7, sheer: 0.12, flare: 0.15, qMid: 4, qFwd: 1.5, qAft: 2.2, cut: 0.2 } : {};
   // drawn lines override the main hull(s); the trimaran's outriggers keep their own shape
@@ -137,14 +146,15 @@ export function hydro(parts, T, NX = 70, NZ = 36) {
       ixl += 2 * yw * dx * Math.pow(p.x0 + x, 2);
     }
     Awp += aw; It += ixx; Il += ixl; Mx += 0;
-    if (lwlF > lwlA) { LwlMax = Math.max(LwlMax, lwlF - lwlA + dx); xa = Math.min(xa, p.x0 + lwlA); xf = Math.max(xf, p.x0 + lwlF); }
+    if (p.lwlAt) { const [a, f] = p.lwlAt(Tl); LwlMax = Math.max(LwlMax, f - a); xa = Math.min(xa, p.x0 + a); xf = Math.max(xf, p.x0 + f); } // exact for generated hulls
+    else if (lwlF > lwlA) { LwlMax = Math.max(LwlMax, lwlF - lwlA + dx); xa = Math.min(xa, p.x0 + lwlA); xf = Math.max(xf, p.x0 + lwlF); }
     BwlMax += bmax;
     Mx += 0;
     p._mxw = mxw;
   }
   if (V <= 0) return { V: 0, disp: 0 };
   const KB = Mz / V, BM = It / V, LCB = Mx / V;
-  return { V, disp: V * 1.025, KB, BM, LCB, Awp, S: S * 1.02, Lwl: LwlMax, Bwl: BwlMax, T };
+  return { V, disp: V * 1.025, KB, BM, LCB, Awp, S: S * 1.02, Lwl: LwlMax, Bwl: BwlMax, T, xa };
 }
 
 export function solveDraught(parts, disp, Dmax) {
