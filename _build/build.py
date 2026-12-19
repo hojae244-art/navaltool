@@ -1204,7 +1204,8 @@ for old, new in MOVED.items():
 
 urls = ["https://%s/%s" % (SITE, p[:-10] if p.endswith("index.html") else p) for p in PAGES if p not in NOINDEX]
 # Korea this week (/korea/) is hand-written static HTML, not generated here
-urls += ["https://%s/korea/%s" % (SITE, f.name.replace("index.html", "")) for f in sorted((ROOT / "korea").glob("*.html"))]
+urls += ["https://%s/korea/%s" % (SITE, f.name.replace("index.html", "")) for f in sorted((ROOT / "korea").glob("*.html"))
+         if 'name="robots" content="noindex' not in f.read_text()]
 # One Stroke River (/game/ink-river/) is a hand-written single-file game
 urls += ["https://%s/game/ink-river/" % SITE]
 # The Korean build log (/ko/log/) is hand-written static HTML too
