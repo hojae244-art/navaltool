@@ -219,7 +219,7 @@ CATS = {t[0]: t[2] for t in TOOLS}
 # Header menu = most-used tools (GA4 "Pages and screens", last checked 2026-12-12). Edit this list to change it.
 TOPNAV = ["sea-distance/", "container-load/", "game/", "warship-builder/"]
 NAVNAME = {"game/": ("Boat Game", "보트 게임")}
-NAV = {lang: [(h, NAVNAME[h][lang != "en"] if h in NAVNAME else TOOL_BY[h][6 if lang == "en" else 7][0]) for h in TOPNAV] + [("tools/", "All tools" if lang == "en" else "전체 도구"), ("guides/", "Guides" if lang == "en" else "가이드")] + ([("log/", "제작 기록")] if lang == "ko" else []) for lang in ("en", "ko")}
+NAV = {lang: [(h, NAVNAME[h][lang != "en"] if h in NAVNAME else TOOL_BY[h][6 if lang == "en" else 7][0]) for h in TOPNAV] + [("tools/", "All tools" if lang == "en" else "전체 도구"), ("guides/", "Guides" if lang == "en" else "가이드"), ("excel/", "Excel" if lang == "en" else "엑셀")] + ([("log/", "제작 기록")] if lang == "ko" else []) for lang in ("en", "ko")}
 
 # Extra search words for the tool finder (both languages; the name and description are searched too).
 KEYS = {
@@ -402,12 +402,67 @@ def xls_card(path, lang, where):
     tag, q, btn, bun, note = XLS_T[lang]
     return (f'<aside class="xls"><div><span class="xtag">{tag}</span><b>{q}</b>'
             f'<p><strong>{name}</strong> – {what}</p><p class="xnote">{note}</p></div>'
-            f'<div class="xact"><a class="xbtn" href="{SHOP}{slug}" target="_blank" rel="noopener" data-xls="{k}-{where}">{btn} · {price}</a>'
-            f'<a class="xbun" href="{SHOP}maritime-excel-bundle" target="_blank" rel="noopener" data-xls="bundle-{where}">{bun}</a></div></aside>')
+            f'<div class="xact"><a class="xbtn" href="{SHOP}{slug}" data-gumroad-overlay-checkout="true" data-xls="{k}-{where}">{btn} · {price}</a>'
+            f'<a class="xbun" href="{SHOP}maritime-excel-bundle" data-gumroad-overlay-checkout="true" data-xls="bundle-{where}">{bun}</a>'
+            f'<a class="xbun" href="{{{{P}}}}{"" if lang == "en" else "ko/"}excel/">{"All Excel tools + free sample" if lang == "en" else "엑셀 도구 전체 + 무료 샘플"}</a></div></aside>')
+# /excel/ shop page: the paid workbooks (checkout opens as a Gumroad overlay) + a free Laytime Lite download.
+XLS_FEAT = {
+ "voyage": (["Voyage P&L and TCE per day for up to 6 legs", "Laytime time sheet with SHEX and other exceptions, demurrage and despatch", "ECA split: MGO inside, HFO/VLSFO outside", "EU ETS cost for the voyage"],
+            ["최대 6구간 항차 손익과 일일 TCE", "레이타임 타임시트: 예외 시간, 체선료·조출료", "ECA 안은 MGO, 밖은 HFO/VLSFO로 연료 분할", "항차의 EU ETS 비용"]),
+ "carbon": (["EU ETS allowances and cost by year (phase-in 40/70/100 %)", "FuelEU Maritime GHG intensity, balance and penalty", "IMO CII attained vs required, rating A–E to 2030", "LNG methane slip, CH4 and N2O counted from 2026"],
+            ["연도별 EU ETS 배출권 수량과 비용(40/70/100% 단계)", "FuelEU Maritime 온실가스 집약도, 잔고, 벌금", "IMO CII 달성값과 기준값, 2030년까지 A~E 등급", "2026년부터 LNG 메탄 슬립과 CH4·N2O 반영"]),
+ "design": (["Form coefficients and main dimension ratios", "Holtrop-Mennen resistance and effective power curve", "Admiralty coefficient speed and power estimates", "Initial GM and steel weight / lightship estimate"],
+            ["선형 계수와 주요 치수비", "Holtrop-Mennen 저항과 유효마력 곡선", "어드미럴티 계수로 속력·마력 추정", "초기 GM과 강재 중량·경하중량 추정"]),
+}
+SHOP_T = {
+ "en": dict(title="Maritime Excel Tools: Voyage, Laytime, EU ETS, CII & Ship Design | NavalTool",
+   desc="Editable Excel workbooks for voyage estimates, laytime and demurrage, EU ETS, FuelEU and CII, and preliminary ship design. Free Laytime Lite download.",
+   h1="Maritime Excel tools", lead="The same formulas as the free calculators, as spreadsheets you can keep, edit and send to your team. Every formula visible, no macros, English PDF manual.",
+   free_t="Free: Laytime Lite", free_p="One-port laytime with time not to count, demurrage and despatch. Fill in the yellow cells, the result appears in green. No sign-up.",
+   free_b="Download .xlsx (free)", buy="Buy", bundle_t="All 3 toolkits", bundle_p="Voyage + Carbon + Design with all 3 PDF manuals.", save="save $24",
+   faq_h="Questions", faq=[("What do I get?", "A .xlsx file and an English PDF manual, delivered by Gumroad right after payment. You can download it again any time from the receipt email."),
+     ("Which software?", "Excel 2016 or later (Windows or Mac) and LibreOffice Calc. No macros, so it opens without security warnings."),
+     ("Can I check the formulas?", "Yes. Nothing is locked. The manual lists the sources: IMO resolutions, EU regulations and published methods such as Holtrop-Mennen."),
+     ("Refunds?", "30-day refund, no questions. Email navaltool.contact@gmail.com or reply to the receipt."),
+     ("Who handles payment?", "Gumroad processes the card or PayPal payment and any sales tax. NavalTool never sees your card details.")],
+   note="Estimates for planning and early design only. Always check against your charter party, verified emission data and class rules.",
+   pay="Checkout opens securely on Gumroad."),
+ "ko": dict(title="해양 엑셀 도구: 항차 손익·레이타임·EU ETS·CII·선박 초기설계 | NavalTool",
+   desc="항차 손익, 레이타임·체선료, EU ETS·FuelEU·CII, 선박 초기설계를 위한 수정 가능한 엑셀 파일. 레이타임 간단판 무료 다운로드.",
+   h1="해양 엑셀 도구", lead="무료 계산기와 같은 공식을 두고 쓰고 고치고 팀에 보낼 수 있는 엑셀 파일로. 모든 수식 공개, 매크로 없음, 영문 PDF 설명서 포함. (파일은 영문)",
+   free_t="무료: 레이타임 간단판", free_p="한 항구 레이타임, 빼는 시간, 체선료·조출료. 노란 칸을 채우면 초록 칸에 결과가 나옵니다. 가입 필요 없음.",
+   free_b=".xlsx 받기 (무료)", buy="구매", bundle_t="3종 묶음", bundle_p="항차 + 탄소 + 설계, PDF 설명서 3개 포함.", save="$24 할인",
+   faq_h="자주 묻는 질문", faq=[("무엇을 받나요?", "결제 직후 Gumroad가 .xlsx 파일과 영문 PDF 설명서를 보내 줍니다. 영수증 메일에서 언제든 다시 받을 수 있습니다."),
+     ("어떤 프로그램이 필요한가요?", "Excel 2016 이상(윈도·맥)과 LibreOffice Calc. 매크로가 없어 보안 경고 없이 열립니다."),
+     ("수식을 확인할 수 있나요?", "네. 잠긴 곳이 없습니다. 설명서에 IMO 결의서, EU 규정, Holtrop-Mennen 같은 출처를 적었습니다."),
+     ("환불되나요?", "30일 안에 이유 없이 환불합니다. navaltool.contact@gmail.com으로 메일 주세요."),
+     ("결제는 누가 처리하나요?", "카드·PayPal 결제와 세금은 Gumroad가 처리합니다. NavalTool은 카드 정보를 보지 않습니다.")],
+   note="계획과 초기 설계용 추정치입니다. 용선 계약서, 검증된 배출 자료, 선급 규칙으로 반드시 확인하세요.",
+   pay="결제는 Gumroad 보안 결제창에서 진행됩니다."),
+}
+def shop_page(lang):
+    s = SHOP_T[lang]; L = 0 if lang == "en" else 1
+    cards = ""
+    for k, (slug, price, en, ko) in XLS.items():
+        name, what = en if lang == "en" else ko
+        li = "".join(f"<li>{x}</li>" for x in XLS_FEAT[k][L])
+        cards += (f'<article class="xp"><img src="{{{{P}}}}assets/excel/{k}.jpg" alt="{name} screenshot" loading="lazy" width="900" height="554">'
+                  f'<div class="xpb"><h2>{name}</h2><p>{what}</p><ul>{li}</ul>'
+                  f'<div class="xpa"><span class="xpr">{price}</span><a class="xbtn" href="{SHOP}{slug}" data-gumroad-overlay-checkout="true" data-xls="{k}-shop">{s["buy"]}</a></div></div></article>')
+    faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in s["faq"])
+    body = (f'<h1>{s["h1"]}</h1>\n<p class="lead">{s["lead"]}</p>\n'
+            f'<aside class="xfree"><div><span class="xtag">Free</span><b>{s["free_t"]}</b><p>{s["free_p"]}</p></div>'
+            f'<a class="xbtn" href="{{{{P}}}}assets/excel/NavalTool_Laytime_Lite.xlsx" download data-xls="free-lite">{s["free_b"]}</a></aside>'
+            f'<div class="xgrid">{cards}</div>'
+            f'<aside class="xls xbund"><div><span class="xtag">Bundle</span><b>{s["bundle_t"]} · $89</b> <span class="xsave">{s["save"]}</span><p>{s["bundle_p"]}</p></div>'
+            f'<div class="xact"><a class="xbtn" href="{SHOP}maritime-excel-bundle" data-gumroad-overlay-checkout="true" data-xls="bundle-shop">{s["buy"]} · $89</a></div></aside>'
+            f'<p class="xnote">{s["pay"]}</p><section class="xfaq"><h2>{s["faq_h"]}</h2>{faq}</section><p class="xnote">{s["note"]}</p>')
+    return s["title"], s["desc"], body
 def support_card(lang):
     lbl, q, txt = SUPPORT[lang]
     return f'<aside class="support"><div><b>{q}</b><p>{txt}</p></div>{kofi_btn(lang, "tool")}</aside>'
 PAGES = {}
+GUMJS = '<script src="https://gumroad.com/js/gumroad.js"></script>\n'
 AS_OF = re.search(r"asOf:\s*'([^']+)'", (ROOT / "assets/js/navaltool-data.js").read_text()).group(1)
 
 LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e9aa7"/>'
@@ -613,7 +668,7 @@ gtag('js',new Date());gtag('config','{GA_ID}');
 <div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>{t["data"]} {AS_OF}</span></div>
 </div></footer>
 <script src="{p}assets/js/ui.js"></script>
-</body>
+{GUMJS if "data-gumroad-overlay-checkout" in main else ""}</body>
 </html>
 '''
 
@@ -1132,6 +1187,8 @@ for lang in ("en", "ko"):
     for cat in ("reg", "roro", "crew", "design", "util"):
         body += f'<section class="tgroup"><h2>{T[lang]["cats"][cat]}</h2>' + tool_cards(lang, [t[0] for t in LISTED if t[2] == cat]) + '</section>'
     page("tools/index.html", title, desc, body, lang)
+for lang in ("en", "ko"):
+    page("excel/index.html", *shop_page(lang), lang)
 page("about.html", "About - NavalTool", "About NavalTool", load("about.html"))
 page("privacy.html", "Privacy Policy - NavalTool", "NavalTool privacy policy", load("privacy.html"))
 page("game/privacy.html", "The Last Voyage Privacy Policy - NavalTool", "Privacy policy for The Last Voyage game on the web and Android", load("game-privacy.html"))
