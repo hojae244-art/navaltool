@@ -1136,5 +1136,21 @@ main span.f{overflow-wrap:anywhere}
 .nt-hist{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
 .nt-hist button{font:inherit;font-size:.82rem;padding:5px 10px;min-height:32px;border-radius:16px;border:1px solid var(--line,#dfe6ee);background:#f6f9fc;color:var(--navy-3,#0b2545);cursor:pointer}
 .nt-hist button:hover{border-color:var(--sea,#0e9aa7)}
+.xls .xact .xbun+.xbun{margin-top:2px}
+.xfree{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:18px 0 22px;padding:16px 18px;border:2px dashed #1d6f42;border-radius:14px;background:#f3faf5}
+.xfree>div{flex:1 1 320px;min-width:0}.xfree b{font-size:17px}.xfree p{margin:6px 0 0;line-height:1.5}
+.xfree .xtag,.xbund .xtag{display:inline-block;font-size:12px;font-weight:700;color:#1d6f42;background:#dff1e5;border-radius:999px;padding:2px 9px;margin-right:8px}
+.xfree .xbtn,.xp .xbtn{display:inline-block;background:#1d6f42;color:#fff;font-weight:700;padding:10px 18px;border-radius:10px;text-decoration:none;white-space:nowrap}
+.xfree .xbtn:hover,.xp .xbtn:hover{background:#175c36}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.xp{display:flex;flex-direction:column;border:1px solid #dbe3ec;border-radius:14px;overflow:hidden;background:#fff}
+.xp img{width:100%;height:auto;aspect-ratio:900/554;object-fit:cover;object-position:top left;border-bottom:1px solid #e6ecf2;background:#f5f7fa}
+.xpb{display:flex;flex-direction:column;flex:1;padding:14px 16px 16px}
+.xpb h2{font-size:18px;margin:0 0 6px}.xpb p{margin:0 0 8px;line-height:1.5;color:#33415c}
+.xpb ul{margin:0 0 12px;padding-left:18px;line-height:1.55;font-size:14px}
+.xpa{margin-top:auto;display:flex;align-items:center;justify-content:space-between}
+.xpr{font-size:22px;font-weight:800;color:#0b2545}
+.xbund{margin-top:22px}.xsave{font-size:12px;font-weight:700;color:#fff;background:#e07b00;border-radius:999px;padding:2px 8px}
+.xfaq{margin-top:26px}.xfaq details{border-bottom:1px solid #e6ecf2;padding:10px 0}.xfaq summary{cursor:pointer;font-weight:700}.xfaq p{margin:8px 0 0;line-height:1.55}
 .sd-table .sd-g th{background:var(--line-2,#eef2f6);text-align:left;font-weight:700}
 .sd-more{margin:8px 0}.sd-more summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--accent,#0b6bcb)}
