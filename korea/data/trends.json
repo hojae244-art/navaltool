@@ -1,120 +1,74 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-20",
  "items": [
   {
-   "term": "배당",
-   "traffic": "5000+",
-   "news": [
-    {
-     "title": "대주주 12만원 받을 때 일반주주는 91만원… 소액주주 우대하는 차등배당 기업들",
-     "url": "https://www.hankyung.com/article/202612101920i",
-     "source": "한국경제"
-    },
-    {
-     "title": "“매년 배당금 2배 올려준다…코스피 폭락 질렸다면 이게 딱”",
-     "url": "https://www.joongang.co.kr/article/25485485",
-     "source": "중앙일보"
-    },
-    {
-     "title": "상장사 배당 방식 다변화…감액배당·차등배당·현물배당 확대",
-     "url": "https://isplus.com/article/view/isp202612110117",
-     "source": "일간스포츠"
-    }
-   ],
-   "why": "Listed companies in Korea are diversifying and expanding dividends, including special payouts favoring minority retail investors.",
-   "title_en": "Stock Dividends"
-  },
-  {
-   "term": "황희찬",
+   "term": "부동산",
    "traffic": "1000+",
    "news": [
     {
-     "title": "[분데스·리뷰] ‘쾅!’ 황희찬 ‘무려 281일’ 걸렸다···득점포 가동→쐐기골 작렬 샬케 04, 함부르크에 3...",
-     "url": "https://sports.khan.co.kr/article/202612120648003",
-     "source": "스포츠경향"
+     "title": "“강남 아닙니다”…사라진 전세 자리, 월세 400만원 고가 계약 속출",
+     "url": "https://www.mk.co.kr/news/economy/12238348",
+     "source": "매일경제"
     },
     {
-     "title": "‘데뷔골’ 터트리고도 세리머니 자제하는 품격 보였다… 韓 국가대표 황희찬, 친정팀 함부르크 상대 분데스리가 첫 골 작렬→ 팀은 3-1 승리",
-     "url": "https://www.besteleven.com/news/articleView.html?idxno=314832",
-     "source": "www.besteleven.com"
-    },
-    {
-     "title": "샬케 04·프로시노네, 원정서 나란히 승리…경기 결과 종합",
-     "url": "https://news.jkn.co.kr/post/1159796",
-     "source": "재경일보"
-    }
-   ],
-   "why": "South Korean footballer Hwang Hee-chan scored his first Bundesliga goal for Schalke 04 against his former team Hamburg.",
-   "title_en": "Hwang Hee-chan"
-  },
-  {
-   "term": "휘발유",
-   "traffic": "200+",
-   "news": [
-    {
-     "title": "석유 최고가격 리터당 60원 인하…휘발유 1724원·경유 1713원",
-     "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977826",
-     "source": "대한민국 정책브리핑"
-    },
-    {
-     "title": "주유소 기름값 30주째 하락…서울 4주 연속 평균 1천800원대",
-     "url": "https://www.yna.co.kr/view/AKR20261211105800003",
-     "source": "연합뉴스"
-    },
-    {
-     "title": "국제유가 하락에 최고가격제 출구전략 고심…\"단계적 완화 검토\"",
-     "url": "https://www.mt.co.kr/economy/2026/12/11/2026121116350459506",
+     "title": "서울 아파트값 상승세 '마침표'?…KB도 97주 만에 하락 전환",
+     "url": "https://www.mt.co.kr/estate/2026/12/20/2026121816304149749",
      "source": "머니투데이"
+    },
+    {
+     "title": "“전셋값 너무 올라 1억만 보태면 집 산다” 노도강·동탄서도 몰리더니, 금천 전세 급등 [부동산360]",
+     "url": "https://biz.heraldcorp.com/article/10974323",
+     "source": "헤럴드경제"
     }
    ],
-   "why": "Gasoline prices in Korea are trending downward as authorities cut price caps amid falling global crude oil costs.",
-   "title_en": "Gasoline Prices"
+   "why": "Koreans are searching real estate trends as Seoul apartment prices turn downward while jeonse and monthly rental prices surge.",
+   "title_en": "Real Estate"
   },
   {
-   "term": "겨울",
-   "traffic": "500+",
+   "term": "라이언 와이스",
+   "traffic": "100+",
    "news": [
     {
-     "title": "쑥떡에 흑임자까지…이색 붕어빵 인기",
-     "url": "https://ichannela.com/news/detail/000000564158.do",
-     "source": "채널A"
+     "title": "'한화 복귀설 → 극적 생존' 비참한 평가 받았다 \"올해 가치는 -500만달러\"",
+     "url": "https://www.chosun.com/sports/world-baseball/2026/12/18/MUYTSYTCGEYGEZRWGZQTMZJSGY/",
+     "source": "조선일보"
     },
     {
-     "title": "[쇼츠뉴스] 붕어빵 한 마리가 4200원이라고요?",
-     "url": "https://www.bigtanews.co.kr/article/view/big202612100020",
-     "source": "빅터뉴스"
+     "title": "'한화 복귀 NO, MLB 또 도전' 와이스, 신의 한 수 될까…美 매체 샌디에이고서 반등 가능성 주목→\"자신을 완전히 바꿀 기회\"",
+     "url": "https://www.xportsnews.com/article/2230426",
+     "source": "www.xportsnews.com"
     },
     {
-     "title": "팥붕·슈붕 다음은 ‘피자붕’?…따라가기 힘든 요즘 붕어빵의 세계 [유희태 기자의 ‘있었다’]",
-     "url": "https://www.segye.com/newsView/20261209514149",
-     "source": "세계일보"
+     "title": "'대전 돌아갈걸 그랬나' 와이스, 휴스턴 악몽→샌디에이고에선?…美유력지 \"하락세는 맞아, 그래도 154㎞ 포심+스위퍼→5선발 경쟁 가능\"",
+     "url": "https://www.sportschosun.com/baseball/2026-12-14/202612150100085250006610",
+     "source": "스포츠조선"
     }
    ],
-   "why": "Koreans are buzzing about creative winter bungeoppang fillings ranging from mugwort and black sesame to pizza.",
-   "title_en": "Winter Street Food"
+   "why": "Fans are following news on former Hanwha Eagles pitcher Ryan Weiss as he pursues opportunities with the San Diego Padres in MLB.",
+   "title_en": "Ryan Weiss"
   },
   {
-   "term": "lpba 당구",
-   "traffic": "200+",
+   "term": "김연경",
+   "traffic": "2000+",
    "news": [
     {
-     "title": "“이게 얼마만인가?” 김진아, 이미래 물리치고 LPBA 데뷔 4년6개월 만에 첫 결승行…박정현과 우승 격돌[하림LPBA]",
-     "url": "https://mkbn.mk.co.kr/news/sports/12232157",
-     "source": "mkbn.mk.co.kr"
-    },
-    {
-     "title": "‘캄보디아 특급’ 스롱, ‘여제’ 김가영 꺾고 LPBA 7차투어 4강행",
-     "url": "https://www.donga.com/news/Sports/article/all/20261211/135183718/1",
+     "title": "김연경 우려가 현실로?…새 기준 따르면 한 번뿐인 FA 기회 47.4% 사라진다 [발리볼 비키니]",
+     "url": "https://www.donga.com/news/Sports/article/all/20261218/135222998/1",
      "source": "동아일보"
     },
     {
-     "title": "프로당구 스롱, 김가영에 설욕…‘신흥 강호’ 박정현과 결승행 대결",
-     "url": "https://www.hani.co.kr/arti/sports/sports_general/1291558.html",
-     "source": "한겨레"
+     "title": "김연경, KOVO 샐러리캡·FA 개편 연일 비판…\"연봉 어디까지 낮추나\"",
+     "url": "https://www.jemin.com/news/articleView.html?idxno=853404",
+     "source": "제민일보"
+    },
+    {
+     "title": "새로운 변화와 새로운 시작! 26-27시즌 여자 프로배구🏐 : 네이버 블로그",
+     "url": "https://blog.naver.com/mcstkorea/224509809877?fromRss=true&trackingCode=rss",
+     "source": "Naver Blog"
     }
    ],
-   "why": "Interest is high in the women's professional billiards tournament as players Kim Jin-a and Sroung Pheavy advance.",
-   "title_en": "LPBA Tour Billiards"
+   "why": "Volleyball star Kim Yeon-koung is voicing strong concerns over the Korean Volleyball Federation's new salary cap and free agency rule changes.",
+   "title_en": "Kim Yeon-koung"
   }
  ]
 }
