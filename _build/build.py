@@ -46,9 +46,9 @@ TOOLS = [
    "마지막 항해 - 브라우저로 하는 무료 보트 액션 게임", "브라우저에서 바로 하는 무료 보트 액션 게임. 돛단배로 순찰 무인선을 피해 잔해를 모으고, 조선소에서 배를 키워 강한 적을 저격하며 핵까지 돌파하세요. 휴대폰에서도 됩니다.")),
  ("container-tracking/", "container-track.html", "reg", "track", "n", True,
   ("Container Tracking", "Paste a container, B/L or booking number: find the shipping line, check for typos, open its tracker and see port holidays around your ETA.",
-   "Container Tracking by Number - Find the Shipping Line & Track (Free) | NavalTool", "Free container tracking finder: paste one or many container, B/L or booking numbers to find the shipping line (MSC, Maersk, CMA CGM, COSCO, HMM, ONE...), validate the ISO 6346 check digit and open the carrier's own tracking page, plus port holidays around your ETA."),
+   "Container Tracking by Number - MSC, Maersk, CMA CGM, COSCO & More (Free) | NavalTool", "Free container tracking finder: paste one or many container, B/L or booking numbers to find the shipping line (MSC, Maersk, CMA CGM, COSCO, HMM, ONE...), validate the ISO 6346 check digit and open the carrier's own tracking page, plus port holidays around your ETA."),
   ("컨테이너 추적", "컨테이너·B/L·부킹 번호를 넣으면 선사를 찾아 오타를 검사하고 선사 추적 페이지를 열어 줘요. 도착 앞뒤 공휴일까지.",
-   "컨테이너 번호 조회 - 선사 찾기·추적 바로가기 (무료) | NavalTool", "무료 컨테이너 추적 도우미: 컨테이너·B/L·부킹 번호를 하나 또는 여러 개 넣으면 선사(MSC, 머스크, CMA CGM, COSCO, HMM, ONE 등)를 찾고 ISO 6346 체크 디지트로 오타를 검사한 뒤 선사 추적 페이지를 열어 줘요. 도착 예정일 앞뒤 항구 공휴일도 확인.")),
+   "컨테이너 추적·번호 조회 - 선사 찾기·추적 바로가기 (무료) | NavalTool", "무료 컨테이너 추적 도우미: 컨테이너·B/L·부킹 번호를 하나 또는 여러 개 넣으면 선사(MSC, 머스크, CMA CGM, COSCO, HMM, ONE 등)를 찾고 ISO 6346 체크 디지트로 오타를 검사한 뒤 선사 추적 페이지를 열어 줘요. 도착 예정일 앞뒤 항구 공휴일도 확인.")),
  ("ship-globe/", "ship-globe.html", "util", "globe", "", True,
   ("Ship Globe 3D", "A low-poly 3D world with ships on real trade routes. Name your ship, pick a voyage and watch it sail.",
    "Ship Globe 3D - Sail Your Ship Around the World (Free)", "Spin a cheerful low-poly 3D globe with ships moving on real trade routes. Pick a ship, name it, choose a voyage such as Busan to Rotterdam and watch it sail, with distance and days at sea."),
@@ -96,14 +96,14 @@ TOOLS = [
    "뱃멀미 예측기 - 크루즈·여객선에서 멀미할까? (무료)", "무료 뱃멀미 계산기: 바다, 달, 배 크기, 객실 위치를 고르면 울렁거리는 사람 비율, 가장 편한 객실, 덜 흔들리는 달, 멀미 줄이는 팁을 알려 줍니다.")),
  ("warship-builder/", "warship-builder.html", "design", "ship3d", "", True,
   ("Warship Builder 3D", "Design your own naval ship in 3D: hull, guns, missiles, radar, helicopter deck, with displacement, power and stability.",
-   "Warship Builder - Design Your Own Naval Ship in 3D (Free)", "Free 3D warship designer: shape a hull, fit guns, missiles, radars and a helicopter deck on a realistic ocean, and see displacement, draught, power, GM stability and range."),
+   "Warship Builder & Designer - Design Your Own Battleship in 3D (Free)", "Free 3D warship designer and battleship builder: shape a hull, fit guns, missiles, radars and a helicopter deck on a realistic ocean, and see displacement, draught, power, GM stability and range."),
   ("나만의 함정 만들기", "선체, 함포, 미사일, 레이더, 헬기 갑판을 골라 3D로 함정을 만들고 배수량·마력·복원성을 확인.",
-   "나만의 함정 만들기 - 3D 군함 설계 도구 (무료)", "무료 3D 함정 설계 도구: 선체를 만들고 함포, 미사일, 레이더, 헬기 갑판을 달아 실감 나는 바다 위에서 배수량, 흘수, 마력, GM, 항속 거리를 확인합니다.")),
+   "나만의 함정 만들기 - 3D 군함·전함 설계 도구 (무료)", "무료 3D 함정 설계 도구: 선체를 만들고 함포, 미사일, 레이더, 헬기 갑판을 달아 실감 나는 바다 위에서 배수량, 흘수, 마력, GM, 항속 거리를 확인합니다.")),
  ("sea-distance/", "sea-distance.html", "reg", "distance", "", True,
   ("Sea Distance", "Distance between ports in nautical miles, sailing days at any speed and ETA. Compare Suez, Panama and the Cape.",
-   "Free Sea Distance Calculator - Port to Port Distance & ETA", "Free sea distance calculator: nautical miles between ports, sailing time at any speed, ETA, Suez vs Panama vs Cape of Good Hope, multi-stop voyages and route map."),
+   "Sea Distance Calculator - Port to Port Distances & Sea Routes (Free)", "Free sea distance calculator for ships: nautical miles between ports, the sea route via Suez, Panama or the Cape, sailing time at any speed and ETA, plus a sea distance table for 145 major port pairs."),
   ("해상 거리", "항구 사이 거리(해리), 속력별 항해 일수와 도착 예정 시각. 수에즈·파나마·희망봉 비교.",
-   "무료 해상 거리 계산기 - 항구 간 거리, 항해 시간, ETA", "무료 해상 거리 계산기: 항구 간 해리 거리, 속력별 항해 시간, ETA, 수에즈·파나마·희망봉 비교, 경유지, 항로 지도.")),
+   "해상 거리 계산기 - 항구 간 거리·항로·항해 시간 (무료)", "무료 해상 거리 계산기: 항구 간 해리·km 거리, 수에즈·파나마·희망봉 경유 항로, 속력별 항해 시간과 ETA, 주요 항구 145쌍 해상 거리표.")),
  ("ukc-squat-calculator/", "ukc.html", "reg", "ukc", "n", True,
   ("UKC & Squat", "Under keel clearance for port entry: squat, heel and tide, the max safe speed, the lowest tide needed and when you can pass.",
    "UKC & Squat Calculator - Under Keel Clearance, Safe Speed & Tide Window (Free)", "Free under keel clearance calculator: ship squat by Barrass and Huuska (PIANC), heel, waves and water density, net UKC against the port rule, max safe speed, lowest tide needed, max draft and a tide window."),
@@ -136,12 +136,12 @@ TOOLS = [
    "보트 정원 계산기 - 내 보트에 몇 명 탈 수 있을까? (무료)", "무료 보트 정원 계산기: 미국 해안경비대 경험식(길이 × 폭 ÷ 15), 최대 적재량으로 계산한 인원, 사람·엔진·연료·짐 적재 점검.")),
  ("cii-calculator/", "cii.html", "reg", "leaf", "", True,
   ("CII Rating", "Attained and required CII, A to E rating for 2023-2030 and the CO2 or speed cut needed to stay at C.",
-   "Free CII Calculator - Carbon Intensity Rating A-E (to 2030)", "Free IMO CII calculator: attained CII, required CII with 2027-2030 reduction factors, A-E rating boundaries for every ship type, and the CO2 cut needed to reach C."),
+   "CII Calculator - Carbon Intensity Indicator Rating A-E (IMO, Free)", "Free IMO Carbon Intensity Indicator (CII) calculator for ships: attained and required CII, the A-E rating for 2023-2030 with the 2027-2030 reduction factors, and the CO2 or speed cut needed to stay at C."),
   ("CII 등급", "달성·요구 CII, 2023~2030년 A~E 등급, C 등급 유지에 필요한 CO2·속력 감축.",
-   "무료 CII 계산기 - 탄소집약도 A~E 등급 (2023~2030)", "무료 IMO CII 계산기: 달성 CII, 2027~2030 감축률을 반영한 요구 CII, 선종별 A~E 등급 경계, C 등급에 필요한 CO2 감축량.")),
+   "CII 계산기 - 탄소집약도 지수(CII) A~E 등급 (IMO, 무료)", "무료 IMO 탄소집약도 지수(CII) 계산기: 달성 CII, 2027~2030 감축률을 반영한 요구 CII, 선종별 A~E 등급 경계, C 등급에 필요한 CO2 감축량.")),
  ("laytime-calculator/", "laytime.html", "reg", "clock", "", True,
   ("Laytime & Demurrage", "Laytime used, demurrage or despatch with SHINC/SHEX terms, turn time and stoppages.",
-   "Free Laytime & Demurrage Calculator - SHINC, SHEX, Despatch", "Free laytime calculator: laytime allowed and used, demurrage or despatch, SHINC, SHEX, SATPM and Friday exclusions, turn time, holidays, deductions and a daily statement."),
+   "Laytime & Demurrage Calculator - How to Calculate Laytime (SHINC, SHEX, Free)", "Free laytime and demurrage calculator with a step-by-step guide to how laytime is calculated: laytime allowed and used, demurrage or despatch, SHINC, SHEX, SATPM and Friday exclusions, turn time, holidays, deductions and a daily statement."),
   ("정박 기간·체선료", "SHINC·SHEX 조건, 턴 타임, 작업 중단을 반영한 정박 기간과 체선료·조출료.",
    "무료 레이타임·체선료 계산기 - SHINC, SHEX, 조출료", "무료 레이타임 계산기: 허용·사용 정박 기간, 체선료와 조출료, SHINC·SHEX·SATPM·금요일 제외, 턴 타임, 공휴일, 공제 시간, 일별 계산서.")),
  ("tce-calculator/", "tce.html", "reg", "money", "s", True,
@@ -635,8 +635,8 @@ GUIDES = [  # slug, tool path, (en title, en desc), (ko title, ko desc)
   ("군함은 어떻게 설계할까: 무게, 복원성, 속력", "중량 그룹, 날씬한 선체와 프루드 수, GM 복원성, 건현, 헬기, 다동선: 군함 설계의 첫 균형.")),
  ("cii-rating-explained", "cii-calculator/", ("CII Rating Explained: How the A-E Carbon Intensity Grade Works (2023-2030)", "Attained vs required CII, the 2027-2030 reduction factors, rating boundaries, and what ships do when they slip to D or E."),
   ("CII 등급 쉽게 이해하기: A~E 탄소집약도 등급의 원리", "달성·요구 CII, 2027~2030 감축률, 등급 경계, D·E 등급일 때 할 수 있는 일.")),
- ("laytime-demurrage-basics", "laytime-calculator/", ("Laytime and Demurrage Basics: NOR, SHINC, SHEX and Despatch Explained", "How laytime is counted in a voyage charter, what the abbreviations mean, and how to check a laytime statement step by step."),
-  ("정박 기간과 체선료 기초: NOR, SHINC, SHEX, 조출료", "항해용선의 정박 기간 계산법, 약어 뜻, 정박 기간 계산서 검토 순서.")),
+ ("laytime-demurrage-basics", "laytime-calculator/", ("How to Calculate Laytime and Demurrage: NOR, SHINC, SHEX and Despatch Explained", "How laytime is counted in a voyage charter, what the abbreviations mean, and how to check a laytime statement step by step."),
+  ("정박 기간(레이타임)과 체선료 계산하는 법: NOR, SHINC, SHEX, 조출료", "항해용선의 정박 기간 계산법, 약어 뜻, 정박 기간 계산서 검토 순서.")),
  ("seafarer-rest-hours", "rest-hours/", ("Seafarer Rest Hours: The MLC and STCW Rules in Plain Language", "10 hours in any 24, 77 in any 7 days, two periods and the 14-hour gap: the rules, the rolling-window trap and common watch systems."),
   ("선원 휴식시간: MLC와 STCW 기준 쉽게 정리", "24시간 10시간, 7일 77시간, 휴식 2회, 14시간 간격 기준과 움직이는 24시간 함정, 당직 방식 비교.")),
  ("boat-fuel-range", "boat-fuel/", ("Boat Fuel Consumption and Range: How to Estimate It Before You Go", "Gallons per hour, nautical miles per gallon, hull speed, planing sweet spots and the rule of thirds, with rules of thumb."),
@@ -802,13 +802,27 @@ def quick_dist(lang):
             f'<div class="qd-out" id="qdOut" aria-live="polite"></div><div class="qd-ex hint">{"Popular" if en else "인기"}: {ex}</div></form>'
             '<script src="{{P}}assets/js/quick-dist.js" defer></script>')
 def route_dir(lang):
-    en = lang == "en"; pre = "{{P}}" + ("" if en else "ko/")
+    """Sea distance table for the main calculator page: every popular route with nm, km, days at 14 kn and the canal.
+    Grouped by departure port; the first two groups show, the rest fold under one button (still in the HTML for search engines)."""
+    en = lang == "en"; pre = "{{P}}" + ("" if en else "ko/"); L = "en" if en else "ko"
+    VIA = {"suez": ("Suez", "수에즈"), "panama": ("Panama", "파나마"), "cape": ("Cape", "희망봉")}
     groups = {}
-    for r in ROUTES: groups.setdefault(r["en" if en else "ko"][0], []).append(r)
-    h = '<div class="rt-dir">'
-    for o, rs in groups.items():
-        h += f'<div><h3>{"From" if en else "출발"} {o}</h3><p>' + " · ".join(f'<a href="{pre}sea-distance/{r["s"]}/">{r["en" if en else "ko"][1]}</a>' for r in rs) + '</p></div>'
-    return h + '</div>'
+    for r in ROUTES: groups.setdefault(r[L][0], []).append(r)
+    hd = ("To", "nm", "km", "Days*", "Via") if en else ("도착", "해리", "km", "일수*", "경유")
+    head = '<thead><tr>' + "".join(f'<th{" class=num" if 1 <= k <= 3 else ""}>{h}</th>' for k, h in enumerate(hd)) + '</tr></thead>'
+    def tbl(items):
+        b = ""
+        for o, rs in items:
+            b += f'<tr class="sd-g"><th colspan="5">{"From" if en else "출발"} {o}</th></tr>' + "".join(
+                f'<tr><td><a href="{pre}sea-distance/{r["s"]}/">{r[L][1]}</a></td>'
+                f'<td class="num">{r["nm"]:,}</td><td class="num">{round(r["nm"] * 1.852):,}</td>'
+                f'<td class="num">{r["nm"] / 336:.1f}</td><td>{VIA[r["via"]][0 if en else 1] if r.get("via") else "-"}</td></tr>' for r in rs)
+        return f'<div class="tablewrap sd-table"><table class="pp-dist">{head}<tbody>{b}</tbody></table></div>'
+    g = list(groups.items())
+    rest = sum(len(rs) for _, rs in g[2:])
+    note = '<p class="hint">* Days at sea at 14 knots, shortest route. nm = nautical miles.</p>' if en else '<p class="hint">* 14노트, 가장 짧은 항로 기준 항해 일수.</p>'
+    return (tbl(g[:2]) + f'<details class="sd-more"><summary>{f"Show {rest} more routes from {len(g) - 2} ports" if en else f"항구 {len(g) - 2}곳 출발 {rest}개 항로 더 보기"}</summary>'
+            + tbl(g[2:]) + '</details>' + note)
 def route_risk_block(r, lang):
     """Seasonal weather and security areas the route crosses (from make-routes.js), with a month-by-month calendar."""
     if not r.get("risk"): return ""
@@ -856,7 +870,7 @@ def route_page(r, lang):
     via = VIA[r["via"]][L] if r["via"] else ""
     gates = [g[L] for g in r["gates"]]
     if en:
-        title = f"{A} to {B} Distance: {nm:,} nm, Sailing Time & Route | NavalTool"
+        title = f"{A} to {B} Sea Distance: {nm:,} nm ({km:,} km), Sailing Days & Route | NavalTool"
         desc = f"Sea distance from {A} to {B} is about {nm:,} nautical miles ({km:,} km)" + (f" via {via}" if via else "") + f": {_dur(d14, True)} at 14 knots. Sailing time at other speeds, route options and ETA."
         h1 = f"{A} to {B} sea distance"
         lead = f"About <b>{nm:,} nautical miles</b> ({km:,} km)" + (f" via {via}" if via else "") + f", or <b>{_dur(d14, True)}</b> at 14 knots. Change the speed, departure or route below to get your ETA."
@@ -1160,6 +1174,16 @@ for path, html in PAGES.items():
     f = ROOT / path
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(html)
+
+# Old addresses that moved: tiny redirect pages so search engines and old links land on the new page (not in the sitemap)
+MOVED = {"seoul/index.html": "korea/", "seoul/booking-guide.html": "korea/booking-guide.html", "seoul/pharmacies.html": "korea/pharmacies.html",
+         "seoul/phrases.html": "korea/phrases.html", "seoul/scams-guide.html": "korea/scams-guide.html", "seoul/transport-guide.html": "korea/transport-guide.html"}
+for old, new in MOVED.items():
+    u = f"https://{SITE}/{new}"
+    f = ROOT / old; f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{u}">'
+                 f'<meta http-equiv="refresh" content="0; url={u}"><script>location.replace("{u}"+location.hash)</script></head>'
+                 f'<body><p>This page moved to <a href="{u}">{u}</a>.</p></body></html>\n')
 
 urls = ["https://%s/%s" % (SITE, p[:-10] if p.endswith("index.html") else p) for p in PAGES]
 # Korea this week (/korea/) is hand-written static HTML, not generated here

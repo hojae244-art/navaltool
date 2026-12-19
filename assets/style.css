@@ -1136,3 +1136,5 @@ main span.f{overflow-wrap:anywhere}
 .nt-hist{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
 .nt-hist button{font:inherit;font-size:.82rem;padding:5px 10px;min-height:32px;border-radius:16px;border:1px solid var(--line,#dfe6ee);background:#f6f9fc;color:var(--navy-3,#0b2545);cursor:pointer}
 .nt-hist button:hover{border-color:var(--sea,#0e9aa7)}
+.sd-table .sd-g th{background:var(--line-2,#eef2f6);text-align:left;font-weight:700}
+.sd-more{margin:8px 0}.sd-more summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--accent,#0b6bcb)}
