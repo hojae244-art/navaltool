@@ -1,27 +1,89 @@
 {
- "updated": "2026-12-19 21:44 KST",
- "errors": [],
+ "updated": "2026-12-20 05:34 KST",
+ "errors": [
+  "tide SO_0566 20261226: <urlopen error _ssl.c:994: The handshake operation timed out>",
+  "tide SO_0701 20261222: <urlopen error _ssl.c:994: The handshake operation timed out>",
+  "ferry 20261220: 153 NOT_FOUND_DATA"
+ ],
  "samples": {
+  "tide": [
+   {
+    "obsvtrNm": "제주",
+    "lot": 126.54305,
+    "lat": 33.5275,
+    "predcDt": "2026-12-20 01:02",
+    "predcTdlvVl": 71.0,
+    "extrSe": "2"
+   },
+   {
+    "obsvtrNm": "제주",
+    "lot": 126.54305,
+    "lat": 33.5275,
+    "predcDt": "2026-12-20 07:42",
+    "predcTdlvVl": 214.0,
+    "extrSe": "1"
+   },
+   {
+    "obsvtrNm": "제주",
+    "lot": 126.54305,
+    "lat": 33.5275,
+    "predcDt": "2026-12-20 13:53",
+    "predcTdlvVl": 115.0,
+    "extrSe": "4"
+   }
+  ],
   "wave": [
    {
-    "baseDate": "20261219",
-    "baseTime": "2000",
+    "baseDate": "20261220",
+    "baseTime": "0500",
     "category": "WAV",
-    "fcstDate": "20261219",
-    "fcstTime": "2100",
+    "fcstDate": "20261220",
+    "fcstTime": "0600",
     "fcstValue": "2",
     "nx": 114,
     "ny": 114
    },
    {
-    "baseDate": "20261219",
-    "baseTime": "2000",
+    "baseDate": "20261220",
+    "baseTime": "0500",
     "category": "WAV",
-    "fcstDate": "20261219",
-    "fcstTime": "2200",
-    "fcstValue": "2",
+    "fcstDate": "20261220",
+    "fcstTime": "0700",
+    "fcstValue": "2.5",
     "nx": 114,
     "ny": 114
+   }
+  ],
+  "stats": [
+   {
+    "seawy_cd": "D02-01",
+    "nvg_ymd": "20261219",
+    "plan_nvg_vsl_cnt": 2,
+    "nvg_vsl_cnt": 0,
+    "plan_nvg_nocs": 4,
+    "nvg_nocs": 0,
+    "trnspt_nope": 0,
+    "nvg_rtrcn_swthrt_nocs": 2
+   },
+   {
+    "seawy_cd": "D04-05",
+    "nvg_ymd": "20261219",
+    "plan_nvg_vsl_cnt": 2,
+    "nvg_vsl_cnt": 1,
+    "plan_nvg_nocs": 5,
+    "nvg_nocs": 2,
+    "trnspt_nope": 0,
+    "nvg_rtrcn_swthrt_nocs": 2
+   },
+   {
+    "seawy_cd": "D05-07",
+    "nvg_ymd": "20261219",
+    "plan_nvg_vsl_cnt": 3,
+    "nvg_vsl_cnt": 2,
+    "plan_nvg_nocs": 6,
+    "nvg_nocs": 4,
+    "trnspt_nope": 0,
+    "nvg_rtrcn_swthrt_nocs": 0
    }
   ]
  }
