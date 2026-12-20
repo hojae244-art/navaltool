@@ -41,6 +41,6 @@ export function performance(d, r) {
 
 // The same design with the standard lines, for comparison with a drawn hull.
 export function standardTwin(d) {
-  const s = JSON.parse(JSON.stringify(d)); delete s.lines;
+  const s = JSON.parse(JSON.stringify(d)); delete s.lines; delete s.form; delete s._Td;
   return compute(s);
 }

@@ -2,6 +2,7 @@
 import { ITEMS, PROP } from './data.js';
 import { buildParts, hydroTable, solveTab } from './hull.js';
 import { formCoefs, holtrop } from './resist.js';
+import { defaultForm } from './form.js';
 
 const RHO = 1025, NU = 1.19e-6, G = 9.81;
 
@@ -33,8 +34,28 @@ export function resistanceAt(parts, h, Vkn, kind) {
   return Object.assign(e, { PE: PH * (1 - t) + e.PE * t, R: H.R * (1 - t) + e.R * t, method: t === 0 ? 'holtrop' : t === 1 ? 'emp' : 'blend' });
 }
 
+// Form parameters of a design: the family defaults with the user's changes on top (null for older saved designs).
+export function fullForm(d) {
+  if (d.hv !== 2) return null;
+  const f = defaultForm(d.hull, d.L), u = d.form || {};
+  for (const k in u) f[k] = Array.isArray(u[k]) ? u[k].slice() : u[k];
+  return f;
+}
+
+// The generated hull is laid out on a design waterline. It is set to the waterline the ship actually floats at, found
+// from the weights: two quick passes, then the full calculation on the final hull.
 export function compute(d) {
-  const parts = buildParts(d.hull, d.L, d.B, d.D, d.lines);
+  const F = fullForm(d);
+  if (!F) return computeWith(d, buildParts(d.hull, d.L, d.B, d.D, d.lines));
+  let Td = d._fast && d._Td ? d._Td : d.D * (d.hull === 'mono' ? 0.45 : 0.55);
+  const n = d._fast ? (d._Td ? 0 : 1) : 2;
+  for (let i = 0; i < n; i++) Td = computeWith(Object.assign({}, d, { _fast: true }), buildParts(d.hull, d.L, d.B, d.D, null, { F, Td })).h.T;
+  const r = computeWith(d, buildParts(d.hull, d.L, d.B, d.D, null, { F, Td }));
+  r.Td = Td; r.form = r.parts[0].form; r.F = F;
+  return r;
+}
+
+function computeWith(d, parts) {
   const P = PROP[d.prop];
   const Beff = d.hull === 'cat' ? 0.72 * d.B : d.hull === 'tri' ? 0.45 * d.B : d.B;
   const LBD = d.L * Beff * d.D;
