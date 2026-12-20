@@ -1237,3 +1237,23 @@ footer.site .fgrid{grid-template-columns:1.4fr repeat(4,1fr)}
 @media(max-width:760px){.gamestrip{grid-template-columns:1fr}.gs-img img{min-height:0;height:180px}.gs-b{padding:18px 18px 20px}}
 @media(max-width:600px){.hfeat-img{height:200px}.hfeat-b{flex-wrap:wrap;padding:14px 16px 16px}.hchips a{font-size:.82rem;padding:6px 11px}.lane>img{height:110px}}
 @media (prefers-reduced-motion:reduce){.hfeat-img img,header.site .ddb svg{transition:none}.hfeat:hover .hfeat-img img{transform:none}}
+/* ---------- All tools page and Related tools: card pictures, lane sections ---------- */
+.tools a.has-img{position:relative;padding-top:0;overflow:hidden}
+.tools a .timg{display:block;margin:0 -20px 14px;aspect-ratio:16/10;background:#e8f2f8;overflow:hidden;border-bottom:1px solid var(--line-2)}
+.tools a .timg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.tools a:hover .timg img{transform:scale(1.03)}
+.tools a.has-img .ticon{display:none}
+.tools a.has-img .tag{top:12px;right:12px;background:rgba(255,255,255,.92)}
+.tools a.has-img .tag.new{background:var(--sand)}
+.related .tools a.has-img{padding:0 16px 16px}
+.related .tools a .timg{margin:0 -16px 12px}
+.tgroup{scroll-margin-top:80px}
+.tgroup>h2{margin-bottom:0}
+.tg-k{margin:2px 0 14px;color:var(--muted);font-size:.92rem}
+@media(max-width:600px){
+  .tools a .timg{display:none}
+  .tools a.has-img{padding:14px}
+  .tools a.has-img .ticon{display:grid}
+  .related .tools a.has-img{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){.tools a .timg img{transition:none}.tools a:hover .timg img{transform:none}}
