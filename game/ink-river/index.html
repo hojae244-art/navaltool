@@ -67,7 +67,7 @@ html[lang=en] .ov h1{font-size:clamp(30px,9vw,56px);white-space:normal;flex-wrap
     <div><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 30 Q50 44 82 70" fill="none" stroke="#1d1a17" stroke-width="9" stroke-linecap="round" opacity=".9"/><path d="M44 80 l6 -14 l6 14 z" fill="#fbf8ef" stroke="#1d1a17" stroke-width="2.5" stroke-linejoin="round"/></svg><span id="h1t">선을 그으면 둑</span></div>
     <div><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 40 q8 -16 26 -10 q16 8 12 24 q-6 16 -24 12 q-18 -6 -14 -26z" fill="#2b2622"/><path d="M14 74 q40 -14 72 0" fill="none" stroke="#1d1a17" stroke-width="3" opacity=".35" stroke-dasharray="4 6"/></svg><span id="h2t">바위는 피하기</span></div>
   </div>
-  <p id="intro">종이배는 강물 따라 저절로 흘러가요.<small>손가락으로 먹선을 그어 길을 내 주세요. 먹은 몇 초 뒤 번져 사라져요.</small></p>
+  <p id="intro">종이배는 강물 따라 저절로 흘러가요.<small>손가락으로 먹선을 그어 길을 내 주세요. 먹은 몇 초 뒤 사라지고, 붓은 4번까지 긋고 천천히 다시 차요.</small></p>
   <button class="btn" id="go">오늘의 강</button>
   <div class="sub2"><button class="lnk" id="free">자유 강</button><button class="lnk" id="calmB">쉬어 가는 강</button><button class="lnk" id="recB">내 기록</button><button class="lnk" id="albB">화첩</button></div>
   <div class="row" id="bestRow"></div>
@@ -98,8 +98,8 @@ html[lang=en] .ov h1{font-size:clamp(30px,9vw,56px);white-space:normal;flex-wrap
 {
 const INK='#1d1a17',PAPER='#f5efe2',RED='#b8322a';
 const EN=(()=>{const q=new URLSearchParams(location.search).get('lang');return q?q=='en':!/^ko/i.test(navigator.language||'')})();
-const T=EN?{title:'One Stroke River',dam:'A stroke is a dam',rock:'Steer around rocks',intro:'Your paper boat drifts downstream on its own.<small>Draw ink strokes with your finger to guide it. The ink spreads and fades after a few seconds.</small>',go:"Today's river",calm:'Calm river',calmSub:'Slow, no sinking, just the painting',calmEnd:'A quiet journey',calmP:'You drifted through all four seasons.',firefly:'Firefly',turtle:'Turtle ride!',crane:'Cranes take flight',free:'Free river',rec:'My records',close:'Close',share:'Share painting',home:'Home',copied:'Copied. Paste it anywhere.',saved:'Painting saved.',noRec:'No runs yet. Go play!',near:'Near miss',redInk:'Red ink ×3',koi:'Koi +30',todayBest:"Today's best",allBest:'All-time best',rank:n=>`#${n} in your records`,day:'Today',freeM:'Free',reached:'Reached',maxC:'Best combo',again:'Again',best:'Best',more:'+1 paper boat',hint:'Draw a slanted line here',win:'Journey complete',lose:'Your boat sank',winP:'From spring to winter, you reached the sea.',loseP:(s,p)=>`Sank in ${s}, ${p}% of the way down.`,newBest:'New best!',lan:'Lanterns',left:'Boats left',ink:'Ink',rockHit:'Rock!',ferry:'Ferry!',ice:'Ice!',whirl:'Whirlpool!',muteOn:'Sound on',muteOff:'Sound off',seasons:[['Spring','Plum blossom river'],['Summer','Through the bamboo'],['Autumn','Maple rapids'],['Winter','Snowy estuary']]}
-:{title:'한 획 뱃길',dam:'선을 그으면 둑',rock:'바위는 피하기',intro:'종이배는 강물 따라 저절로 흘러가요.<small>손가락으로 먹선을 그어 길을 내 주세요. 먹은 몇 초 뒤 번져 사라져요.</small>',go:'오늘의 강',calm:'쉬어 가는 강',calmSub:'천천히, 가라앉지 않고 그림만',calmEnd:'고요한 뱃길',calmP:'봄부터 겨울까지 천천히 흘러왔어요.',firefly:'반딧불이',turtle:'거북이가 태워 줘요!',crane:'학이 날아올라요',free:'자유 강',rec:'내 기록',close:'닫기',share:'그림 공유',home:'처음으로',copied:'점수를 복사했어요. 원하는 곳에 붙여 넣으세요.',saved:'점수 카드를 저장했어요.',noRec:'아직 기록이 없어요. 한 판 해 보세요!',near:'아슬아슬',redInk:'붉은 먹 ×3',koi:'잉어 +30',todayBest:'오늘의 강 최고',allBest:'전체 최고',rank:n=>`내 기록 ${n}위`,day:'오늘의 강',freeM:'자유 강',reached:'도착',maxC:'최고 연속',again:'한 번 더',best:'최고 기록',more:'종이배 하나 더',hint:'비스듬히 선을 그어 보세요',win:'완주',lose:'종이배가 젖었어요',winP:'봄부터 겨울까지, 강 끝 바다에 닿았어요.',loseP:(s,p)=>`${s} 강에서 멈췄어요. 거리 ${p}%`,newBest:'새 최고 기록!',lan:'연등',left:'남은 배',ink:'먹',rockHit:'바위!',ferry:'나룻배!',ice:'얼음!',whirl:'소용돌이!',muteOn:'소리 켜기',muteOff:'소리 끄기',seasons:[['봄','매화 피는 강'],['여름','대숲 사이로'],['가을','단풍 물든 여울'],['겨울','눈 내린 하구']]};
+const T=EN?{title:'One Stroke River',dam:'A stroke is a dam',rock:'Steer around rocks',intro:'Your paper boat drifts downstream on its own.<small>Draw ink strokes with your finger to guide it. The ink fades after a few seconds. You have 4 brush strokes; they refill slowly.</small>',go:"Today's river",calm:'Calm river',calmSub:'Slow, no sinking, just the painting',calmEnd:'A quiet journey',calmP:'You drifted through all four seasons.',firefly:'Firefly',turtle:'Turtle ride!',crane:'Cranes take flight',free:'Free river',rec:'My records',close:'Close',share:'Share painting',home:'Home',copied:'Copied. Paste it anywhere.',saved:'Painting saved.',noRec:'No runs yet. Go play!',near:'Near miss',redInk:'Red ink ×3',koi:'Koi +30',todayBest:"Today's best",allBest:'All-time best',rank:n=>`#${n} in your records`,day:'Today',freeM:'Free',reached:'Reached',maxC:'Best combo',again:'Again',best:'Best',more:'+1 paper boat',hint:'Draw a slanted line here',win:'Journey complete',lose:'Your boat sank',winP:'From spring to winter, you reached the sea.',loseP:(s,p)=>`Sank in ${s}, ${p}% of the way down.`,newBest:'New best!',lan:'Lanterns',left:'Boats left',ink:'Brush drying…',rockHit:'Rock!',ferry:'Ferry!',ice:'Ice!',whirl:'Whirlpool!',muteOn:'Sound on',muteOff:'Sound off',seasons:[['Spring','Plum blossom river'],['Summer','Through the bamboo'],['Autumn','Maple rapids'],['Winter','Snowy estuary']]}
+:{title:'한 획 뱃길',dam:'선을 그으면 둑',rock:'바위는 피하기',intro:'종이배는 강물 따라 저절로 흘러가요.<small>손가락으로 먹선을 그어 길을 내 주세요. 먹은 몇 초 뒤 사라지고, 붓은 4번까지 긋고 천천히 다시 차요.</small>',go:'오늘의 강',calm:'쉬어 가는 강',calmSub:'천천히, 가라앉지 않고 그림만',calmEnd:'고요한 뱃길',calmP:'봄부터 겨울까지 천천히 흘러왔어요.',firefly:'반딧불이',turtle:'거북이가 태워 줘요!',crane:'학이 날아올라요',free:'자유 강',rec:'내 기록',close:'닫기',share:'그림 공유',home:'처음으로',copied:'점수를 복사했어요. 원하는 곳에 붙여 넣으세요.',saved:'점수 카드를 저장했어요.',noRec:'아직 기록이 없어요. 한 판 해 보세요!',near:'아슬아슬',redInk:'붉은 먹 ×3',koi:'잉어 +30',todayBest:'오늘의 강 최고',allBest:'전체 최고',rank:n=>`내 기록 ${n}위`,day:'오늘의 강',freeM:'자유 강',reached:'도착',maxC:'최고 연속',again:'한 번 더',best:'최고 기록',more:'종이배 하나 더',hint:'비스듬히 선을 그어 보세요',win:'완주',lose:'종이배가 젖었어요',winP:'봄부터 겨울까지, 강 끝 바다에 닿았어요.',loseP:(s,p)=>`${s} 강에서 멈췄어요. 거리 ${p}%`,newBest:'새 최고 기록!',lan:'연등',left:'남은 배',ink:'붓이 마르는 중…',rockHit:'바위!',ferry:'나룻배!',ice:'얼음!',whirl:'소용돌이!',muteOn:'소리 켜기',muteOff:'소리 끄기',seasons:[['봄','매화 피는 강'],['여름','대숲 사이로'],['가을','단풍 물든 여울'],['겨울','눈 내린 하구']]};
 document.documentElement.lang=EN?'en':'ko';document.title=T.title;
 const cv=document.getElementById('cv'),cx=cv.getContext('2d');
 const $=i=>document.getElementById(i);
@@ -261,7 +261,7 @@ async function screenOpen(){const A=LS.get('inkriver.album',[]),days=[];for(let 
 let runs=[];try{runs=JSON.parse(localStorage.getItem('inkriver.runs')||'[]')}catch(e){}
 try{best=+localStorage.getItem('inkriver.best')||0}catch(e){}
 const mult=()=>1+Math.min(combo,12)*.25;
-const MAXINK=100,INKCOST=.32,INKREGEN=30,LIFE=2.4,FADE=1.4;
+const MAXINK=100,INKCOST=.32,INKREGEN=30,LIFE=2.4,FADE=1.4,SLOTS=4,SLOTT=1.8;let slots=SLOTS,slotFlash=0;
 const calm=()=>mode=='calm';
 const NIGHT0=SEG*1.42,NIGHT1=SEG*1.62,NIGHT2=SEG*1.9,NIGHT3=SEG*2.08;
 const nightAt=y=>y<NIGHT0||y>NIGHT3?0:y<NIGHT1?(y-NIGHT0)/(NIGHT1-NIGHT0):y<NIGHT2?1:1-(y-NIGHT2)/(NIGHT3-NIGHT2);
@@ -269,6 +269,11 @@ function bestRow(){const tb=runs.filter(r=>r.m=='day'&&r.d==today).reduce((a,r)=
 function showOv(id,on){const e=$(id);if(on){e.style.display='flex';requestAnimationFrame(()=>e.classList.remove('hide'))}else{e.classList.add('hide');setTimeout(()=>{if(e.classList.contains('hide'))e.style.display='none'},500)}}
 function recList(){const L=runs.slice().sort((a,b)=>b.s-a.s).slice(0,10);$('recL').innerHTML=L.length?L.map((r,i)=>`<li><b>${i+1}</b><span>${String(r.d).slice(4,6)*1}/${String(r.d).slice(6)*1} · ${r.m=='day'?T.day:T.freeM} · ${r.win?'🏁':SEASONS[r.se].n}</span><i>${r.s}</i></li>`).join(''):`<li><span>${T.noRec}</span></li>`}
 bestRow();
+// 연등·잉어가 소용돌이 끌림 안이나 바위에 붙어 있으면 먹기 힘들어서, 안전한 자리로 옮김
+function itemGap(x,y,rad){let m=1e9;for(const h of haz){if(h.t!='w'&&h.t!='r')continue;const need=h.t=='w'?h.r+rad+26:h.r+rad+16;m=Math.min(m,Math.hypot(x-h.x,y-h.y)-need)}return m}
+function clearItems(arr,rad){for(const it of arr){if(itemGap(it.x,it.y,rad)>=0)continue;const c=riverC(it.y),w=riverW(it.y),sd=it.x<c?-1:1;let best=null,bg=-1e9;
+ L:for(const dy of [0,-50,50,-100,100,-150,150])for(const f of [.3,.22,.36,.14,.06])for(const s2 of [sd,-sd]){const x=riverC(it.y+dy)+s2*riverW(it.y+dy)*f,g=itemGap(x,it.y+dy,rad);if(g>=0){best={x,y:it.y+dy};bg=g;break L}if(g>bg){bg=g;best={x,y:it.y+dy}}}
+ if(best){it.x=best.x;it.y=best.y}}}
 function course(){seed=mode=='day'?(today*7919)%2147483646+1:(Math.random()*1e9|0)+1;haz=[];lant=[];fish=[];birds=[];turts=[];flies=[];let nextRed=900;
  let y=520;while(y<LEN-260){const s=seasonAt(y),c=riverC(y),w=riverW(y),pick=rnd();
   if(s==0){ if(pick<.75)haz.push({t:'r',x:c+(rnd()-.5)*24,y,r:18+rnd()*6,k:rnd()*6|0}); else{const sd=rnd()<.5?-1:1;haz.push({t:'r',x:c+sd*w*.22,y,r:20,k:rnd()*6|0},{t:'r',x:c-sd*w*.05,y:y+70,r:17,k:rnd()*6|0})}
@@ -284,10 +289,11 @@ function course(){seed=mode=='day'?(today*7919)%2147483646+1:(Math.random()*1e9|
   if(y>nextRed){nextRed+=1300;lant.push({x:c+(rnd()<.5?-1:1)*w*.22,y:y-40,red:1})}
   if(s<=1&&rnd()<.22){const sd=rnd()<.5?-1:1;birds.push({x:c+sd*(w*.5-14),y:y+60,st:0,t:0,vx:0,vy:0,sd,o:rnd()*6})}
   if((s==1||s==2)&&rnd()<.16){const sd=rnd()<.5?-1:1;turts.push({x:c+sd*w*.35,y:y+170,vx:-sd*(10+rnd()*8),o:rnd()*6,got:0})}}
+ if(!window.__noClear){clearItems(lant,22);clearItems(fish,20)}
  for(let fy=NIGHT0+80;fy<NIGHT3-60;fy+=55){const c=riverC(fy),w=riverW(fy);flies.push({x:c+(rnd()-.5)*w*.8,y:fy,o:rnd()*6,got:0})}
 }
 function start(m){if(m)mode=m;combo=0;maxCombo=0;redInk=0;wipe=null;clouds=[];trail=[];runStrokes=[];runHits=[];runLant=[];carried=0;outroT=0;ambT=1;sunT=0;$('scrollBox').style.display='none';audio();if(AC&&AC.state=='suspended')AC.resume();if(waterG)waterG.gain.setTargetAtTime(.06,AC.currentTime,.5);
- course();boat={x:riverC(0),y:0,vx:0,vy:80,a:0,hit:0};strokes=[];parts=[];stains=[];texts=[];wake=[];ripples=[];ink=MAXINK;lives=3;score=0;lanterns=0;tPlay=0;inv=0;shake=0;curStroke=null;season=-1;banner=null;hintDone=false;slowmo=1;firstHint=null;ended=0;
+ course();boat={x:riverC(0),y:0,vx:0,vy:80,a:0,hit:0};strokes=[];parts=[];stains=[];texts=[];wake=[];ripples=[];ink=MAXINK;slots=SLOTS;slotFlash=0;lives=3;score=0;lanterns=0;tPlay=0;inv=0;shake=0;curStroke=null;season=-1;banner=null;hintDone=false;slowmo=1;firstHint=null;ended=0;
  for(let i=0;i<RIPN;i++)ripples.push(newRipple(rnd()*VH*1.2-100,i));
  st='play';$('title').classList.add('hide');setTimeout(()=>$('title').style.display='none',500);$('end').classList.add('hide');setTimeout(()=>{if(st=='play')$('end').style.display='none'},500)}
 const RIPN=78;function newRipple(dy,i){const y=(boat?boat.y:0)+dy,c=riverC(y),w=riverW(y);return{x:c+(Math.random()-.5)*w*.92,y,vx:0,vy:0,l:7+Math.random()*16,o:Math.random()*6,fl:(i??Math.random()*RIPN)%5==0,sz:0.7+Math.random()*.6,dead:0}}
@@ -308,7 +314,7 @@ $('nameB').onclick=e=>{e.stopPropagation();stampName()};$('nameI').addEventListe
 // ---------- 입력: 먹선 긋기 ----------
 let cam=0;
 const toWorld=(px,py)=>({x:px/S,y:cam+(VH-py/S)});
-cv.addEventListener('pointerdown',e=>{if(st!='play')return;audio();cv.setPointerCapture(e.pointerId);const p=toWorld(e.clientX,e.clientY);if(AC)tap();curStroke={red:redInk>0,pts:[{...p,w:3}],end:0,last:{x:e.clientX,y:e.clientY},t0:performance.now()};strokes.push(curStroke);
+cv.addEventListener('pointerdown',e=>{if(st!='play')return;audio();if(redInk<=0){if(slots<1){slotFlash=.6;return}slots-=1}ink=MAXINK;cv.setPointerCapture(e.pointerId);const p=toWorld(e.clientX,e.clientY);if(AC)tap();curStroke={red:redInk>0,pts:[{...p,w:3}],end:0,last:{x:e.clientX,y:e.clientY},t0:performance.now()};strokes.push(curStroke);
  hintDone=true});
 cv.addEventListener('pointermove',e=>{if(!curStroke||st!='play')return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs)addPt(ev.clientX,ev.clientY)});
 function addPt(px,py){const L=curStroke.last,dx=px-L.x,dy=py-L.y,d=Math.hypot(dx,dy)/S;if(d<5)return;const cost=d*INKCOST*(.55+.06*(curStroke.pts[curStroke.pts.length-1].w));if(ink<cost){ink=0;return}ink-=cost;
@@ -376,7 +382,7 @@ function update(dt){
  for(const f of fish){f.x+=f.vx*dt;f.o+=dt*6;if(!f.got&&Math.hypot(boat.x-f.x,boat.y-f.y)<20){f.got=1;score+=Math.round(30*mult());boat.vy+=70;texts.push({x:f.x,y:f.y,t:0,s:T.koi});pluck(PENTA[4],.22,1);for(let i=0;i<8;i++)parts.push({x:f.x,y:f.y,vx:(rnd()-.5)*80,vy:(rnd()-.5)*80,t:0,life:.5,c:'rgba(230,120,60,'})}}
  for(const h of haz){if(h.passed||h.y>boat.y-6)continue;h.passed=1;if(!calm()&&!h.hitMe&&Math.abs(h.x-boat.x)<(h.t=='w'?h.r*.7:h.r+(h.t=='b'?18:0))+38){combo++;maxCombo=Math.max(maxCombo,combo);const g=Math.round(10*mult());score+=g;texts.push({x:boat.x+26,y:boat.y+10,t:0,s:`${T.near} ×${mult().toFixed(2).replace(/\.?0+$/,'')}`});pluck(PENTA[Math.min(7,2+combo%6)],.12,.6)}}
  // 먹, 점수
- ink=Math.min(MAXINK,ink+INKREGEN*dt*(curStroke?.25:1)*(calm()?1.6:1));if(!calm())score+=spd*dt*.1;
+ slots=Math.min(SLOTS,slots+dt/SLOTT*(curStroke?.25:1)*(calm()?1.8:1));slotFlash=Math.max(0,slotFlash-dt);if(!calm())score+=spd*dt*.1;
  for(const s_ of strokes){if(s_.end&&!s_.fading&&tPlay-s_.end>(s_.life||LIFE)){s_.fading=1;inkClouds(s_)}}strokes=strokes.filter(s=>s==curStroke||strokeAlpha(s)>0);
  friends(dt);flow(dt);
  for(const c_ of clouds){c_.t+=dt;c_.y+=spd*.62*dt;c_.x+=c_.vx*dt;c_.r+=dt*7}clouds=clouds.filter(c_=>c_.t<c_.life);
@@ -780,14 +786,19 @@ function drawHUD(){const top=8+(H>700?6:0);
  cx.strokeStyle=INK;cx.lineWidth=1.4;cx.strokeRect(bx,by-.5,bw,8);const px=bx+bw*clamp(boat.y/LEN,0,1);cx.fillStyle=RED;cx.beginPath();cx.moveTo(px,by-3);cx.lineTo(px+5,by-9);cx.lineTo(px-5,by-9);cx.fill();
  cx.font='17px NB, sans-serif';cx.textAlign='center';cx.fillStyle='#3a332c';cx.fillText(calm()?SEASONS[Math.max(season,0)].n:SEASONS[Math.max(season,0)].n+' · '+Math.round(score),VW/2,by+25);if(combo>0&&!calm()){cx.fillStyle=RED;cx.font='20px NB, sans-serif';cx.fillText('×'+mult().toFixed(2).replace(/\.?0+$/,'')+(combo>2?'  '+combo:''),VW/2,by+46)}
  // 먹물 막대
- const iw=74,ix=VW-iw-12,iy=top+6;cx.fillStyle='rgba(29,26,23,.12)';cx.fillRect(ix,iy,iw,12);cx.fillStyle=ink<20?'rgba(184,50,42,.85)':'rgba(29,26,23,.85)';cx.fillRect(ix,iy,iw*ink/MAXINK,12);cx.strokeStyle=INK;cx.lineWidth=1.2;cx.strokeRect(ix,iy,iw,12);cx.textAlign='right';cx.fillStyle='#3a332c';cx.fillText(T.ink,ix-5,iy+12);for(let i=0;i<redInk;i++){cx.fillStyle=RED;cx.fillRect(ix+iw-8-i*12,iy+17,7,15)}}
+ // 붓 칸: 한 번 그을 때 한 칸, 칸은 천천히 다시 참. 긋는 중엔 남은 길이를 아래 줄로
+ const iw=70,ix=VW-iw-8,iy=top+4,fl=slotFlash>0&&(slotFlash*10|0)%2==0;for(let i=0;i<SLOTS;i++){const x=ix+i*17.5+8,f=clamp(slots-i,0,1);cx.save();cx.translate(x,iy+11);
+  const tip=()=>{cx.beginPath();cx.moveTo(0,-10);cx.bezierCurveTo(6,-4,6,4,0,11);cx.bezierCurveTo(-6,4,-6,-4,0,-10);cx.closePath()};tip();cx.fillStyle=fl?'rgba(184,50,42,.18)':'rgba(29,26,23,.1)';cx.fill();
+  if(f>0){cx.save();tip();cx.clip();cx.fillStyle=f>=1?'rgba(29,26,23,.88)':'rgba(29,26,23,.4)';cx.fillRect(-7,11-21*f,14,21*f);cx.restore()}tip();cx.strokeStyle=fl?RED:INK;cx.lineWidth=1.7;cx.stroke();cx.restore()}
+ if(curStroke&&!curStroke.red){cx.fillStyle=ink<20?'rgba(184,50,42,.85)':'rgba(29,26,23,.7)';cx.fillRect(ix,iy+25,iw*ink/MAXINK,3)}
+ if(fl){cx.textAlign='right';cx.fillStyle=RED;cx.fillText(T.ink,ix+iw,iy+44)}for(let i=0;i<redInk;i++){cx.fillStyle=RED;cx.fillRect(ix+iw-8-i*12,iy+30,7,15)}}
 function drawBanner(){const t=banner.t,a=t<.4?t/.4:t>2?1-(t-2)/.6:1,s=SEASONS[banner.s];cx.globalAlpha=a;const Y=VH*.34;
  const g=cx.createLinearGradient(0,0,VW,0);g.addColorStop(0,'rgba(245,239,226,0)');g.addColorStop(.25,'rgba(245,239,226,.85)');g.addColorStop(.75,'rgba(245,239,226,.85)');g.addColorStop(1,'rgba(245,239,226,0)');cx.fillStyle=g;cx.fillRect(0,Y-62,VW,104);
  cx.textAlign='center';cx.fillStyle=INK;cx.font='68px NB, sans-serif';const tw=cx.measureText(s.n).width;cx.fillText(s.n,VW/2-16,Y+8);cx.font='22px NB, sans-serif';cx.fillStyle='#5a4f44';cx.fillText(s.sub,VW/2,Y+40);
  const w=cx.measureText(s.n).width;cx.save();cx.translate(VW/2-16+tw/2+6,Y-30);cx.rotate(.06);cx.fillStyle=RED;cx.fillRect(0,0,26,30);cx.fillStyle=PAPER;cx.font='15px NB, sans-serif';cx.fillText(['일','이','삼','사'][banner.s],13,20);cx.restore();cx.globalAlpha=1}
 
 // ---------- 제목 화면 배경 ----------
-function idle(dt){tPlay+=dt;cam+=dt*40;boat=boat||{x:0,y:0,vx:0,vy:0,a:0};boat.y=cam+VH*.24;boat.x=riverC(boat.y);strokes=strokes||[];haz=haz||[];lant=lant||[];parts=[];stains=[];texts=[];wake=wake||[];if(!ripples){seed=3;ripples=[];for(let i=0;i<60;i++)ripples.push(newRipple(rnd()*VH*1.2-100))}for(const r of ripples){if(r.y<cam-60)Object.assign(r,newRipple(VH+rnd()*200))}lives=3;ink=MAXINK;score=0;season=seasonAt(cam);
+function idle(dt){tPlay+=dt;cam+=dt*40;boat=boat||{x:0,y:0,vx:0,vy:0,a:0};boat.y=cam+VH*.24;boat.x=riverC(boat.y);strokes=strokes||[];haz=haz||[];lant=lant||[];parts=[];stains=[];texts=[];wake=wake||[];if(!ripples){seed=3;ripples=[];for(let i=0;i<60;i++)ripples.push(newRipple(rnd()*VH*1.2-100))}for(const r of ripples){if(r.y<cam-60)Object.assign(r,newRipple(VH+rnd()*200))}lives=3;ink=MAXINK;slots=SLOTS;score=0;season=seasonAt(cam);
  if(tPlay%0.05<dt)wake.push({x:boat.x,y:boat.y,a:0,t:0});wake.forEach(w=>w.t+=dt);wake=wake.filter(w=>w.t<1.4)}
 
 // ---------- 루프 ----------
@@ -799,7 +810,7 @@ function frame(t){const dt=Math.min(.05,(t-(last||t))/1000);last=t;
  requestAnimationFrame(frame)}
 document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(AC){document.hidden?AC.suspend():AC.resume()}last=0});
 addEventListener('resize',resize);
-window.__ink={ymd,thumb,collect,paint:o=>{const t=performance.now(),c=renderPainting(o);return [c.toDataURL('image/jpeg',.85),performance.now()-t]},brush:(g,P,o)=>brush(g,P,x=>x,y=>y,'29,26,23',o),card:()=>cardCanvas(lastRun||{s:1234,d:today,m:'day',se:2,l:5,c:7,win:0}).toDataURL('image/jpeg',.8),get st(){return st},get boat(){return boat},get lives(){return lives},set lives(v){lives=v},get haz(){return haz},stepping(n,dt){for(let i=0;i<n;i++){if(st=='play'||st=='outro'){update(dt);cam=boat.y-VH*.22}}draw()},get runs(){return runs},set mode_(v){mode=v},jump(y){boat.y=y;cam=y-VH*.22}};
+window.__ink={ymd,itemTest:(off,n=40)=>{let bad=0,badW=0,tot=0;const m0=mode;window.__noClear=off;for(let i=0;i<n;i++){mode=i==0?'day':'free';course();for(const l of [...lant,...fish]){tot++;if(itemGap(l.x,l.y,22)<0){bad++;if(haz.some(h=>h.t=='w'&&Math.hypot(l.x-h.x,l.y-h.y)<h.r+48))badW++}}}window.__noClear=0;mode=m0;return [bad,badW,tot]},thumb,collect,paint:o=>{const t=performance.now(),c=renderPainting(o);return [c.toDataURL('image/jpeg',.85),performance.now()-t]},brush:(g,P,o)=>brush(g,P,x=>x,y=>y,'29,26,23',o),card:()=>cardCanvas(lastRun||{s:1234,d:today,m:'day',se:2,l:5,c:7,win:0}).toDataURL('image/jpeg',.8),get st(){return st},get slots(){return slots},get boat(){return boat},get lives(){return lives},set lives(v){lives=v},get haz(){return haz},stepping(n,dt){for(let i=0;i<n;i++){if(st=='play'||st=='outro'){update(dt);cam=boat.y-VH*.22}}draw()},get runs(){return runs},set mode_(v){mode=v},jump(y){boat.y=y;cam=y-VH*.22}};
 resize();
 document.fonts&&document.fonts.load('30px NB').finally(()=>requestAnimationFrame(frame));if(!document.fonts)requestAnimationFrame(frame);
 window.claude?.hot?.snapshot?.(()=>({best}));
