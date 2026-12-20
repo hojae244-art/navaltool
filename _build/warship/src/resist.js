@@ -1,5 +1,7 @@
 // Holtrop–Mennen resistance for displacement monohulls (Holtrop & Mennen 1982, Holtrop 1984, public papers),
 // plus the hull-form coefficients it needs, measured from the generated hull.
+import { hydro } from './hull.js';
+
 const RHO = 1025, NU = 1.19e-6, G = 9.81;
 const cfITTC = (Rn) => 0.075 / Math.pow(Math.log10(Rn) - 2, 2);
 
@@ -13,6 +15,8 @@ function secArea(p, x, T, nz = 24) {
 
 // Form coefficients of the main hull at the loaded draught. h = hydrostatics from hull.js.
 export function formCoefs(parts, h) {
+  // generated trimaran: the coefficients are those of the main hull alone (the outriggers are not part of its form)
+  if (parts.length > 1 && parts[0].y0 === 0 && parts[0].form) return formCoefs([parts[0]], hydro([parts[0]], h.T));
   const p = parts[0], n = parts[0].y0 !== 0 ? parts.length : 1; // catamaran: both demihulls are identical
   let Am = 0;
   for (let i = 1; i < 40; i++) Am = Math.max(Am, secArea(p, (p.L * i) / 40, h.T));

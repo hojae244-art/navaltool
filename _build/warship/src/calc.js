@@ -43,14 +43,29 @@ export function fullForm(d) {
 }
 
 // The generated hull is laid out on a design waterline. It is set to the waterline the ship actually floats at, found
-// from the weights: two quick passes, then the full calculation on the final hull.
+// from the weights: a quick pass for a first guess, then full passes (secant steps on the draught) until the design and
+// floating waterlines agree within 0.1%, so the coefficients asked for are the ones the loaded ship has.
 export function compute(d) {
   const F = fullForm(d);
   if (!F) return computeWith(d, buildParts(d.hull, d.L, d.B, d.D, d.lines));
-  let Td = d._fast && d._Td ? d._Td : d.D * (d.hull === 'mono' ? 0.45 : 0.55);
-  const n = d._fast ? (d._Td ? 0 : 1) : 2;
-  for (let i = 0; i < n; i++) Td = computeWith(Object.assign({}, d, { _fast: true }), buildParts(d.hull, d.L, d.B, d.D, null, { F, Td })).h.T;
-  const r = computeWith(d, buildParts(d.hull, d.L, d.B, d.D, null, { F, Td }));
+  const run = (Td, fast) => computeWith(fast ? Object.assign({}, d, { _fast: true }) : d, buildParts(d.hull, d.L, d.B, d.D, null, { F, Td }));
+  let Td = d._Td || d.D * (d.hull === 'mono' ? 0.45 : 0.55);
+  if (d._fast) {
+    // while dragging or searching sizes: one quick pass from the last known draught is enough
+    if (!d._Td) Td = run(Td, true).h.T;
+    const r = run(Td, true); r.Td = Td; r.form = r.parts[0].form; r.F = F; return r;
+  }
+  if (!d._Td) Td = run(Td, true).h.T;
+  let r = run(Td, false), prev = null;
+  for (let it = 0; it < 5 && Math.abs(r.h.T - Td) > 0.001 * Td; it++) {
+    // g(Td) = T(Td) − Td; secant once two points are known, otherwise a plain substitution
+    const g = r.h.T - Td;
+    let next = r.h.T;
+    if (prev && Math.abs(g - prev.g) > 1e-9) next = Td - (g * (Td - prev.Td)) / (g - prev.g);
+    prev = { Td, g };
+    Td = Math.min(d.D * 0.95, Math.max(d.D * 0.05, next));
+    r = run(Td, false);
+  }
   r.Td = Td; r.form = r.parts[0].form; r.F = F;
   return r;
 }
