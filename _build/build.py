@@ -682,7 +682,8 @@ def page(path, title, desc, body, lang="en"):
     if '{{TOOLCARDS}}' in body:
         body = body.replace('{{TOOLCARDS}}', finder(lang) + tool_cards(lang, feature="ship-on-map/"))
     if sect in TOOL_BY and '<!--norelated-->' not in body:
-        body = body + related(sect, lang)
+        rel = related(sect, lang)
+        body = body + (f'<div class="wrap">{rel}</div>' if body.lstrip().startswith("<!--full-->") else rel)
     if '{{GUIDES}}' in body:
         body = body.replace('{{GUIDES}}', guide_list(lang, 3))
     if '{{HOLDIR}}' in body:

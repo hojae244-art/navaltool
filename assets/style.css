@@ -1257,3 +1257,33 @@ footer.site .fgrid{grid-template-columns:1.4fr repeat(4,1fr)}
   .related .tools a.has-img{padding:14px}
 }
 @media (prefers-reduced-motion:reduce){.tools a .timg img{transition:none}.tools a:hover .timg img{transform:none}}
+
+/* Game page: big screenshot hero with one clear Play button */
+.ghero{position:relative;background:var(--navy);color:#fff;overflow:hidden;min-height:420px;display:flex;align-items:flex-end}
+.gh-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.ghero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,37,69,.92) 0%,rgba(11,37,69,.72) 45%,rgba(11,37,69,.15) 100%)}
+.gh-in{position:relative;z-index:1;width:100%;padding-top:36px;padding-bottom:36px}
+.gh-in .crumbs{color:#c9d6e8}.gh-in .crumbs a{color:#fff}
+.gh-k{margin:10px 0 4px;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7fdbe3}
+.ghero h1{margin:0;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.02em;color:#fff}
+.ghero h1 span{display:block;font-size:.42em;font-weight:600;letter-spacing:0;color:#c9d6e8;margin-top:8px}
+.gh-lead{max-width:56ch;margin:14px 0 0;color:#e6edf6;font-size:1.05rem}
+.gh-a{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}
+.gh-play{margin:0;font-size:1.15rem;padding:14px 30px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.gh-note{font-size:.88rem;color:#c9d6e8}
+.gsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 8px}
+.gsteps div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.gsteps b{color:var(--navy)}.gsteps p{margin:4px 0 0;color:var(--muted);font-size:.93rem;line-height:1.5}
+.ink2{display:flex;gap:18px;align-items:center;margin:30px 0 8px;padding:18px;border-radius:16px;background:#f5efe2;border:1.5px solid #1d1a17;color:#1d1a17}
+.ink2 img{width:120px;height:auto;border-radius:10px;flex:none}
+.ink2 h2{margin:2px 0 6px;color:#1d1a17}.ink2 p{margin:0}.ink2 .gh-k{color:#8a5a2b;margin:0}
+.btn.ink{background:#1d1a17;border-color:#1d1a17;color:#f5efe2}.btn.ink:hover{background:#3a332c;color:#fff}
+@media(max-width:700px){
+ .ghero{min-height:0;display:block}
+ .gh-img{position:relative;height:auto;aspect-ratio:1200/554}
+ .ghero::after{display:none}
+ .gh-in{padding-top:16px;padding-bottom:22px}
+ .gh-play{flex:1 1 100%;justify-content:center}
+ .gsteps{grid-template-columns:1fr;gap:8px}
+ .ink2{flex-direction:column;align-items:flex-start}.ink2 img{width:100%;max-height:160px;object-fit:cover}
+}
