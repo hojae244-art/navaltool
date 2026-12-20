@@ -4,6 +4,8 @@ import * as THREE from 'three';
 import { ITEMS } from './data.js';
 import { hullMesh } from './hull.js';
 
+import { mesh, cyl, gun, rws, ciws, sam, vls, ssm, searchRadar, eoir, rhib, tubes, decoy, container, helicopter, drone, integratedMast, towerMast, poleMast, dome, whip, tower } from './kit.js';
+
 // box whose 8 corners are remapped to a sloped prism (flat shaded)
 function prism(o) {
   const { x0, x1, yb, yt = yb, z0, z1, fx = 0, ax = 0, ybf = yb, ytf = yt } = o;
@@ -19,140 +21,10 @@ function prism(o) {
   g.computeVertexNormals();
   return g;
 }
-const cyl = (r1, r2, h, n = 16) => new THREE.CylinderGeometry(r1, r2, h, n);
-function mesh(geo, mat, x = 0, y = 0, z = 0) {
-  const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; return m;
-}
 function canvasTex(w, h, draw) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   draw(c.getContext('2d'), w, h);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
-}
-
-// ---------- equipment ----------
-function gun(M, cal, aft) {
-  const g = new THREE.Group(), s = cal / 127;
-  const l = 3.2 + 3.6 * s, w = 2 + 1.9 * s, h = 1.3 + 1.3 * s;
-  g.add(mesh(cyl(w * 0.42, w * 0.48, 0.5, 20), M.sup, 0, 0.25, 0));
-  g.add(mesh(prism({ x0: -l / 2, x1: l / 2, yb: w / 2, yt: w * 0.34, z0: 0.45, z1: 0.45 + h, fx: l * 0.38, ax: l * 0.08 }), M.sup));
-  const bl = cal * 0.062 * (cal < 100 ? 0.95 : 1), br = Math.max(0.06, cal / 1000 * 0.9);
-  const barrel = mesh(cyl(br, br * 1.25, bl, 12), M.metal);
-  barrel.rotation.z = -Math.PI / 2; barrel.position.set(l * 0.15 + bl / 2, 0.45 + h * 0.42, 0);
-  const pivot = new THREE.Group(); pivot.add(barrel); pivot.rotation.z = 0.12; pivot.position.set(0, 0, 0); g.add(pivot);
-  if (aft) g.rotation.y = Math.PI;
-  return g;
-}
-function rws(M, big, aft) {
-  const g = new THREE.Group(), k = big ? 1 : 0.6;
-  g.add(mesh(cyl(0.35 * k, 0.45 * k, 0.4 * k), M.sup, 0, 0.2 * k, 0));
-  g.add(mesh(prism({ x0: -0.6 * k, x1: 0.6 * k, yb: 0.45 * k, yt: 0.35 * k, z0: 0.4 * k, z1: 1 * k, fx: 0.2 * k }), M.sup));
-  const b = mesh(cyl(0.05 * k, 0.06 * k, 2 * k, 8), M.metal, 1.4 * k, 0.75 * k, 0); b.rotation.z = -Math.PI / 2 + 0.05; g.add(b);
-  g.add(mesh(new THREE.SphereGeometry(0.16 * k, 12, 8), M.dark, 0.1 * k, 1.1 * k, 0.32 * k));
-  if (aft) g.rotation.y = Math.PI;
-  return g;
-}
-function ciws(M) {
-  const g = new THREE.Group();
-  g.add(mesh(cyl(0.9, 1.0, 1.1, 20), M.sup, 0, 0.55, 0));
-  const dome = mesh(new THREE.CapsuleGeometry(0.62, 0.9, 6, 16), M.white, -0.1, 1.95, 0); g.add(dome);
-  const b = mesh(cyl(0.16, 0.18, 1.8, 10), M.metal, 1.05, 1.35, 0); b.rotation.z = -Math.PI / 2 - 0.15; g.add(b);
-  return g;
-}
-function sam(M) {
-  const g = new THREE.Group();
-  g.add(mesh(cyl(0.7, 0.85, 0.9, 16), M.sup, 0, 0.45, 0));
-  const box = new THREE.Group();
-  box.add(mesh(new THREE.BoxGeometry(1.9, 1.15, 1.3), M.sup));
-  const face = mesh(new THREE.PlaneGeometry(1.1, 1.0), M.cells, 0.951, 0, 0); face.rotation.y = Math.PI / 2; box.add(face);
-  box.position.set(0, 1.55, 0); box.rotation.z = 0.35; g.add(box);
-  return g;
-}
-function vls(M, cells) {
-  const g = new THREE.Group(), c = 0.78;
-  const rows = cells <= 16 ? 4 : 8, cols = Math.ceil(cells / rows);
-  const L = rows * c + 0.4, W = cols * c + 0.4;
-  g.add(mesh(new THREE.BoxGeometry(L, 0.16, W), M.deckDark, 0, 0.06, 0));
-  for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
-    const m = mesh(new THREE.BoxGeometry(c * 0.86, 0.05, c * 0.86), M.hatch, -L / 2 + 0.2 + c * (i + 0.5), 0.16, -W / 2 + 0.2 + c * (j + 0.5)); m.castShadow = false; g.add(m);
-  }
-  return g;
-}
-function ssm(M, n, w) {
-  const g = new THREE.Group(), per = n / 2;
-  for (const side of [-1, 1]) {
-    const rack = new THREE.Group();
-    rack.add(mesh(new THREE.BoxGeometry(2.4, 0.9, 0.6), M.sup, 0, 0.45, 0));
-    for (let i = 0; i < per; i++) {
-      const row = i % 2, lvl = Math.floor(i / 2);
-      const t = mesh(cyl(0.34, 0.34, 5.2, 14), M.canister, 0, 1.2 + lvl * 0.72, (row - 0.5) * 0.74);
-      t.rotation.z = -Math.PI / 2; rack.add(t);
-    }
-    rack.rotation.z = 0.32;
-    const yaw = new THREE.Group(); yaw.add(rack); yaw.rotation.y = side * 0.7; yaw.position.set(0, 0, side * Math.min(w * 0.45, 2.2));
-    g.add(yaw);
-  }
-  return g;
-}
-function radar2d(M, anim) {
-  const g = new THREE.Group();
-  g.add(mesh(cyl(0.22, 0.3, 0.7, 12), M.sup, 0, 0.35, 0));
-  const ant = new THREE.Group();
-  const a = mesh(new THREE.BoxGeometry(0.45, 1.0, 4.2), M.white); a.rotation.z = 0.25; ant.add(a);
-  ant.position.y = 1.1; g.add(ant); anim.push({ o: ant, s: 1.6 });
-  return g;
-}
-function navRadar(M, anim) {
-  const g = new THREE.Group();
-  const ant = mesh(new THREE.BoxGeometry(0.25, 0.25, 2.2), M.white, 0, 0.3, 0); g.add(ant);
-  anim.push({ o: ant, s: 2.6 });
-  return g;
-}
-function eoir(M) {
-  const g = new THREE.Group();
-  g.add(mesh(cyl(0.15, 0.2, 0.5, 10), M.sup, 0, 0.25, 0));
-  g.add(mesh(new THREE.SphereGeometry(0.34, 16, 12), M.white, 0, 0.75, 0));
-  g.add(mesh(new THREE.CircleGeometry(0.16, 12), M.dark, 0.345, 0.78, 0).rotateY(Math.PI / 2));
-  return g;
-}
-function rhib(M) {
-  const g = new THREE.Group();
-  const tube = mesh(new THREE.CapsuleGeometry(0.32, 6, 4, 10), M.black); tube.rotation.z = Math.PI / 2;
-  const t1 = tube.clone(); t1.position.z = 0.8; const t2 = tube.clone(); t2.position.z = -0.8;
-  g.add(t1, t2, mesh(new THREE.BoxGeometry(6.4, 0.5, 1.5), M.sup, 0, -0.1, 0), mesh(new THREE.BoxGeometry(1.1, 0.7, 0.9), M.dark, 0.3, 0.45, 0));
-  return g;
-}
-function tubes(M) {
-  const g = new THREE.Group();
-  for (let i = 0; i < 3; i++) { const t = mesh(cyl(0.3, 0.3, 3.2, 12), M.canister, 0, 0.55 + (i % 2) * 0.5, (i - 1) * 0.55); t.rotation.z = Math.PI / 2; g.add(t); }
-  g.add(mesh(cyl(0.3, 0.4, 0.5, 10), M.sup, 0, 0.25, 0));
-  return g;
-}
-function decoy(M) {
-  const g = new THREE.Group();
-  g.add(mesh(new THREE.BoxGeometry(0.8, 0.4, 0.8), M.sup, 0, 0.2, 0));
-  for (let i = 0; i < 6; i++) { const t = mesh(cyl(0.07, 0.07, 0.9, 8), M.metal, -0.25 + (i % 3) * 0.25, 0.75, i < 3 ? -0.15 : 0.15); t.rotation.x = i < 3 ? -0.5 : 0.5; g.add(t); }
-  return g;
-}
-function container(M) {
-  return mesh(new THREE.BoxGeometry(6.06, 2.59, 2.44), M.container, 0, 1.3, 0);
-}
-function helicopter(M) {
-  const g = new THREE.Group();
-  const body = mesh(new THREE.CapsuleGeometry(1.1, 4.5, 6, 14), M.heli); body.rotation.z = Math.PI / 2; body.position.set(0.6, 1.6, 0); body.scale.set(1, 1, 0.85); g.add(body);
-  const boom = mesh(cyl(0.22, 0.45, 6.5, 10), M.heli, -4.6, 2.1, 0); boom.rotation.z = Math.PI / 2 - 0.06; g.add(boom);
-  g.add(mesh(new THREE.BoxGeometry(1.1, 1.6, 0.15), M.heli, -7.7, 2.8, 0));
-  g.add(mesh(new THREE.BoxGeometry(1.8, 0.9, 1.5), M.dark, 2.6, 1.9, 0));
-  g.add(mesh(cyl(0.18, 0.18, 0.6), M.metal, 0.6, 3.0, 0));
-  for (let i = 0; i < 4; i++) { const b = mesh(new THREE.BoxGeometry(7.2, 0.06, 0.35), M.black, 0, 3.3, 0); b.rotation.y = i * Math.PI / 2 + 0.4; b.geometry.translate(3.6, 0, 0); g.add(b); }
-  for (const z of [-1, 1]) g.add(mesh(new THREE.BoxGeometry(0.5, 0.5, 0.25), M.black, 1.5, 0.3, z * 1.1), mesh(new THREE.BoxGeometry(0.5, 0.5, 0.25), M.black, -1.5, 0.3, z * 1.1));
-  return g;
-}
-function drone(M) {
-  const g = new THREE.Group();
-  const body = mesh(new THREE.CapsuleGeometry(0.35, 1.6, 4, 10), M.heli); body.rotation.z = Math.PI / 2; body.position.y = 0.7; g.add(body);
-  for (let i = 0; i < 2; i++) { const r = mesh(new THREE.BoxGeometry(3.4, 0.04, 0.16), M.black, 0, 1.25, 0); r.rotation.y = i * Math.PI / 2 + 0.3; g.add(r); }
-  g.add(mesh(cyl(0.06, 0.06, 0.6), M.metal, 0, 1.0, 0));
-  return g;
 }
 
 // ---------- markings ----------
@@ -232,49 +104,50 @@ export function buildShip(d, r, M) {
   const brL = Math.max(small ? dhLen * 0.75 : dhLen * 0.42, 4), brX0 = xb - brL - (small ? 0.4 : 1.2);
   const brTop = zBase + h1 + (small ? 0 : lvlH * 1.05);
   if (!small) ship.add(mesh(prism({ x0: brX0, x1: xb - 1.2, yb: wh * 0.92, yt: wh * 0.8, z0: zBase + h1 - 0.05, z1: brTop, fx: 1.4, ax: 0.4 }), M.sup));
-  // bridge windows: dark band on the sloped front
+  // bridge windows: dark band on the sloped front, wrapped round the sides
   {
-    const zt = brTop, bx = small ? xb : xb - 1.2, slope = small ? 1.2 : 1.4, wwin = (small ? wh * 0.9 : wh * 0.8) * 0.98;
-    const g = new THREE.PlaneGeometry(wwin * 2, (small ? 0.75 : 0.9));
-    const m = mesh(g, M.glass); m.castShadow = false;
+    const zt = brTop, bx = small ? xb : xb - 1.2, slope = small ? 1.2 : 1.4, hb = small ? h1 : lvlH * 1.05, wwin = (small ? wh * 0.9 : wh * 0.8) * 0.98, bandH = small ? 0.75 : 0.9;
+    const m = mesh(new THREE.PlaneGeometry(wwin * 2, bandH), M.glass); m.castShadow = false;
     m.position.set(bx - slope * 0.42 + 0.03, zt - (small ? 0.62 : 0.72), 0);
-    m.rotation.y = Math.PI / 2; m.rotateX(-Math.atan2(slope, small ? h1 : lvlH * 1.05));
+    m.rotation.y = Math.PI / 2; m.rotateX(-Math.atan2(slope, hb));
     ship.add(m);
+    const sideL = Math.min(small ? dhLen * 0.35 : brL * 0.45, 7), lean = small ? 0.1 : (wh * 0.92 - wh * 0.8) / hb;
+    for (const s of [1, -1]) {
+      const sw = mesh(new THREE.PlaneGeometry(sideL, bandH * 0.85), M.glass); sw.castShadow = false;
+      const ys = zt - (small ? 0.62 : 0.72), xs = bx - slope * 0.42 - sideL / 2 - 0.25;
+      const half = small ? wh * 0.9 + (wh - wh * 0.9) * 0.3 : wh * 0.8 + (wh * 0.92 - wh * 0.8) * (0.72 / hb);
+      sw.position.set(xs, ys, s * (half + 0.03)); sw.rotation.y = s > 0 ? 0 : Math.PI; sw.rotateX(-Math.atan(lean));
+      ship.add(sw);
+    }
   }
-  // mast
+  // mast: one of three generic families, sized to the ship
   const mItem = d.eq.M || 'navrad';
-  const mastX = small ? xb - dhLen * 0.45 : brX0 + brL * 0.35;
   const mastBase = brTop;
-  let mastTop = mastBase;
+  let mastTop = mastBase, mastX = small ? xb - dhLen * 0.45 : brX0 + brL * 0.35;
   if (mItem === 'aesa') {
-    const mh = Math.min(16, Math.max(7, L * 0.085)), mw = Math.min(wh * 0.85, 4.5), ml = Math.min(brL * 0.9, 9);
-    ship.add(mesh(prism({ x0: mastX - ml / 2, x1: mastX + ml / 2, yb: mw, yt: mw * 0.45, z0: mastBase - 0.1, z1: mastBase + mh, fx: ml * 0.28, ax: ml * 0.28 }), M.sup));
-    // four panels
-    const pz = mastBase + mh * 0.55, ph = mh * 0.32, pw = mw * 0.95;
-    const pf = mesh(new THREE.PlaneGeometry(pw * 1.2, ph), M.panel); pf.position.set(mastX + ml / 2 - ml * 0.28 * 0.55 + 0.02, pz, 0); pf.rotation.y = Math.PI / 2; pf.rotateX(-0.27); ship.add(pf);
-    const pa = pf.clone(); pa.position.x = mastX - ml / 2 + ml * 0.28 * 0.55 - 0.02; pa.rotation.set(0, -Math.PI / 2, 0); pa.rotateX(-0.27); ship.add(pa);
-    for (const s of [1, -1]) { const ps = mesh(new THREE.PlaneGeometry(ml * 0.55, ph), M.panel); ps.position.set(mastX, pz, s * (mw * 0.72 + 0.03)); ps.rotation.y = s > 0 ? 0 : Math.PI; ps.rotateX(-0.32); ship.add(ps); }
-    mastTop = mastBase + mh;
-    const top = mesh(cyl(0.25, 0.4, 3.5, 10), M.sup, mastX, mastTop + 1.75, 0); ship.add(top);
-    const nr = navRadar(M, anim); nr.position.set(mastX, mastTop + 1.2, 0); ship.add(nr);
-    mastTop += 3.5;
-  } else if (mItem === 'radar2d') {
-    const mh = Math.min(10, Math.max(3, L * 0.06)), mw = Math.min(wh * 0.5, 2.2);
-    ship.add(mesh(prism({ x0: mastX - mw, x1: mastX + mw, yb: mw, yt: mw * 0.35, z0: mastBase - 0.1, z1: mastBase + mh, fx: mw * 0.6, ax: mw * 0.6 }), M.sup));
-    const rd = radar2d(M, anim); rd.position.set(mastX, mastBase + mh, 0); ship.add(rd);
-    const nr = navRadar(M, anim); nr.position.set(mastX + mw * 0.9, mastBase + mh * 0.62, 0); ship.add(nr);
-    mastTop = mastBase + mh + 1.5;
+    const mh = THREE.MathUtils.clamp(L * 0.12, small ? 5 : 8, 20), hz = Math.min(wh * 0.82, mh * 0.27, 5.2), hl = Math.min(brL * 0.48, mh * 0.27, 5.2);
+    mastX = Math.min(brX0 + hl + 0.3, xb - 1.6 - hl);
+    const m = integratedMast(M, anim, { x0: mastX - hl, x1: mastX + hl, hz, mh, L }); m.position.y = mastBase - 0.05; ship.add(m);
+    mastTop = mastBase + m.userData.top;
+  } else if (mItem === 'radar2d' && !small) {
+    const mh = THREE.MathUtils.clamp(L * 0.075, 4, 10), hz = Math.min(wh * 0.55, mh * 0.26, 2.8), hl = Math.min(brL * 0.4, mh * 0.3, 3);
+    const m = towerMast(M, anim, { x0: mastX - hl, x1: mastX + hl, hz, mh, L }); m.position.y = mastBase - 0.05; ship.add(m);
+    mastTop = mastBase + m.userData.top;
   } else {
-    const mh = Math.max(1.6, Math.min(6, L * 0.05));
-    ship.add(mesh(cyl(0.08 + L * 0.002, 0.14 + L * 0.003, mh, 8), M.sup, mastX, mastBase + mh / 2, 0));
-    const nr = navRadar(M, anim); nr.position.set(mastX, mastBase + mh, 0); ship.add(nr);
-    mastTop = mastBase + mh;
+    const radar = mItem === 'radar2d', mh = radar ? THREE.MathUtils.clamp(L * 0.085, 2.2, 5) : THREE.MathUtils.clamp(L * 0.07, 1.4, 6);
+    const m = poleMast(M, anim, { x: mastX, mh, L, radar }); m.position.y = mastBase - 0.05; ship.add(m);
+    mastTop = mastBase + m.userData.top;
   }
-  // funnel (not on small craft)
+  // bridge-roof fittings: satcom domes and whip aerials
   if (!small) {
-    const fl = Math.min(dhLen * 0.22, 9), fw = wh * 0.45, fh = Math.min(5, 1.5 + L * 0.025), fx0 = xa + dhLen * 0.12;
-    ship.add(mesh(prism({ x0: fx0, x1: fx0 + fl, yb: fw, yt: fw * 0.75, z0: zBase + h1 - 0.1, z1: zBase + h1 + fh, fx: fl * 0.25, ax: fl * 0.1 }), M.sup));
-    ship.add(mesh(new THREE.BoxGeometry(fl * 0.55, 0.12, fw * 1.2), M.black, fx0 + fl * 0.42, zBase + h1 + fh + 0.02, 0));
+    const rd = THREE.MathUtils.clamp(L * 0.006, 0.4, 0.8), yR = brTop;
+    for (const s of [1, -1]) { const dm = dome(M, rd); dm.position.set(brX0 + 0.9, yR, s * wh * 0.55); ship.add(dm); ship.add(whip(M, THREE.MathUtils.clamp(L * 0.05, 3, 7), brX0 + 0.3, yR, s * wh * 0.72)); }
+  }
+  // funnel (not on small craft): faceted casing with dark exhaust grilles
+  if (!small) {
+    const fl = Math.min(dhLen * 0.22, 9), fw = wh * 0.45, fh = Math.min(5, 1.5 + L * 0.025), fx0 = xa + dhLen * 0.12, y0 = zBase + h1 - 0.1;
+    ship.add(mesh(tower([{ y: y0, x0: fx0, x1: fx0 + fl, hz: fw, c: fw * 0.25 }, { y: y0 + fh, x0: fx0 + fl * 0.12, x1: fx0 + fl * 0.78, hz: fw * 0.74, c: fw * 0.2 }]), M.sup));
+    for (const k of [0.32, 0.6]) ship.add(mesh(new THREE.BoxGeometry(fl * 0.22, 0.1, fw * 1.1), M.black, fx0 + fl * k, y0 + fh + 0.03, 0));
   }
   // hangar
   if (hangLen > 0) {
@@ -305,6 +178,14 @@ export function buildShip(d, r, M) {
       else { at(o, x + it.len * 0.25); reg('B', [o], xB); }
     }
   }
+  // breakwater ahead of the fore gun on larger ships: a low V pointing forward
+  if (!small && L >= 60 && d.eq.A && d.eq.A !== 'none' && ITEMS[d.eq.A].kind !== 'vls') {
+    const it = ITEMS[d.eq.A], xw = xA + (off.A || 0) + Math.max(it.len * 0.45, 2.5) + 1.2;
+    if (xw < L * 0.9) {
+      const ang = 1.0, hw = Math.min(deckW(xw) * 0.85, 6), len = hw / Math.sin(ang), bh = THREE.MathUtils.clamp(L * 0.008, 0.7, 1.3), yw = deckZ(xw) + bh / 2 - 0.05;
+      for (const s of [1, -1]) { const w = mesh(new THREE.BoxGeometry(len, bh, 0.14).translate(-len / 2, 0, 0), M.sup, xw, yw, 0); w.rotation.y = s * ang; ship.add(w); }
+    }
+  }
   if (d.eq.BR && d.eq.BR !== 'none') { const o = equip(d.eq.BR, M, anim, wh); if (o) { o.position.set(small ? xb - 1.2 : xb - 2.6, brTop, 0); ship.add(o); } }
   // midships
   let mx = xa - 1;
@@ -317,7 +198,25 @@ export function buildShip(d, r, M) {
   });
   // ship sides
   const sd = Array.isArray(d.eq.SD) ? d.eq.SD : [];
-  if (sd.includes('rhib')) for (const s of [-1, 1]) { const b = rhib(M); const xr = xa + dhLen * (small ? 0.3 : 0.35); b.position.set(xr, zBase + (small ? 0.4 : lvlH * 0.65), s * (wh + 0.9)); ship.add(b); if (small) break; }
+  if (sd.includes('rhib')) {
+    // boats sit half inside a dark boat bay in the deckhouse side, under a pair of davit arms
+    const Lb = small ? THREE.MathUtils.clamp(L * 0.12, 3.8, 5.5) : THREE.MathUtils.clamp(L * 0.055, 6, 9.5), bb = Lb * 0.18;
+    const xr = xa + dhLen * (small ? 0.3 : 0.35), yb = zBase + (small ? 0.35 : lvlH * 0.5);
+    const z0d = zBase - 0.3, z1d = zBase + h1, lean = (wh - wh * 0.9) / (z1d - z0d), wallAt = (y) => wh - (wh - wh * 0.9) * (y - z0d) / (z1d - z0d);
+    const oh = Math.min(h1 - (yb - zBase) - 0.25, Lb * 0.22 + 0.9);
+    for (const s of [-1, 1]) {
+      const wz = wallAt(yb + oh / 2);
+      const b = rhib(M, Lb); b.position.set(xr, yb + Lb * 0.12, s * (wz + bb * 0.45)); ship.add(b);
+      const op = mesh(new THREE.PlaneGeometry(Lb * 1.18, oh), M.door, xr, yb + oh / 2 - 0.2, s * (wz + 0.03)); op.castShadow = false;
+      op.rotation.y = s > 0 ? 0 : Math.PI; op.rotateX(-Math.atan(lean)); ship.add(op);
+      const ya = yb + oh - 0.1;
+      for (const k of [-0.3, 0.3]) {
+        ship.add(mesh(new THREE.BoxGeometry(0.22, 0.22, bb * 2.1), M.sup, xr + k * Lb, ya, s * (wallAt(ya) + bb * 0.9)));
+        ship.add(mesh(cyl(0.025, 0.025, ya - yb - Lb * 0.15, 4), M.metal, xr + k * Lb, (ya + yb + Lb * 0.15) / 2, s * (wz + bb * 0.45)));
+      }
+      if (small) break;
+    }
+  }
   if (sd.includes('tt3')) for (const s of [-1, 1]) { const t = tubes(M); t.position.set(xa - 1.5, deckZ(xa - 1.5), s * (wAt(xa) - 1.2)); t.rotation.y = s * 0.5; ship.add(t); }
   if (sd.includes('decoy')) for (const s of [-1, 1]) { const t = decoy(M); t.position.set(small ? xa + 0.8 : brX0 + 1, small ? zBase + h1 : zBase + h1, s * (wh - 0.6)); ship.add(t); }
   // sonar
@@ -387,9 +286,9 @@ function equip(id, M, anim, w, aft) {
     case 'ciws': return ciws(M);
     case 'sam': return sam(M);
     case 'vls': return vls(M, it.cells);
-    case 'ssm': return ssm(M, it.n, w);
+    case 'ssm': return ssm(M, it.n);
     case 'eoir': return eoir(M);
-    case 'radar': return radar2d(M, anim);
+    case 'radar': return searchRadar(M, anim, 2.4);
     case 'bay': { const g = new THREE.Group(); const a = container(M); a.position.z = -1.4; const b = container(M); b.position.z = 1.4; g.add(a, b); return g; }
     default: return null;
   }
@@ -421,6 +320,8 @@ export function makeMaterials(paintKey, PAINTS, envMap) {
     door: std({ color: '#4c5359', roughness: 0.7 }),
     canister: std({ color: '#7b8389', roughness: 0.55 }),
     container: std({ color: '#6b7768', roughness: 0.7 }),
+    containerDark: std({ color: '#566152', roughness: 0.75 }),
+    boat: std({ color: '#7d858b', roughness: 0.6 }),
     heli: std({ color: '#6f777e', roughness: 0.55 }),
     cells: new THREE.MeshStandardMaterial({ map: cells, roughness: 0.7 })
   };
