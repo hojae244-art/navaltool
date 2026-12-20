@@ -1,120 +1,105 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-21",
  "items": [
   {
-   "term": "배당",
-   "traffic": "5000+",
+   "term": "로베르트 레반도프스키",
+   "traffic": "200+",
    "news": [
     {
-     "title": "대주주 12만원 받을 때 일반주주는 91만원… 소액주주 우대하는 차등배당 기업들",
-     "url": "https://www.hankyung.com/article/202612101920i",
-     "source": "한국경제"
-    },
-    {
-     "title": "“매년 배당금 2배 올려준다…코스피 폭락 질렸다면 이게 딱”",
-     "url": "https://www.joongang.co.kr/article/25485485",
-     "source": "중앙일보"
-    },
-    {
-     "title": "상장사 배당 방식 다변화…감액배당·차등배당·현물배당 확대",
-     "url": "https://isplus.com/article/view/isp202612110117",
-     "source": "일간스포츠"
-    }
-   ],
-   "why": "Listed companies in Korea are diversifying and expanding dividends, including special payouts favoring minority retail investors.",
-   "title_en": "Stock Dividends"
-  },
-  {
-   "term": "황희찬",
-   "traffic": "1000+",
-   "news": [
-    {
-     "title": "[분데스·리뷰] ‘쾅!’ 황희찬 ‘무려 281일’ 걸렸다···득점포 가동→쐐기골 작렬 샬케 04, 함부르크에 3...",
-     "url": "https://sports.khan.co.kr/article/202612120648003",
+     "title": "레반도프스키, 깜짝 바이에른 뮌헨 복귀?···드레센 CEO “이 비즈니스에서 절대 안 된다는 법 없어”",
+     "url": "https://sports.khan.co.kr/article/202612191141003",
      "source": "스포츠경향"
     },
     {
-     "title": "‘데뷔골’ 터트리고도 세리머니 자제하는 품격 보였다… 韓 국가대표 황희찬, 친정팀 함부르크 상대 분데스리가 첫 골 작렬→ 팀은 3-1 승리",
-     "url": "https://www.besteleven.com/news/articleView.html?idxno=314832",
-     "source": "www.besteleven.com"
+     "title": "손흥민과 달라도 너무 다른 행보...MLS 입성 반년 만에 이적설, '월드클래스' 레반돕 멕시코행도 불발되나",
+     "url": "https://www.fourfourtwo.co.kr/news/articleView.html?idxno=102485",
+     "source": "포포투"
     },
     {
-     "title": "샬케 04·프로시노네, 원정서 나란히 승리…경기 결과 종합",
-     "url": "https://news.jkn.co.kr/post/1159796",
+     "title": "'민재야 내가 갈게'…'폴란드 레전드 ST' 뮌헨 복귀 가능성 시사! 'SON 절친' 부상 공백 메울까, \"나를 필요로 하면 기꺼이 도울 것\"",
+     "url": "https://m.news.nate.com/view/20261218n23624",
+     "source": "네이트"
+    }
+   ],
+   "why": ""
+  },
+  {
+   "term": "레알마드리드",
+   "traffic": "100+",
+   "news": [
+    {
+     "title": "두바이 최초 자선 갈라 디너 개최… 레알 마드리드 재단 후원 위해 스타·레전드 한자리에",
+     "url": "https://www.newswire.co.kr/newsRead.php?no=1049965",
+     "source": "뉴스와이어"
+    },
+    {
+     "title": "‘하피냐 멀티골’ 바르셀로나, 소시에다드 3-0 제압…10명으로 12연승",
+     "url": "https://www.jemin.com/news/articleView.html?idxno=853429",
+     "source": "제민일보"
+    },
+    {
+     "title": "화끈하게 몰아치고, 시원하게 꽂는다",
+     "url": "https://www.chosun.com/sports/world-football/2026/12/21/ST3HDLO7IJC7ZLLJW2FQAJ25KI/",
+     "source": "조선일보"
+    }
+   ],
+   "why": ""
+  },
+  {
+   "term": "알라베스 대 엘체",
+   "traffic": "100+",
+   "news": [
+    {
+     "title": "알라베스, 엘체 2-0 제압…9경기 연속 무패",
+     "url": "https://news.jkn.co.kr/post/1181694",
      "source": "재경일보"
     }
    ],
-   "why": "South Korean footballer Hwang Hee-chan scored his first Bundesliga goal for Schalke 04 against his former team Hamburg.",
-   "title_en": "Hwang Hee-chan"
+   "why": ""
   },
   {
-   "term": "휘발유",
-   "traffic": "200+",
-   "news": [
-    {
-     "title": "석유 최고가격 리터당 60원 인하…휘발유 1724원·경유 1713원",
-     "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977826",
-     "source": "대한민국 정책브리핑"
-    },
-    {
-     "title": "주유소 기름값 30주째 하락…서울 4주 연속 평균 1천800원대",
-     "url": "https://www.yna.co.kr/view/AKR20261211105800003",
-     "source": "연합뉴스"
-    },
-    {
-     "title": "국제유가 하락에 최고가격제 출구전략 고심…\"단계적 완화 검토\"",
-     "url": "https://www.mt.co.kr/economy/2026/12/11/2026121116350459506",
-     "source": "머니투데이"
-    }
-   ],
-   "why": "Gasoline prices in Korea are trending downward as authorities cut price caps amid falling global crude oil costs.",
-   "title_en": "Gasoline Prices"
-  },
-  {
-   "term": "겨울",
+   "term": "deportivo vs real madrid",
    "traffic": "500+",
    "news": [
     {
-     "title": "쑥떡에 흑임자까지…이색 붕어빵 인기",
-     "url": "https://ichannela.com/news/detail/000000564158.do",
-     "source": "채널A"
+     "title": "¡No para de anotar! Gol de Kylian Mbappé para el 1-0 del Real Madrid vs. La Coruña",
+     "url": "https://depor.com/futbol-internacional/espana/gol-kylian-mbappe-real-madrid-vs-la-coruna-anotacion-para-el-1-0-video-noticia/",
+     "source": "Depor"
     },
     {
-     "title": "[쇼츠뉴스] 붕어빵 한 마리가 4200원이라고요?",
-     "url": "https://www.bigtanews.co.kr/article/view/big202612100020",
-     "source": "빅터뉴스"
+     "title": "Un poco de Mbappé es mucho",
+     "url": "https://as.com/futbol/primera/un-poco-de-mbappe-es-mucho-f202612-n/",
+     "source": "Diario AS"
     },
     {
-     "title": "팥붕·슈붕 다음은 ‘피자붕’?…따라가기 힘든 요즘 붕어빵의 세계 [유희태 기자의 ‘있었다’]",
-     "url": "https://www.segye.com/newsView/20261209514149",
-     "source": "세계일보"
+     "title": "Fútbol: Sigue las noticias de última hora en directo",
+     "url": "https://www.flashscore.es/noticias/futbol-laliga-ea-sports-futbol-en-directo-l-paradon-de-leo-roman-ante-bellingham-gana-el-madrid-0-1-al-descanso/GzDSvkAT/",
+     "source": "Flashscore.es"
     }
    ],
-   "why": "Koreans are buzzing about creative winter bungeoppang fillings ranging from mugwort and black sesame to pizza.",
-   "title_en": "Winter Street Food"
+   "why": ""
   },
   {
-   "term": "lpba 당구",
-   "traffic": "200+",
+   "term": "아탈란타 대 나폴리",
+   "traffic": "1000+",
    "news": [
     {
-     "title": "“이게 얼마만인가?” 김진아, 이미래 물리치고 LPBA 데뷔 4년6개월 만에 첫 결승行…박정현과 우승 격돌[하림LPBA]",
-     "url": "https://mkbn.mk.co.kr/news/sports/12232157",
-     "source": "mkbn.mk.co.kr"
+     "title": "호펜하임, 우니온 베를린 5-1 대파…아탈란타·나폴리는 2-2 무승부",
+     "url": "https://news.jkn.co.kr/post/1181787",
+     "source": "재경일보"
     },
     {
-     "title": "‘캄보디아 특급’ 스롱, ‘여제’ 김가영 꺾고 LPBA 7차투어 4강행",
-     "url": "https://www.donga.com/news/Sports/article/all/20261211/135183718/1",
-     "source": "동아일보"
+     "title": "우니온 베를린, 호펜하임에 1-5 대패…리그 6연패",
+     "url": "https://news.jkn.co.kr/post/1181674",
+     "source": "재경일보"
     },
     {
-     "title": "프로당구 스롱, 김가영에 설욕…‘신흥 강호’ 박정현과 결승행 대결",
-     "url": "https://www.hani.co.kr/arti/sports/sports_general/1291558.html",
-     "source": "한겨레"
+     "title": "우니온 베를린, 호펜하임에 1-5 완패…정우영 선발 출전",
+     "url": "https://news.jkn.co.kr/post/1181671",
+     "source": "재경일보"
     }
    ],
-   "why": "Interest is high in the women's professional billiards tournament as players Kim Jin-a and Sroung Pheavy advance.",
-   "title_en": "LPBA Tour Billiards"
+   "why": ""
   }
  ]
 }
