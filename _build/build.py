@@ -720,7 +720,7 @@ def page(path, title, desc, body, lang="en"):
                 crumbs = f'<div class="crumbs"><a href="{home or "./"}">NavalTool</a> / <a href="{home}port-holidays/">{TOOL_BY["port-holidays/"][6 if lang == "en" else 7][0]}</a></div>'
             if sect.startswith("ports/") and sect != "ports/":
                 crumbs = f'<div class="crumbs"><a href="{home or "./"}">NavalTool</a> / <a href="{home}ports/">{TOOL_BY["ports/"][6 if lang == "en" else 7][0]}</a></div>'
-            head = (f'<section class="pagehead"><div class="wrap">{crumbs}<h1>{m.group(1)}</h1>'
+            head = (f'<section class="pagehead{" thead" if sect in TOOL_BY else ""}"><div class="wrap">{crumbs}<h1>{m.group(1)}</h1>'
                     + (f'<p class="lead">{m.group(2)}</p>' if m.group(2) else "")
                     + (f'<div class="badges">{badges}</div>' if badges else "") + '</div></section>\n')
         # group_tabs() writes {{P}} and is added after the {{P}} replace above, so fill it in here.
