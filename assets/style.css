@@ -43,6 +43,12 @@ header.site nav a.lang{border:1px solid rgba(255,255,255,.28);margin-left:8px;pa
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);color:#e6eef8;border:1px solid rgba(255,255,255,.14)}
 .badge.cat{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:600}
+/* Tool pages: a short header so the calculator starts on the first screen. The intro shows two lines; tap it for the rest. */
+.pagehead.thead .wrap{padding-top:14px;padding-bottom:16px}
+.pagehead.thead h1{font-size:1.65rem;margin:0 0 .2em}
+.pagehead.thead .lead{font-size:.98rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.pagehead.thead .lead.open{display:block}
+.pagehead.thead .badges{display:none}
 
 /* ---------- typography ---------- */
 h1{font-size:1.75rem;line-height:1.25;margin:.6em 0 .3em;letter-spacing:-.02em}
@@ -922,6 +928,7 @@ main span.f{overflow-wrap:anywhere}
 .resume{padding:16px 18px;border:1px solid rgba(255,255,255,.2);border-radius:16px;background:rgba(9,28,52,.55);backdrop-filter:blur(6px);color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.25)}
 .resume[hidden]{display:none}
 .resume:not([hidden])+.hero-art{display:none}
+.resume:not([hidden])+.hfeat{display:none}
 .resume-h b{display:block;font-size:1.2rem;letter-spacing:-.01em}
 .resume-h span{color:#b9cadd;font-size:.92rem}
 .resume-row{display:grid;gap:8px;margin:12px 0 10px}
@@ -1172,3 +1179,135 @@ main span.f{overflow-wrap:anywhere}
 .xfaq{margin-top:26px}.xfaq details{border-bottom:1px solid #e6ecf2;padding:10px 0}.xfaq summary{cursor:pointer;font-weight:700}.xfaq p{margin:8px 0 0;line-height:1.55}
 .sd-table .sd-g th{background:var(--line-2,#eef2f6);text-align:left;font-weight:700}
 .sd-more{margin:8px 0}.sd-more summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--accent,#0b6bcb)}
+
+/* ---------- header lane menus (three groups instead of four tool names) ---------- */
+header.site .dd{position:relative}
+header.site .ddb{display:flex;align-items:center;gap:5px;background:transparent;border:0;color:#c9d6e8;font:inherit;font-size:.93rem;font-weight:400;padding:8px 11px;border-radius:8px;margin:0;white-space:nowrap}
+header.site .ddb svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.5;transition:transform .15s}
+header.site .ddb:hover,header.site .dd.on .ddb,header.site .dd.open .ddb{color:#fff;background:rgba(255,255,255,.09)}
+header.site .dd.open .ddb svg{transform:rotate(180deg)}
+header.site .ddm{display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:250px;background:#fff;border-radius:12px;box-shadow:0 14px 36px rgba(11,37,69,.24);padding:8px;z-index:60}
+header.site .ddm::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+header.site .dd.open .ddm{display:grid}
+header.site .ddm a{display:block;color:var(--text);padding:8px 10px;border-radius:8px;font-size:.92rem;white-space:nowrap}
+header.site .ddm a:hover{background:var(--sea-soft);color:var(--text)}
+header.site .ddm a[aria-current]{font-weight:700;color:var(--sea-2)}
+header.site .ddm a.ddall{grid-column:1/-1;border-top:1px solid var(--line);margin-top:4px;padding-top:10px;border-radius:0 0 8px 8px;color:var(--sea-2);font-weight:700}
+header.site .dd:first-child .ddm{grid-template-columns:1fr 1fr;column-gap:4px}
+header.site .dd:nth-child(3) .ddm{left:auto;right:0}
+@media (hover:hover) and (min-width:1101px){header.site .dd:hover .ddm{display:grid}header.site .dd:hover .ddb{color:#fff;background:rgba(255,255,255,.09)}}
+@media (max-width:1100px){
+  header.site nav .dd{width:100%}
+  header.site .ddb{width:100%;justify-content:space-between;padding:12px 10px;font-size:1rem}
+  header.site .ddm{position:static;box-shadow:none;background:rgba(255,255,255,.05);min-width:0;margin:0 0 6px;padding:4px}
+  header.site .ddm::before{display:none}
+  header.site .ddm a{color:#d6e1ee;white-space:normal}
+  header.site .ddm a:hover{background:rgba(255,255,255,.08);color:#fff}
+  header.site .ddm a[aria-current]{color:#7fdbe3}
+  header.site .ddm a.ddall{border-top-color:rgba(255,255,255,.12);color:#7fdbe3}
+}
+
+/* ---------- home v2: hero feature card, lane cards, game strip ---------- */
+.hero-v2 .hkick{margin:0 0 10px;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7fdbe3}
+.hchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hchips a{color:#fff;text-decoration:none;font-size:.88rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 13px}
+.hchips a:hover{background:rgba(255,255,255,.2);color:#fff}
+.hfeat{display:block;text-decoration:none;color:#fff;background:#13315c;border:1px solid rgba(255,255,255,.14);border-radius:18px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.25);max-width:520px;margin-left:auto}
+.hfeat:hover{color:#fff}
+.hfeat-img{position:relative;display:block;height:290px;overflow:hidden;background:#9fb8cc}
+.hfeat-img img{width:100%;height:100%;object-fit:cover;object-position:50% 52%;display:block;transition:transform .3s}
+.hfeat:hover .hfeat-img img{transform:scale(1.03)}
+.hfeat-img i{position:absolute;top:12px;left:12px;font-style:normal;background:var(--sand);color:var(--navy);font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:4px 8px}
+.hfeat-b{display:flex;align-items:center;gap:14px;padding:16px 20px 18px}
+.hfeat-b>span:first-child{flex:1;min-width:0}
+.hfeat-b b{display:block;font-size:1.15rem}
+.hfeat-b b+span{display:block;color:#c9d6e8;font-size:.9rem;line-height:1.45;margin-top:2px}
+.hfeat-b .btn{margin:0;white-space:nowrap}
+.btn.sand{background:var(--sand);border-color:var(--sand);color:var(--navy);font-weight:800}
+.btn.sand:hover{background:#e9a92a;color:var(--navy)}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.lane{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.lane>img{width:100%;height:140px;object-fit:cover;display:block;background:var(--line-2)}
+#lane-design>img{object-position:0 22%}
+#lane-fun>img{object-position:50% 45%}
+.lane-b{padding:14px 18px 16px;display:flex;flex-direction:column;flex:1}
+.lane-k{font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sea-2)}
+.lane h3{margin:2px 0 6px;font-size:1.25rem}
+.lane-l a{display:flex;align-items:center;gap:10px;padding:6px 0;min-height:44px;border-top:1px solid var(--line-2);text-decoration:none;color:var(--text)}
+.lane-l a:hover b{color:var(--sea-2)}
+.lane-l .ticon{width:30px;height:30px;margin:0;flex:none;border-radius:8px}
+.lane-l .ticon svg{width:17px;height:17px}
+.lane-l b{font-size:.95rem;font-weight:600;flex:1;min-width:0;line-height:1.3}
+.lane-l .ln{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.lane-more{margin-top:auto;padding-top:4px}
+.lane-more summary{cursor:pointer;font-weight:700;color:var(--sea-2);padding:8px 0;list-style:none}
+.lane-more summary::-webkit-details-marker{display:none}
+.lane-more summary::after{content:" ▾"}
+.lane-more[open] summary::after{content:" ▴"}
+.gamestrip{display:grid;grid-template-columns:1.2fr 1fr;background:var(--navy-2);border-radius:18px;overflow:hidden;color:#fff}
+.gs-img{display:block}
+.gs-img img{width:100%;height:100%;min-height:230px;object-fit:cover;display:block}
+.gs-b{padding:26px 30px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.gs-k{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sand)}
+.gs-b b{font-size:1.5rem;line-height:1.2}
+.gs-b p{margin:0;color:#c9d6e8}
+.gs-a{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:10px}
+.gs-a .btn{margin:0}
+.gs-ink{color:#c9d6e8;font-size:.9rem}
+.gs-ink:hover{color:#fff}
+footer.site .fgrid{grid-template-columns:1.4fr repeat(4,1fr)}
+@media(max-width:980px){.lanes{grid-template-columns:1fr}.hfeat{max-width:none;margin:0}}
+@media(max-width:900px){footer.site .fgrid{grid-template-columns:1fr 1fr}footer.site .fgrid>div:first-child{grid-column:1/-1}}
+@media(max-width:760px){.gamestrip{grid-template-columns:1fr}.gs-img img{min-height:0;height:180px}.gs-b{padding:18px 18px 20px}}
+@media(max-width:600px){.hfeat-img{height:200px}.hfeat-b{flex-wrap:wrap;padding:14px 16px 16px}.hchips a{font-size:.82rem;padding:6px 11px}.lane>img{height:110px}}
+@media (prefers-reduced-motion:reduce){.hfeat-img img,header.site .ddb svg{transition:none}.hfeat:hover .hfeat-img img{transform:none}}
+/* ---------- All tools page and Related tools: card pictures, lane sections ---------- */
+.tools a.has-img{position:relative;padding-top:0;overflow:hidden}
+.tools a .timg{display:block;margin:0 -20px 14px;aspect-ratio:16/10;background:#e8f2f8;overflow:hidden;border-bottom:1px solid var(--line-2)}
+.tools a .timg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.tools a:hover .timg img{transform:scale(1.03)}
+.tools a.has-img .ticon{display:none}
+.tools a.has-img .tag{top:12px;right:12px;background:rgba(255,255,255,.92)}
+.tools a.has-img .tag.new{background:var(--sand)}
+.related .tools a.has-img{padding:0 16px 16px}
+.related .tools a .timg{margin:0 -16px 12px}
+.tgroup{scroll-margin-top:80px}
+.tgroup>h2{margin-bottom:0}
+.tg-k{margin:2px 0 14px;color:var(--muted);font-size:.92rem}
+@media(max-width:600px){
+  .tools a .timg{display:none}
+  .tools a.has-img{padding:14px}
+  .tools a.has-img .ticon{display:grid}
+  .related .tools a.has-img{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){.tools a .timg img{transition:none}.tools a:hover .timg img{transform:none}}
+
+/* Game page: big screenshot hero with one clear Play button */
+.ghero{position:relative;background:var(--navy);color:#fff;overflow:hidden;min-height:420px;display:flex;align-items:flex-end}
+.gh-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.ghero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,37,69,.92) 0%,rgba(11,37,69,.72) 45%,rgba(11,37,69,.15) 100%)}
+.gh-in{position:relative;z-index:1;width:100%;padding-top:36px;padding-bottom:36px}
+.gh-in .crumbs{color:#c9d6e8}.gh-in .crumbs a{color:#fff}
+.gh-k{margin:10px 0 4px;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7fdbe3}
+.ghero h1{margin:0;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.02em;color:#fff}
+.ghero h1 span{display:block;font-size:.42em;font-weight:600;letter-spacing:0;color:#c9d6e8;margin-top:8px}
+.gh-lead{max-width:56ch;margin:14px 0 0;color:#e6edf6;font-size:1.05rem}
+.gh-a{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}
+.gh-play{margin:0;font-size:1.15rem;padding:14px 30px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.gh-note{font-size:.88rem;color:#c9d6e8}
+.gsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 8px}
+.gsteps div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.gsteps b{color:var(--navy)}.gsteps p{margin:4px 0 0;color:var(--muted);font-size:.93rem;line-height:1.5}
+.ink2{display:flex;gap:18px;align-items:center;margin:30px 0 8px;padding:18px;border-radius:16px;background:#f5efe2;border:1.5px solid #1d1a17;color:#1d1a17}
+.ink2 img{width:120px;height:auto;border-radius:10px;flex:none}
+.ink2 h2{margin:2px 0 6px;color:#1d1a17}.ink2 p{margin:0}.ink2 .gh-k{color:#8a5a2b;margin:0}
+.btn.ink{background:#1d1a17;border-color:#1d1a17;color:#f5efe2}.btn.ink:hover{background:#3a332c;color:#fff}
+@media(max-width:700px){
+ .ghero{min-height:0;display:block}
+ .gh-img{position:relative;height:auto;aspect-ratio:1200/554}
+ .ghero::after{display:none}
+ .gh-in{padding-top:16px;padding-bottom:22px}
+ .gh-play{flex:1 1 100%;justify-content:center}
+ .gsteps{grid-template-columns:1fr;gap:8px}
+ .ink2{flex-direction:column;align-items:flex-start}.ink2 img{width:100%;max-height:160px;object-fit:cover}
+}

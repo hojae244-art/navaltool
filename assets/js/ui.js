@@ -7,6 +7,17 @@
   if (btn && nav) document.addEventListener('click', function (e) {
     if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
   });
+  // Header lane menus: tap or Enter opens one, a tap elsewhere or Escape closes it.
+  var dds = [].slice.call(document.querySelectorAll('header.site .dd'));
+  function shut(except) { dds.forEach(function (d) { if (d !== except) { d.classList.remove('open'); d.querySelector('.ddb').setAttribute('aria-expanded', 'false'); } }); }
+  dds.forEach(function (d) {
+    var b = d.querySelector('.ddb');
+    b.addEventListener('click', function () { var o = d.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); shut(d); });
+  });
+  if (dds.length) {
+    document.addEventListener('click', function (e) { if (!e.target.closest('header.site .dd')) shut(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var o = document.querySelector('header.site .dd.open'); shut(); if (o) o.querySelector('.ddb').focus(); } });
+  }
   // Port / list boxes: select the old text on focus so typing replaces it.
   document.addEventListener('focusin', function (e) { var el = e.target; if (el.tagName === 'INPUT' && el.getAttribute('list') && el.value) { try { el.select(); } catch (x) {} } });
   // Live update: any container with data-live="buttonId" re-runs that button when an input changes.
@@ -248,7 +259,7 @@ document.querySelectorAll('.pagehead .lead').forEach(function (l) {
   var CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
   function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').normalize('NFC'); }
   function cho(s) { return s.replace(/[가-힣]/g, function (ch) { return CHO[Math.floor((ch.charCodeAt(0) - 0xac00) / 588)]; }); }
-  var items = [].map.call(document.querySelectorAll('.tiles a[data-k]'), function (a) {
+  var items = [].map.call(document.querySelectorAll('.lane a[data-k], .tiles a[data-k]'), function (a) {
     var name = a.querySelector('b').textContent;
     return { a: a, name: name, n: norm(name), k: norm(a.getAttribute('data-k')), c: cho(name.replace(/\s+/g, '')), icon: a.querySelector('.ticon').outerHTML };
   });
