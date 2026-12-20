@@ -414,7 +414,7 @@ if (S3) {
   cv.addEventListener('pointerdown', (e) => {
     const slot = hitSlot(e); if (!slot) return;
     const it = shipObj.userData.items.find((q) => q.slot === slot);
-    const y = shipObj.userData.deckZ((it.a + it.b) / 2) - (d._T || 0);
+    const y = (it.z != null ? it.z : shipObj.userData.deckZ((it.a + it.b) / 2)) - (d._T || 0);
     const x0 = deckX(e, y); if (x0 == null) return;
     dragging = { slot, y, x0, off0: (d.off || {})[slot] || 0, moved: false, id: e.pointerId };
     selSlot = slot; markSel();
