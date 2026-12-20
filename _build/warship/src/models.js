@@ -5,7 +5,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { ITEMS } from './data.js';
 import { hullMesh } from './hull.js';
 
-import { mesh, cyl, gun, rws, ciws, sam, vls, ssm, searchRadar, eoir, rhib, tubes, decoy, container, helicopter, drone, integratedMast, towerMast, poleMast, dome, whip, tower } from './kit.js';
+import { funnel, mesh, cyl, gun, rws, ciws, sam, vls, ssm, searchRadar, eoir, rhib, tubes, decoy, container, helicopter, drone, integratedMast, towerMast, poleMast, dome, whip, tower } from './kit.js';
 
 // box whose 8 corners are remapped to a sloped prism (flat shaded)
 function prism(o) {
@@ -101,80 +101,82 @@ export function buildShip(d, r, M) {
   const h1 = levels * lvlH;
   const wh = Math.min(wAt(xa), wAt(xb)) * (mono ? 1 : 0.55);
   const zBase = Math.min(zA, zB), zFoot = zBase - 0.3;
-  // forward superstructure: decks stacked on one continuous side plane (inward lean), each deck stepped back at the front with a raked face
+  // forward superstructure: one block whose sides and front lean inward about 10 to 15 degrees
   const lean = (wh * 0.1) / (h1 + 0.3), whAt = (y) => wh - lean * (y - zFoot);
-  const stepF = cls >= 3 ? THREE.MathUtils.clamp(L * 0.024, 2.4, 4.5) : cls === 2 ? 2.2 : 1.4;
-  const rake = cls === 0 ? 1.2 : lvlH * 0.42, cor = Math.min(wh * 0.16, 1.4);
-  for (let t = 0; t < levels; t++) {
-    const y0 = t === 0 ? zFoot : zBase + t * lvlH, y1 = zBase + (t + 1) * lvlH, x1 = xb - stepF * t, x0 = xa + 0.25 * t;
-    ship.add(mesh(tower([{ y: y0, x0, x1, hz: whAt(y0), c: cor }, { y: y1, x0: x0 + 0.15, x1: x1 - rake, hz: whAt(y1), c: cor * 0.9 }]), M.sup));
-    // deck edge lip: a thin overhang that reads as the line between decks
-    if (t < levels - 1 || cls === 0) ship.add(mesh(tower([{ y: y1 - 0.02, x0: x0 + 0.1, x1: x1 - rake + 0.12, hz: whAt(y1) + 0.07, c: cor }, { y: y1 + 0.1, x0: x0 + 0.1, x1: x1 - rake + 0.12, hz: whAt(y1) + 0.07, c: cor }]), M.sup));
-  }
-  // bridge deck: full-width wings forward, a narrower house behind; on small craft the bridge is the top deck itself
-  const topFront = xb - stepF * (levels - 1) - rake, brH = lvlH * 1.05;
-  const brFront = cls === 0 ? xb : topFront - (cls === 1 ? 0.5 : 0.9);
-  const brL = cls === 0 ? dhLen * 0.75 : THREE.MathUtils.clamp(dhLen * 0.42, 4, brFront - xa - 1), brX0 = brFront - brL;
-  const brTop = zBase + h1 + (cls === 0 ? 0 : brH), brY0 = zBase + h1 - 0.05;
-  const brRake = cls === 0 ? rake : 1.0, wingW = whAt(zBase + h1) * 0.97, wingL = Math.min(brL * 0.5, 6.5);
+  const rake = cls === 0 ? 1.2 : h1 * 0.27, cor = Math.min(wh * 0.14, 1.2), roof = zBase + h1, roofW = whAt(roof);
+  ship.add(mesh(tower([{ y: zFoot, x0: xa, x1: xb, hz: whAt(zFoot), c: cor }, { y: roof, x0: xa + 0.3, x1: xb - rake, hz: roofW, c: cor * 0.9 }]), M.sup));
+  // bridge: a full-width wing block at the front under a visor, a narrower house behind it; small craft steer from the block itself
+  const brH = lvlH * 1.05, brFront = cls === 0 ? xb : xb - rake - 0.5;
+  const brL = cls === 0 ? dhLen * 0.75 : THREE.MathUtils.clamp(dhLen * (cls === 1 ? 0.45 : 0.3), 4, Math.min(10, brFront - xa - 1)), brX0 = brFront - brL;
+  const brTop = roof + (cls === 0 ? 0 : brH), brY0 = roof - 0.05, brRake = cls === 0 ? rake : brH * 0.28;
+  const wingW = roofW * 0.99, wingL = THREE.MathUtils.clamp(brL * 0.4, 2.2, 3.6);
   if (cls > 0) {
-    ship.add(mesh(tower([{ y: brY0, x0: brFront - wingL, x1: brFront, hz: wingW, c: 0.35 }, { y: brTop, x0: brFront - wingL + 0.2, x1: brFront - brRake, hz: wingW * 0.94, c: 0.3 }]), M.sup));
-    ship.add(mesh(tower([{ y: brY0, x0: brX0, x1: brFront - wingL + 0.3, hz: wingW * 0.8, c: 0.4 }, { y: brTop, x0: brX0 + 0.3, x1: brFront - wingL + 0.3, hz: wingW * 0.72, c: 0.35 }]), M.sup));
-    ship.add(mesh(tower([{ y: brTop - 0.02, x0: brX0 + 0.2, x1: brFront - brRake + 0.25, hz: wingW * 0.96, c: 0.35 }, { y: brTop + 0.12, x0: brX0 + 0.2, x1: brFront - brRake + 0.25, hz: wingW * 0.96, c: 0.35 }]), M.sup));
+    ship.add(mesh(tower([{ y: brY0, x0: brFront - wingL, x1: brFront, hz: wingW, c: 0.3 }, { y: brTop, x0: brFront - wingL + 0.1, x1: brFront - brRake, hz: wingW * 0.95, c: 0.25 }]), M.sup));
+    ship.add(mesh(tower([{ y: brY0, x0: brX0, x1: brFront - wingL + 0.3, hz: roofW * 0.72, c: 0.4 }, { y: brTop, x0: brX0 + 0.25, x1: brFront - wingL + 0.3, hz: roofW * 0.66, c: 0.35 }]), M.sup));
+    // visor over the windows and the bridge roof
+    ship.add(mesh(tower([{ y: brTop - 0.02, x0: brFront - wingL, x1: brFront - brRake + 0.45, hz: wingW * 0.97, c: 0.3 }, { y: brTop + 0.14, x0: brFront - wingL, x1: brFront - brRake + 0.45, hz: wingW * 0.97, c: 0.3 }]), M.sup));
   }
-  // bridge windows: dark band on the raked front, wrapped round the wings
+  // bridge windows: a tall band of glass with mullions on the front, wrapped round the wings
   {
-    const yb0 = cls === 0 ? zFoot : brY0, hb = brTop - yb0, bandH = cls <= 1 ? 0.75 : 0.9, yw = brTop - (cls <= 1 ? 0.62 : 0.72);
-    const f = (yw - yb0) / hb, xw = brFront - brRake * f, half = (cls === 0 ? whAt(yw) : wingW - wingW * 0.06 * f) - (cls === 0 ? cor * 0.5 : 0.35);
-    const m = mesh(new THREE.PlaneGeometry(half * 2, bandH), M.glass); m.castShadow = false;
-    m.position.set(xw + 0.03, yw, 0); m.rotation.y = Math.PI / 2; m.rotateX(-Math.atan2(brRake, hb));
-    ship.add(m);
-    const sideL = cls === 0 ? Math.min(dhLen * 0.35, 4) : wingL - 1.0, sl = cls === 0 ? lean : (wingW * 0.06) / hb;
+    const yb0 = cls === 0 ? zFoot : brY0, hb = brTop - yb0, bandH = cls === 0 ? 0.8 : cls === 1 ? 0.95 : 1.2, yw = brTop - 0.22 - bandH / 2;
+    const f = (yw - yb0) / hb, xw = brFront - brRake * f, sl = cls === 0 ? lean : (wingW * 0.05) / hb;
+    const half = (cls === 0 ? whAt(yw) - cor * 0.5 : wingW - wingW * 0.05 * f) - 0.25, tilt = Math.atan2(brRake, hb);
+    const m = mesh(new THREE.PlaneGeometry(half * 2, bandH), M.win, xw + 0.03, yw, 0); m.castShadow = false;
+    m.rotation.y = Math.PI / 2; m.rotateX(-tilt); ship.add(m);
+    const mul = [], nM = Math.max(3, Math.round((half * 2) / 1.15));
+    for (let i = 1; i < nM; i++) mul.push(new THREE.BoxGeometry(0.06, bandH, 0.09).rotateZ(tilt).translate(xw + 0.06, yw, -half + (2 * half * i) / nM));
+    const sideL = cls === 0 ? Math.min(dhLen * 0.35, 4) : wingL - 0.5;
     for (const s of [1, -1]) {
-      const sw = mesh(new THREE.PlaneGeometry(sideL, bandH * 0.85), M.glass); sw.castShadow = false;
-      const hs = cls === 0 ? whAt(yw) : wingW - wingW * 0.06 * f;
-      sw.position.set(xw - brRake * 0.3 - sideL / 2 - 0.3, yw, s * (hs + 0.03)); sw.rotation.y = s > 0 ? 0 : Math.PI; sw.rotateX(-Math.atan(sl));
-      ship.add(sw);
+      const hs = cls === 0 ? whAt(yw) : wingW - wingW * 0.05 * f, xs = xw - brRake * 0.2 - sideL / 2 - 0.2;
+      const sw = mesh(new THREE.PlaneGeometry(sideL, bandH), M.win, xs, yw, s * (hs + 0.03)); sw.castShadow = false;
+      sw.rotation.y = s > 0 ? 0 : Math.PI; sw.rotateX(-Math.atan(sl)); ship.add(sw);
+      for (let i = 1; i < Math.max(2, Math.round(sideL / 1.15)); i++) mul.push(new THREE.BoxGeometry(0.09, bandH, 0.06).translate(xs - sideL / 2 + (sideL * i) / Math.max(2, Math.round(sideL / 1.15)), yw, s * (hs + 0.05)));
     }
+    ship.add(mesh(mergeGeometries(mul), M.sup));
   }
-  // watertight doors on the deck sides (dark panels) give the blocks scale
-  {
+  // watertight doors on the block sides
+  if (cls > 0) {
     const dg = [];
-    for (let t = 0; t < Math.min(levels, 2); t++) for (const k of [0.3, 0.72]) {
-      const x = xa + dhLen * k - t * 1.5, y = zBase + t * lvlH + 0.95;
-      if (x > xb - stepF * t - rake - 1) continue;
+    for (const k of [0.22, 0.55]) for (let t = 0; t < Math.min(levels, 2); t++) {
+      const x = xa + dhLen * k + t * 2.2, y = zBase + t * lvlH + 0.95;
       for (const s of [1, -1]) { const p = new THREE.PlaneGeometry(0.75, 1.75); p.rotateX(-s * Math.atan(lean)); if (s < 0) p.rotateY(Math.PI); p.translate(x, y, s * (whAt(y) + 0.02)); dg.push(p); }
     }
-    if (dg.length && cls > 0) { const m = mesh(mergeGeometries(dg), M.door); m.castShadow = false; ship.add(m); }
+    const m = mesh(mergeGeometries(dg), M.door); m.castShadow = false; ship.add(m);
   }
-  // mast: one of three generic families, sized to the ship
+  // mast: one of three generic families, sized to the ship. Big masts stand on the block roof right behind the bridge.
   const mItem = d.eq.M || 'navrad';
-  const mastBase = brTop;
-  let mastTop = mastBase, mastX = cls === 0 ? xb - dhLen * 0.45 : brX0 + brL * 0.35;
-  if (mItem === 'aesa') {
-    const mh = THREE.MathUtils.clamp(L * 0.12, small ? 5 : 8, 20), hz = Math.min(wingW * 0.74, mh * 0.27, 5.2), hl = Math.min(brL * 0.48, mh * 0.27, 5.2);
-    mastX = Math.min(brX0 + hl + 0.3, brFront - 1.6 - hl);
-    const m = integratedMast(M, anim, { x0: mastX - hl, x1: mastX + hl, hz, mh, L }); m.position.y = mastBase - 0.05; ship.add(m);
-    mastTop = mastBase + m.userData.top;
+  let mastTop = brTop, mastX = cls === 0 ? xb - dhLen * 0.45 : brX0 + brL * 0.35, mastAft = brX0, mastHz = 0;
+  if (mItem === 'aesa' && cls > 0) {
+    const hl = THREE.MathUtils.clamp(dhLen * 0.17, 2, cls >= 4 ? 5.8 : 5), hz = Math.min(roofW * 0.86, cls >= 4 ? 6 : 5.2);
+    const mh = THREE.MathUtils.clamp(L * (cls >= 4 ? 0.1 : 0.09), small ? 4.5 : 6, 17) + brH;
+    mastX = brX0 + 0.4 - hl; mastAft = mastX - hl; mastHz = hz;
+    const m = integratedMast(M, anim, { x0: mastX - hl, x1: mastX + hl, hz, mh, L }); m.position.y = roof - 0.05; ship.add(m);
+    mastTop = roof + m.userData.top;
   } else if (mItem === 'radar2d' && !small) {
-    const mh = THREE.MathUtils.clamp(L * 0.075, 4, 10), hz = Math.min(wh * 0.55, mh * 0.26, 2.8), hl = Math.min(brL * 0.4, mh * 0.3, 3);
-    const m = towerMast(M, anim, { x0: mastX - hl, x1: mastX + hl, hz, mh, L }); m.position.y = mastBase - 0.05; ship.add(m);
-    mastTop = mastBase + m.userData.top;
+    const hl = Math.min(dhLen * 0.12, 3.2), hz = Math.min(roofW * 0.55, 3), mh = THREE.MathUtils.clamp(L * 0.075, 4, 10) + brH;
+    mastX = brX0 + 0.4 - hl; mastAft = mastX - hl; mastHz = hz;
+    const m = towerMast(M, anim, { x0: mastX - hl, x1: mastX + hl, hz, mh, L }); m.position.y = roof - 0.05; ship.add(m);
+    mastTop = roof + m.userData.top;
   } else {
     const radar = mItem === 'radar2d', mh = radar ? THREE.MathUtils.clamp(L * 0.085, 2.2, 5) : THREE.MathUtils.clamp(L * 0.07, 1.4, 6);
-    const m = poleMast(M, anim, { x: mastX, mh, L, radar }); m.position.y = mastBase - 0.05; ship.add(m);
-    mastTop = mastBase + m.userData.top;
+    const m = poleMast(M, anim, { x: mastX, mh, L, radar }); m.position.y = brTop - 0.05; ship.add(m);
+    mastTop = brTop + m.userData.top;
   }
-  // bridge-roof fittings: satcom domes and whip aerials
+  // satcom domes and whips beside the mast, or on the bridge roof
   if (!small) {
-    const rd = THREE.MathUtils.clamp(L * 0.006, 0.4, 0.8), yR = brTop;
-    for (const s of [1, -1]) { const dm = dome(M, rd); dm.position.set(brX0 + 0.9, yR, s * wh * 0.55); ship.add(dm); ship.add(whip(M, THREE.MathUtils.clamp(L * 0.05, 3, 7), brX0 + 0.3, yR, s * wh * 0.72)); }
+    const rd = THREE.MathUtils.clamp(L * 0.006, 0.4, 0.8), byMast = mastHz > 0 && roofW - mastHz > rd * 2.2;
+    for (const s of [1, -1]) {
+      const dm = dome(M, rd); dm.position.set(byMast ? mastX : brX0 + 0.9, byMast ? roof : brTop, s * (byMast ? (mastHz + roofW) / 2 : roofW * 0.5)); ship.add(dm);
+      ship.add(whip(M, THREE.MathUtils.clamp(L * 0.05, 3, 7), brX0 + 0.4, brTop, s * roofW * 0.55));
+    }
   }
-  // funnel (not on small craft): faceted casing with dark exhaust grilles
+  // funnel(s) behind the mast: one large gas-turbine casing, two in tandem on destroyers
   if (!small) {
-    const fl = Math.min(dhLen * 0.22, 9), fw = wh * 0.45, fh = Math.min(5, 1.5 + L * 0.025), fx0 = xa + dhLen * 0.12, y0 = zBase + h1 - 0.1;
-    ship.add(mesh(tower([{ y: y0, x0: fx0, x1: fx0 + fl, hz: fw, c: fw * 0.25 }, { y: y0 + fh, x0: fx0 + fl * 0.12, x1: fx0 + fl * 0.78, hz: fw * 0.74, c: fw * 0.2 }]), M.sup));
-    for (const k of [0.32, 0.6]) ship.add(mesh(new THREE.BoxGeometry(fl * 0.22, 0.1, fw * 1.1), M.black, fx0 + fl * k, y0 + fh + 0.03, 0));
+    const fx1 = mastAft - 0.8, n = cls >= 4 ? 2 : 1, fw = roofW * (cls >= 4 ? 0.4 : 0.46), fh = THREE.MathUtils.clamp(L * 0.04, 2.5, 7);
+    let fl = THREE.MathUtils.clamp(dhLen * (n === 2 ? 0.16 : 0.24), 3, 10);
+    const room = fx1 - (xa + 1);
+    if (n * fl + (n - 1) * 1.2 > room) fl = Math.max(2.4, (room - (n - 1) * 1.2) / n);
+    for (let i = 0; i < n; i++) { const fc = fx1 - fl / 2 - i * (fl + 1.2), f = funnel(M, fl, fw, fh * (i ? 0.9 : 1)); f.position.set(fc, roof - 0.05, 0); ship.add(f); }
   }
   // hangar: sloped sides and chamfered corners, roller door with panel lines, raised platform for the roof weapon
   let hangTop = 0;
@@ -264,7 +266,7 @@ export function buildShip(d, r, M) {
     }
   }
   if (sd.includes('tt3')) for (const s of [-1, 1]) { const t = tubes(M), xt = xa - 2.2; t.position.set(xt, deckZ(xt) + midDz(xt), s * ((midHouse ? wMid * 0.9 : wAt(xa)) - 1.2)); t.rotation.y = s * 0.5; ship.add(t); }
-  if (sd.includes('decoy')) for (const s of [-1, 1]) { const t = decoy(M); t.position.set(cls === 0 ? xa + 0.8 : brX0 + 1, zBase + h1, s * (whAt(zBase + h1) * (cls === 0 ? 1 : 0.8) - 0.6)); ship.add(t); }
+  if (sd.includes('decoy')) for (const s of [-1, 1]) { const t = decoy(M); t.position.set(cls === 0 ? xa + 0.8 : brX0 - 0.9, zBase + h1, s * (whAt(zBase + h1) - 0.7)); ship.add(t); }
   // sonar
   const sn = d.eq.SN || 'none';
   if (sn === 'sonarH' || sn === 'sonarHT') { const s = mesh(new THREE.SphereGeometry(1, 20, 12), M.hull, L * 0.83, -0.35, 0); s.scale.set(Math.min(6, L * 0.05), Math.min(1.6, L * 0.011), Math.min(1.6, L * 0.011)); ship.add(s); }
@@ -331,7 +333,7 @@ function equip(id, M, anim, w, aft) {
     case 'rws': return rws(M, !it.small, aft);
     case 'ciws': return ciws(M);
     case 'sam': return sam(M);
-    case 'vls': return vls(M, it.cells);
+    case 'vls': return vls(M, it.cells, w * 1.4);
     case 'ssm': return ssm(M, it.n);
     case 'eoir': return eoir(M);
     case 'radar': return searchRadar(M, anim, 2.4);
@@ -360,6 +362,7 @@ export function makeMaterials(paintKey, PAINTS, envMap) {
     metal: std({ color: '#3f454a', roughness: 0.45, metalness: 0.6 }),
     dark: std({ color: '#121417', roughness: 0.3, metalness: 0.4 }),
     glass: new THREE.MeshStandardMaterial({ color: '#0b1219', roughness: 0.08, metalness: 0.9, envMapIntensity: 1.2 }),
+    win: new THREE.MeshStandardMaterial({ color: '#22313f', roughness: 0.12, metalness: 0.55, envMapIntensity: 1.5 }),
     panel: std({ color: '#2b3036', roughness: 0.5, metalness: 0.3, side: THREE.DoubleSide }),
     white: std({ color: '#e9ebe8', roughness: 0.5, metalness: 0.05 }),
     black: std({ color: '#1a1c1e', roughness: 0.7, metalness: 0.1 }),

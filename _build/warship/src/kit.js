@@ -123,43 +123,61 @@ export function eoir(M) {
 }
 
 // ---------- masts (o.x0..x1 = footprint, o.hz = half width, o.mh = height above its base, o.L = ship length) ----------
-// enclosed integrated mast with four fixed array faces, secondary arrays, ESM/comms rings and a topmast
+// enclosed integrated mast: broad, gently tapered faceted tower with four large flat array faces,
+// a smaller upper section with secondary arrays, an ESM drum and a short topmast
 export function integratedMast(M, anim, o) {
   const g = new THREE.Group(), { mh, L } = o, xc = (o.x0 + o.x1) / 2, hl = (o.x1 - o.x0) / 2, hz = o.hz;
   const S = (y, k, c) => ({ y, x0: xc - hl * k, x1: xc + hl * k, hz: hz * k, c: Math.min(hl, hz) * k * c });
-  const s0 = S(0, 1, 0.3), s1 = S(mh * 0.64, 0.66, 0.34), s2 = S(mh * 0.64, 0.6, 0.34), s3 = S(mh * 0.86, 0.46, 0.34), s4 = S(mh * 0.86, 0.36, 0.5);
+  const s0 = S(0, 1, 0.16), s1 = S(mh * 0.66, 0.8, 0.16), s2 = S(mh * 0.66, 0.68, 0.16), s3 = S(mh * 0.86, 0.58, 0.16);
   g.add(mesh(tower([s0, s1]), M.sup), mesh(tower([s2, s3]), M.sup));
-  // main arrays: octagonal plates on the four faces, sized to the face
-  const fw = Math.min(hl, hz) * 2 * 0.8 * 0.78, fs = Math.min(fw, clamp(L * 0.027, 1.6, 4.4));
+  g.add(mesh(tower([{ ...s1, y: s1.y - 0.05 }, { ...s1, y: s1.y + 0.12, hz: s1.hz + 0.05, x0: s1.x0 - 0.05, x1: s1.x1 + 0.05 }]), M.sup));
+  // main arrays: large flat panels in a raised frame, sized to the face
   for (const side of ['f', 'a', 's', 'p']) {
-    const f = faceOf(s0, s1, side, 0.68);
-    const pl = new THREE.Group();
-    pl.add(mesh(octPlate(fs * 0.56, 0.16), M.sup, 0, 0, 0.02), mesh(octPlate(fs * 0.5, 0.12), M.panel, 0, 0, 0.12));
-    g.add(onFace(pl, f.p, f.n, 0.04));
-    // small secondary (X-band / IFF) arrays on the upper section
-    const u = faceOf(s2, s3, side, 0.5), q = Math.min(u.hz, (u.x1 - u.x0) / 2) * 0.9;
-    const sp = new THREE.Group(); sp.add(mesh(box(q, q, 0.12), M.panel, 0, 0, 0.06)); g.add(onFace(sp, u.p, u.n, 0.03));
+    const f = faceOf(s0, s1, side, 0.62), half = side === 'f' || side === 'a' ? f.hz : (f.x1 - f.x0) / 2;
+    const fs = Math.min(half * 2 * 0.8, mh * 0.44, clamp(L * 0.03, 1.8, 4.6)), pl = new THREE.Group();
+    pl.add(mesh(box(fs * 1.1, fs * 1.1, 0.14), M.sup, 0, 0, 0.04), mesh(box(fs, fs, 0.1), M.panel, 0, 0, 0.13));
+    g.add(onFace(pl, f.p, f.n, 0.02));
+    const u = faceOf(s2, s3, side, 0.5), uh = side === 'f' || side === 'a' ? u.hz : (u.x1 - u.x0) / 2, q = Math.min(uh * 2 * 0.6, (s3.y - s2.y) * 0.7);
+    const sp = new THREE.Group(); sp.add(mesh(box(q * 1.12, q * 0.8, 0.1), M.sup, 0, 0, 0.03), mesh(box(q, q * 0.68, 0.08), M.panel, 0, 0, 0.09)); g.add(onFace(sp, u.p, u.n, 0.02));
   }
-  // nav radar platform on the forward face, low down
-  const pf = faceOf(s0, s1, 'f', 0.28), pw = Math.min(hz * 1.1, 2.4);
-  g.add(mesh(box(1.3, 0.14, pw * 2), M.sup, pf.p.x + 0.55, pf.p.y, 0));
-  const nr = navRadar(M, anim, clamp(L * 0.018, 1.6, 2.8)); nr.position.set(pf.p.x + 0.7, pf.p.y + 0.07, 0); g.add(nr);
-  // ESM ring, comms ring, cap and topmast
-  const rr = Math.min(hl, hz) * 0.34, y4 = s4.y;
-  g.add(mesh(cyl(rr * 1.05, rr * 1.05, 0.25, 16), M.sup, xc, y4 + 0.12, 0));
-  g.add(mesh(cyl(rr, rr, mh * 0.06, 16), M.panel, xc, y4 + 0.25 + mh * 0.03, 0));
-  const y5 = y4 + 0.25 + mh * 0.06;
-  g.add(mesh(cyl(rr * 0.8, rr, 0.2, 16), M.sup, xc, y5 + 0.1, 0));
-  g.add(mesh(cyl(rr * 0.75, rr * 0.75, mh * 0.05, 16), M.white, xc, y5 + 0.2 + mh * 0.025, 0));
-  const y6 = y5 + 0.2 + mh * 0.05, tp = clamp(mh * 0.22, 1.5, 4.5);
-  g.add(mesh(cyl(rr * 0.25, rr * 0.75, 0.4, 12), M.sup, xc, y6 + 0.2, 0));
-  g.add(mesh(cyl(0.08, rr * 0.22, tp, 8), M.metal, xc, y6 + 0.4 + tp / 2, 0));
-  const yy = y6 + 0.4 + tp * 0.45;
-  g.add(mesh(box(0.15, 0.12, rr * 3.2), M.metal, xc, yy, 0));
-  g.add(whip(M, tp * 0.5, xc, yy, rr * 1.5), whip(M, tp * 0.5, xc, yy, -rr * 1.5));
-  const nr2 = navRadar(M, anim, clamp(L * 0.014, 1.2, 2.2)); nr2.position.set(xc, y6 + 0.4 + tp * 0.7, 0); g.add(nr2);
-  g.add(mesh(new THREE.SphereGeometry(0.22, 10, 8), M.white, xc, y6 + 0.4 + tp + 0.1, 0));
-  g.userData.top = y6 + 0.6 + tp;
+  // nav radar on a bracket off the forward face
+  const pf = faceOf(s0, s1, 'f', 0.2), pw = Math.min(hz * 0.9, 2.2);
+  g.add(mesh(box(1.4, 0.16, pw * 2), M.sup, pf.p.x + 0.6, pf.p.y, 0));
+  const nr = navRadar(M, anim, clamp(L * 0.018, 1.6, 2.8)); nr.position.set(pf.p.x + 0.75, pf.p.y + 0.08, 0); g.add(nr);
+  // flat roof, ESM drum, comms radome and topmast
+  const rr = Math.min(hl, hz) * 0.42, y4 = s3.y;
+  g.add(mesh(tower([{ ...s3, y: y4 - 0.02 }, { ...s3, y: y4 + 0.2, x0: s3.x0 + 0.2, x1: s3.x1 - 0.2, hz: s3.hz - 0.2 }]), M.sup));
+  g.add(mesh(cyl(rr, rr, mh * 0.07, 16), M.panel, xc, y4 + 0.2 + mh * 0.035, 0));
+  const y5 = y4 + 0.2 + mh * 0.07;
+  g.add(mesh(cyl(rr * 0.85, rr, 0.18, 16), M.sup, xc, y5 + 0.09, 0));
+  g.add(mesh(cyl(rr * 0.7, rr * 0.7, mh * 0.05, 16), M.white, xc, y5 + 0.18 + mh * 0.025, 0));
+  const y6 = y5 + 0.18 + mh * 0.05, tp = clamp(mh * 0.18, 1.4, 3.8);
+  g.add(mesh(cyl(0.07, rr * 0.18, tp, 8), M.metal, xc, y6 + tp / 2, 0));
+  const yy = y6 + tp * 0.4;
+  g.add(mesh(box(0.14, 0.12, rr * 3), M.metal, xc, yy, 0));
+  g.add(whip(M, tp * 0.5, xc, yy, rr * 1.4), whip(M, tp * 0.5, xc, yy, -rr * 1.4));
+  const nr2 = navRadar(M, anim, clamp(L * 0.013, 1.1, 2)); nr2.position.set(xc, y6 + tp * 0.68, 0); g.add(nr2);
+  g.add(mesh(new THREE.SphereGeometry(0.2, 10, 8), M.white, xc, y6 + tp + 0.1, 0));
+  g.userData.top = y6 + tp + 0.3;
+  return g;
+}
+// gas-turbine funnel: large faceted casing raked aft, louvred intakes on the sides, exhaust openings on top
+export function funnel(M, fl, fw, fh) {
+  const g = new THREE.Group(), c = fw * 0.28;
+  const s0 = { y: 0, x0: -fl / 2, x1: fl / 2, hz: fw, c }, s1 = { y: fh, x0: -fl / 2 - fl * 0.1, x1: fl / 2 - fl * 0.32, hz: fw * 0.8, c: c * 0.8 };
+  g.add(mesh(tower([s0, s1]), M.sup));
+  g.add(mesh(tower([{ ...s1, y: fh - 0.02 }, { ...s1, y: fh + 0.18, x0: s1.x0 - 0.08, x1: s1.x1 + 0.08, hz: s1.hz + 0.08 }]), M.sup));
+  const xt = (s1.x0 + s1.x1) / 2, lt = s1.x1 - s1.x0;
+  for (const k of [-0.22, 0.2]) g.add(mesh(box(lt * 0.3, 0.12, s1.hz * 1.2), M.black, xt + k * lt, fh + 0.15, 0));
+  const lv = [];
+  for (const s of [1, -1]) {
+    const y0 = fh * 0.35, y1 = fh * 0.8, n = 6, lean = (fw - s1.hz) / fh;
+    for (let i = 0; i < n; i++) {
+      const y = y0 + ((y1 - y0) * (i + 0.5)) / n, hzAt = fw - lean * y, xa = -fl * 0.32 - fl * 0.1 * (y / fh), len = fl * 0.42;
+      const p = new THREE.BoxGeometry(len, (y1 - y0) / n * 0.55, 0.05); p.rotateX(-s * Math.atan(lean)); p.translate(xa + len / 2, y, s * (hzAt + 0.02)); lv.push(p);
+    }
+  }
+  g.add(mesh(mergeGeometries(lv), M.black));
   return g;
 }
 // conventional enclosed tower with a top platform carrying a rotating search radar, a director and a nav radar
@@ -267,9 +285,9 @@ export function sam(M) {
   return g;
 }
 // vertical launcher: raised plate, 8-cell modules (2 rows of 4 with the exhaust uptake between), hatches merged
-export function vls(M, cells) {
+export function vls(M, cells, room = 5) {
   const g = new THREE.Group(), c = 0.72, up = 0.42, gap = 0.3;
-  const nMod = Math.max(1, Math.round(cells / 8)), across = nMod >= 2 ? 2 : 1, along = Math.ceil(nMod / across);
+  const nMod = Math.max(1, Math.round(cells / 8)), fit = Math.max(1, Math.floor((room + gap) / (2 * c + up + gap))), across = Math.min(nMod >= 4 ? 4 : nMod >= 2 ? 2 : 1, fit), along = Math.ceil(nMod / across);
   const ml = 4 * c + 0.3, mw = 2 * c + up;
   const Lt = along * ml + (along - 1) * gap + 0.6, Wt = across * mw + (across - 1) * gap + 0.6;
   g.add(mesh(tower([{ y: -0.05, x0: -Lt / 2, x1: Lt / 2, hz: Wt / 2, c: 0.3 }, { y: 0.16, x0: -Lt / 2 + 0.12, x1: Lt / 2 - 0.12, hz: Wt / 2 - 0.12, c: 0.25 }]), M.deckDark));
