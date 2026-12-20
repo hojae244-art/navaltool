@@ -260,14 +260,18 @@ KEYS = {
 def tool_cards(lang, paths=None, feature=None):
     pre = "{{P}}" + ("" if lang == "en" else "ko/")
     out = '<div class="tools">'
-    for tl in LISTED:
-        if paths is not None and tl[0] not in paths: continue
+    order = paths if paths is not None else [t[0] for t in LISTED]
+    for path in order:
+        tl = TOOL_BY[path]
+        if path in HIDDEN: continue
         name, d = tl[6 if lang == "en" else 7][:2]
-        catl = T[lang]["cats"][tl[2]]
-        feat = tl[0] == feature
-        tag = f'New<span class="tc"> · {catl}</span>' if tl[5] else catl
-        k = " ".join([tl[6][0], tl[7][0], KEYS.get(tl[0], "")]).lower().replace('"', "")
-        out += (f'<a href="{pre}{tl[0]}" data-cat="{tl[2]}" data-k="{k}"{" class=\"feature\"" if feat else ""}><span class="tag{" new" if tl[5] else ""}">{tag}</span>'
+        catl = lane_name(path, lang)
+        feat = path == feature
+        isnew = path in NEW_TOOLS
+        tag = f'New<span class="tc"> · {catl}</span>' if isnew else catl
+        k = " ".join([tl[6][0], tl[7][0], KEYS.get(path, "")]).lower().replace('"', "")
+        img = THUMB[path].format(lang=lang)
+        out += (f'<a href="{pre}{path}" data-cat="{LANE_OF[path]}" data-k="{k}" class="has-img{" feature" if feat else ""}"><span class="timg"><img src="{{{{P}}}}{img}" alt="" loading="lazy" width="640" height="400"></span><span class="tag{" new" if isnew else ""}">{tag}</span>'
                 f'<span class="ticon {tl[4]}">{ICONS[tl[3]]}</span><b>{name}</b><span class="d">{d}</span><span class="go">{"Open tool →" if lang == "en" else "도구 열기 →"}</span></a>')
     return out + '</div>'
 
@@ -275,9 +279,9 @@ def finder(lang):
     """Search box and category chips; ui.js filters the .tools cards below it."""
     en = lang == "en"
     chips = f'<button type="button" class="chip on" data-cat="">{"All" if en else "전체"} <i>{len(LISTED)}</i></button>'
-    for c in ("reg", "roro", "crew", "design", "util"):
-        n = sum(1 for t in LISTED if t[2] == c)
-        chips += f'<button type="button" class="chip" data-cat="{c}">{T[lang]["cats"][c]} <i>{n}</i></button>'
+    for ln in LANES:
+        n = sum(1 for p in LANE_OF if LANE_OF[p] == ln[0])
+        chips += f'<button type="button" class="chip" data-cat="{ln[0]}">{(ln[1] if en else ln[2])[0]} <i>{n}</i></button>'
     ph = "Search: distance, container, fuel, CII, demurrage…" if en else "검색: 거리, 컨테이너, 연료, CII, 체선료…"
     empty = ("No tool matches yet. <a href=\"{{P}}contact.html\">Suggest it</a> and we may build it." if en
              else "맞는 도구가 아직 없습니다. <a href=\"{{P}}ko/contact.html\">제안해 주시면</a> 만들어 볼게요.")
@@ -339,6 +343,19 @@ LANES = [
 LANE_OF = {p: ln[0] for ln in LANES for p in [x[0] for x in ln[4]] + ln[5]}
 assert sorted(LANE_OF) == sorted(t[0] for t in LISTED), sorted(set(t[0] for t in LISTED) ^ set(LANE_OF))
 
+# Card picture for each tool on the All tools page and in Related tools. {lang} picks the English or Korean screenshot.
+THUMB = {p: f"assets/thumbs/{p.strip('/')}.svg" for p in LANE_OF}
+THUMB.update({"game/": "assets/img/island-voyage-{lang}.jpg", "ship-globe/": "assets/thumbs/ship-globe-{lang}.jpg",
+              "sea-distance/": "assets/thumbs/sea-distance-{lang}.jpg", "container-load/": "assets/thumbs/container-load-{lang}.jpg",
+              "seasickness/": "assets/thumbs/seasickness-{lang}.jpg", "warship-builder/": "assets/thumbs/warship-builder-{lang}.jpg",
+              "ship-size-comparison/": "assets/thumbs/ship-size-comparison-{lang}.jpg"})
+assert all((ROOT / THUMB[p].format(lang=l)).exists() for p in THUMB for l in ("en", "ko")), [p for p in THUMB if not (ROOT / THUMB[p].format(lang="en")).exists()]
+# The "New" badge: only the latest additions. Edit this list when a tool is added (keep it to a few).
+NEW_TOOLS = {"ports/", "port-week/", "voyage-carbon/", "glossary/"}
+def lane_name(path, lang):
+    ln = next(l for l in LANES if l[0] == LANE_OF[path])
+    return (ln[1] if lang == "en" else ln[2])[0]
+
 def tname(path, lang): return TOOL_BY[path][6 if lang == "en" else 7][0]
 
 def nav_html(lang, home, sect):
@@ -352,7 +369,7 @@ def nav_html(lang, home, sect):
         if key == "fun":
             links += f'<a href="/korea/">{"Korea this week" if en else "Korea this week (영어)"}</a>'
         out += (f'<div class="dd{" on" if on else ""}"><button type="button" class="ddb" aria-expanded="false">{name}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
-                f'<div class="ddm">{links}<a class="ddall" href="{home}tools/">{"All tools" if en else "전체 도구"} →</a></div></div>')
+                f'<div class="ddm">{links}<a class="ddall" href="{home}tools/#lane-{key}">{allt} →</a></div></div>')
     extra = [("guides/", "Guides" if en else "가이드"), ("excel/", "Excel" if en else "엑셀")] + ([("log/", "제작 기록")] if not en else [])
     out += "".join(f'<a href="{home}{h}"{" class=\"on\"" if h == sect or (h == "guides/" and sect.startswith("guides/")) else ""}>{n}</a>' for h, n in extra)
     return out
@@ -429,8 +446,10 @@ def home_blocks(lang):
 
 def related(path, lang):
     me = TOOL_BY[path]
-    same = [t[0] for t in LISTED if t[0] != path and t[2] == me[2] and t[0] not in {q for q, _, _ in GROUP_OF.get(path, [])}]
-    other = [t[0] for t in LISTED if t[0] != path and t[2] != me[2]]
+    mine = LANE_OF.get(path) or LANE_OF.get(GROUP_OF.get(path, [(path,)])[0][0])
+    lane = next(l for l in LANES if l[0] == mine)
+    same = [q for q in [x[0] for x in lane[4]] + lane[5] if q != path and q not in {q2 for q2, _, _ in GROUP_OF.get(path, [])}]
+    other = [t[0] for t in LISTED if t[0] != path and t[0] not in same]
     pick = (same + other)[:3]
     pre = "" if lang == "en" else "ko/"
     gl = [g for g in GUIDES if g[1] == path]
@@ -690,8 +709,10 @@ def page(path, title, desc, body, lang="en"):
             if sect.startswith("guides/") and sect != "guides/":
                 body = '<article class="prose">' + body + '</article>'
             cat = "guide" if sect.startswith("guides/") else CATS.get(sect)
-            badges = (f'<span class="badge cat">{t["cats"][cat]}</span>' if cat else "") + "".join(f'<span class="badge">{b}</span>' for b in t["gbadges" if cat == "guide" else "badges"]) if cat else ""
-            crumbs = f'<div class="crumbs"><a href="{home or "./"}">NavalTool</a> / ' + ((f'<a href="{home}guides/">{t["cats"][cat]}</a>' if cat == "guide" else f'{t["cats"][cat]}') if cat else (("All tools" if lang == "en" else "전체 도구") if sect == "tools/" else t["site"])) + '</div>'
+            lk = LANE_OF.get(sect) or (LANE_OF.get(GROUP_OF[sect][0][0]) if sect in GROUP_OF else None)
+            lkn = next(((l[1] if lang == "en" else l[2])[0] for l in LANES if l[0] == lk), None)
+            badges = (f'<span class="badge cat">{lkn or t["cats"][cat]}</span>' if cat else "") + "".join(f'<span class="badge">{b}</span>' for b in t["gbadges" if cat == "guide" else "badges"]) if cat else ""
+            crumbs = f'<div class="crumbs"><a href="{home or "./"}">NavalTool</a> / ' + ((f'<a href="{home}guides/">{t["cats"][cat]}</a>' if cat == "guide" else (f'<a href="{home}tools/#lane-{lk}">{lkn}</a>' if lk else f'{t["cats"][cat]}')) if cat else (("All tools" if lang == "en" else "전체 도구") if sect == "tools/" else t["site"])) + '</div>'
             if sect.startswith("sea-distance/") and sect != "sea-distance/":
                 crumbs = f'<div class="crumbs"><a href="{home or "./"}">NavalTool</a> / <a href="{home}sea-distance/">{TOOL_BY["sea-distance/"][6 if lang == "en" else 7][0]}</a></div>'
             if sect.startswith("port-holidays/") and sect != "port-holidays/":
@@ -706,7 +727,7 @@ def page(path, title, desc, body, lang="en"):
         main = head + f'<div class="wrap">\n{tabs}{body}\n</div>'
     og_img = og_image(sect, lang)
     ld = ld_json(out, path, sect, title, desc, lang)
-    footlanes = "".join(f'<div class="flane"><h4>{(ln[1] if lang == "en" else ln[2])[0]}</h4>' + "".join(f'<a href="{home}{q}">{tname(q, lang)}</a>' for q, _, _ in ln[4]) + f'<a href="{home}tools/">{(ln[1] if lang == "en" else ln[2])[2]} →</a></div>' for ln in LANES)
+    footlanes = "".join(f'<div class="flane"><h4>{(ln[1] if lang == "en" else ln[2])[0]}</h4>' + "".join(f'<a href="{home}{q}">{tname(q, lang)}</a>' for q, _, _ in ln[4]) + f'<a href="{home}tools/#lane-{ln[0]}">{(ln[1] if lang == "en" else ln[2])[2]} →</a></div>' for ln in LANES)
     noidx = is_noindex(path, lang)
     if noidx: NOINDEX.add(out)
     pair = not is_noindex(path, "en") and not is_noindex(path, "ko")
@@ -1299,8 +1320,9 @@ for lang in ("en", "ko"):
     h, title, desc, lead = TL[lang]
     body = f'<h1>{h}</h1>\n<p class="lead">{lead}</p>\n'
     body += finder(lang)
-    for cat in ("reg", "roro", "crew", "design", "util"):
-        body += f'<section class="tgroup"><h2>{T[lang]["cats"][cat]}</h2>' + tool_cards(lang, [t[0] for t in LISTED if t[2] == cat]) + '</section>'
+    for key, e, k, img, top, rest in LANES:
+        nm, kick, _ = e if lang == "en" else k
+        body += f'<section class="tgroup" id="lane-{key}"><h2>{nm}</h2><p class="tg-k">{kick}</p>' + tool_cards(lang, [x[0] for x in top] + rest) + '</section>'
     page("tools/index.html", title, desc, body, lang)
 for lang in ("en", "ko"):
     page("excel/index.html", *shop_page(lang), lang)
