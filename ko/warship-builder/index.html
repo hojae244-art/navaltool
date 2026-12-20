@@ -88,9 +88,11 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <div><label for="name">함명</label><input id="name" maxlength="24"></div>
 <div><label for="num">선체 번호</label><input id="num" maxlength="4"></div>
 </div>
-<div class="wb-lnhead"><h3 class="wb-sub">함형 직접 그리기</h3><button type="button" class="ghost" id="linesReset">표준 함형으로</button></div>
-<p class="hint">점을 끌어 보세요. 3D 선체, 저항, 복원성이 그린 대로 바뀌고, 결과 탭에서 표준 함형과 비교합니다.</p>
-<div id="lines" class="wb-lines"></div>
+<div class="wb-lnhead"><h3 class="wb-sub">선형</h3><button type="button" class="ghost" id="linesReset">선형 처음으로</button></div>
+<p class="hint" id="formHint">형상 계수를 정하면 매끈한 선형이 자동으로 만들어집니다. 일부만 바꾸고 싶으면 점을 끌어 보세요. 그 주변이 부드럽게 따라오고, 나머지 선형이 다시 맞춰져서 Cp·LCB·Cwp는 정한 값 그대로 남습니다. 결과 탭에서 자동 선형과 비교합니다.</p>
+<div id="legacyNote" class="wb-legacy" hidden><span>예전에 손으로 그리던 방식으로 저장된 링크라 그때 모습 그대로 열었어요.</span> <button type="button" class="ghost" id="toForm">자동 생성 선형으로 바꾸기</button></div>
+<div id="hullform" class="wb-lines"></div>
+<div id="lines" class="wb-lines" hidden></div>
 </div>
 <div class="wb-pane" data-pane="3"><div class="step"><i>3</i><span>속력과 항속 거리</span></div>
 <div class="grid">
@@ -114,12 +116,13 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <h2>계산 방법</h2>
 <p>도면이 나오기 전에 조선 엔지니어가 하는 개념 설계 수준의 빠른 추정입니다. 모든 숫자는 여러분이 만든 선체와 장비에서 나옵니다.</p>
 <ul>
-<li><b>선체와 유체정역학:</b> 길이, 폭, 깊이로 선체 곡면을 만들고, 단면별로 수면 아래 부피를 적분해 부력과 무게가 같아지는 흘수를 찾습니다. KB, BM, 수선면도 같은 적분에서 나옵니다.</li>
+<li><b>선형:</b> 수면 아래 선체는 매끈한 곡선 세 개로 만듭니다. 단면적 곡선(Cp와 LCB로 정해짐), 설계 수선(Cwp, 입사각, 트랜섬 폭), 용골 옆모습(트랜섬 잠김 깊이와 선수 밑 곡선)입니다. 단면마다 그 폭과 깊이 안에 정확히 그 면적을 담는 모양을 고르는데, 중앙부는 둥근 빌지, 선수 쪽은 V자가 됩니다. 수선 위는 갑판 끝까지 플레어로 벌어집니다. 설계 수선은 배가 실제로 뜨는 흘수에 맞추므로, 정한 계수가 그대로 나옵니다. 점을 끌면 그 자리에 부드러운 국부 변화가 더해지고, 나머지 곡선을 다시 풀어 계수를 지킵니다.</li>
+<li><b>유체정역학:</b> 단면별로 수면 아래 부피를 적분해 부력과 무게가 같아지는 흘수를 찾습니다. KB, BM, 수선면도 같은 적분에서 나옵니다.</li>
 <li><b>중량:</b> 선체 구조와 의장은 길이 × 폭 × 깊이에 비례(55 m 이상은 강선, 소형선과 다동선은 알루미늄), 기관은 설치 출력에 비례하고, 여기에 무장·센서, 승조원, 연료, 8% 여유를 더합니다.</li>
-<li><b>마력:</b> 단동선은 Holtrop–Mennen 방법(Holtrop &amp; Mennen 1982, Holtrop 1984)을 씁니다. 주형계수, 부심 위치, 입사각, 트랜섬을 통해 그린 함형이 저항에 반영됩니다. 프루드 수 0.55를 넘으면 고속 경험식으로 이어 붙이고, 다동선은 경험식을 씁니다. 설치 출력에는 15% 여유가 들어 있습니다.</li>
+<li><b>마력:</b> 단동선은 Holtrop–Mennen 방법(Holtrop &amp; Mennen 1982, Holtrop 1984)을 씁니다. 주형계수, 부심 위치, 입사각, 트랜섬을 통해 선형이 저항에 반영됩니다. 프루드 수 0.55를 넘으면 고속 경험식으로 이어 붙이고, 다동선은 경험식을 씁니다. 설치 출력에는 15% 여유가 들어 있습니다.</li>
 <li><b>복원성:</b> GM = KB + BM − KG. KG는 모든 중량 그룹과 장비 높이를 합해 구하고 여유를 더합니다. 복원력 곡선(GZ)은 배수량을 유지한 채 단면별로 선체를 기울여 구하고, IMO 2008 비손상 복원성 코드 일반 기준과 비교합니다(다동선은 HSC 코드처럼 최대 GZ 각도 10°).</li>
 <li><b>연료:</b> 원하는 항속 거리에 대해 순항 출력과 선내 전력 × 연료 소비율 × 항해 시간, 그리고 예비 10%.</li><li><b>횡동요 주기:</b> T = 2·C·B / √GM, C는 IMO 기상 기준식.</li><li><b>크기 찾기:</b> 세 가지 비율로 길이·폭·깊이를 바꿔 가며, 내 속력·항속·장비로 모든 점검을 통과하는 가장 작은 배를 찾습니다.</li>
-<li>선체 탭에서 선수를 날카롭게(앞쪽 점을 낮게), 수선을 날씬하게 그리면 고속 마력이 줄지만 배수량과 갑판 면적도 줄어듭니다.</li><li>첫 탭의 도전 과제에 도전하고, 최고 기록을 저장해 친구에게 링크를 보내 보세요.</li></ul>
+<li>선체 탭의 "속력에 맞추기"를 누르면 내 프루드 수에 보통 잘 맞는 Cp와 LCB로 바꿔 줍니다. Cp를 낮추고 입사각을 줄이면 고속 마력이 줄지만 배수량과 갑판 면적도 줄어듭니다.</li><li>첫 탭의 도전 과제에 도전하고, 최고 기록을 저장해 친구에게 링크를 보내 보세요.</li></ul>
 <h2>좋은 설계를 위한 팁</h2>
 <ul>
 <li>날씬한 선체(길이가 폭의 약 8배)는 빠르고, 넓은 선체는 안정적입니다. 대부분의 호위함과 구축함은 L/B가 7.5~9입니다.</li>
@@ -128,7 +131,7 @@ gtag('js',new Date());gtag('config','G-J9FYN22C56');
 <li>사진 모드에서 해 높이를 5°로 낮추면 노을 장면이 됩니다. PNG로 저장해 보세요.</li>
 </ul>
 <p class="hint">이 도구의 설계, 장비, 수치는 모두 일반적인 가상 값이며 실제 함정, 제품, 해군을 나타내지 않습니다.</p>
-<script src="../../assets/js/warship.bundle.js" defer></script>
+<script src="../../assets/js/warship.bundle.js?v=hf2" defer></script>
 <div class="callout"><b>해설 글 읽기:</b> <a href="../../ko/guides/warship-design-basics/">군함은 어떻게 설계할까: 무게, 복원성, 속력</a></div><section class="related"><h2>관련 도구</h2><div class="tools"><a href="../../ko/hull-coefficients/" data-cat="design" data-k="hull coefficients 선형 계수 block coefficient cb cp cm displacement tpc naval architecture 방형계수 배수량 조선" class="has-img"><span class="timg"><img src="../../assets/thumbs/hull-coefficients.svg" alt="" loading="lazy" width="640" height="400"></span><span class="tag">선박 설계</span><span class="ticon n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h20l-2.5 5a2 2 0 0 1-1.8 1.1H6.3A2 2 0 0 1 4.5 18z"/><path d="M7 13V8h6v5M13 10h4v3"/><path d="M2 22c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/></svg></span><b>선형 계수</b><span class="d">주요 치수로 Cb, Cp, Cm, Cwp, Cvp, 배수량, TPC 계산.</span><span class="go">도구 열기 →</span></a><a href="../../ko/admiralty-coefficient/" data-cat="design" data-k="speed & power 속력·마력 slow steaming power speed fuel consumption draught 감속 운항 마력 속력 연료" class="has-img"><span class="timg"><img src="../../assets/thumbs/admiralty-coefficient.svg" alt="" loading="lazy" width="640" height="400"></span><span class="tag">선박 설계</span><span class="ticon n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15a9 9 0 0 1 18 0"/><path d="M12 15l4.5-5"/><circle cx="12" cy="15" r="1.4"/><path d="M3 19h18"/></svg></span><b>속력·마력</b><span class="d">어드미럴티 계수로 새 속력·흘수의 마력과 일일 연료량, 감속 운항 표.</span><span class="go">도구 열기 →</span></a><a href="../../ko/ukc-squat-calculator/" data-cat="design" data-k="ukc & squat ukc·스쿼트 ukc under keel clearance squat barrass pianc tide draft depth channel shallow water pilot port entry 여유수심 스쿼트 조고 흘수 수심 수로 천수 도선 입항 물때" class="has-img"><span class="timg"><img src="../../assets/thumbs/ukc-squat-calculator.svg" alt="" loading="lazy" width="640" height="400"></span><span class="tag">선박 설계</span><span class="ticon n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M5 7l1.5 5h11L19 7"/><path d="M12 12v6M10 16l2 2 2-2"/><path d="M2 21h20" stroke-dasharray="2 2"/></svg></span><b>UKC·스쿼트</b><span class="d">입항·얕은 수로의 여유수심: 스쿼트, 횡경사, 조고를 넣으면 안전 최대 속력, 필요한 최소 조고, 통과 가능한 시간대까지.</span><span class="go">도구 열기 →</span></a></div></section><aside class="xls"><div><span class="xtag">엑셀 버전</span><b>파일로 두고 쓰고 싶다면?</b><p><strong>선박 초기설계 툴킷</strong> – 선형 계수, Holtrop-Mennen 저항·유효마력 곡선, 어드미럴티 추정, GM, 강재 중량.</p><p class="xnote">모든 수식이 보이는 .xlsx와 영문 PDF 설명서. 검증 완료, 매크로 없음, 30일 환불. (영문 파일)</p></div><div class="xact"><a class="xbtn" href="https://navaltool.gumroad.com/l/ship-preliminary-design-toolkit" data-gumroad-overlay-checkout="true" data-xls="design-tool">엑셀 파일 보기 · $29</a><a class="xbun" href="https://navaltool.gumroad.com/l/maritime-excel-bundle" data-gumroad-overlay-checkout="true" data-xls="bundle-tool">또는 3종 묶음 $89</a><a class="xbun" href="../../ko/excel/">엑셀 도구 전체 + 무료 샘플</a></div></aside><aside class="fb" data-fbbox data-thanks="의견 고마워요." data-why="무엇이 아쉬웠는지 알려 주세요"><b>도움이 되셨나요?</b><button type="button" data-fb="up">👍 네</button><button type="button" data-fb="down">👎 아쉬워요</button><span class="fbmsg" hidden></span><a class="fbl" href="../../ko/contact.html">틀린 값 제보·아이디어 보내기</a></aside><aside class="support"><div><b>도움이 되셨나요?</b><p>NavalTool은 개인이 여가 시간에 만드는 무료 사이트입니다. Ko-fi로 커피 한 잔 후원해 주시면 무료 유지와 새 도구 추가에 큰 힘이 됩니다.</p></div><a class="kofi-btn" href="https://ko-fi.com/D2W12C88B2" target="_blank" rel="noopener" data-kofi="tool"><svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#fff"/><path d="M17 9.5h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="#fff" stroke-width="2"/><path d="M10.5 11.2c-.9-.9-2.4-.2-2.2 1 .2 1.1 2.2 2.4 2.2 2.4s2-1.3 2.2-2.4c.2-1.2-1.3-1.9-2.2-1z" fill="#ff5e5b"/></svg><span>Ko-fi로 후원하기</span></a></aside>
 </div>
 </main>
