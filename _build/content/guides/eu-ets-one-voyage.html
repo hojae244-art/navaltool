@@ -1,0 +1,40 @@
+<h1>EU ETS for One Voyage: Counting the Allowances Leg by Leg (2026)</h1>
+<p class="lead">From 2026 shipping companies surrender allowances for 100% of their phase-in share, and methane and nitrous oxide are added. Here is one real-world style port rotation counted leg by leg, so you can see where the cost actually comes from.</p>
+<p class="meta">Published {{PUBDATE}} · Weekly worked example</p>
+<h2>The rules in one paragraph</h2>
+<p>Ships of 5,000 GT and above that call at EU or EEA ports are in the EU Emissions Trading System. A company needs one allowance (EUA) per tonne of CO2 for <b>50%</b> of emissions on voyages into or out of the EU, <b>100%</b> on voyages between EU ports and <b>100%</b> at berth in EU ports. The share phased in at 40% of 2024 emissions and 70% of 2025 emissions; for 2026 emissions it is 100%. Allowances for a year are surrendered by 30 September of the next year.</p>
+<h2>The voyage</h2>
+<ul>
+<li>Singapore to Rotterdam: 900 t of VLSFO at sea. Non-EU to EU, so 50% counts.</li>
+<li>Three days at berth in Rotterdam: 30 t of MGO. 100%.</li>
+<li>Rotterdam to Hamburg: 25 t of VLSFO. EU to EU, 100%.</li>
+<li>At berth in Hamburg: 25 t of MGO. 100%.</li>
+</ul>
+<h2>Leg by leg</h2>
+<p>CO2 = fuel × emission factor (3.151 t/t for VLSFO, 3.206 t/t for MGO):</p>
+<div class="tablewrap"><table>
+<tr><th>Leg</th><th>CO2 (t)</th><th>Share</th><th>EUAs</th></tr>
+<tr><td>Singapore → Rotterdam</td><td>2,836</td><td>50%</td><td>1,418</td></tr>
+<tr><td>At berth, Rotterdam</td><td>96</td><td>100%</td><td>96</td></tr>
+<tr><td>Rotterdam → Hamburg</td><td>79</td><td>100%</td><td>79</td></tr>
+<tr><td>At berth, Hamburg</td><td>80</td><td>100%</td><td>80</td></tr>
+<tr><td><b>Total</b></td><td>3,091</td><td></td><td><b>1,673</b></td></tr>
+</table></div>
+<figure class="pfig"><svg viewBox="0 0 640 190" role="img" aria-label="CO2 in EU ETS scope by leg"><text x="202" y="46.3" font-size="13" fill="#0b2545" text-anchor="end">Singapore → Rotterdam (50%)</text><rect x="210" y="30" width="327.9" height="24" rx="4" fill="#0e9aa7"/><text x="543.9" y="46.3" font-size="12" fill="#0b2545">1,418 t</text><text x="202" y="80.3" font-size="13" fill="#0b2545" text-anchor="end">At berth, Rotterdam</text><rect x="210" y="64" width="22.2" height="24" rx="4" fill="#f4b942"/><text x="238.2" y="80.3" font-size="12" fill="#0b2545">96 t</text><text x="202" y="114.3" font-size="13" fill="#0b2545" text-anchor="end">Rotterdam → Hamburg</text><rect x="210" y="98" width="18.2" height="24" rx="4" fill="#0e9aa7"/><text x="234.2" y="114.3" font-size="12" fill="#0b2545">79 t</text><text x="202" y="148.3" font-size="13" fill="#0b2545" text-anchor="end">At berth, Hamburg</text><rect x="210" y="132" width="18.5" height="24" rx="4" fill="#f4b942"/><text x="234.5" y="148.3" font-size="12" fill="#0b2545">80 t</text><text x="210" y="186" font-size="10" fill="#5b6b7f">0</text><text x="580" y="186" font-size="10" fill="#5b6b7f" text-anchor="end">1,600</text></svg><figcaption>Tonnes of CO2 that need allowances, by leg. The long voyage into the EU dominates even at 50%.</figcaption></figure>
+<p>At an assumed <b>EUR 75</b> per allowance the voyage costs about <b>EUR 125,000</b> in carbon. Methane and nitrous oxide, included from 2026, add about 2% for conventional fuels but much more for LNG engines with methane slip.</p>
+<h2>Three things people get wrong</h2>
+<ol>
+<li><b>Transhipment hubs next to the EU do not break the voyage.</b> A call at a nearby non-EU container hub such as Tanger Med or East Port Said is ignored for this purpose, so the long leg from Asia still counts at 50%.</li>
+<li><b>Berth time is 100%, always.</b> Long port stays and cold ironing decisions show up directly in the bill.</li>
+<li><b>Who pays is a contract question.</b> The shipping company (usually the ISM manager) surrenders the allowances, but charter parties now pass the cost to whoever controls the fuel, often the charterer.</li>
+</ol>
+<div class="callout"><b>Run your own voyage.</b> The <a href="{{P}}voyage-carbon/">Voyage Carbon Cost calculator</a> does this split automatically, adds CH4 and N2O and shows the FuelEU and CII side of the same voyage.</div>
+<h2>From the editor</h2>
+<p>I expected the port stays to be a rounding error. They are small here, but on a short intra-European liner loop with long berth times they can be a third of the bill.</p>
+<p class="hint">The EUA price moves daily; EUR 75 is an assumption for the example. This is not legal advice on who must surrender allowances under a given contract.</p>
+<h2>Sources</h2>
+<ul class="sources">
+<li>Directive (EU) 2023/959 amending Directive 2003/87/EC (EU ETS) to cover maritime transport.</li>
+<li>Commission Implementing Regulation (EU) 2023/2297 listing neighbouring container transhipment ports.</li>
+<li>Regulation (EU) 2015/757 (EU MRV) as amended, monitoring rules.</li>
+</ul>

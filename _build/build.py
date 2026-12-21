@@ -902,6 +902,21 @@ GL = {"en": ("Guides", "Guides - Naval Architecture & Shipping Explained | Naval
              "Plain-language explainers on regulations, fuel and ship design. Each guide links to a calculator so you can check the numbers yourself.", "Read guide →", "Related tool"),
       "ko": ("가이드", "가이드 - 조선·해운 쉽게 이해하기 | NavalTool", "ECA 규정, EU ETS, 연료 전략, 선형 계수, 감속 운항, 로로 회전 궤적을 쉽게 설명한 가이드. 각 글은 무료 계산기와 연결됩니다.",
              "규정, 연료, 선박 설계를 쉽게 풀어 쓴 글입니다. 글마다 계산기가 연결되어 숫자를 직접 확인할 수 있습니다.", "글 읽기 →", "관련 도구")}
+# ---- Weekly posts: written ahead in _build/posts.json, published one at a time ----
+# Each entry: slug, tool, en [title, desc], ko [title, desc], published ("YYYY-MM-DD" or null).
+# Only published entries are built; the "Publish next post" GitHub Action (publish-next-post.yml) fills in the date
+# of the next unpublished one. Text lives in _build/content/guides/<slug>.html and ko/guides/<slug>.html, with
+# {{PUBDATE}} where the date goes.
+POSTS = _json.loads((ROOT / "_build" / "posts.json").read_text())["posts"]
+POST_DATE = {}
+for _p in sorted([p for p in POSTS if p.get("published")], key=lambda p: p["published"]):
+    GUIDES.insert(0, (_p["slug"], _p["tool"], tuple(_p["en"]), tuple(_p["ko"])))
+    POST_DATE[_p["slug"]] = _p["published"]
+def pub_date(slug, lang):
+    y, m, d = (int(x) for x in POST_DATE[slug].split("-"))
+    return (f"{d} {['January','February','March','April','May','June','July','August','September','October','November','December'][m - 1]} {y}"
+            if lang == "en" else f"{y}년 {m}월 {d}일")
+
 def guide_list(lang, n=None):
     pre = "" if lang == "en" else "ko/"
     items = GUIDES[:n] if n else GUIDES
@@ -1396,7 +1411,10 @@ for lang in ("en", "ko"):
     for slug, tool, en, ko in GUIDES:
         ti, de = en if lang == "en" else ko
         src = ("guides/" if lang == "en" else "ko/guides/") + slug + ".html"
-        page(f"guides/{slug}/index.html", f"{ti} | NavalTool", de, load(src) + xls_card(tool, lang, "guide"), lang)
+        txt = load(src)
+        if slug in POST_DATE:
+            txt = txt.replace("{{PUBDATE}}", pub_date(slug, lang))
+        page(f"guides/{slug}/index.html", f"{ti} | NavalTool", de, txt + xls_card(tool, lang, "guide"), lang)
 
 
 KO = [

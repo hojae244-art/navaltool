@@ -1,0 +1,395 @@
+{
+ "note": "Weekly posts written ahead. The Publish next post action sets published on the first entry without a date, oldest first. Edit text in _build/content/guides/<slug>.html (and ko/guides/).",
+ "posts": [
+  {
+   "slug": "chinese-new-year-2027-ports",
+   "tool": "port-holidays/",
+   "en": [
+    "Chinese New Year 2027 and the Ports: What Slows Down and When",
+    "Lunar New Year is 6 February 2027: holiday dates in China, Vietnam, Singapore and Korea, the pre-holiday rush, blank sailings and laytime."
+   ],
+   "ko": [
+    "2027 춘절과 항구: 무엇이 언제 느려지나",
+    "2027년 춘절은 2월 6일(한국 설은 7일): 중국·베트남·싱가포르·한국 연휴, 연휴 전 몰림, 블랭크 세일링, 정박 기간 영향."
+   ],
+   "published": null
+  },
+  {
+   "slug": "cii-d-to-c",
+   "tool": "cii-calculator/",
+   "en": [
+    "From D to C: Five Ways a Bulk Carrier Can Fix Its CII Rating, With Numbers",
+    "One 82,000 DWT bulk carrier rated D, and what slow steaming, hull cleaning, energy-saving devices, weather routing and less waiting are each worth."
+   ],
+   "ko": [
+    "D에서 C로: 벌크선 CII 등급을 올리는 5가지 방법, 숫자로",
+    "D 등급 82,000 DWT 벌크선 한 척으로 감속, 선체 청소, 절감 장치, 기상 항로, 대기 줄이기의 효과를 계산."
+   ],
+   "published": null
+  },
+  {
+   "slug": "ramadan-eid-2027-ports",
+   "tool": "port-holidays/",
+   "en": [
+    "Ramadan and Eid 2027: What They Mean for Middle East Port Calls",
+    "Estimated 2027 dates for Ramadan, Eid al-Fitr and Eid al-Adha in Saudi Arabia, the UAE and Egypt, working hours, weekends and FHEX laytime."
+   ],
+   "ko": [
+    "2027 라마단과 이드: 중동 항구 입항에 미치는 영향",
+    "2027 라마단·이드 알피트르·이드 알아드하 추정일(사우디·UAE·이집트), 근무 시간, 주말, FHEX 정박 기간."
+   ],
+   "published": null
+  },
+  {
+   "slug": "why-steel-ships-float",
+   "tool": "hull-coefficients/",
+   "en": [
+    "Why Does a Steel Ship Float? Archimedes With Real Numbers",
+    "A steel box barge worked through: displacement per metre, draft empty and loaded, freeboard, reserve buoyancy and why fresh water sinks a ship deeper."
+   ],
+   "ko": [
+    "강철 배는 왜 뜰까? 실제 숫자로 보는 아르키메데스",
+    "강철 상자 바지선 계산: 1 m당 배수량, 빈 배와 만선 흘수, 건현, 예비 부력, 민물에서 더 잠기는 이유."
+   ],
+   "published": null
+  },
+  {
+   "slug": "eu-ets-one-voyage",
+   "tool": "voyage-carbon/",
+   "en": [
+    "EU ETS for One Voyage: Counting the Allowances Leg by Leg (2026)",
+    "Singapore, Rotterdam, Hamburg: which legs count at 50% or 100%, how many allowances, what it costs and three common mistakes."
+   ],
+   "ko": [
+    "EU ETS 한 항차 계산: 구간별로 배출권 세어 보기 (2026)",
+    "싱가포르·로테르담·함부르크: 어느 구간이 50%·100%인지, 배출권 수와 비용, 자주 틀리는 세 가지."
+   ],
+   "published": null
+  },
+  {
+   "slug": "red-sea-detour-freight",
+   "tool": "sea-distance/",
+   "en": [
+    "Why the Red Sea Detour Raised Freight Rates, and What the Return to Suez Changes",
+    "The arithmetic of a weekly Asia-Europe service via Suez and the Cape, why rates jumped in 2024 and why the 2026-2027 return brings congestion."
+   ],
+   "ko": [
+    "홍해 우회는 왜 운임을 올렸고, 수에즈 복귀는 무엇을 바꾸나",
+    "수에즈·희망봉 주간 서비스 계산으로 본 2024년 운임 급등과 2026~2027 복귀의 혼잡."
+   ],
+   "published": null
+  },
+  {
+   "slug": "korean-island-ferry-waves",
+   "tool": "island-ferry/",
+   "en": [
+    "Will My Korean Island Ferry Sail? Reading Wave Forecasts",
+    "Significant wave height, the 3 m wind-wave advisory rule, fog, and how to plan a buffer day for Ulleungdo, Udo and Baengnyeongdo ferries."
+   ],
+   "ko": [
+    "섬 여객선, 오늘 뜰까? 파고 예보 읽는 법",
+    "유의파고, 3 m 풍랑주의보 기준, 안개, 울릉도·우도·백령도 여객선을 위한 여유 하루 계획."
+   ],
+   "published": null
+  },
+  {
+   "slug": "dwt-gt-displacement-teu",
+   "tool": "ship-size-comparison/",
+   "en": [
+    "DWT, GT, Displacement and TEU: Four Ways to Say How Big a Ship Is",
+    "What deadweight, gross tonnage, displacement, lightship and TEU measure, the GT formula worked through and which number to use for each ship type."
+   ],
+   "ko": [
+    "DWT, GT, 배수량, TEU: 배 크기를 말하는 네 가지 방법",
+    "재화중량, 총톤수, 배수량, 경하, TEU의 뜻, GT 공식 계산, 선종별로 써야 할 숫자."
+   ],
+   "published": null
+  },
+  {
+   "slug": "30-cbm-20ft-or-40ft",
+   "tool": "container-load/",
+   "en": [
+    "30 CBM of Cargo: Two 20-Foot Containers or One 40-Foot?",
+    "Volume and weight checks, why per-container charges decide it, when two 20s still make sense and where LCL fits."
+   ],
+   "ko": [
+    "화물 30 CBM: 20피트 두 개냐 40피트 하나냐",
+    "부피·무게 확인, 컨테이너당 비용이 답을 정하는 이유, 20피트 둘이 나은 경우, LCL 비교."
+   ],
+   "published": null
+  },
+  {
+   "slug": "imo-net-zero-framework-status",
+   "tool": "regulation-timeline/",
+   "en": [
+    "The IMO Net-Zero Framework: What It Would Do and Why It Keeps Slipping",
+    "The global fuel standard and carbon price approved in 2025, the adjourned and postponed votes, and what operators can do meanwhile."
+   ],
+   "ko": [
+    "IMO 넷제로 프레임워크: 무엇을 하려는 것이고 왜 자꾸 미뤄지나",
+    "2025년 승인된 세계 연료 기준·탄소 가격, 미뤄진 표결, 그동안 선사가 할 일."
+   ],
+   "published": null
+  },
+  {
+   "slug": "fueleu-penalty-example",
+   "tool": "voyage-carbon/",
+   "en": [
+    "FuelEU Maritime Penalty for One Ship and One Year: A Worked Example",
+    "The 2025-2050 limits, the intensity of VLSFO, the compliance balance, the EUR 2,400 penalty formula and how biofuel, pooling and banking avoid it."
+   ],
+   "ko": [
+    "FuelEU 해운 벌금, 배 한 척·1년 계산 예시",
+    "2025~2050 한도, VLSFO 집약도, 준수 잔고, 2,400유로 벌금 공식, 바이오 연료·풀링·이월로 피하는 법."
+   ],
+   "published": null
+  },
+  {
+   "slug": "how-to-read-gz-curve",
+   "tool": "warship-builder/",
+   "en": [
+    "How to Read a GZ Curve: Stability in Five Numbers and the IMO Criteria",
+    "GM from the initial slope, maximum GZ, area, vanishing angle and an example curve checked against IS Code 2008 criteria."
+   ],
+   "ko": [
+    "GZ 곡선 읽는 법: 숫자 다섯 개로 보는 복원성과 IMO 기준",
+    "처음 기울기의 GM, 최대 GZ, 면적, 소실각과 IS Code 2008 기준으로 확인한 예시 곡선."
+   ],
+   "published": null
+  },
+  {
+   "slug": "best-ferry-seat-seasickness",
+   "tool": "seasickness/",
+   "en": [
+    "The Best Seat on a Ferry for Seasickness, Calculated",
+    "Pitching arithmetic shows why a low midship seat moves ten times less than the bow, why 0.2 Hz motion makes people sick and how to pick a seat."
+   ],
+   "ko": [
+    "뱃멀미 덜 하는 여객선 좌석, 계산으로 확인하기",
+    "종요 계산으로 본 가운데 낮은 좌석이 뱃머리보다 10배 덜 움직이는 이유, 0.2 Hz 멀미, 좌석 고르는 법."
+   ],
+   "published": null
+  },
+  {
+   "slug": "freight-indices-explained",
+   "tool": "tce-calculator/",
+   "en": [
+    "How to Read Freight Indices: BDI, SCFI, WCI and FBX Without the Hype",
+    "What each freight index measures, who publishes it and how often, why bulk and container indices move differently and how to use them."
+   ],
+   "ko": [
+    "운임지수 읽는 법: BDI, SCFI, WCI, FBX를 과장 없이",
+    "지수마다 무엇을 누가 얼마나 자주 재는지, 벌크와 컨테이너 지수가 다르게 움직이는 이유, 쓰는 법."
+   ],
+   "published": null
+  },
+  {
+   "slug": "slow-steaming-breakeven",
+   "tool": "tce-calculator/",
+   "en": [
+    "Slow Steaming or Full Speed? Working Out the Speed That Earns the Most",
+    "One voyage at 14 and 12 knots and three freight levels: TCE per day, the break-even freight and why strong markets make ships faster."
+   ],
+   "ko": [
+    "감속 운항이냐 전속력이냐: 가장 많이 버는 속력 계산하기",
+    "14노트와 12노트, 운임 세 가지로 일당 TCE와 손익분기 운임, 호황에 배가 빨라지는 이유."
+   ],
+   "published": null
+  },
+  {
+   "slug": "bulbous-bow-froude-number",
+   "tool": "warship-builder/",
+   "en": [
+    "What Does a Bulbous Bow Do? Froude Numbers and Slow Steaming",
+    "How a bulbous bow cancels the bow wave, how to calculate the Froude number with a worked example and why bulbs are tuned for one speed."
+   ],
+   "ko": [
+    "구상선수는 무슨 일을 할까? 프루드 수와 감속 운항",
+    "구상선수가 선수파를 상쇄하는 원리, 프루드 수 계산 예시, 구상선수가 한 속력대에 맞춰지는 이유."
+   ],
+   "published": null
+  },
+  {
+   "slug": "container-surcharges-explained",
+   "tool": "container-load/",
+   "en": [
+    "BAF, THC, PSS and Friends: What the Surcharges on a Container Freight Bill Mean",
+    "An illustrative 40' invoice and a table of the usual surcharges: what each pays for, which follow formulas and which you can negotiate."
+   ],
+   "ko": [
+    "BAF, THC, PSS 등: 컨테이너 운임 청구서의 할증료 뜻",
+    "40피트 예시 청구서와 흔한 할증료 표: 무엇을 위한 것이고 어떤 건 공식, 어떤 건 협상 가능한지."
+   ],
+   "published": null
+  },
+  {
+   "slug": "draft-survey-worked-example",
+   "tool": "draft-survey-calculator/",
+   "en": [
+    "Draft Survey Worked Example: From Six Draft Readings to Cargo Weight",
+    "Quarter mean, hydrostatics, first and second trim corrections, density and deductibles: one final survey worked through step by step."
+   ],
+   "ko": [
+    "드래프트 서베이 계산 예시: 흘수 여섯 개로 화물 무게 구하기",
+    "쿼터 민, 수선표, 1·2차 트림 보정, 밀도, 공제까지 최종 검정 하나를 단계별로."
+   ],
+   "published": null
+  },
+  {
+   "slug": "tpc-worked-example",
+   "tool": "hull-coefficients/",
+   "en": [
+    "Tonnes Per Centimetre (TPC): How Much Cargo to Add to Reach Your Draft",
+    "TPC from waterplane area, a Supramax topping-off example, the fresh water effect and when to use hydrostatic tables instead."
+   ],
+   "ko": [
+    "매 cm 배수톤수(TPC): 흘수까지 화물을 얼마나 더 실을까",
+    "수선면적으로 TPC 구하기, 수프라막스 마무리 선적 예시, 민물 효과, 곡선표를 써야 할 때."
+   ],
+   "published": null
+  },
+  {
+   "slug": "boat-economy-speed-worked-example",
+   "tool": "boat-fuel/",
+   "en": [
+    "Find Your Boat's Most Economical Speed: A Worked Example",
+    "Turn an outboard test table into nautical miles per gallon, see the hump and sweet spot, and plan range with the rule of thirds."
+   ],
+   "ko": [
+    "내 보트의 가장 경제적인 속력 찾기: 계산 예시",
+    "선외기 시험표를 갤런당 해리로 바꾸고, 고개와 최적 속력을 찾고, 3분의 1 규칙으로 항속 거리 계획."
+   ],
+   "published": null
+  },
+  {
+   "slug": "busiest-container-ports-2025",
+   "tool": "ports/",
+   "en": [
+    "The World's Busiest Container Ports in 2025 (Top 10 and What TEU Counts)",
+    "Shanghai, Singapore, Ningbo and Busan: the 2025 top ten container ports, how transhipment inflates TEU counts and why China dominates."
+   ],
+   "ko": [
+    "2025년 세계에서 가장 바쁜 컨테이너 항만 10곳",
+    "상하이, 싱가포르, 닝보, 부산: 2025년 상위 10개 항만, 환적이 TEU 숫자를 키우는 방식, 중국이 많은 이유."
+   ],
+   "published": null
+  },
+  {
+   "slug": "ukc-squat-worked-example",
+   "tool": "ukc-squat-calculator/",
+   "en": [
+    "Under Keel Clearance Worked Example: How Fast Can a 12.5 m Ship Enter a 14 m Channel?",
+    "Squat, heel and wave allowances in one depth budget, the highest safe speed and why the simple squat formula is only a start."
+   ],
+   "ko": [
+    "여유수심(UKC) 계산 예시: 흘수 12.5 m 배가 수심 14 m 수로를 몇 노트로?",
+    "스쿼트·횡경사·파랑 여유로 수심 예산을 짜고 안전 최대 속력을 구하는 법, 간단식의 한계."
+   ],
+   "published": null
+  },
+  {
+   "slug": "propeller-slip-worked-example",
+   "tool": "boat-propeller-calculator/",
+   "en": [
+    "How to Calculate Propeller Slip, and What 30% Slip Is Telling You",
+    "Theoretical speed from pitch, rpm and gear ratio, a slip worked example in knots and mph, typical ranges and a checklist for high slip."
+   ],
+   "ko": [
+    "프로펠러 슬립 계산하는 법, 슬립 30%가 알려 주는 것",
+    "피치·rpm·기어비로 이론 속력 구하기, 노트·mph 슬립 계산 예시, 보통 범위, 슬립이 높을 때 점검표."
+   ],
+   "published": null
+  },
+  {
+   "slug": "admiralty-coefficient-worked-example",
+   "tool": "admiralty-coefficient/",
+   "en": [
+    "The Admiralty Coefficient: Estimate Engine Power for a New Speed or Load",
+    "How the admiralty coefficient links power, speed and displacement, with slow-down and loaded-vs-ballast worked examples and its limits."
+   ],
+   "ko": [
+    "어드미럴티 계수: 새 속력이나 적재 상태의 기관 동력 추정",
+    "어드미럴티 계수로 동력·속력·배수량을 잇는 법, 감속과 만재·밸러스트 계산 예시, 한계."
+   ],
+   "published": null
+  },
+  {
+   "slug": "panama-or-suez-us-east-coast",
+   "tool": "sea-distance/",
+   "en": [
+    "Asia to the US East Coast: Panama or Suez? Distance, Days and the Catches",
+    "Shanghai and Busan to New York and Savannah via Panama, Suez and the Cape, and why lock size, drought and rail change the answer."
+   ],
+   "ko": [
+    "아시아~미국 동부: 파나마냐 수에즈냐? 거리, 일수, 함정",
+    "상하이·부산에서 뉴욕·서배너까지 파나마·수에즈·희망봉 비교, 갑문 크기·가뭄·철도가 답을 바꾸는 이유."
+   ],
+   "published": null
+  },
+  {
+   "slug": "why-ships-carry-ballast-water",
+   "tool": "glossary/",
+   "en": [
+    "Why Ships Carry Ballast Water, and What the Ballast Water Convention Requires",
+    "Propeller immersion, stability, bending and seakeeping, a quick ballast estimate and the D-2 standard required of all ships since September 2024."
+   ],
+   "ko": [
+    "배가 밸러스트 물을 싣는 이유와 선박평형수협약",
+    "프로펠러 잠김, 복원성, 굽힘, 내항성, 밸러스트 양 추정, 2024년 9월부터 모든 배에 적용된 D-2 기준."
+   ],
+   "published": null
+  },
+  {
+   "slug": "boat-capacity-worked-example",
+   "tool": "boat-capacity/",
+   "en": [
+    "How Many People Can My Boat Carry? The L × B ÷ 15 Rule, Worked Through",
+    "The US Coast Guard L × B ÷ 15 rule of thumb, an 18 ft worked example where the weight limit cuts eight people to five, and other limits."
+   ],
+   "ko": [
+    "내 보트에 몇 명이 탈 수 있을까? 길이 × 폭 ÷ 15 규칙",
+    "미국 해안경비대 경험식, 무게 한도로 8명이 5명이 되는 18피트 계산 예시, 정원을 줄이는 다른 요인."
+   ],
+   "published": null
+  },
+  {
+   "slug": "mediterranean-eca-cost",
+   "tool": "eca-fuel-planner/",
+   "en": [
+    "The Mediterranean ECA: What 0.10% Sulphur Costs on One Transit",
+    "Since May 2025 the Mediterranean is a sulphur ECA: fuel, cost and options for one Suez to Gibraltar crossing, worked out."
+   ],
+   "ko": [
+    "지중해 ECA: 한 번 통과할 때 황 0.10%의 비용",
+    "2025년 5월부터 황 ECA가 된 지중해, 수에즈~지브롤터 한 번 통과의 연료·비용·선택지 계산."
+   ],
+   "published": null
+  },
+  {
+   "slug": "ship-lifespan-recycling",
+   "tool": "glossary/",
+   "en": [
+    "How Long Do Ships Last? Surveys, Scrap Prices and the Hong Kong Convention",
+    "Why merchant ships are recycled in their mid-20s to early 30s, how a scrap price per LDT works and what the Hong Kong Convention (in force June 2025) changes."
+   ],
+   "ko": [
+    "배는 몇 년이나 쓸까? 정기검사, 고철값, 홍콩협약",
+    "상선이 20대 중반~30대 초반에 해체되는 이유, LDT당 고철값 계산, 2025년 6월 발효된 홍콩협약으로 바뀐 것."
+   ],
+   "published": null
+  },
+  {
+   "slug": "bunker-price-rise-tce",
+   "tool": "tce-calculator/",
+   "en": [
+    "When Bunker Prices Rise 10%: What Happens to a Voyage's Earnings",
+    "The same voyage at USD 600 and 660 per tonne: why a 10% fuel rise cuts TCE by 20% at full speed and how charters share the risk."
+   ],
+   "ko": [
+    "연료값이 10% 오르면 항차 수익은 어떻게 될까",
+    "톤당 600달러와 660달러로 같은 항차 비교: 전속력에서 연료 10%가 TCE 20%가 되는 이유와 위험 분담."
+   ],
+   "published": null
+  }
+ ]
+}

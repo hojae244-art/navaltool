@@ -1,0 +1,25 @@
+<h1>The Admiralty Coefficient: Estimate Engine Power for a New Speed or Load</h1>
+<p class="lead">A century-old rule of thumb that still works for first estimates. How the admiralty coefficient links power, speed and displacement, with loaded and ballast examples.</p>
+<p class="meta">Published {{PUBDATE}} · Naval architecture, explained</p>
+
+<h2>The formula</h2>
+<p><span class="f">Ac = Δ<sup>2/3</sup> × V³ ÷ P</span>, with Δ displacement (t), V speed (knots) and P power (kW). For one ship in similar conditions, Ac stays roughly constant, so you can use a known point to estimate another.</p>
+<h2>Worked example 1: slowing down</h2>
+<p>A loaded ship needs 20,000 kW for 20 knots. At the same displacement, power scales with V³:</p>
+<ul><li>16 knots: 20,000 × (16/20)³ = 20,000 × 0.512 = <b>10,240 kW</b></li>
+<li>12 knots: 20,000 × 0.216 = <b>4,320 kW</b></li>
+<li>Fuel per day follows power, but fuel per mile follows V²: at 16 knots each mile costs 0.64 of the fuel at 20 knots, and the voyage takes 25% longer.</li></ul>
+<figure class="pfig"><svg viewBox="0 0 640 260" role="img" aria-label="Power by speed"><line x1="60" x2="620" y1="220.0" y2="220.0" stroke="#e6ecf3"/><text x="54" y="224.0" font-size="10" fill="#5b6b7f" text-anchor="end">0.0</text><line x1="60" x2="620" y1="172.5" y2="172.5" stroke="#e6ecf3"/><text x="54" y="176.5" font-size="10" fill="#5b6b7f" text-anchor="end">5.5</text><line x1="60" x2="620" y1="125.0" y2="125.0" stroke="#e6ecf3"/><text x="54" y="129.0" font-size="10" fill="#5b6b7f" text-anchor="end">11.0</text><line x1="60" x2="620" y1="77.5" y2="77.5" stroke="#e6ecf3"/><text x="54" y="81.5" font-size="10" fill="#5b6b7f" text-anchor="end">16.5</text><line x1="60" x2="620" y1="30.0" y2="30.0" stroke="#e6ecf3"/><text x="54" y="34.0" font-size="10" fill="#5b6b7f" text-anchor="end">22.0</text><rect x="76.8" y="182.9" width="75.4" height="37.1" rx="3" fill="#0e9aa7"/><text x="114.5" y="178.9" font-size="10.5" fill="#0b2545" text-anchor="middle">4.3</text><text x="116.0" y="236" font-size="12" fill="#0b2545" text-anchor="middle">12 kn</text><rect x="188.8" y="160.4" width="75.4" height="59.6" rx="3" fill="#0e9aa7"/><text x="226.5" y="156.4" font-size="10.5" fill="#0b2545" text-anchor="middle">6.9</text><text x="228.0" y="236" font-size="12" fill="#0b2545" text-anchor="middle">14 kn</text><rect x="300.8" y="131.9" width="75.4" height="88.1" rx="3" fill="#0e9aa7"/><text x="338.5" y="127.9" font-size="10.5" fill="#0b2545" text-anchor="middle">10.2</text><text x="340.0" y="236" font-size="12" fill="#0b2545" text-anchor="middle">16 kn</text><rect x="412.8" y="93.9" width="75.4" height="126.1" rx="3" fill="#0e9aa7"/><text x="450.5" y="89.9" font-size="10.5" fill="#0b2545" text-anchor="middle">14.6</text><text x="452.0" y="236" font-size="12" fill="#0b2545" text-anchor="middle">18 kn</text><rect x="524.8" y="47.3" width="75.4" height="172.7" rx="3" fill="#0e9aa7"/><text x="562.5" y="43.3" font-size="10.5" fill="#0b2545" text-anchor="middle">20.0</text><text x="564.0" y="236" font-size="12" fill="#0b2545" text-anchor="middle">20 kn</text><rect x="60" y="6" width="12" height="12" rx="2" fill="#0e9aa7"/><text x="76" y="16" font-size="11.5" fill="#0b2545">Power, MW (loaded)</text></svg><figcaption>Power scales with speed cubed: 20 MW at 20 knots falls to 10.2 MW at 16 knots and 4.3 MW at 12.</figcaption></figure>
+<h2>Worked example 2: loaded vs ballast</h2>
+<p>Same ship, 20 knots, but displacement drops from 60,000 t loaded to 40,000 t in ballast. Power scales with Δ<sup>2/3</sup>: (40,000/60,000)<sup>2/3</sup> = 0.763, so about <b>15,300 kW</b> instead of 20,000.</p>
+<h2>Where it breaks down</h2>
+<ul><li>Large speed changes, especially near the Froude "hump" where wave resistance rises faster than V³.</li>
+<li>Different hull fouling, weather or trim from the reference point.</li>
+<li>Comparing different ships: Ac is a fingerprint of one hull and propeller, not a universal number (though similar ships have similar values).</li></ul>
+<div class="callout"><b>Run your own numbers.</b> The <a href="{{P}}admiralty-coefficient/">admiralty coefficient calculator</a> finds Ac from a trial point and estimates power for any speed and displacement.</div>
+<h2>From the editor</h2>
+<p>I like this formula because it is simple enough to do on paper, yet it explains why slow steaming saves so much fuel. It is a good first check before reaching for full resistance methods.</p>
+<p class="hint">Rough estimating method; use sea trial data and model tests for real decisions.</p>
+<h2>Sources</h2>
+<ul class="sources"><li>Standard ship resistance and propulsion texts on the admiralty coefficient.</li>
+<li>ITTC recommended procedures for speed and power trials.</li></ul>

@@ -1,0 +1,33 @@
+<h1>How to Read a GZ Curve: Stability in Five Numbers and the IMO Criteria</h1>
+<p class="lead">The GZ curve is the one picture every stability booklet shares. What each part means, how to check it against the IMO intact stability criteria, with an example curve worked through.</p>
+<p class="meta">Published {{PUBDATE}} · Naval architecture, explained</p>
+
+<h2>What GZ is</h2>
+<p>When a ship heels, the centre of buoyancy moves to the low side. GZ is the horizontal distance between the ship's centre of gravity and the new line of buoyancy: the lever that pushes it back upright. Righting moment = displacement × GZ.</p>
+<figure class="pfig"><svg viewBox="0 0 640 280" role="img" aria-label="GZ curve"><line x1="50" x2="620" y1="215.6" y2="215.6" stroke="#e6ecf3"/><text x="44" y="219.6" font-size="10" fill="#5b6b7f" text-anchor="end">0.0</text><line x1="50" x2="620" y1="166.7" y2="166.7" stroke="#e6ecf3"/><text x="44" y="170.7" font-size="10" fill="#5b6b7f" text-anchor="end">0.2</text><line x1="50" x2="620" y1="117.8" y2="117.8" stroke="#e6ecf3"/><text x="44" y="121.8" font-size="10" fill="#5b6b7f" text-anchor="end">0.4</text><line x1="50" x2="620" y1="68.9" y2="68.9" stroke="#e6ecf3"/><text x="44" y="72.9" font-size="10" fill="#5b6b7f" text-anchor="end">0.6</text><line x1="50" x2="620" y1="20.0" y2="20.0" stroke="#e6ecf3"/><text x="44" y="24.0" font-size="10" fill="#5b6b7f" text-anchor="end">0.8</text><text x="50.0" y="258" font-size="10" fill="#5b6b7f" text-anchor="middle">0°</text><text x="113.3" y="258" font-size="10" fill="#5b6b7f" text-anchor="middle">10°</text><text x="176.7" y="258" font-size="10" fill="#5b6b7f" text-anchor="middle">20°</text><text x="240.0" y="258" font-size="10" fill="#5b6b7f" text-anchor="middle">30°</text><text x="303.3" y="258" font-size="10" fill="#5b6b7f" text-anchor="middle">40°</text><text x="366.7" y="258" font-size="10" fill="#5b6b7f" text-anchor="middle">50°</text><text x="430.0" y="258" font-size="10" fill="#5b6b7f" text-anchor="middle">60°</text><text x="493.3" y="258" font-size="10" fill="#5b6b7f" text-anchor="middle">70°</text><text x="556.7" y="258" font-size="10" fill="#5b6b7f" text-anchor="middle">80°</text><text x="620.0" y="258" font-size="10" fill="#5b6b7f" text-anchor="middle">90°</text><path d="M50.0,215.6 L113.3,174.0 L176.7,127.6 L240.0,81.1 L240.0,215.6 Z" fill="#0e9aa7" opacity=".18"/><path d="M50.0,215.6 L113.3,174.0 L176.7,127.6 L240.0,81.1 L303.3,64.0 L366.7,81.1 L430.0,117.8 L493.3,166.7 L556.7,220.4" fill="none" stroke="#0b2545" stroke-width="2.5"/><line x1="50.0" y1="215.55555555555557" x2="340.3" y2="20.0" stroke="#f4b942" stroke-dasharray="5 4" stroke-width="1.5"/><line x1="412.9" x2="412.9" y1="215.6" y2="20.0" stroke="#cbd5e1"/><text x="416.9" y="24.9" font-size="11" fill="#f4b942">slope at 57.3° = GM 1.0 m</text><circle cx="303.3" cy="64.0" r="4" fill="#c62828"/><text x="303.3" y="55.0" font-size="11" fill="#c62828" text-anchor="middle">max GZ 0.62 m at 40°</text><circle cx="550.3" cy="215.6" r="4" fill="#0b2545"/><text x="550.3" y="206.6" font-size="11" fill="#0b2545" text-anchor="middle">vanishing ≈ 79°</text><text x="164.0" y="196.0" font-size="11" fill="#0e9aa7" text-anchor="middle">area 0-30° = 0.140 m·rad</text><text x="54" y="12" font-size="10" fill="#5b6b7f">GZ (m) against heel angle</text></svg><figcaption>An example GZ curve. The dashed tangent from the origin reaches GM at 57.3° (one radian).</figcaption></figure>
+<h2>Five things to read</h2>
+<ol><li><b>Initial slope = GM.</b> Near upright, GZ ≈ GM × sin(heel). Draw the tangent at the origin; where it crosses 57.3° its height is GM. Here GM is 1.0 m.</li>
+<li><b>Maximum GZ</b> and the angle where it happens: 0.62 m at 40°.</li>
+<li><b>Area under the curve</b>, the energy the ship can absorb from wind and waves before capsizing, in metre-radians.</li>
+<li><b>Angle of vanishing stability</b>, where GZ returns to zero: about 79° here.</li>
+<li><b>Deck-edge immersion</b>, often visible as the point where the curve stops rising steeply.</li></ol>
+<h2>Check it against the IMO criteria</h2>
+<div class="tablewrap"><table>
+<tr><th>IS Code 2008, Part A 2.2</th><th>Required</th><th>Example</th></tr>
+<tr><td>Area 0-30°</td><td>≥ 0.055 m·rad</td><td>0.140 ✓</td></tr>
+<tr><td>Area 0-40°</td><td>≥ 0.090 m·rad</td><td>0.243 ✓</td></tr>
+<tr><td>Area 30-40°</td><td>≥ 0.030 m·rad</td><td>0.102 ✓</td></tr>
+<tr><td>GZ at 30° or more</td><td>≥ 0.20 m</td><td>0.55 ✓</td></tr>
+<tr><td>Angle of max GZ</td><td>≥ 25°</td><td>40° ✓</td></tr>
+<tr><td>Initial GM</td><td>≥ 0.15 m</td><td>1.0 ✓</td></tr>
+</table></div>
+<p>Areas are found with the trapezoidal rule on 10° steps converted to radians (10° = 0.1745 rad). Ships must also pass the severe wind and rolling (weather) criterion, which this example does not test.</p>
+<h2>Too much is not better</h2>
+<p>A very large GM gives a stiff ship with a short, violent roll that is hard on crew and cargo lashings. Designers aim for enough stability, not the most.</p>
+<div class="callout"><b>See your own curve.</b> The <a href="{{P}}warship-builder/">warship builder</a> draws a GZ curve for your design and checks it against these criteria.</div>
+<h2>From the editor</h2>
+<p>Stability was the subject where I finally understood why ships are shaped the way they are. Reading the curve point by point, rather than only checking pass or fail, is the habit I try to keep.</p>
+<p class="hint">Example curve for learning, not from a real ship. Real stability checks use the approved stability booklet.</p>
+<h2>Sources</h2>
+<ul class="sources"><li>IMO International Code on Intact Stability, 2008 (IS Code), Part A, 2.2 and 2.3.</li>
+<li>Standard naval architecture texts on large-angle stability.</li></ul>
