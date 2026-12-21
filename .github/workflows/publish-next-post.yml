@@ -1,0 +1,35 @@
+name: Publish next post
+
+# Press "Run workflow" (Actions tab) once a week: the next post written ahead in
+# _build/posts.json goes live on navaltool.com with today's date.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-build
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pick the next post
+        run: python _build/publish_next.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Build pages
+        run: python _build/build.py
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && echo "nothing to publish" && exit 0
+          git commit -m "Publish next weekly post"
+          git pull --rebase --autostash origin main
+          git push

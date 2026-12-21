@@ -1,0 +1,33 @@
+<h1>감속 운항이냐 전속력이냐: 가장 많이 버는 속력 계산하기</h1>
+<p class="lead">감속하면 연료는 늘 아껴요. 더 버느냐는 운임에 달려 있어요. 항차 하나, 속력 둘, 운임 셋으로 손익이 바뀌는 지점을 찾아봐요.</p>
+<p class="meta">{{PUBDATE}} · 주간 계산 예시</p>
+
+<h2>예시 항차</h2>
+<ul><li>왕복 <b>12,000해리</b>, 항구 6일, 항비 15만 달러</li>
+<li>주기관 연료 <b>14노트에서 하루 32 t</b>. 프로펠러 법칙으로 하루 연료는 속력의 세제곱에 비례해서 12노트면 32 × (12/14)³ = <b>하루 20.2 t</b>. 항구에서는 하루 3 t</li>
+<li>연료 가격 톤당 600달러</li></ul>
+<h2>운임 120만 달러일 때</h2>
+<div class="tablewrap"><table>
+<tr><th></th><th>14노트</th><th>12노트</th></tr>
+<tr><td>해상 일수 (12,000 ÷ 24V)</td><td>35.7</td><td>41.7</td></tr>
+<tr><td>연료비</td><td>696,500달러</td><td>514,600달러</td></tr>
+<tr><td>연료비·항비 뺀 순수입</td><td>353,500달러</td><td>535,400달러</td></tr>
+<tr><td>항차 일수(해상+항구)</td><td>41.7</td><td>47.7</td></tr>
+<tr><td><b>일당 TCE</b></td><td><b>8,474달러</b></td><td><b>11,232달러</b></td></tr>
+</table></div>
+<p>6일 더 걸리지만 연료비 182,000달러를 아껴서 TCE가 3분의 1 올라요.</p>
+<figure class="pfig"><svg viewBox="0 0 640 260" role="img" aria-label="14노트와 12노트의 일당 TCE"><line x1="60" x2="620" y1="220.0" y2="220.0" stroke="#e6ecf3"/><text x="54" y="224.0" font-size="10" fill="#5b6b7f" text-anchor="end">0</text><line x1="60" x2="620" y1="172.5" y2="172.5" stroke="#e6ecf3"/><text x="54" y="176.5" font-size="10" fill="#5b6b7f" text-anchor="end">15,000</text><line x1="60" x2="620" y1="125.0" y2="125.0" stroke="#e6ecf3"/><text x="54" y="129.0" font-size="10" fill="#5b6b7f" text-anchor="end">30,000</text><line x1="60" x2="620" y1="77.5" y2="77.5" stroke="#e6ecf3"/><text x="54" y="81.5" font-size="10" fill="#5b6b7f" text-anchor="end">45,000</text><line x1="60" x2="620" y1="30.0" y2="30.0" stroke="#e6ecf3"/><text x="54" y="34.0" font-size="10" fill="#5b6b7f" text-anchor="end">60,000</text><rect x="88.0" y="193.2" width="62.3" height="26.8" rx="3" fill="#0b2545"/><text x="119.2" y="189.2" font-size="10.5" fill="#0b2545" text-anchor="middle">8,474</text><rect x="153.3" y="184.4" width="62.3" height="35.6" rx="3" fill="#0e9aa7"/><text x="184.5" y="180.4" font-size="10.5" fill="#0b2545" text-anchor="middle">11,232</text><text x="153.3" y="236" font-size="12" fill="#0b2545" text-anchor="middle">$1.2M</text><rect x="274.7" y="132.4" width="62.3" height="87.6" rx="3" fill="#0b2545"/><text x="305.8" y="128.4" font-size="10.5" fill="#0b2545" text-anchor="middle">27,652</text><rect x="340.0" y="131.3" width="62.3" height="88.7" rx="3" fill="#0e9aa7"/><text x="371.2" y="127.3" font-size="10.5" fill="#0b2545" text-anchor="middle">28,016</text><text x="340.0" y="236" font-size="12" fill="#0b2545" text-anchor="middle">$2.0M</text><rect x="461.3" y="56.5" width="62.3" height="163.5" rx="3" fill="#0b2545"/><text x="492.5" y="52.5" font-size="10.5" fill="#0b2545" text-anchor="middle">51,625</text><rect x="526.7" y="64.8" width="62.3" height="155.2" rx="3" fill="#0e9aa7"/><text x="557.8" y="60.8" font-size="10.5" fill="#0b2545" text-anchor="middle">48,995</text><text x="526.7" y="236" font-size="12" fill="#0b2545" text-anchor="middle">$3.0M</text><rect x="60" y="6" width="12" height="12" rx="2" fill="#0b2545"/><text x="76" y="16" font-size="11.5" fill="#0b2545">14노트</text><rect x="124.0" y="6" width="12" height="12" rx="2" fill="#0e9aa7"/><text x="140.0" y="16" font-size="11.5" fill="#0b2545">12노트</text><text x="60" y="254" font-size="10" fill="#5b6b7f">일당 TCE(달러), 항차 운임별</text></svg><figcaption>같은 항차를 세 가지 운임으로 계산한 일당 TCE. 운임이 낮으면 느린 쪽, 높으면 빠른 쪽이 이겨요.</figcaption></figure>
+<h2>뒤집히는 지점</h2>
+<p>운임을 올려 다시 계산하면 200만 달러에서는 거의 같고(27,652 vs 28,016달러), 300만 달러에서는 빠른 배가 <b>하루 51,625달러 대 48,995달러</b>로 이겨요. 이 예시의 손익분기는 <b>항차당 약 213만 달러</b>, 일당 TCE 약 30,800달러예요.</p>
+<p>원리는 이래요. 빨리 가면 다음 항차에 쓸 날이 생기고, 그 날의 가치는 시장 TCE예요. 시장이 좋으면 시간이 연료보다 비싸고, 나쁘면 연료가 시간보다 비싸요.</p>
+<h2>단순 계산이 빼먹은 것</h2>
+<ul><li>선원·보험·용선료 같은 하루 고정비가 있으면 하루가 더 비싸져서 최적 속력이 올라가요.</li>
+<li>용선 계약이 속력을 정할 수 있고, 항해용선은 선적 기간(laycan)이 도착을 정해요.</li>
+<li>감속하면 CII 등급이 좋아지고 EU ETS 비용도 줄어서 2026년부터는 감속이 조금 더 유리해요.</li></ul>
+<div class="callout"><b>내 배의 최적 속력.</b> <a href="{{P}}ko/tce-calculator/">TCE 항차 수익 계산기</a>가 속력별 TCE를 계산해 운임·연료값·운항비에 맞는 최적 속력을 표시해 줘요.</div>
+<h2>운영자의 한마디</h2>
+<p>연료 곡선은 조선 설계자가 설계하는 것이지만, 이 예시를 해 보니 "맞는" 설계 속력은 결국 시장이 정하더라고요. 같은 선체가 호황에는 빠르게, 불황에는 느리게 다녀요.</p>
+<p class="hint">설명용 숫자예요. 실제 연료 곡선은 정확히 세제곱이 아니며 특히 저부하에서 달라요.</p>
+<h2>출처</h2>
+<ul class="sources"><li>MAN Energy Solutions, Basic Principles of Ship Propulsion (2011): 프로펠러 법칙, 마력-속력 관계</li>
+<li>M. Stopford, Maritime Economics, 3rd ed., Routledge (2009): 최적 속력과 운임</li></ul>

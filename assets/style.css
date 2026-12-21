@@ -1316,3 +1316,8 @@ footer.site .fgrid{grid-template-columns:1.4fr repeat(4,1fr)}
 .srcbox h2{margin-top:0;font-size:1.15rem}
 .srcbox ul{margin:6px 0 10px;padding-left:20px}
 .srcbox li{margin:4px 0;font-size:.93rem}
+/* figures in weekly posts (2026-12-21) */
+.pfig{margin:22px 0;padding:14px;border:1px solid #e1e8f0;border-radius:12px;background:#fff}
+.pfig svg{width:100%;height:auto;display:block}
+.pfig figcaption{margin-top:8px;font-size:.88rem;color:#5b6b7f}
+.pfig svg text{font-family:inherit}

@@ -1,0 +1,40 @@
+<h1>EU ETS 한 항차 계산: 구간별로 배출권 세어 보기 (2026)</h1>
+<p class="lead">2026년부터 해운사는 적용 비율 100%로 배출권을 내야 하고 메탄·아산화질소도 더해져요. 실제와 비슷한 기항 순서 하나를 구간별로 세어서 비용이 어디서 나오는지 봐요.</p>
+<p class="meta">{{PUBDATE}} · 주간 계산 예시</p>
+<h2>규칙 한 문단</h2>
+<p>EU·EEA 항구에 들르는 5,000 GT 이상 선박은 EU 배출권거래제 대상이에요. CO2 1톤당 배출권(EUA) 1개가 필요하고, EU로 들어오거나 나가는 항차는 <b>50%</b>, EU 항구 사이 항차는 <b>100%</b>, EU 항구 정박 중은 <b>100%</b>가 대상이에요. 적용 비율은 2024년 배출의 40%, 2025년 70%, 2026년 배출부터 100%예요. 한 해의 배출권은 다음 해 9월 30일까지 내요.</p>
+<h2>예시 항차</h2>
+<ul>
+<li>싱가포르 → 로테르담: 해상 VLSFO 900 t. EU 밖→EU라 50%</li>
+<li>로테르담 정박 3일: MGO 30 t. 100%</li>
+<li>로테르담 → 함부르크: VLSFO 25 t. EU→EU라 100%</li>
+<li>함부르크 정박: MGO 25 t. 100%</li>
+</ul>
+<h2>구간별 계산</h2>
+<p>CO2 = 연료 × 배출계수(VLSFO 3.151 t/t, MGO 3.206 t/t)</p>
+<div class="tablewrap"><table>
+<tr><th>구간</th><th>CO2 (t)</th><th>비율</th><th>배출권</th></tr>
+<tr><td>싱가포르 → 로테르담</td><td>2,836</td><td>50%</td><td>1,418</td></tr>
+<tr><td>로테르담 정박</td><td>96</td><td>100%</td><td>96</td></tr>
+<tr><td>로테르담 → 함부르크</td><td>79</td><td>100%</td><td>79</td></tr>
+<tr><td>함부르크 정박</td><td>80</td><td>100%</td><td>80</td></tr>
+<tr><td><b>합계</b></td><td>3,091</td><td></td><td><b>1,673</b></td></tr>
+</table></div>
+<figure class="pfig"><svg viewBox="0 0 640 190" role="img" aria-label="구간별 EU ETS 대상 CO2"><text x="202" y="46.3" font-size="13" fill="#0b2545" text-anchor="end">싱가포르 → 로테르담 (50%)</text><rect x="210" y="30" width="327.9" height="24" rx="4" fill="#0e9aa7"/><text x="543.9" y="46.3" font-size="12" fill="#0b2545">1,418 t</text><text x="202" y="80.3" font-size="13" fill="#0b2545" text-anchor="end">로테르담 정박</text><rect x="210" y="64" width="22.2" height="24" rx="4" fill="#f4b942"/><text x="238.2" y="80.3" font-size="12" fill="#0b2545">96 t</text><text x="202" y="114.3" font-size="13" fill="#0b2545" text-anchor="end">로테르담 → 함부르크</text><rect x="210" y="98" width="18.2" height="24" rx="4" fill="#0e9aa7"/><text x="234.2" y="114.3" font-size="12" fill="#0b2545">79 t</text><text x="202" y="148.3" font-size="13" fill="#0b2545" text-anchor="end">함부르크 정박</text><rect x="210" y="132" width="18.5" height="24" rx="4" fill="#f4b942"/><text x="234.5" y="148.3" font-size="12" fill="#0b2545">80 t</text><text x="210" y="186" font-size="10" fill="#5b6b7f">0</text><text x="580" y="186" font-size="10" fill="#5b6b7f" text-anchor="end">1,600</text></svg><figcaption>구간별로 배출권이 필요한 CO2(톤). EU로 들어오는 긴 항차가 50%만 잡혀도 가장 커요.</figcaption></figure>
+<p>배출권 가격을 <b>75유로</b>로 가정하면 이 항차의 탄소 비용은 약 <b>125,000유로</b>예요. 2026년부터 들어간 메탄·아산화질소는 일반 연료에서는 2% 정도 늘리지만, 메탄 슬립이 있는 LNG 엔진에서는 훨씬 커요.</p>
+<h2>자주 틀리는 세 가지</h2>
+<ol>
+<li><b>EU 옆 환적항을 들러도 항차가 끊기지 않아요.</b> 탕헤르 메드, 이스트 포트사이드 같은 인근 비EU 환적항 기항은 무시되어 아시아에서 오는 긴 구간이 그대로 50% 잡혀요.</li>
+<li><b>정박은 언제나 100%.</b> 긴 정박과 육상전원 사용 여부가 그대로 청구액에 나타나요.</li>
+<li><b>누가 내느냐는 계약 문제.</b> 배출권은 해운사(보통 ISM 관리 회사)가 내지만, 요즘 용선 계약은 연료를 통제하는 쪽, 흔히 용선자에게 비용을 넘겨요.</li>
+</ol>
+<div class="callout"><b>내 항차로 해 보기.</b> <a href="{{P}}ko/voyage-carbon/">항차 탄소 비용 계산기</a>가 이 구분을 자동으로 하고 CH4·N2O를 더하며 같은 항차의 FuelEU·CII도 보여 줘요.</div>
+<h2>운영자의 한마디</h2>
+<p>정박 중 배출은 반올림 오차 정도일 줄 알았어요. 이 예시에서는 작지만, 정박이 긴 유럽 안 짧은 정기선 항로에서는 청구액의 3분의 1이 되기도 해요.</p>
+<p class="hint">EUA 가격은 매일 바뀌며 75유로는 예시용 가정이에요. 특정 계약에서 누가 배출권을 내야 하는지에 대한 법률 자문이 아니에요.</p>
+<h2>출처</h2>
+<ul class="sources">
+<li>해운을 포함하도록 지침 2003/87/EC(EU ETS)를 개정한 지침 (EU) 2023/959</li>
+<li>인근 컨테이너 환적항 목록: 위원회 시행규칙 (EU) 2023/2297</li>
+<li>개정된 규정 (EU) 2015/757(EU MRV), 모니터링 규칙</li>
+</ul>

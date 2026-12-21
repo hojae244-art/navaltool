@@ -1,0 +1,28 @@
+<h1>Under Keel Clearance Worked Example: How Fast Can a 12.5 m Ship Enter a 14 m Channel?</h1>
+<p class="lead">On paper 1.5 m of spare water looks comfortable. Once the ship moves, heels and meets a swell, most of it is gone. One port entry, worked through allowance by allowance.</p>
+<p class="meta">Published {{PUBDATE}} · Weekly worked example</p>
+
+<h2>The situation</h2>
+<ul><li>Dredged channel, charted depth <b>14.0 m</b>, tide at the time of passage <b>+1.2 m</b>: 15.2 m of water.</li>
+<li>Ship: static draft <b>12.5 m</b>, beam 32 m, block coefficient <b>0.82</b>.</li>
+<li>Port rule: net under keel clearance underway of at least <b>10% of draft</b>, 1.25 m.</li></ul>
+<h2>Squat</h2>
+<p>A moving ship sinks: the water speeds up under the hull and its pressure drops. Barrass's simple rule gives the maximum squat as <span class="f">Cb × V² ÷ 100</span> metres in open water and twice that in a confined channel, with V in knots.</p>
+<ul><li>At 8 knots in open water: 0.82 × 64 ÷ 100 = <b>0.52 m</b></li>
+<li>At 8 knots in the channel: <b>1.05 m</b></li></ul>
+<h2>The other allowances</h2>
+<ul><li>Heel: in a turn or a beam wind the bilge goes down. For 1° and a 32 m beam: 16 × sin 1° = <b>0.28 m</b>.</li>
+<li>Waves: a moderate swell allowance of <b>0.30 m</b>.</li></ul>
+<h2>The depth budget</h2>
+<p><span class="f">Net UKC = 14.0 + 1.2 − (12.5 + 1.05 + 0.28 + 0.30) = 1.07 m</span></p>
+<figure class="pfig"><svg viewBox="0 0 640 300" role="img" aria-label="UKC depth budget"><rect x="250" y="20.0" width="140" height="212.5" fill="#0b2545"/><text x="400" y="130.2" font-size="12" fill="#0b2545">Static draft: 12.50 m</text><rect x="250" y="232.5" width="140" height="17.9" fill="#c62828"/><text x="400" y="245.4" font-size="12" fill="#0b2545">Squat in channel: 1.05 m</text><rect x="250" y="250.3" width="140" height="4.8" fill="#f4b942"/><text x="400" y="256.7" font-size="12" fill="#0b2545">Heel 1°: 0.28 m</text><rect x="250" y="255.1" width="140" height="5.1" fill="#9cc3ef"/><text x="400" y="261.7" font-size="12" fill="#0b2545">Waves: 0.30 m</text><rect x="250" y="260.2" width="140" height="18.2" fill="#2e7d32"/><text x="400" y="273.3" font-size="12" fill="#0b2545">Net UKC: 1.07 m</text><line x1="230" x2="410" y1="278.4" y2="278.4" stroke="#5b6b7f" stroke-width="2"/><text x="226" y="282.4" font-size="12" fill="#5b6b7f" text-anchor="end">Seabed: 14.0 m + 1.2 m tide</text><line x1="230" x2="250" y1="20" y2="20" stroke="#0e9aa7" stroke-width="2"/><text x="226" y="24" font-size="12" fill="#0e9aa7" text-anchor="end">Water surface</text></svg><figcaption>Depth budget in the dredged channel at 8 knots: 15.2 m of water shared out. The green part is what is left under the keel.</figcaption></figure>
+<p>That is less than the 1.25 m the port asks for. The fix is speed: the squat may be at most 15.2 − 12.5 − 0.28 − 0.30 − 1.25 = 0.87 m, so V² ≤ 0.87 × 50 ÷ 0.82 and <b>V ≤ 7.3 knots</b>. Alternatively the ship waits for more tide: 0.18 m more water allows 8 knots.</p>
+<h2>Why the simple formula is only a start</h2>
+<p>Barrass's full method uses the blockage ratio of the channel cross-section; Huuska's (used by PIANC) uses the depth Froude number. They can differ by 20% or more, and squat rises sharply near banks and when passing another ship. Pilots and port rules have the final word.</p>
+<div class="callout"><b>Run your own passage.</b> The <a href="{{P}}ukc-squat-calculator/">UKC & Squat calculator</a> uses the full Barrass and Huuska/PIANC formulas, finds the highest safe speed and the lowest tide you need, and shows when you can pass.</div>
+<h2>From the editor</h2>
+<p>Squat surprised me as a student: the ship is not lifted by speed, it is pulled down. It is a nice reminder that a ship's draft is not a fixed number once it starts moving.</p>
+<p class="hint">Planning example only. Always follow the port's under keel clearance policy and the pilot's advice.</p>
+<h2>Sources</h2>
+<ul class="sources"><li>C.B. Barrass, Ship Squat and Interaction, Witherby (2009).</li>
+<li>PIANC Report No. 121, Harbour Approach Channels: Design Guidelines (2014).</li></ul>

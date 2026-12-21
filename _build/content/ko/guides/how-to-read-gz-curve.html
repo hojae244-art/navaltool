@@ -1,0 +1,33 @@
+<h1>GZ 곡선 읽는 법: 숫자 다섯 개로 보는 복원성과 IMO 기준</h1>
+<p class="lead">GZ 곡선은 모든 복원성 자료에 들어가는 그림이에요. 각 부분의 뜻과 IMO 비손상 복원성 기준으로 확인하는 법을 예시 곡선으로 따라가요.</p>
+<p class="meta">{{PUBDATE}} · 조선공학 쉽게 풀기</p>
+
+<h2>GZ란</h2>
+<p>배가 기울면 부심이 낮은 쪽으로 옮겨가요. GZ는 무게중심과 새 부력 작용선 사이의 수평 거리로, 배를 다시 세우는 지렛대 팔이에요. 복원 모멘트 = 배수량 × GZ.</p>
+<figure class="pfig"><svg viewBox="0 0 640 280" role="img" aria-label="GZ curve"><line x1="50" x2="620" y1="215.6" y2="215.6" stroke="#e6ecf3"/><text x="44" y="219.6" font-size="10" fill="#5b6b7f" text-anchor="end">0.0</text><line x1="50" x2="620" y1="166.7" y2="166.7" stroke="#e6ecf3"/><text x="44" y="170.7" font-size="10" fill="#5b6b7f" text-anchor="end">0.2</text><line x1="50" x2="620" y1="117.8" y2="117.8" stroke="#e6ecf3"/><text x="44" y="121.8" font-size="10" fill="#5b6b7f" text-anchor="end">0.4</text><line x1="50" x2="620" y1="68.9" y2="68.9" stroke="#e6ecf3"/><text x="44" y="72.9" font-size="10" fill="#5b6b7f" text-anchor="end">0.6</text><line x1="50" x2="620" y1="20.0" y2="20.0" stroke="#e6ecf3"/><text x="44" y="24.0" font-size="10" fill="#5b6b7f" text-anchor="end">0.8</text><text x="50.0" y="258" font-size="10" fill="#5b6b7f" text-anchor="middle">0°</text><text x="113.3" y="258" font-size="10" fill="#5b6b7f" text-anchor="middle">10°</text><text x="176.7" y="258" font-size="10" fill="#5b6b7f" text-anchor="middle">20°</text><text x="240.0" y="258" font-size="10" fill="#5b6b7f" text-anchor="middle">30°</text><text x="303.3" y="258" font-size="10" fill="#5b6b7f" text-anchor="middle">40°</text><text x="366.7" y="258" font-size="10" fill="#5b6b7f" text-anchor="middle">50°</text><text x="430.0" y="258" font-size="10" fill="#5b6b7f" text-anchor="middle">60°</text><text x="493.3" y="258" font-size="10" fill="#5b6b7f" text-anchor="middle">70°</text><text x="556.7" y="258" font-size="10" fill="#5b6b7f" text-anchor="middle">80°</text><text x="620.0" y="258" font-size="10" fill="#5b6b7f" text-anchor="middle">90°</text><path d="M50.0,215.6 L113.3,174.0 L176.7,127.6 L240.0,81.1 L240.0,215.6 Z" fill="#0e9aa7" opacity=".18"/><path d="M50.0,215.6 L113.3,174.0 L176.7,127.6 L240.0,81.1 L303.3,64.0 L366.7,81.1 L430.0,117.8 L493.3,166.7 L556.7,220.4" fill="none" stroke="#0b2545" stroke-width="2.5"/><line x1="50.0" y1="215.55555555555557" x2="340.3" y2="20.0" stroke="#f4b942" stroke-dasharray="5 4" stroke-width="1.5"/><line x1="412.9" x2="412.9" y1="215.6" y2="20.0" stroke="#cbd5e1"/><text x="416.9" y="24.9" font-size="11" fill="#f4b942">57.3°에서 기울기 = GM 1.0 m</text><circle cx="303.3" cy="64.0" r="4" fill="#c62828"/><text x="303.3" y="55.0" font-size="11" fill="#c62828" text-anchor="middle">최대 GZ 0.62 m, 40°</text><circle cx="550.3" cy="215.6" r="4" fill="#0b2545"/><text x="550.3" y="206.6" font-size="11" fill="#0b2545" text-anchor="middle">소실각 ≈ 79°</text><text x="164.0" y="196.0" font-size="11" fill="#0e9aa7" text-anchor="middle">0~30° 면적 = 0.140 m·rad</text><text x="54" y="12" font-size="10" fill="#5b6b7f">GZ(m)와 횡경사각</text></svg><figcaption>예시 GZ 곡선. 원점에서 그은 점선 접선이 57.3°(1라디안)에서 GM 값에 닿아요.</figcaption></figure>
+<h2>읽어야 할 다섯 가지</h2>
+<ol><li><b>처음 기울기 = GM.</b> 똑바로 선 근처에서는 GZ ≈ GM × sin(경사각). 원점에서 접선을 그으면 57.3°에서의 높이가 GM이에요. 여기서는 1.0 m예요.</li>
+<li><b>최대 GZ</b>와 그 각도: 40°에서 0.62 m</li>
+<li><b>곡선 아래 면적</b>: 전복 전까지 바람과 파도에서 흡수할 수 있는 에너지(m·rad)</li>
+<li><b>복원력 소실각</b>: GZ가 다시 0이 되는 각도, 여기서는 약 79°</li>
+<li><b>갑판 끝 잠김</b>: 곡선이 가파르게 오르다 꺾이는 지점으로 보이는 경우가 많아요.</li></ol>
+<h2>IMO 기준으로 확인</h2>
+<div class="tablewrap"><table>
+<tr><th>IS Code 2008, Part A 2.2</th><th>기준</th><th>예시</th></tr>
+<tr><td>0~30° 면적</td><td>≥ 0.055 m·rad</td><td>0.140 ✓</td></tr>
+<tr><td>0~40° 면적</td><td>≥ 0.090 m·rad</td><td>0.243 ✓</td></tr>
+<tr><td>30~40° 면적</td><td>≥ 0.030 m·rad</td><td>0.102 ✓</td></tr>
+<tr><td>30° 이상에서 GZ</td><td>≥ 0.20 m</td><td>0.55 ✓</td></tr>
+<tr><td>최대 GZ 각도</td><td>≥ 25°</td><td>40° ✓</td></tr>
+<tr><td>초기 GM</td><td>≥ 0.15 m</td><td>1.0 ✓</td></tr>
+</table></div>
+<p>면적은 10° 간격(10° = 0.1745 rad)으로 사다리꼴 공식을 써서 구해요. 실제 배는 강풍·횡요 기준(기상 기준)도 통과해야 하는데, 이 예시에서는 다루지 않았어요.</p>
+<h2>많다고 좋은 건 아니에요</h2>
+<p>GM이 너무 크면 배가 뻣뻣해져서 짧고 거칠게 흔들리고, 선원과 화물 고박에 무리가 가요. 설계자는 가장 큰 복원성이 아니라 충분한 복원성을 목표로 해요.</p>
+<div class="callout"><b>내 곡선 보기.</b> <a href="{{P}}ko/warship-builder/">함정 만들기</a>에서 설계한 배의 GZ 곡선을 그리고 이 기준으로 확인할 수 있어요.</div>
+<h2>운영자의 한마디</h2>
+<p>복원성은 배가 왜 이런 모양인지 처음으로 이해하게 해 준 과목이에요. 합격·불합격만 보지 말고 곡선을 한 점씩 읽는 습관을 지키려고 해요.</p>
+<p class="hint">공부용 예시 곡선이고 실제 배의 자료가 아니에요. 실제 확인은 승인된 복원성 자료로 하세요.</p>
+<h2>출처</h2>
+<ul class="sources"><li>IMO 2008 비손상 복원성 코드(IS Code) Part A 2.2, 2.3</li>
+<li>조선공학 대각도 복원성 교재</li></ul>
