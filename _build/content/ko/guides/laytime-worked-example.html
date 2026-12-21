@@ -1,0 +1,51 @@
+<h1>정박 기간 계산서 한 줄씩 따라 하기: NOR부터 체선료까지 입항 한 번</h1>
+<p class="lead">레이타임 규칙은 외우기는 쉬워도 틀리기도 쉬워요. 적하항 입항 한 번을 하루씩 세어 봅니다. 턴 타임, SHEX 일요일, 비로 인한 중단, 정박 기간이 끝나는 순간, 그 뒤에는 비가 왜 빠지지 않는지까지.</p>
+<p class="meta">2026년 12월 21일 · 주간 계산 예시</p>
+<h2>용선 계약 조건</h2>
+<ul>
+<li>화물: 석탄 <b>55,000 t</b>, 적하율 <b>청천 작업일당 11,000 t, SHEX</b>(일요일·공휴일 제외)</li>
+<li>허용 정박 기간: 55,000 ÷ 11,000 = <b>5일 = 120시간</b></li>
+<li>NOR은 언제든 제출 가능, 정박 기간은 <b>NOR 후 12시간</b>(턴 타임)부터 시작</li>
+<li>체선료 <b>하루 18,000달러</b>, 시간 비례. 그 주에 적하항 공휴일은 없음</li>
+</ul>
+<h2>항구에서 있었던 일</h2>
+<ul>
+<li>1월 14일(목) 10:30: 묘박지 도착, 선장이 NOR 제출</li>
+<li>1월 16일(토) 09:00~15:00: 비로 해치를 닫고 적하 중단</li>
+<li>1월 21일(목) 14:00~16:00: 다시 비로 적하 중단</li>
+<li>1월 22일(금) 06:00: 적하 완료, 서류 선적</li>
+</ul>
+<h2>1단계: 정박 기간 시작</h2>
+<p>NOR 10:30에 턴 타임 12시간을 더하면 <b>목요일 22:30</b>에 시작해요. 기다린 12시간은 배가 무엇을 했든 세지 않아요. 계약서에 "다음 작업일 08:00 시작"이라고 되어 있으면 금요일 08:00 시작으로 바뀌고 계산서 전체가 9.5시간 밀려요. 시작 조항부터 꼭 읽으세요.</p>
+<h2>2단계: 일별 계산서</h2>
+<div class="tablewrap"><table>
+<tr><th>1월</th><th>세는 시간</th><th>빼는 시간</th><th>누적</th></tr>
+<tr><td style="white-space:nowrap">14(목)</td><td>22:30~24:00 = 1시간 30분</td><td>22:30까지 턴 타임</td><td>1시간 30분</td></tr>
+<tr><td style="white-space:nowrap">15(금)</td><td>24시간</td><td></td><td>25시간 30분</td></tr>
+<tr><td style="white-space:nowrap">16(토)</td><td>18시간</td><td>비 09:00~15:00, 6시간 (청천 작업일 아님)</td><td>43시간 30분</td></tr>
+<tr><td style="white-space:nowrap">17(일)</td><td>0</td><td>SHEX로 일요일 제외</td><td>43시간 30분</td></tr>
+<tr><td style="white-space:nowrap">18(월)</td><td>24시간</td><td></td><td>67시간 30분</td></tr>
+<tr><td style="white-space:nowrap">19(화)</td><td>24시간</td><td></td><td>91시간 30분</td></tr>
+<tr><td style="white-space:nowrap">20(수)</td><td>24시간</td><td></td><td>115시간 30분</td></tr>
+<tr><td style="white-space:nowrap">21(목)</td><td>00:00~04:30 = 4시간 30분</td><td></td><td><b>120시간: 04:30 정박 기간 만료</b></td></tr>
+</table></div>
+<h2>3단계: 체선료</h2>
+<p>목요일 04:30부터 금요일 06:00 적하 완료까지 체선이에요. 목요일 19시간 30분, 금요일 6시간, 합계 <b>25시간 30분</b>.</p>
+<p>목요일 오후 비는 정박 기간이 끝난 <b>뒤</b>에 왔어요. "한 번 체선이면 계속 체선(once on demurrage, always on demurrage)" 원칙에 따라 날씨·일요일 같은 정박 기간용 예외는 더 이상 적용되지 않아서 이 2시간은 빼지 않아요. 배 자체의 크레인 고장처럼 선박 쪽 원인일 때만 보통 체선 시간이 멈춰요.</p>
+<p><span class="f">체선료 = 25.5시간 ÷ 24 × 18,000 = 19,125달러</span></p>
+<h2>답을 바꾸는 세 가지</h2>
+<ol>
+<li><b>"SHEX unless used"</b>: 17일 일요일에 터미널이 작업했고 계약서에 "unless used"가 있으면 실제 작업한 시간은 세요. "even if used"면 절대 세지 않아요. 이것만으로 만료 시각이 24시간 당겨질 수 있어요.</li>
+<li><b>작업을 멈추지 않은 비</b>: 비는 실제로 작업이 멈췄을 때(또는 이런 배라면 멈췄을 때)만 빠져요. 작업 기록(SOF)의 해치 닫은 시각을 확인하세요.</li>
+<li><b>선석 대기 시간</b>: 턴 타임 뒤에도 묘박지에서 기다렸다면 "whether in berth or not"(WIBON) 조항 아래에서는 보통 그 시간도 세요. 체선료 청구에서 가장 큰 항목인 경우가 많아요.</li>
+</ol>
+<div class="callout"><b>직접 해 보기.</b> <a href="{{P}}ko/laytime-calculator/">정박 기간·체선료 계산기</a>에 같은 숫자(55,000 t, 하루 11,000 t, SHEX, 목요일 10:30 NOR, 턴 타임 12시간, 토요일 비 6시간 공제)를 넣으면 같은 일별 계산서와 타임라인이 나와요. 목요일 비에 "체선 중에도"를 체크하면 용선자 쪽 계산서가 무엇을 주장할지도 볼 수 있어요.</div>
+<h2>운영자의 한마디</h2>
+<p>처음 레이타임을 공부할 때는 작업이 멈추면 시계도 그냥 멈추는 줄 알았어요. 이런 계산서를 직접 따라가 보니 무슨 일이 있었는지만큼 언제 있었는지가 중요하더라고요. 같은 2시간 비가 토요일에는 0원, 목요일에는 1,500달러였어요.</p>
+<p class="hint">이 예시의 날짜와 배는 방법을 보여 주려고 만든 것이에요. 실제 청구는 용선 계약서와 작업 기록(SOF)의 정확한 문구에 달려 있으니, 돈이 걸린 일이면 브로커나 P&I 클럽에 확인을 받으세요.</p>
+<h2>출처</h2>
+<ul class="sources">
+<li>BIMCO, CMI, FONASBA, INTERCARGO: Laytime Definitions for Charter Parties 2013 ("weather working day", "SHEX", "unless used", "once on demurrage" 정의)</li>
+<li>J. Schofield, Laytime and Demurrage, 7th ed., Informa Law (2016)</li>
+<li>관련 글: <a href="{{P}}ko/guides/laytime-demurrage-basics/">정박 기간과 체선료 계산하는 법</a></li>
+</ul>

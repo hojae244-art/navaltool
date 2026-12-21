@@ -853,6 +853,8 @@ def load(name):
     return (ROOT / "_build" / "content" / name).read_text()
 
 GUIDES = [  # slug, tool path, (en title, en desc), (ko title, ko desc)
+ ("laytime-worked-example", "laytime-calculator/", ("A Laytime Statement Worked Line by Line: One Port Call From NOR to Demurrage", "One load-port call counted day by day: turn time, SHEX Sunday, rain stoppage, laytime expiry and why rain stops counting once on demurrage."),
+  ("정박 기간 계산서 한 줄씩 따라 하기: NOR부터 체선료까지", "적하항 입항 한 번을 하루씩: 턴 타임, SHEX 일요일, 비 중단, 정박 기간 만료, 체선 뒤에는 비가 빠지지 않는 이유.")),
  ("choose-propeller-pitch", "boat-propeller-calculator/", ("How to Choose the Right Boat Propeller Pitch (Step by Step)", "Read the numbers on your prop, test wide-open-throttle rpm, adjust pitch by the 150-200 rpm per inch rule and check slip."),
   ("보트 프로펠러 피치 고르는 법 (단계별)", "프로펠러 숫자 읽기, 최대 스로틀 rpm 시험, 1인치당 150~200 rpm 규칙으로 피치 조정, 슬립 확인.")),
  ("seasickness-best-cabin", "seasickness/", ("How to Avoid Seasickness: The Best Cabin, Ship and Month for Your Cruise", "Why people get seasick, why a low midship cabin and a bigger ship help, which months and routes are calmest, and tips that work."),
