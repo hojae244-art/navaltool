@@ -86,9 +86,9 @@ TOOLS = [
   ("항구 2주 일정", "주요 항구 150곳 중 다음 2주에 쉬는 곳: 공휴일, 주말, 계절 날씨 위험, 규제 날짜. 내 항구 저장.",
    "항구 2주 일정 - 다음 2주에 쉬는 항구는? | NavalTool", "무료 항구 일정표: 주요 항구 약 150곳의 앞으로 1~4주 공휴일과 주말, 태풍·몬순·안개·결빙 같은 계절 위험, 다가오는 IMO·EU 규제 날짜. 내 항구 저장, 링크 공유, 달력 내보내기.")),
  ("port-holidays/", "port-holidays.html", "reg", "calendar", "", True,
-  ("Port Holidays", "Public holidays and weekends in 240+ countries on one chart. Plan port calls and laytime around Chinese New Year, Eid and Christmas.",
+  ("Port Holidays", "Public holidays and weekends in 240+ countries on one chart, the next two weeks at 150 ports and a page for each port, in one place.",
    "Port Holiday Calendar 2026-2028 - Public Holidays in 240+ Countries | NavalTool", "Free port holiday calendar: national public holidays and weekend days for 240+ countries in 2026, 2027 and 2028. Compare the countries on your route on one chart, download calendars and plan laytime."),
-  ("항구 공휴일", "240여 개 나라의 공휴일과 주말을 한 차트로. 춘절, 이드, 크리스마스를 피해 입항과 정박 기간을 계획하세요.",
+  ("항구 공휴일", "240여 개 나라의 공휴일과 주말을 한 차트로. 주요 항구 150곳의 2주 일정과 항구별 정보까지 한곳에서.",
    "세계 항구 공휴일 달력 2026~2028 - 240여 개 나라 공휴일 | NavalTool", "무료 항구 공휴일 달력: 240여 개 나라의 2026, 2027, 2028년 법정 공휴일과 주말 요일. 항로의 나라를 한 차트로 비교하고, 달력 파일을 받고, 정박 기간을 계획하세요.")),
  ("seasickness/", "seasickness.html", "crew", "wave", "n", True,
   ("Seasickness Risk", "Will you get seasick? Pick the sea, month, ship and cabin and see the risk, the calmest cabin and the best month.",
@@ -171,9 +171,9 @@ TOOLS = [
   ("선박 크기 비교", "컨테이너선, 탱커, 항공모함, 타이타닉을 같은 축척으로 나란히, 운하 통과 여부까지.",
    "무료 선박 크기 비교 - 컨테이너선 vs 타이타닉 vs 항공모함", "같은 축척으로 선박 크기 비교: 초대형 컨테이너선, VLCC, 광석선, LNG선, 크루즈선, 항공모함, 타이타닉, 축구장, 에펠탑.")),
  ("eca-route-planner/", "eca-route.html", "reg", "route", "", False,
-  ("ECA Route Planner", "Route map, distance inside Emission Control Areas, MGO vs VLSFO, EU ETS, Suez vs Cape and scrubber payback.",
+  ("ECA Route Planner", "Route map, distance inside Emission Control Areas, MGO vs VLSFO, Suez vs Cape, scrubber payback, plus EU ETS and FuelEU carbon cost per voyage.",
    "Free ECA Route Planner - ECA Distance, MGO & Scrubber Cost", "Pick two ports and see the sea route, distance inside SOx and NOx Emission Control Areas, MGO and VLSFO consumption, fuel cost, CO2, scrubber payback and canal fit."),
-  ("ECA 항로 계획", "항로 지도, 배출규제해역 거리, MGO·VLSFO, EU ETS, 수에즈·희망봉 비교, 스크러버 회수 기간.",
+  ("ECA 항로 계획", "항로 지도, 배출규제해역 거리, MGO·VLSFO, 수에즈·희망봉 비교, 스크러버 회수 기간에 항차별 EU ETS·FuelEU 탄소 비용까지.",
    "무료 ECA 항로 계획 - 배출규제해역 거리, 스크러버 비용", "두 항구를 고르면 항로, SOx·NOx 배출규제해역 통과 거리, MGO·VLSFO 소모량, 연료비, CO2, 스크러버 회수 기간, 운하 통과 여부를 보여 줍니다.")),
  ("eca-fuel-planner/", "eca.html", "reg", "fuel", "", False,
   ("ECA Fuel Planner", "Type in your own legs inside and outside ECAs and estimate MGO, HFO/VLSFO, bunker cost and CO2.",
@@ -205,17 +205,22 @@ TOOL_BY = {t[0]: t for t in TOOLS}
 # Tool families shown as one entry in menus, with tabs on each page (pages keep their own URLs for search).
 GROUPS = [
     [("boat-fuel/", "Fuel & range", "연료·항속"), ("boat-propeller-calculator/", "Propeller", "프로펠러"), ("boat-capacity/", "Capacity", "정원")],
-    [("eca-route-planner/", "Route planner (ports)", "항로 계획 (항구 선택)"), ("eca-fuel-planner/", "Manual legs", "구간 직접 입력")],
+    [("eca-route-planner/", "Route planner (ports)", "항로 계획 (항구 선택)"), ("eca-fuel-planner/", "Manual legs", "구간 직접 입력"), ("voyage-carbon/", "Carbon cost (EU ETS, FuelEU)", "탄소 비용 (EU ETS·FuelEU)")],
+    [("port-holidays/", "Holidays by country", "나라별 공휴일"), ("port-week/", "Next 2 weeks by port", "항구별 2주 일정"), ("ports/", "Port directory", "항구 정보")],
 ]
 GROUP_OF = {p: g for g in GROUPS for p, _, _ in g}
 HIDDEN = {p for g in GROUPS for p, _, _ in g[1:]}
 LISTED = [t for t in TOOLS if t[0] not in HIDDEN]
 def group_tabs(sect, lang):
-    g = GROUP_OF.get(sect)
+    # A sub page of a grouped tool (one port, one country) shows the same tabs with its parent marked,
+    # so the tools that left the menus stay linked from those pages too.
+    top = sect if sect in GROUP_OF else sect.split("/")[0] + "/"
+    g = GROUP_OF.get(top)
     if not g: return ""
     pre = "{{P}}" + ("" if lang == "en" else "ko/")
+    cur = lambda p: ' aria-current="page"' if p == sect else (' aria-current="true"' if p == top else "")
     return '<nav class="gtabs" aria-label="Related calculators">' + "".join(
-        f'<a href="{pre}{p}"{" aria-current=\"page\"" if p == sect else ""}>{en if lang == "en" else ko}</a>' for p, en, ko in g) + '</nav>\n'
+        f'<a href="{pre}{p}"{cur(p)}>{en if lang == "en" else ko}</a>' for p, en, ko in g) + '</nav>\n'
 CATS = {t[0]: t[2] for t in TOOLS}
 # Header menu = most-used tools (GA4 "Pages and screens", last checked 2026-12-12). Edit this list to change it.
 TOPNAV = ["sea-distance/", "container-load/", "game/", "warship-builder/"]
@@ -241,7 +246,7 @@ KEYS = {
  "regulation-timeline/": "imo eu regulation rules deadline timeline compliance ets fueleu cii eexi eca sulphur hong kong convention ihm ballast d-2 solas net-zero mepc 규제 일정 기한 배출권 탄소 황 평형수 재활용 국제해사기구 넷제로",
  "ports/": "port directory port information local time port of busan shanghai singapore rotterdam holiday distance eca sulphur eu ets seasonal risk typhoon 항구 정보 항구 목록 현지 시각 부산항 공휴일 거리 배출규제 황 규제 계절 태풍",
  "port-week/": "port week ahead next two weeks 2 weeks closed ports holiday weekend this week next week typhoon monsoon fog ice season rule deadline schedule planner busan shanghai singapore rotterdam 항구 일정 2주 다음주 이번주 쉬는 항구 공휴일 주말 태풍 몬순 안개 결빙 계절 규제 기한 입항 계획",
- "port-holidays/": "public holiday bank holiday calendar port closed chinese new year eid ramadan christmas golden week weekend friday shex fhex laytime national day 공휴일 휴일 항구 춘절 설날 추석 이드 라마단 크리스마스 국경절 주말 달력",
+ "port-holidays/": "public holiday bank holiday calendar port closed chinese new year eid ramadan christmas golden week weekend friday shex fhex laytime national day 공휴일 휴일 항구 춘절 설날 추석 이드 라마단 크리스마스 국경절 주말 달력 port week ahead next two weeks 2 weeks closed ports holiday weekend this week next week typhoon monsoon fog ice season rule deadline schedule planner busan shanghai singapore rotterdam 항구 일정 2주 다음주 이번주 쉬는 항구 공휴일 주말 태풍 몬순 안개 결빙 계절 규제 기한 입항 계획 port directory port information local time port of busan shanghai singapore rotterdam holiday distance eca sulphur eu ets seasonal risk typhoon 항구 정보 항구 목록 현지 시각 부산항 공휴일 거리 배출규제 황 규제 계절 태풍",
  "seasickness/": "seasick motion sickness nausea cruise ferry cabin waves rough sea which cabin best month 멀미 뱃멀미 크루즈 여객선 객실 파도 울릉도 제주 배멀미",
  "boat-propeller-calculator/": "prop slip pitch rpm wot gear ratio outboard sterndrive stainless aluminum prop 프로펠러 피치 슬립 선외기 기어비 rpm",
  "boat-capacity/": "boat capacity plate persons weight uscg how many people overload pontoon jon boat 정원 인원 몇 명 적재 과적 보트",
@@ -250,7 +255,7 @@ KEYS = {
  "ship-personality/": "mbti personality test quiz type fun share which ship am i 16 types 성격 테스트 심리 유형 엠비티아이 재미 공유 나는 어떤 배",
  "ship-on-map/": "map city street overlay compare real size how big titanic carrier cruise container fun share 지도 동네 실제 크기 얼마나 큰지 타이타닉 항공모함 크루즈 재미 공유",
  "ship-size-comparison/": "panamax suezmax capesize vlcc ulcv titanic aircraft carrier length size 파나막스 크기 길이 타이타닉 항공모함",
- "eca-route-planner/": "emission control area map sulphur mgo vlsfo ets eu carbon cost route 배출규제 황 연료 지도 탄소 mgo hfo vlsfo bunker changeover fuel switch ets 벙커 연료 전환",
+ "eca-route-planner/": "emission control area map sulphur mgo vlsfo ets eu carbon cost route 배출규제 황 연료 지도 탄소 mgo hfo vlsfo bunker changeover fuel switch ets 벙커 연료 전환 voyage carbon cost emissions co2 eu ets emission allowance eua fueleu fuel eu maritime penalty surplus ghg intensity well to wake cii rating carbon price per voyage lng vlsfo mgo decarbonisation 탄소 비용 배출권 배출 이산화탄소 벌금 퓨얼 연료 온실가스 집약도 항차 탄소세 탄소 가격 등급",
  "eca-fuel-planner/": "mgo hfo vlsfo bunker changeover fuel switch ets 벙커 연료 전환",
  "swept-path/": "trailer truck turning ro-ro deck dxf ramp clearance 트레일러 트럭 회전 로로 데크",
  "hull-coefficients/": "block coefficient cb cp cm displacement tpc naval architecture 방형계수 배수량 조선",
@@ -327,7 +332,7 @@ LANES = [
      [("sea-distance/", "ports, days, ETA", "항구·일수·도착"), ("cii-calculator/", "A to E, 2023-2030", "A~E 등급"),
       ("laytime-calculator/", "SHINC, SHEX", "체선료·조출료"), ("port-holidays/", "240+ countries", "240여 개국"),
       ("container-tracking/", "any shipping line", "선사 찾기")],
-     ["container-load/", "port-week/", "ports/", "tce-calculator/", "voyage-carbon/", "regulation-timeline/", "eca-route-planner/", "rest-hours/", "glossary/"]),
+     ["container-load/", "tce-calculator/", "regulation-timeline/", "eca-route-planner/", "rest-hours/", "glossary/"]),
     ("design", ("Ship design", "For designers and students", "All design tools"), ("선박 설계", "설계자·학생용", "설계 도구 전체"),
      "assets/thumbs/ship-size-comparison-{lang}.jpg",
      [("warship-builder/", "hull to stability, 3D", "선체부터 복원성까지"), ("hull-coefficients/", "Cb, Cp, TPC", "방형계수·TPC"),
