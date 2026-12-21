@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21 12:45 KST",
+ "updated": "2026-12-21 18:56 KST",
  "day": "20261221",
  "weather": {
   "low": -4.0,
@@ -10,8 +10,8 @@
  },
  "air": {
   "station": "Jung-gu (central Seoul)",
-  "time": "2026-12-21 12:00",
-  "pm25": "32",
+  "time": "2026-12-21 18:00",
+  "pm25": "35",
   "pm10": "47",
   "pm25_grade": "Moderate",
   "pm10_grade": "Moderate"
