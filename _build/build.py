@@ -5,6 +5,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "navaltool.com"
 GA_ID = "G-J9FYN22C56"  # Google Analytics 4 measurement ID
 ADSENSE_ID = "ca-pub-5115778350829365"  # Google AdSense publisher ID (also in /ads.txt)
+AD_TAG = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_ID}" crossorigin="anonymous"></script>'
 ICONS = {
  'track': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="13" height="9" rx="1"/><path d="M5 8v9M8.5 8v9M12 8v9"/><circle cx="18.5" cy="7.5" r="3.5"/><path d="M21 10l2 2"/></svg>',
  'timeline': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9M3 12h14M3 18h7"/><circle cx="15" cy="6" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="13" cy="18" r="2"/></svg>',
@@ -219,7 +220,7 @@ CATS = {t[0]: t[2] for t in TOOLS}
 # Header menu = most-used tools (GA4 "Pages and screens", last checked 2026-12-12). Edit this list to change it.
 TOPNAV = ["sea-distance/", "container-load/", "game/", "warship-builder/"]
 NAVNAME = {"game/": ("Boat Game", "보트 게임")}
-NAV = {lang: [(h, NAVNAME[h][lang != "en"] if h in NAVNAME else TOOL_BY[h][6 if lang == "en" else 7][0]) for h in TOPNAV] + [("tools/", "All tools" if lang == "en" else "전체 도구"), ("guides/", "Guides" if lang == "en" else "가이드"), ("excel/", "Excel" if lang == "en" else "엑셀")] + ([("log/", "제작 기록")] if lang == "ko" else []) for lang in ("en", "ko")}
+NAV = {lang: [(h, NAVNAME[h][lang != "en"] if h in NAVNAME else TOOL_BY[h][6 if lang == "en" else 7][0]) for h in TOPNAV] + [("tools/", "All tools" if lang == "en" else "전체 도구"), ("guides/", "Guides" if lang == "en" else "가이드"), ("excel/", "Excel" if lang == "en" else "엑셀")] for lang in ("en", "ko")}
 
 # Extra search words for the tool finder (both languages; the name and description are searched too).
 KEYS = {
@@ -370,7 +371,7 @@ def nav_html(lang, home, sect):
             links += f'<a href="/korea/">{"Korea this week" if en else "Korea this week (영어)"}</a>'
         out += (f'<div class="dd{" on" if on else ""}"><button type="button" class="ddb" aria-expanded="false">{name}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
                 f'<div class="ddm">{links}<a class="ddall" href="{home}tools/#lane-{key}">{allt} →</a></div></div>')
-    extra = [("guides/", "Guides" if en else "가이드"), ("excel/", "Excel" if en else "엑셀")] + ([("log/", "제작 기록")] if not en else [])
+    extra = [("guides/", "Guides" if en else "가이드"), ("excel/", "Excel" if en else "엑셀")]  # the Korean build log left the top menu on 2026-12-21 (footer link only)
     out += "".join(f'<a href="{home}{h}"{" class=\"on\"" if h == sect or (h == "guides/" and sect.startswith("guides/")) else ""}>{n}</a>' for h, n in extra)
     return out
 
@@ -443,6 +444,48 @@ def home_blocks(lang):
     empty = ("No tool matches. <a href=\"{{P}}contact.html\">Suggest it</a>." if en else "맞는 도구가 없어요. <a href=\"{{P}}ko/contact.html\">제안해 주세요</a>.")
     tiles += f'</div></div><p class="fempty" hidden>{empty}</p>'
     return feat, tiles, hs
+
+# ---- Sources & review box under every calculator (2026-12-21, after the AdSense "low value content" review) ----
+# Plain-text references to the public rules, standards and textbooks each tool follows. Keep them honest: list only
+# what the page's formulas really use. REVIEWED is the month the formulas were last checked by hand.
+REVIEWED = {"en": "December 2026", "ko": "2026년 12월"}
+REFS = {
+    "admiralty-coefficient/": ["MAN Energy Solutions, Basic Principles of Ship Propulsion (2011)", "A.F. Molland, S.R. Turnock, D.A. Hudson, Ship Resistance and Propulsion, Cambridge University Press (2nd ed., 2017)"],
+    "hull-coefficients/": ["E.V. Lewis (ed.), Principles of Naval Architecture, Vol. I: Stability and Strength, SNAME (1988)", "C.B. Barrass, D.R. Derrett, Ship Stability for Masters and Mates, 7th ed., Butterworth-Heinemann (2012)"],
+    "ukc-squat-calculator/": ["C.B. Barrass, Ship Squat and Interaction, Witherby (2009)", "PIANC Report No. 121, Harbour Approach Channels: Design Guidelines (2014)"],
+    "draft-survey-calculator/": ["UN ECE, Code of Uniform Standards and Procedures for the Performance of Draught Surveys of Coal Cargoes (1992)", "The ship's own hydrostatic tables (approved trim and stability booklet)"],
+    "cii-calculator/": ["IMO MARPOL Annex VI, Regulation 28 (operational carbon intensity)", "IMO resolutions MEPC.352(78) and MEPC.353(78) (CII calculation and reference lines), MEPC.354(78) (rating boundaries)", "IMO resolution MEPC.338(76) as amended by MEPC.400(83) (reduction factors to 2030)", "IMO resolution MEPC.364(79) (fuel carbon factors and calorific values)"],
+    "voyage-carbon/": ["Directive (EU) 2023/959 amending the EU ETS Directive 2003/87/EC to include maritime transport", "Regulation (EU) 2023/1805 (FuelEU Maritime), Annexes I and II", "IMO MARPOL Annex VI, Regulation 28 (CII)"],
+    "regulation-timeline/": ["IMO MARPOL Annex VI and MEPC resolutions (dates checked on imo.org)", "Directive (EU) 2023/959 (EU ETS for shipping) and Regulation (EU) 2023/1805 (FuelEU Maritime)"],
+    "eca-route-planner/": ["IMO MARPOL Annex VI, Regulations 13 and 14 (NOx Tier III and sulphur limits in ECAs)", "IMO resolutions MEPC.392(82) and MEPC.407(84) (new Emission Control Areas)", "Directive (EU) 2023/959 (EU ETS for shipping)", "Coastlines: Natural Earth (public domain)"],
+    "eca-fuel-planner/": ["IMO MARPOL Annex VI, Regulation 14 (0.10% sulphur in ECAs)", "IMO CO2 conversion factors for fuel oil (EEDI and CII guidelines)"],
+    "sea-distance/": ["Route network built for this site: great-circle legs between about 150 ports and 60 strait and canal waypoints", "Coastlines: Natural Earth (public domain)", "Canal limits: Suez Canal Authority and Panama Canal Authority published vessel requirements"],
+    "container-load/": ["ISO 668, Series 1 freight containers: classification, dimensions and ratings", "Typical inside dimensions and payloads published by major container lines"],
+    "container-tracking/": ["ISO 6346, Freight containers: coding, identification and marking (check digit method)", "BIC (Bureau International des Containers) owner code register"],
+    "laytime-calculator/": ["BIMCO, Laytime Definitions for Charter Parties 2013", "J. Schofield, Laytime and Demurrage, 7th ed., Informa Law (2016)"],
+    "tce-calculator/": ["Standard voyage estimate practice as taught in shipbroking courses (Institute of Chartered Shipbrokers, Dry Cargo Chartering)", "Bunker CO2 and EU ETS rules as in the Voyage Carbon Cost tool"],
+    "rest-hours/": ["ILO Maritime Labour Convention 2006, Regulation 2.3 and Standard A2.3", "IMO STCW Convention, Regulation VIII/1 and Code Section A-VIII/1 (as amended 2010)"],
+    "boat-fuel/": ["Propeller law (power varies with rpm cubed), as used by engine makers' fuel curves", "Typical specific fuel consumption of marine gasoline and diesel engines"],
+    "boat-propeller-calculator/": ["Standard slip and theoretical speed formulas used by outboard and sterndrive makers", "Engine makers' recommended wide-open-throttle rpm ranges"],
+    "boat-capacity/": ["US Code of Federal Regulations, 33 CFR Part 183, Subpart C (safe loading)", "EU Recreational Craft Directive 2013/53/EU and ISO 14946 (maximum load capacity)"],
+    "swept-path/": ["Low-speed kinematic model of an articulated vehicle (tractor-semitrailer) without tyre slip", "Typical tractor and trailer dimensions from ISO 612 and road vehicle regulations"],
+    "seasickness/": ["ISO 2631-1:1997, Mechanical vibration and shock: evaluation of human exposure to whole-body vibration (motion sickness dose value)", "A. Lawther, M.J. Griffin, Prediction of the incidence of motion sickness from the magnitude, frequency and duration of vertical oscillation, JASA (1987)"],
+    "marine-unit-converter/": ["International definitions of the nautical mile (1,852 m), the pound and the gallon", "International Convention on Tonnage Measurement of Ships, 1969"],
+    "port-holidays/": ["Public holiday data from the open-source python-holidays project (MIT licence)"],
+    "port-week/": ["Public holiday data from the open-source python-holidays project (MIT licence)", "IMO and EU official pages for rule dates"],
+    "ports/": ["Port positions and time zones from public sources; distances from this site's sea route network", "Public holiday data from the open-source python-holidays project (MIT licence)"],
+    "warship-builder/": ["J. Holtrop, G.G.J. Mennen, An approximate power prediction method, International Shipbuilding Progress (1982), and Holtrop (1984)", "IMO 2008 Intact Stability Code, Part A, general criteria"],
+}
+SRC_T = {"en": ("Sources and checks", "This tool follows:", "Written and checked by the NavalTool editor, a naval architecture graduate, against the worked examples in these sources. Last reviewed: {d}.", "How we build and check tools", "Report a mistake"),
+         "ko": ("출처와 검증", "이 도구가 따르는 자료:", "조선공학 전공자인 NavalTool 운영자가 위 자료의 예제와 맞춰 보며 작성·검산했어요. 마지막 검토: {d}.", "도구를 만들고 검증하는 방법", "틀린 곳 알려 주기")}
+def sources_block(path, lang):
+    refs = REFS.get(path)
+    if not refs:
+        return ""
+    h, lead, rev, how, rep = SRC_T[lang]
+    home = "{{P}}" + ("" if lang == "en" else "ko/")
+    return (f'<section class="srcbox"><h2>{h}</h2><p>{lead}</p><ul>' + "".join(f"<li>{r}</li>" for r in refs) + '</ul>'
+            f'<p class="hint">{rev.format(d=REVIEWED[lang])} <a href="{home}about.html#method">{how}</a> · <a href="{home}contact.html">{rep}</a></p></section>')
 
 def related(path, lang):
     me = TOOL_BY[path]
@@ -657,12 +700,24 @@ def ld_json(out, path, sect, title, desc, lang):
 #  - holiday pages of landlocked countries and tiny territories, in both languages (no sea port to plan for)
 HOL_NOINDEX = set("AF AD AM AT AZ BY BT BO BW BF BI CF TD CZ ET HU KZ XK KG LA LS LI LU MW ML MD MN NE MK NP PY RW SM RS SK SS CH TJ UG UZ VA ZM ZW "
                   "SZ TM AX CC CX NF NU PN SJ TK EH".split())
+# 2026-12-21 (AdSense "low value content" review): the English auto-made pages share one template, so only the
+# major ports, the main trade lanes and the big shipping countries stay in the index. The rest stay open, linked and
+# useful to visitors, but carry noindex and no ad code, so reviewers and Google judge the site by its written pages.
+INDEX_PORTS = set("busan incheon shanghai ningbo-zhoushan shenzhen guangzhou qingdao tianjin hong-kong kaohsiung tokyo yokohama "
+                  "singapore port-klang tanjung-pelepas laem-chabang ho-chi-minh jebel-ali jeddah colombo mumbai piraeus algeciras "
+                  "valencia rotterdam antwerp hamburg felixstowe los-angeles long-beach new-york-nj savannah houston santos durban sydney".split())
+INDEX_ROUTE_FROM = ("shanghai-to-", "busan-to-", "singapore-to-")
+INDEX_ROUTES = set("jebel-ali-to-rotterdam rotterdam-to-new-york-nj rotterdam-to-santos rotterdam-to-houston hamburg-to-new-york-nj "
+                   "los-angeles-to-sydney cape-town-to-singapore".split())
+HOL_INDEX = set("CN US SG KR JP NL DE AE IN SA BR GB VN TR EG AU TW HK MY TH ID PH GR NO DK BE FR ES IT PA MX CA CL PL ZA NG MA".split())
 NOINDEX = set()
 def is_noindex(path, lang):
     parts = path.split("/")
     if len(parts) == 3 and parts[0] in ("port-holidays", "ports", "sea-distance") and parts[2] == "index.html":
         if lang == "ko": return True
-        if parts[0] == "port-holidays" and parts[1] in HOL_NOINDEX_SLUGS: return True
+        if parts[0] == "port-holidays": return parts[1] not in HOL_INDEX_SLUGS
+        if parts[0] == "ports": return parts[1] not in INDEX_PORTS
+        if parts[0] == "sea-distance": return not (parts[1].startswith(INDEX_ROUTE_FROM) or parts[1] in INDEX_ROUTES)
     return False
 def page(path, title, desc, body, lang="en"):
     """path is the English path; Korean pages live under ko/."""
@@ -682,7 +737,7 @@ def page(path, title, desc, body, lang="en"):
     if '{{TOOLCARDS}}' in body:
         body = body.replace('{{TOOLCARDS}}', finder(lang) + tool_cards(lang, feature="ship-on-map/"))
     if sect in TOOL_BY and '<!--norelated-->' not in body:
-        rel = related(sect, lang)
+        rel = sources_block(sect, lang) + related(sect, lang)
         body = body + (f'<div class="wrap">{rel}</div>' if body.lstrip().startswith("<!--full-->") else rel)
     if '{{GUIDES}}' in body:
         body = body.replace('{{GUIDES}}', guide_list(lang, 3))
@@ -769,7 +824,7 @@ gtag('js',new Date());gtag('config','{GA_ID}');
 </script>
 <script>/* remember each tool's last inputs on this device */(function(){{try{{var m=location.pathname.match(/^\\/(?:ko\\/)?([a-z0-9-]+)\\/$/);if(!m)return;var k='nt_last_'+m[1];if(location.hash.length<3){{var h=localStorage.getItem(k);if(h){{history.replaceState(null,'',h);window.NT_RESTORED=1}}}}['input','change'].forEach(function(e){{document.addEventListener(e,function(){{window.NT_UI=1}},true)}});var r=history.replaceState;history.replaceState=function(a,b,u){{r.apply(history,arguments);try{{if(typeof u==='string'&&u.charAt(0)==='#'&&u.length>2){{var v=u.replace(/([#&])src=[^&]*&?/,'$1').replace(/&$/,'');localStorage.setItem(k,v);if(!window.NT_UI)return;var hk='nt_hist_'+m[1],hs=JSON.parse(localStorage.getItem(hk)||'[]'),now=Date.now();if(window.NT_HN&&hs[0]&&hs[0].u===window.NT_HN)hs.shift();hs=hs.filter(function(x){{return x.u!==v}});window.NT_HN=v;hs.unshift({{u:v,t:now}});localStorage.setItem(hk,JSON.stringify(hs.slice(0,6)))}}}}catch(e){{}}}}}}catch(e){{}}}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_ID}" crossorigin="anonymous"></script>
+{"" if noidx else AD_TAG}
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -863,6 +918,7 @@ WDF = {"en": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", 
 MON = {"en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "ko": [f"{i}월" for i in range(1, 13)]}
 HOL_POP = ["CN", "US", "SG", "KR", "JP", "NL", "DE", "AE", "IN", "SA", "BR", "GB", "VN", "TR", "EG", "AU"]
 HOL_NOINDEX_SLUGS = {HOLC[c]["slug"] for c in HOL_NOINDEX if c in HOLC}
+HOL_INDEX_SLUGS = {HOLC[c]["slug"] for c in HOL_INDEX - HOL_NOINDEX if c in HOLC}
 def hname(cc, lang): return HOLC[cc]["en" if lang == "en" else "ko"]
 def hol_sorted(lang): return sorted(HOLC, key=lambda c: hname(c, lang).lower())
 def wk_text(wk, lang):
@@ -1362,7 +1418,7 @@ MOVED = {"seoul/index.html": "korea/", "seoul/booking-guide.html": "korea/bookin
 for old, new in MOVED.items():
     u = f"https://{SITE}/{new}"
     f = ROOT / old; f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{u}">'
+    f.write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex, follow"><link rel="canonical" href="{u}">'
                  f'<meta http-equiv="refresh" content="0; url={u}"><script>location.replace("{u}"+location.hash)</script></head>'
                  f'<body><p>This page moved to <a href="{u}">{u}</a>.</p></body></html>\n')
 
@@ -1372,8 +1428,8 @@ urls += ["https://%s/korea/%s" % (SITE, f.name.replace("index.html", "")) for f 
          if 'name="robots" content="noindex' not in f.read_text()]
 # One Stroke River (/game/ink-river/) is a hand-written single-file game
 urls += ["https://%s/game/ink-river/" % SITE]
-# The Korean build log (/ko/log/) is hand-written static HTML too
-urls += ["https://%s/ko/log/%s" % (SITE, f.name.replace("index.html", "")) for f in sorted((ROOT / "ko" / "log").glob("*.html"))]
+# The Korean build log (/ko/log/) is hand-written static HTML; it is off-topic for a marine tool site, so since
+# 2026-12-21 it carries noindex and no ads and stays out of the sitemap (it may move to its own domain later).
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 (ROOT / "_build" / "og-tools.json").write_text(_json.dumps(

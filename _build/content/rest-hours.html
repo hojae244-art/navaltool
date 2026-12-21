@@ -30,7 +30,13 @@
 <h2>Drills, emergencies and exceptions</h2>
 <p>Musters and drills should be done in a way that disturbs rest as little as possible, and missed rest must be compensated. In an emergency the master may suspend the schedule. STCW also allows flag-approved exceptions (for example 70 hours in 7 days for no more than two consecutive weeks), which this tool does not model.</p>
 <p class="hint">For your official record use the ship's approved rest-hours form or software. This tool is for planning watch schedules and checking a week at a glance.</p>
-<style>.rh-row i.rh-win{border-bottom-color:#f47230}#grid.n .rh-head b{white-space:nowrap}.rh-key{flex-wrap:wrap;row-gap:4px}.rh-key span.rh-wk::before{background:none;border:0;border-bottom:3px solid #f47230;border-radius:0;height:9px;width:16px}tr.rh-bad td{background:#fdecea}.rh-tab td,.rh-tab th{white-space:nowrap}@media (min-width:900px){.rh-charts{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}}</style>
+<style>.rh-row i.rh-win{border-bottom-color:#f47230}#grid.n .rh-head b{white-space:nowrap}.rh-key{flex-wrap:wrap;row-gap:4px}.rh-key span.rh-wk::before{background:none;border:0;border-bottom:3px solid #f47230;border-radius:0;height:9px;width:16px}tr.rh-bad td{background:#fdecea}.rh-tab td,.rh-tab th{white-space:nowrap}@media (min-width:900px){.rh-charts{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}}</style><h2>Worked example</h2>
+<ul>
+<li><b>Classic 4-on, 8-off watch</b> (00-04 and 12-16): 16 hours of rest in every 24 hours, in two blocks of 8 hours, and 112 hours in 7 days. It passes every rule.</li>
+<li><b>6-on, 6-off</b>: 12 hours of rest in 24, in two 6-hour blocks, 84 hours in 7 days. It passes, but with little margin.</li>
+<li><b>6-on, 6-off plus a 1-hour cargo call in the middle of one rest block</b>: rest drops to 11 hours and is now in three blocks (6, 2.5 and 2.5 h). It fails the rule that rest may be split into no more than two periods, even though the 10-hour minimum is still met.</li>
+</ul>
+
 <script src="{{P}}assets/js/toolkit.js"></script>
 <script src="{{P}}assets/js/ntchart.js"></script>
 <script src="{{P}}assets/js/rest-hours.js"></script>

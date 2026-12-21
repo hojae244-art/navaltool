@@ -21,5 +21,12 @@
 <h2>The check digit catches typos</h2>
 <p>The last digit is calculated from the first ten characters, so one wrong letter or swapped digit almost always shows up. If the tracker says the number is invalid, look again at letters that are easy to confuse, such as O and 0 or I and 1.</p>
 <h2>What this tool does not do</h2>
-<p>We do not collect tracking data ourselves. Live position and events come from each shipping line's own website, which is the official and free source. Some lines open with your number already filled in; for the others we copy the number so you can paste it. Prefix lists change as lines merge and lease boxes, so treat an unknown result as "check your B/L", not as an error.</p>
+<p>We do not collect tracking data ourselves. Live position and events come from each shipping line's own website, which is the official and free source. Some lines open with your number already filled in; for the others we copy the number so you can paste it. Prefix lists change as lines merge and lease boxes, so treat an unknown result as "check your B/L", not as an error.</p><h2>Worked example</h2>
+<p>Take the container number <b>CSQU 305438 3</b>.</p>
+<ul>
+<li>CSQ is the owner code and U means a freight container. The tool looks the owner code up and finds the line that registered it.</li>
+<li>Each letter becomes a number (A = 10, B = 12 and so on, skipping multiples of 11), each of the ten characters is multiplied by 2⁰ to 2⁹, the products are added and divided by 11. The remainder here is <b>3</b>, which matches the last digit, so the number is valid.</li>
+<li>Typing CSQU 305483 3 by mistake gives a different remainder, and the tool warns you before you search the wrong box.</li>
+</ul>
+
 <script src="{{P}}assets/js/container-track.js"></script>
