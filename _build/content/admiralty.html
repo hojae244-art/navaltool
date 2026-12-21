@@ -32,6 +32,15 @@
 <p><span class="f">C<sub>adm</sub> = Δ<sup>2/3</sup> · V<sup>3</sup> / P</span></p>
 <p>If C<sub>adm</sub> stays constant, the power at a new condition is <span class="f">P₂ = P₁ · (Δ₂/Δ₁)<sup>2/3</sup> · (V₂/V₁)<sup>3</sup></span>. The Δ<sup>2/3</sup> term represents wetted surface, so the method assumes frictional-type resistance scaling.</p>
 <p>Fuel per day is <span class="f">P × SFOC × 24 / 10⁶</span> tonnes. Because time at sea falls as speed rises, fuel <b>per nautical mile</b> scales with roughly V², which is why slowing down saves so much fuel on a fixed distance.</p>
+<h2>Worked example</h2>
+<p>A 60,000 t bulk carrier makes 14.5 kn on 9,000 kW, and the engine burns 175 g/kWh. What happens if the owner slows to 12.5 kn for a 5,000 nm passage, at the same draught?</p>
+<ul>
+<li>Power: 9,000 × (12.5 / 14.5)³ = 9,000 × 0.641 = <b>about 5,770 kW</b>.</li>
+<li>Fuel per day: 9,000 × 175 × 24 / 10⁶ = 37.8 t at 14.5 kn, and 5,770 × 175 × 24 / 10⁶ = <b>24.2 t</b> at 12.5 kn.</li>
+<li>Days at sea: 5,000 / (14.5 × 24) = 14.4 days, against 5,000 / (12.5 × 24) = 16.7 days.</li>
+<li>Fuel for the passage: 37.8 × 14.4 = 543 t, against 24.2 × 16.7 = <b>404 t</b>. Slowing by 2 knots saves about 140 t (26%) for 2.3 extra days.</li>
+</ul>
+<p>Whether that is worth it depends on the daily hire or the cargo's value per day: the TCE calculator puts both sides in one number.</p>
 <h2>Limits</h2>
 <ul>
 <li>Reliable for speed changes of about ±10-15% and moderate draught changes. Beyond that, wave resistance makes the cubic law underestimate power at high Froude numbers.</li>
