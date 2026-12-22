@@ -1367,3 +1367,65 @@ footer.site .fgrid{grid-template-columns:1.4fr repeat(4,1fr)}
   #ntPick .chips button::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px}
   #ntPick .chips button.on::before{background:#fff}
 }
+
+/* shipping container dimensions (2026-12-22) */
+#csPick{margin-top:12px}
+#csPick .chips button{padding:7px 12px;font-size:.88rem}
+#csPick .chips button::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px}
+#csPick .chips button.on::before{background:#fff}
+.cs-ctl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;margin-top:12px;align-items:end}
+.cs-ctl label,.cs-lab{display:block;font-weight:600;font-size:.9rem;margin:0 0 4px;color:var(--navy)}
+.cs-ctl select{margin:0;width:100%}
+.cs-unit{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cs-unit button{flex:1;margin:0;padding:10px 6px;border:0;border-radius:0;background:#fff;color:var(--navy-3);font-weight:600;font-size:.88rem;white-space:nowrap}
+.cs-unit button.on{background:var(--navy-3);color:#fff}
+#csName{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px}
+.cs-duo,.cs-lineup{width:100%;height:auto;display:block}
+.cs-duo text,.cs-lineup text{font-family:inherit}
+.cs-stats{margin:12px 0 4px}
+.cs-stats .stat b{font-size:1.02rem;white-space:normal}
+.cs-rest{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:.88rem;color:var(--muted)}
+.cs-rest b{color:var(--navy);font-weight:600}
+.cs-dl{margin:12px 0 0}
+.cs-dl dt{font-weight:700;color:var(--navy);margin-top:10px}
+.cs-dl dd{margin:2px 0 0}
+.cs-say{margin:12px 0 8px;font-weight:600;color:var(--navy)}
+.cs-tab th{text-align:left}
+.cs-tab td{vertical-align:top;min-width:118px}
+.cs-links{margin:8px 0 0;font-size:.92rem}
+.cs-fitcard,.cs-all{margin-top:22px}
+.cs-fitin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cs-fitin label{display:block;font-weight:600;font-size:.86rem;margin:0 0 4px;white-space:nowrap}
+.cs-fitin input{margin:0;width:100%}
+.cs-check{display:flex;align-items:center;gap:8px;margin:12px 0 4px;font-weight:400}
+.cs-check input{width:auto;margin:0}
+.cs-best{margin:12px 0 6px}
+.cs-fit{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
+.cs-fit li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:8px 10px;border:1px solid var(--line-2);border-radius:10px;background:#f6f9fc}
+.cs-fit .m{font-weight:800;width:1.1em;text-align:center}
+.cs-fit .w{flex-basis:100%;padding-left:calc(1.1em + 8px);font-size:.86rem;color:var(--muted)}
+.cs-fit .s-door,.cs-fit .s-top{background:#edf8f1;border-color:#b7e0c5}.cs-fit .s-door .m,.cs-fit .s-top .m{color:#15803d}
+.cs-fit .s-oog{background:#fff6ea;border-color:#f3d3a4}.cs-fit .s-oog .m{color:#b45309}
+.cs-fit .s-no .m,.cs-fit .s-heavy .m{color:#b91c1c}
+button.linklike{margin:0;padding:0;border:0;background:none;color:var(--sea-2,#0b7c87);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;min-height:0;border-radius:0;text-align:left}
+.cs-h3{margin:20px 0 4px}
+.cs-why{margin:10px 0 4px}
+.cs-sugg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:4px 0}
+.cs-tiles{margin:6px 0 14px}
+.cs-tiles .stat b{font-size:1rem}
+.cs-row{cursor:pointer;outline:none}
+.cs-row .cs-hit{fill:transparent}
+.cs-row:hover .cs-hit,.cs-row:focus-visible .cs-hit{fill:#eef3f8}
+.cs-row.on .cs-hit{fill:var(--sea-soft);stroke:var(--sea);stroke-width:1.5}
+.cs-fig svg{max-width:520px;margin:0 auto}
+.cs-leg{margin:10px 0 0;padding-left:1.4em}
+.cs-leg li{margin:3px 0}
+details.cs-stage>summary{flex-wrap:wrap}
+@media (max-width:1099px){
+  /* phones and tablets: one row of chips to swipe, so the drawing starts on the first screen */
+  #csPick .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  #csPick .chips button{flex:none;white-space:nowrap}
+}
+@media (max-width:560px){
+  .cs-fitin{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
