@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add assets/data/hts.json
+          git add assets/data/hts.json assets/data/hts-check.json
           git diff --cached --quiet && echo "no change" && exit 0
           git commit -m "HTS code lookup: tariff schedule refresh"
           git pull --rebase origin "${GITHUB_REF_NAME}"

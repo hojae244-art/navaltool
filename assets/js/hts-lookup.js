@@ -188,7 +188,7 @@
   // ---------- text ----------
   const T = ko ? {
     loading: '미국 관세율표를 불러오는 중이에요…', loadErr: '관세율표를 불러오지 못했어요.', retry: '다시 시도',
-    ed: (t, s, fd) => `자료: 미국 국제무역위원회(USITC) ${t} (${s}부터 적용). ${fd}에 받아 왔어요. 품목 설명은 공식 영어 원문 그대로예요.`, stale: '자료를 받은 지 3주가 넘었어요. 그 사이 개정됐을 수 있으니 공식 사이트에서 꼭 확인하세요.',
+    ed: (t, s, fd) => `자료: 미국 국제무역위원회(USITC) ${t} (${s}부터 적용). ${fd}에 공식 사이트와 마지막으로 맞춰 봤어요. 품목 설명은 공식 영어 원문 그대로예요.`, stale: '공식 사이트와 맞춰 본 지 3주가 넘었어요. 그 사이 개정됐을 수 있으니 공식 사이트에서 꼭 확인하세요.',
     try: '이런 걸 찾아 보세요', recent: '최근 본 코드', none: '맞는 품목이 없어요. 낱말을 줄이거나 다른 말로 바꿔 보세요. 공식 품명은 격식 있는 영어라서, 예를 들어 shoes는 footwear, laptop은 portable automatic data processing machines로 실려 있어요.',
     noKo: (w) => `"${w}"는 한국어 사전에 없어요. 공식 품명이 영어라서 한국어는 자주 찾는 품목 ${Object.keys(KO).length}개만 지원해요. 영어 낱말로 찾아 보세요.`,
     count: (a, b) => (b > a ? `${f(b)}개 중 위 ${a}개를 보여 드려요. 낱말을 더하면 좁혀져요.` : `${f(b)}개 찾았어요.`), read: '이렇게 읽었어요', back: (n) => `← 검색 결과 ${f(n)}개로`, pickHint: '품목이나 코드를 검색해서 고르면 세율과 도착 비용이 여기 나와요.',
@@ -205,7 +205,7 @@
     copy: '링크 복사', cbm: '몇 컨테이너가 필요한지 계산하기', dim: '컨테이너 규격 보기', other: '기타'
   } : {
     loading: 'Loading the US tariff schedule…', loadErr: 'The tariff schedule could not be loaded.', retry: 'Try again',
-    ed: (t, s, fd) => `Data: U.S. International Trade Commission, ${t} (in force from ${s}). Fetched on ${fd}.`, stale: 'This copy is more than three weeks old. The schedule may have been revised since, so confirm on the official site.',
+    ed: (t, s, fd) => `Data: U.S. International Trade Commission, ${t} (in force from ${s}). Last checked against the official site on ${fd}.`, stale: 'This copy was last checked more than three weeks ago. The schedule may have been revised since, so confirm on the official site.',
     try: 'Try one of these', recent: 'Recently viewed', none: 'No matching line. Use fewer words or another word. The official text is formal English: shoes are listed as footwear, a laptop as a portable automatic data processing machine.',
     noKo: (w) => `"${w}" is not in the Korean word list. Try the English word.`,
     count: (a, b) => (b > a ? `Showing the best ${a} of ${f(b)}. Add a word to narrow it down.` : `${f(b)} found.`), read: 'Searched as', back: (n) => `← Back to ${f(n)} results`, pickHint: 'Search for a product or a code and pick a line to see its duty rate and arrival cost here.',
@@ -378,8 +378,8 @@
   }
   function edLine() {
     if (!D) return '';
-    const rel = D.release || {}, age = (Date.now() - Date.parse(D.fetched)) / 864e5;
-    return `<p class="hint hs-ed">${esc(T.ed(rel.title || '', rel.start || '', D.fetched || ''))}</p>${age > 21 ? `<p class="hs-none">${T.stale}</p>` : ''}`;
+    const rel = D.release || {}, when = D.checked || D.fetched || '', age = (Date.now() - Date.parse(when)) / 864e5;
+    return `<p class="hint hs-ed">${esc(T.ed(rel.title || '', rel.start || '', when))}</p>${age > 21 ? `<p class="hs-none">${T.stale}</p>` : ''}`;
   }
 
   // ---------- actions ----------
@@ -424,7 +424,9 @@
   }
   function load() {
     const src = ((document.currentScript || {}).src || '').replace(/js\/hts-lookup\.js.*$/, 'data/hts.json') || '../assets/data/hts.json';
-    const go = () => fetch(src).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(start).catch(() => {
+    // hts-check.json is rewritten on every refresh run, also when the schedule itself did not change
+    const chk = () => fetch(src.replace('hts.json', 'hts-check.json')).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const go = () => Promise.all([fetch(src).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }), chk()]).then((a) => { if (a[1] && a[1].checked) a[0].checked = a[1].checked; start(a[0]); }).catch(() => {
       $('hsList').innerHTML = `<p class="hs-none">${T.loadErr} <button type="button" class="ghost" id="hsRetry">${T.retry}</button></p>`;
       const b = $('hsRetry'); if (b) b.addEventListener('click', () => { renderList(); go(); });
     });

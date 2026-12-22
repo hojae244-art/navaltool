@@ -127,6 +127,10 @@ def main():
     out = {"release": rel, "fetched": datetime.date.today().isoformat(), "source": "U.S. International Trade Commission, hts.usitc.gov",
            "n": len(main_rows), "rows": main_rows, "ch99": extra}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    # A small file that changes on every successful run, so the page can say when the copy was last compared
+    # with the official site without the large data file being rewritten each time.
+    with open(os.path.join(os.path.dirname(OUT), "hts-check.json"), "w", encoding="utf-8") as f:
+        json.dump({"checked": datetime.date.today().isoformat(), "release": rel.get("title")}, f)
     try:
         old = json.load(open(OUT, encoding="utf-8"))
         if old.get("rows") == main_rows and old.get("ch99") == extra and old.get("release") == rel:
