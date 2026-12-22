@@ -36,6 +36,7 @@ ICONS = {
  'co2': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-8 5.5 5.5 0 0 1 10.6-1.2A4 4 0 0 1 17.5 18z"/><path d="M10.5 12.2a1.6 1.6 0 1 0 0 2.6M14 11.8a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>',
  'book': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/><path d="M8 7h7M8 10.5h5"/></svg>',
  'money': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18l-2.5 3.5h-13z"/><circle cx="12" cy="9" r="5.5"/><path d="M13.8 7.2c-.4-.6-1-.9-1.8-.9-1 0-1.8.5-1.8 1.3 0 1.8 3.7 1 3.7 2.8 0 .8-.8 1.4-1.9 1.4-.8 0-1.5-.3-1.9-.9M12 5.3v1M12 11.8v1"/></svg>',
+ 'fleet': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h20l-2 3H4z"/><path d="M7 9V6h3v3M13 9V7h2"/><path d="M5 18h14l-1.5 3h-11z"/><path d="M9 18v-2.5h5V18M11.5 15.5V13"/></svg>',
  'ship3d': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15h20l-2.5 4H5z"/><path d="M6 15v-3h9v3M9 12V8h4v4M11 8V4M15 13l4-2"/></svg>',
 }
 # path, content file, category, icon, tint, new?, en=(menu name, card desc, <title>, meta description), ko=(...)
@@ -165,6 +166,11 @@ TOOLS = [
    "Free Seafarer Rest Hours Calculator - MLC 2006 & STCW Check", "Free MLC and STCW hours of rest checker: draw a week of watches and test 10 hours in any 24, 77 hours in any 7 days, two rest periods and the 14-hour interval."),
   ("선원 휴식시간", "일주일 당직을 그려 보고 어느 24시간에도 10시간, 7일 77시간 기준을 점검.",
    "무료 선원 휴식시간 계산기 - MLC 2006·STCW 점검", "무료 MLC·STCW 휴식시간 점검기: 일주일 당직을 그리면 24시간 10시간, 7일 77시간, 휴식 2회 분할, 14시간 간격 기준을 검사합니다.")),
+ ("naval-ship-types/", "naval-types.html", "util", "fleet", "n", True,
+  ("Types of Naval Ships", "Carrier, destroyer, frigate, corvette, submarine and more: what each does, drawn to one scale with photos.",
+   "Types of Naval Ships - Carrier, Destroyer, Frigate, Corvette Compared (to Scale)", "15 types of naval ships explained and drawn to the same scale: aircraft carrier, cruiser, destroyer, frigate, corvette, submarine, landing ship and more, with size, hull codes (DDG, FFG, CVN), example classes and photos. Compare any two."),
+  ("함정 종류 한눈에 보기", "항공모함, 구축함, 호위함, 초계함, 잠수함까지: 하는 일과 크기를 같은 축척 그림과 사진으로.",
+   "함정 종류 한눈에 보기 - 항공모함·구축함·호위함·초계함 차이와 크기 비교", "함정 15종을 같은 축척으로 그려 비교합니다: 항공모함, 순양함, 구축함, 호위함, 초계함, 잠수함, 상륙함 등 종류별 임무, 크기, 함종 기호(DDG, FFG, CVN), 대표 함급과 사진. 두 함종 나란히 비교.")),
  ("ship-size-comparison/", "ship-size.html", "util", "size", "n", True,
   ("Ship Size Comparison", "Container ships, tankers, carriers and the Titanic side by side, to scale, with canal fit.",
    "Free Ship Size Comparison - Container Ship vs Titanic", "Compare ship sizes to scale: ultra large container ships, VLCC, Valemax, LNG carriers, cruise ships, aircraft carriers, the Titanic, a football pitch and the Eiffel Tower."),
@@ -254,6 +260,7 @@ KEYS = {
  "ship-globe/": "globe earth 3d world map shipping routes traffic voyage sail around the world game fun 지구본 세계 지도 항로 항해 3d 게임 재미 세계일주",
  "ship-personality/": "mbti personality test quiz type fun share which ship am i 16 types 성격 테스트 심리 유형 엠비티아이 재미 공유 나는 어떤 배",
  "ship-on-map/": "map city street overlay compare real size how big titanic carrier cruise container fun share 지도 동네 실제 크기 얼마나 큰지 타이타닉 항공모함 크루즈 재미 공유",
+ "naval-ship-types/": "naval vessel navy ship warship types destroyer frigate corvette cruiser carrier submarine ddg ffg cvn 함정 군함 해군 구축함 호위함 초계함 순양함 항공모함 잠수함 함종",
  "ship-size-comparison/": "panamax suezmax capesize vlcc ulcv titanic aircraft carrier length size 파나막스 크기 길이 타이타닉 항공모함",
  "eca-route-planner/": "emission control area map sulphur mgo vlsfo ets eu carbon cost route 배출규제 황 연료 지도 탄소 mgo hfo vlsfo bunker changeover fuel switch ets 벙커 연료 전환 voyage carbon cost emissions co2 eu ets emission allowance eua fueleu fuel eu maritime penalty surplus ghg intensity well to wake cii rating carbon price per voyage lng vlsfo mgo decarbonisation 탄소 비용 배출권 배출 이산화탄소 벌금 퓨얼 연료 온실가스 집약도 항차 탄소세 탄소 가격 등급",
  "eca-fuel-planner/": "mgo hfo vlsfo bunker changeover fuel switch ets 벙커 연료 전환",
@@ -319,7 +326,7 @@ AUD = {
     "boat": (("⛵", "Boat owners", "Fuel, propeller, capacity"), ("⛵", "보트", "연료, 프로펠러, 정원"),
              ["boat-fuel/", "boat-propeller-calculator/", "boat-capacity/", "seasickness/", "island-ferry/", "marine-unit-converter/"]),
     "fun": (("🎮", "Just for fun", "Game, 3D globe, quiz"), ("🎮", "재미로", "게임, 3D 지구본, 테스트"),
-            ["game/", "ship-globe/", "ship-personality/", "warship-builder/", "ship-on-map/", "ship-size-comparison/"]),
+            ["game/", "ship-globe/", "ship-personality/", "warship-builder/", "naval-ship-types/", "ship-on-map/", "ship-size-comparison/"]),
 }
 
 AUD["work"][2].insert(2, "ukc-squat-calculator/")  # UKC & squat sits next to sea distance in "Shipping work"
@@ -344,7 +351,7 @@ LANES = [
      [("island-ferry/", "26 Korean islands", "섬 26곳"), ("seasickness/", "calmest cabin", "덜 흔들리는 객실"),
       ("ship-on-map/", "real size, any street", "실제 크기"), ("ship-globe/", "watch your ship sail", "내 배 항해"),
       ("game/", "free boat game", "무료 보트 게임")],
-     ["ship-size-comparison/", "ship-personality/", "boat-fuel/"]),
+     ["ship-size-comparison/", "naval-ship-types/", "ship-personality/", "boat-fuel/"]),
 ]
 LANE_OF = {p: ln[0] for ln in LANES for p in [x[0] for x in ln[4]] + ln[5]}
 assert sorted(LANE_OF) == sorted(t[0] for t in LISTED), sorted(set(t[0] for t in LISTED) ^ set(LANE_OF))
@@ -479,6 +486,7 @@ REFS = {
     "port-holidays/": ["Public holiday data from the open-source python-holidays project (MIT licence)"],
     "port-week/": ["Public holiday data from the open-source python-holidays project (MIT licence)", "IMO and EU official pages for rule dates"],
     "ports/": ["Port positions and time zones from public sources; distances from this site's sea route network", "Public holiday data from the open-source python-holidays project (MIT licence)"],
+    "naval-ship-types/": ["English Wikipedia article of each ship class for length, displacement and crew (rounded; checked December 2026)", "Photos: Wikimedia Commons, each shown with the author and licence that Commons reports"],
     "warship-builder/": ["J. Holtrop, G.G.J. Mennen, An approximate power prediction method, International Shipbuilding Progress (1982), and Holtrop (1984)", "IMO 2008 Intact Stability Code, Part A, general criteria"],
 }
 SRC_T = {"en": ("Sources and checks", "This tool follows:", "Written and checked by the NavalTool editor, a naval architecture graduate, against the worked examples in these sources. Last reviewed: {d}.", "How we build and check tools", "Report a mistake"),
