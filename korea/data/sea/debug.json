@@ -1,25 +1,25 @@
 {
- "updated": "2026-12-22 09:58 KST",
+ "updated": "2026-12-22 11:52 KST",
  "errors": [],
  "samples": {
   "wave": [
    {
     "baseDate": "20261222",
-    "baseTime": "0800",
+    "baseTime": "1100",
     "category": "WAV",
     "fcstDate": "20261222",
-    "fcstTime": "0900",
-    "fcstValue": "1",
+    "fcstTime": "1200",
+    "fcstValue": "0.5",
     "nx": 114,
     "ny": 114
    },
    {
     "baseDate": "20261222",
-    "baseTime": "0800",
+    "baseTime": "1100",
     "category": "WAV",
     "fcstDate": "20261222",
-    "fcstTime": "1000",
-    "fcstValue": "1",
+    "fcstTime": "1300",
+    "fcstValue": "0.5",
     "nx": 114,
     "ny": 114
    }
