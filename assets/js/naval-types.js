@@ -236,10 +236,10 @@
     return (PH[title] = fetch(API + 'redirects=1&prop=pageimages&piprop=name|thumbnail&pithumbsize=960&pilicense=free&titles=' + encodeURIComponent(title)).then((r) => r.json()).then((j) => {
       const pg = j && j.query && j.query.pages && j.query.pages[0];
       if (!pg || !pg.thumbnail || !pg.pageimage) return null;
-      return fetch(API + 'prop=imageinfo&iiprop=extmetadata|url&iiextmetadatafilter=Artist|LicenseShortName|Credit&titles=' + encodeURIComponent('File:' + pg.pageimage)).then((r) => r.json()).then((k) => {
+      return fetch(API + 'prop=imageinfo&iiprop=extmetadata|url&iiextmetadatafilter=Artist|LicenseShortName&titles=' + encodeURIComponent('File:' + pg.pageimage)).then((r) => r.json()).then((k) => {
         const fp = k && k.query && k.query.pages && k.query.pages[0], ii = fp && fp.imageinfo && fp.imageinfo[0], m = ii && ii.extmetadata;
         if (!ii || !m || fp.imagerepository !== 'shared' || !m.LicenseShortName) return null; // only files hosted on Commons with a stated licence
-        const artist = plain((m.Artist && m.Artist.value) || (m.Credit && m.Credit.value) || '').slice(0, 90);
+        const artist = plain((m.Artist && m.Artist.value) || '').slice(0, 90);
         return { src: pg.thumbnail.source, w: pg.thumbnail.width, h: pg.thumbnail.height, artist, lic: plain(m.LicenseShortName.value), page: ii.descriptionurl };
       });
     }).catch(() => null));
@@ -249,9 +249,9 @@
     box.innerHTML = `<p class="hint">${T.loading}</p>`;
     photo(e[6]).then((p) => {
       if (key !== cur + ':' + exi || !$('ntPhoto')) return;
-      if (!p || !/^https:\/\/upload\.wikimedia\.org\//.test(p.src)) { box.innerHTML = `<p class="hint">${T.noPhoto}</p>`; return; }
+      if (!p || !/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(p.src)) { box.innerHTML = `<p class="hint">${T.noPhoto}</p>`; return; }
       box.innerHTML = `<figure class="nt-fig"><img src="${esc(p.src)}" width="${+p.w || 960}" height="${+p.h || 640}" alt="${esc((ko ? e[1] : e[0]) + ' · ' + t.n)}" loading="lazy" decoding="async">`
-        + `<figcaption>${T.photoBy}: ${esc(p.artist || '?')} · ${esc(p.lic)} · <a href="${esc(p.page)}" target="_blank" rel="noopener">${T.via}</a></figcaption></figure>`;
+        + `<figcaption>${T.photoBy}: ${p.artist ? esc(p.artist) + ' · ' : ''}${esc(p.lic)} · <a href="${esc(p.page)}" target="_blank" rel="noopener">${T.via}</a></figcaption></figure>`;
       const img = box.querySelector('img'); img.addEventListener('error', () => { box.innerHTML = `<p class="hint">${T.noPhoto}</p>`; });
     });
   }
@@ -283,6 +283,7 @@
     $('ntOut').innerHTML = h;
     $('ntScale').innerHTML = lineup(cur);
     document.querySelectorAll('#ntPick button').forEach((b) => b.classList.toggle('on', b.dataset.id === cur));
+    { const row = $('ntPick'), on = row.querySelector('button.on'); if (on && row.scrollWidth > row.clientWidth) row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2; } // phones: keep the chosen chip in view
     $('ntCmp').value = cmp;
     save(); showPhoto();
   }
@@ -290,7 +291,7 @@
 
   // ---- pickers ----
   $('ntPick').innerHTML = Object.keys(GROUPS).map((g) => `<div class="pick-g"><span class="hint"><i class="nt-dot" style="background:${GROUPS[g][2]}"></i>${GROUPS[g][ko ? 1 : 0]}</span><div class="chips">`
-    + TYPES.filter((t) => t.g === g).map((t) => `<button type="button" data-id="${t.id}">${esc(t.n)}</button>`).join('') + '</div></div>').join('');
+    + TYPES.filter((t) => t.g === g).map((t) => `<button type="button" data-id="${t.id}" style="--c:${GROUPS[g][2]}">${esc(t.n)}</button>`).join('') + '</div></div>').join('');
   $('ntPick').addEventListener('click', (e) => { const b = e.target.closest('button[data-id]'); if (b) { pick(b.dataset.id, true); toResult(); } });
   $('ntCmp').innerHTML = `<option value="">${T.cmpNone}</option>` + TYPES.map((t) => `<option value="${t.id}">${esc(t.n)}</option>`).join('');
   $('ntCmp').addEventListener('change', (e) => { cmp = e.target.value === cur ? '' : e.target.value; render(); });

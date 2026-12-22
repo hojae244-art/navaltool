@@ -1358,3 +1358,12 @@ footer.site .fgrid{grid-template-columns:1.4fr repeat(4,1fr)}
 .nt-row .nt-hit{fill:transparent}
 .nt-row:hover .nt-hit,.nt-row:focus-visible .nt-hit{fill:#eef3f8}
 .nt-row.on .nt-hit{fill:var(--sea-soft);stroke:var(--sea);stroke-width:1.5}
+@media (max-width:1099px){
+  /* phones and tablets: the 15 chips become one row you swipe, so the result starts higher on the screen */
+  #ntPick{display:flex;gap:6px;overflow-x:auto;margin-top:12px;padding-bottom:8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  #ntPick .pick-g,#ntPick .chips{display:contents}
+  #ntPick .pick-g>.hint{display:none}
+  #ntPick .chips button{flex:none;white-space:nowrap}
+  #ntPick .chips button::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px}
+  #ntPick .chips button.on::before{background:#fff}
+}
