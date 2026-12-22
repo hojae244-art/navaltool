@@ -292,7 +292,7 @@
   function tree(i) {
     const ks = kids(i); if (!ks.length) return '';
     const base = R[i][1] + 1, cap = 150;
-    const rows = ks.slice(0, cap).map((k) => `<button type="button" class="hs-tr" data-i="${k}" style="--d:${Math.min(6, R[k][1] - base)}"><span class="hs-tc">${esc(code(k))}</span><span class="hs-td">${esc(desc(k))}</span><span class="hs-trr">${gen(k) ? esc(rateTxt(gen(k))) : esc(units(k))}</span></button>`).join('');
+    const rows = ks.slice(0, cap).map((k) => `<button type="button" class="hs-tr" data-i="${k}" style="--d:${Math.min(6, R[k][1] - base)}"><span class="hs-tc">${esc(code(k))}</span><span class="hs-td">${esc(desc(k))}</span><span class="hs-trr${gen(k) ? '' : ' u'}">${gen(k) ? esc(rateTxt(gen(k))) : esc(units(k))}</span></button>`).join('');
     return `<h3 class="hs-h3">${T.under} <span class="hint">(${f(ks.length)})</span></h3><div class="hs-tree">${rows}</div>${ks.length > cap ? `<p class="hint">${T.more(cap)}</p>` : ''}`;
   }
   function specHtml(rr) {
