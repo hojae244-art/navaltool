@@ -8,7 +8,7 @@ on:
     - cron: "30 21 * * 1,4"   # Tuesday and Friday 06:30 KST
   workflow_dispatch: {}       # "Run workflow" button for a manual refresh
   push:
-    branches: [main, claude/hts-lookup]
+    branches: [main]
     paths: ["_build/make-hts.py", ".github/workflows/hts-data.yml"]
 
 permissions:
