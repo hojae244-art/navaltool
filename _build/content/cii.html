@@ -1,5 +1,5 @@
-<h1>CII Calculator: Carbon Intensity Rating A to E</h1>
-<p class="lead">Work out your ship's attained CII, the required CII for 2023 to 2030 and the A-E rating from a year of fuel and distance data. Shows how much CO2 or speed you need to cut to stay at C.</p>
+<h1>CII Calculator: Carbon Intensity Indicator Rating A to E</h1>
+<p class="lead">The Carbon Intensity Indicator (CII) is the IMO rule that grades cargo, ro-ro and cruise ships of 5,000 GT and above from A to E every year, by CO2 emitted per unit of transport work. Enter a year of fuel and distance to get your attained CII, the required CII for 2023 to 2030 and your rating, and see how much CO2 or speed you need to cut to stay at C.</p>
 <div class="tool split">
 <div class="card" id="form" data-live="calc">
 <div class="chips cii-ex" style="margin:0 0 12px"><span class="hint">Example ships (rough figures):</span><button type="button" data-cp="bulk,58000,69000,lfo:6100,mgo:330">Supramax bulk</button><button type="button" data-cp="bulk,180000,69000,lfo:9000,mgo:350">Capesize</button><button type="button" data-cp="tanker,50000,68000,lfo:6300,mgo:580">MR tanker</button><button type="button" data-cp="tanker,300000,66000,lfo:12600,mgo:1080">VLCC</button><button type="button" data-cp="container,22000,84000,lfo:7300,mgo:360">Feeder 1,700 TEU</button><button type="button" data-cp="container,145000,100000,lfo:22400,mgo:520">Container 13,000 TEU</button><button type="button" data-cp="pctc,60000,90000,lfo:9250,mgo:460">Car carrier 7,000 CEU</button><button type="button" data-cp="lng,82000,106000,lng:20300,mgo:600">LNG carrier 174k m³</button></div>
@@ -46,15 +46,23 @@
 <div class="card out-card"><div class="out-title"><h2>Result</h2><span class="live">Updates as you type</span></div><div id="out"></div></div>
 </div>
 <div class="ad-slot"></div>
-<h2>What is CII?</h2>
+<h2>What is the Carbon Intensity Indicator (CII)?</h2>
 <p>The Carbon Intensity Indicator is an IMO rule (MARPOL Annex VI, Regulation 28) for cargo, ro-ro and cruise ships of 5,000 GT and above. Every year the ship's operational carbon intensity is compared with a required value that gets stricter each year, and the ship gets a rating from A (best) to E.</p>
-<p><span class="f">Attained CII = CO2 emitted ÷ (capacity × distance sailed)</span>, in grams of CO2 per tonne-mile (or per GT-mile for passenger and vehicle carriers). CO2 is fuel burned × the fuel's carbon factor Cf, for example 3.114 for HFO and 3.206 for MGO.</p>
+<p><span class="f">Attained CII = CO2 emitted ÷ (capacity × distance sailed)</span>, in grams of CO2 per tonne-mile (or per GT-mile for passenger and vehicle carriers). For most cargo ships this metric is the AER (annual efficiency ratio), which uses deadweight as capacity. CO2 is fuel burned × the fuel's carbon factor Cf, for example 3.114 for HFO and 3.206 for MGO.</p>
 <h2>Required CII and reduction factors</h2>
 <p>The required CII is the 2019 reference line for the ship type, <span class="f">a × capacity<sup>−c</sup></span>, lowered by a reduction factor Z each year: 5% (2023), 7% (2024), 9% (2025), 11% (2026), then 13.625% (2027), 16.25% (2028), 18.875% (2029) and 21.5% (2030) under the 2025 amendment.</p>
 <h2>Rating boundaries</h2>
 <p>A, B, C, D and E bands are set by multiplying the required CII by four ship-type factors. For a bulk carrier these are 0.86, 0.94, 1.06 and 1.18: within 6% above the required value is still C. A ship rated D three years in a row, or E once, must add a corrective action plan to its SEEMP.</p>
 <h2>Plan ahead with the what-if panel</h2>
 <p>Step 3 compares today's operation with a change you are considering: slower steaming, a fuel saving from hull cleaning or an energy saving device, or moving part of the fuel to LNG, methanol or LPG. The chart then shows a second line and a second row of ratings, so you can see how many more years the ship stays at C. Under More options you can enter the ratings already received to see the year a corrective action plan would be needed.</p>
+<h2>Worked example</h2>
+<p>An 82,000 DWT bulk carrier sails 70,000 nm in 2026 and burns 7,500 t of heavy fuel oil (CO2 factor 3.114).</p>
+<ul>
+<li>CO2: 7,500 × 3.114 = 23,355 t. Attained CII = 23,355 × 10⁶ ÷ (82,000 × 70,000) = <b>4.07 g CO2 per tonne-mile</b>.</li>
+<li>Reference line for bulk carriers: 4,745 × 82,000<sup>−0.622</sup> = 4.17. With the 11% reduction for 2026 the required CII is <b>3.71</b>.</li>
+<li>Attained ÷ required = 1.10. The bulk carrier boundaries are 0.86, 0.94, 1.06 and 1.18, so 1.10 is a <b>D</b> rating.</li>
+<li>To reach C the ship needs 3.93 or less, about 3.4% less CO2 on the same work. On the same numbers the ratio rises to 1.13 in 2027 and 1.24 (E) in 2030, which is why the what-if panel matters.</li>
+</ul>
 <h2>Limits</h2>
 <ul>
 <li>This calculator gives the basic attained CII. Under More options you can subtract fuel (and distance) that is excluded under the correction factors and voyage adjustments of MEPC.355(78), but it does not work out those amounts for you (for example ice class, shuttle tankers, refrigerated containers, cargo heating, or ship-to-ship transfer).</li>

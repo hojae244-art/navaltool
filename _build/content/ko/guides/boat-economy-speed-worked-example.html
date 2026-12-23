@@ -1,0 +1,24 @@
+<h1>내 보트의 가장 경제적인 속력 찾기: 시험표로 따라 하는 계산</h1>
+<p class="lead">시간당 연료는 볼 숫자가 아니에요. 엔진 시험표를 갤런당 해리로 바꾸고, 가장 좋은 속력을 찾고, 3분의 1 규칙으로 항속 거리를 계획해 봐요.</p>
+<p class="meta">{{PUBDATE}} · 보트와 바다 여행</p>
+
+<h2>시험표</h2>
+<p>엔진 회사와 보트 잡지는 이런 시험표를 내요. 200마력 선외기, 80갤런 탱크를 단 24피트 활주형 보트예요.</p>
+<div class="tablewrap"><table>
+<tr><th>rpm</th><th>노트</th><th>갤런/시간</th><th>해리/갤런</th><th>80갤런 항속(해리)</th></tr>
+<tr><td>1,000</td><td>4</td><td>1.0</td><td>4.00</td><td>320</td></tr><tr><td>2,000</td><td>7</td><td>3.5</td><td>2.00</td><td>160</td></tr><tr><td>3,000</td><td>18</td><td>7.0</td><td>2.57</td><td>206</td></tr><tr><td>3,500</td><td>24</td><td>8.5</td><td>2.82</td><td>226</td></tr><tr><td>4,000</td><td>28</td><td>11.0</td><td>2.55</td><td>204</td></tr><tr><td>5,000</td><td>36</td><td>17.0</td><td>2.12</td><td>169</td></tr><tr><td>5,800</td><td>41</td><td>22.0</td><td>1.86</td><td>149</td></tr></table></div>
+<figure class="pfig"><svg viewBox="0 0 640 260" role="img" aria-label="rpm별 연비"><line x1="60" x2="620" y1="220.0" y2="220.0" stroke="#e6ecf3"/><text x="54" y="224.0" font-size="10" fill="#5b6b7f" text-anchor="end">0.00</text><line x1="60" x2="620" y1="172.5" y2="172.5" stroke="#e6ecf3"/><text x="54" y="176.5" font-size="10" fill="#5b6b7f" text-anchor="end">1.12</text><line x1="60" x2="620" y1="125.0" y2="125.0" stroke="#e6ecf3"/><text x="54" y="129.0" font-size="10" fill="#5b6b7f" text-anchor="end">2.25</text><line x1="60" x2="620" y1="77.5" y2="77.5" stroke="#e6ecf3"/><text x="54" y="81.5" font-size="10" fill="#5b6b7f" text-anchor="end">3.38</text><line x1="60" x2="620" y1="30.0" y2="30.0" stroke="#e6ecf3"/><text x="54" y="34.0" font-size="10" fill="#5b6b7f" text-anchor="end">4.50</text><rect x="72.0" y="51.1" width="53.0" height="168.9" rx="3" fill="#0e9aa7"/><text x="98.5" y="47.1" font-size="10.5" fill="#0b2545" text-anchor="middle">4.00</text><text x="100.0" y="236" font-size="12" fill="#0b2545" text-anchor="middle">1000</text><rect x="152.0" y="135.6" width="53.0" height="84.4" rx="3" fill="#0e9aa7"/><text x="178.5" y="131.6" font-size="10.5" fill="#0b2545" text-anchor="middle">2.00</text><text x="180.0" y="236" font-size="12" fill="#0b2545" text-anchor="middle">2000</text><rect x="232.0" y="111.5" width="53.0" height="108.5" rx="3" fill="#0e9aa7"/><text x="258.5" y="107.5" font-size="10.5" fill="#0b2545" text-anchor="middle">2.57</text><text x="260.0" y="236" font-size="12" fill="#0b2545" text-anchor="middle">3000</text><rect x="312.0" y="100.9" width="53.0" height="119.1" rx="3" fill="#0e9aa7"/><text x="338.5" y="96.9" font-size="10.5" fill="#0b2545" text-anchor="middle">2.82</text><text x="340.0" y="236" font-size="12" fill="#0b2545" text-anchor="middle">3500</text><rect x="392.0" y="112.3" width="53.0" height="107.7" rx="3" fill="#0e9aa7"/><text x="418.5" y="108.3" font-size="10.5" fill="#0b2545" text-anchor="middle">2.55</text><text x="420.0" y="236" font-size="12" fill="#0b2545" text-anchor="middle">4000</text><rect x="472.0" y="130.5" width="53.0" height="89.5" rx="3" fill="#0e9aa7"/><text x="498.5" y="126.5" font-size="10.5" fill="#0b2545" text-anchor="middle">2.12</text><text x="500.0" y="236" font-size="12" fill="#0b2545" text-anchor="middle">5000</text><rect x="552.0" y="141.5" width="53.0" height="78.5" rx="3" fill="#0e9aa7"/><text x="578.5" y="137.5" font-size="10.5" fill="#0b2545" text-anchor="middle">1.86</text><text x="580.0" y="236" font-size="12" fill="#0b2545" text-anchor="middle">5800</text><rect x="60" y="6" width="12" height="12" rx="2" fill="#0e9aa7"/><text x="76" y="16" font-size="11.5" fill="#0b2545">갤런당 해리(nmpg), 가로축 rpm</text></svg><figcaption>200마력 선외기를 단 24피트 활주형 보트의 예시 시험값. 고개(2,000 rpm)에서 연비가 떨어지고, 완전히 활주한 직후가 가장 좋아요.</figcaption></figure>
+<h2>세 단계로 읽기</h2>
+<ol><li><b>속력을 연료 소모로 나눠</b> 갤런당 해리를 구해요. 4노트 저속은 효율적으로 보이지만(4.0) 몇 시간이 걸려요.</li>
+<li><b>고개를 찾아요.</b> 2,000 rpm에서는 보트가 자기 선수파를 밀며 반쯤 활주하는 상태라 2.0으로 가장 나빠요.</li>
+<li><b>가장 좋은 지점을 찾아요.</b> 활주하고 나면 3,500 rpm, 24노트, 2.82에서 최고예요. 41노트 전속은 시간당 2.6배, 마일당 약 50% 더 써요.</li></ol>
+<h2>3분의 1 규칙으로 항속 계획</h2>
+<p>연료의 3분의 1은 가는 데, 3분의 1은 돌아오는 데 쓰고 3분의 1은 남겨요. 최적 속력에서 80 × 2.82 = 226해리이니 가장 먼 목적지는 약 <b>75해리</b>예요. 5,000 rpm으로 다니면 약 57해리로 줄어요.</p>
+<p>무게, 트림, 선체 오염, 맞바람 파도가 모두 곡선을 바꾸니 내 보트로 시험해 보세요. rpm마다 1분씩 달리며 GPS로 속력을, 엔진 화면으로 연료 소모를 읽으면 돼요.</p>
+<div class="callout"><b>내 보트 숫자로.</b> <a href="{{P}}ko/boat-fuel/">보트 연료·항속 계산기</a>가 엔진과 선체로 연료 소모, 항속 거리, 선체 속도를 추정해요.</div>
+<h2>운영자의 한마디</h2>
+<p>가장 느린 속력이 가장 효율적일 줄 알았는데 고개에서 연비가 떨어지는 게 의외였어요. 수업에서 배운 저항 곡선이 연료계에 그대로 나타나는 좋은 예예요.</p>
+<p class="hint">특정 엔진 시험이 아닌 예시 자료예요. 날씨가 나쁘면 3분의 1보다 더 여유를 두세요.</p>
+<h2>출처</h2>
+<ul class="sources"><li>선외기 성능 자료와 보트 시험 기사 형식을 참고</li>
+<li>3분의 1 규칙: 일반적인 보트 안전 지침(예: 미국 해안경비대 보조대 교육)</li></ul>

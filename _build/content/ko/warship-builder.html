@@ -6,6 +6,8 @@
 <div class="wb-views"><button type="button" data-view="hero">3/4</button><button type="button" data-view="side">측면</button><button type="button" data-view="bow">선수</button><button type="button" data-view="stern">선미</button><button type="button" data-view="top">위</button><button type="button" data-view="low">낮게</button></div>
 <div class="wb-acts"><button type="button" id="photo">사진 모드</button><button type="button" id="png">PNG 저장</button><button type="button" id="opts" class="wb-optbtn" aria-label="장면 설정">⚙</button><button type="button" id="full" aria-label="전체 화면">⛶</button></div>
 </div>
+<div class="wb-chalbar" id="chalBar" hidden></div>
+<div class="wb-sel" id="sel" hidden><b></b><span><button type="button" id="selAft">◀ 뒤로</button><button type="button" id="selFwd">앞으로 ▶</button><button type="button" id="selReset">원래 자리</button><button type="button" id="selClose" aria-label="close">✕</button></span></div>
 <div class="wb-bottom">
 <div class="wb-badge" id="badge"></div>
 <div class="wb-sliders">
@@ -23,6 +25,10 @@
 <div class="card" id="form">
 <div class="wb-pane on" data-pane="1"><div class="step"><i>1</i><span>기본 설계 고르기</span></div>
 <div class="chips" id="presets"></div>
+<h3 class="wb-sub">요구 조건으로 크기 찾기</h3>
+<div id="sizer"><p class="hint" id="szInfo"></p><button type="button" id="szGo">크기 찾기</button><div id="szOut"></div></div>
+<h3 class="wb-sub">설계 도전 과제</h3>
+<div id="chal"></div>
 </div>
 <div class="wb-pane" data-pane="2"><div class="step"><i>2</i><span>선체</span></div>
 <div class="grid">
@@ -34,6 +40,11 @@
 <div><label for="name">함명</label><input id="name" maxlength="24"></div>
 <div><label for="num">선체 번호</label><input id="num" maxlength="4"></div>
 </div>
+<div class="wb-lnhead"><h3 class="wb-sub">선형</h3><button type="button" class="ghost" id="linesReset">선형 처음으로</button></div>
+<p class="hint" id="formHint">형상 계수를 정하면 매끈한 선형이 자동으로 만들어집니다. 일부만 바꾸고 싶으면 점을 끌어 보세요. 그 주변이 부드럽게 따라오고, 나머지 선형이 다시 맞춰져서 Cp·LCB·Cwp는 정한 값 그대로 남습니다. 결과 탭에서 자동 선형과 비교합니다.</p>
+<div id="legacyNote" class="wb-legacy" hidden><span>예전에 손으로 그리던 방식으로 저장된 링크라 그때 모습 그대로 열었어요.</span> <button type="button" class="ghost" id="toForm">자동 생성 선형으로 바꾸기</button></div>
+<div id="hullform" class="wb-lines"></div>
+<div id="lines" class="wb-lines" hidden></div>
 </div>
 <div class="wb-pane" data-pane="3"><div class="step"><i>3</i><span>속력과 항속 거리</span></div>
 <div class="grid">
@@ -45,8 +56,9 @@
 <label class="ck" style="margin-top:10px"><input type="checkbox" id="crewless"> 무인 (승조원 없음)</label>
 </div>
 <div class="wb-pane" data-pane="4"><div class="step"><i>4</i><span>무장과 센서</span></div>
+<p class="hint wb-dragtip">팁: 3D 화면에서 무장을 끌면 앞뒤로 옮길 수 있습니다. 빨간 상자는 다른 것과 겹친 곳입니다.</p>
 <div id="slots" class="wb-slots"></div>
-<div class="actions"><button class="ghost" id="share" type="button">이 함정 링크 복사</button></div>
+<div class="actions"><button class="ghost" id="share" type="button">이 함정 링크 복사</button><button class="ghost" id="autoArr" type="button">자동 배치</button></div>
 </div>
 </div>
 <div class="wb-pane" data-pane="5"><div class="card out-card"><div class="out-title"><h2>내 함정</h2><span class="live">만드는 대로 바로 계산</span></div><div id="out"></div></div></div>
@@ -56,12 +68,13 @@
 <h2>계산 방법</h2>
 <p>도면이 나오기 전에 조선 엔지니어가 하는 개념 설계 수준의 빠른 추정입니다. 모든 숫자는 여러분이 만든 선체와 장비에서 나옵니다.</p>
 <ul>
-<li><b>선체와 유체정역학:</b> 길이, 폭, 깊이로 선체 곡면을 만들고, 단면별로 수면 아래 부피를 적분해 부력과 무게가 같아지는 흘수를 찾습니다. KB, BM, 수선면도 같은 적분에서 나옵니다.</li>
+<li><b>선형:</b> 수면 아래 선체는 매끈한 곡선 세 개로 만듭니다. 단면적 곡선(Cp와 LCB로 정해짐), 설계 수선(Cwp, 입사각, 트랜섬 폭), 용골 옆모습(트랜섬 잠김 깊이와 선수 밑 곡선)입니다. 단면마다 그 폭과 깊이 안에 정확히 그 면적을 담는 모양을 고르는데, 중앙부는 둥근 빌지, 선수 쪽은 V자가 됩니다. 수선 위는 갑판 끝까지 플레어로 벌어집니다. 설계 수선은 배가 실제로 뜨는 흘수에 맞추므로, 정한 계수가 그대로 나옵니다. 점을 끌면 그 자리에 부드러운 국부 변화가 더해지고, 나머지 곡선을 다시 풀어 계수를 지킵니다.</li>
+<li><b>유체정역학:</b> 단면별로 수면 아래 부피를 적분해 부력과 무게가 같아지는 흘수를 찾습니다. KB, BM, 수선면도 같은 적분에서 나옵니다.</li>
 <li><b>중량:</b> 선체 구조와 의장은 길이 × 폭 × 깊이에 비례(55 m 이상은 강선, 소형선과 다동선은 알루미늄), 기관은 설치 출력에 비례하고, 여기에 무장·센서, 승조원, 연료, 8% 여유를 더합니다.</li>
-<li><b>마력:</b> ITTC-1957 마찰 저항선과 형상 계수, 프루드 수와 세장비에 따른 조파 저항 경험식을 씁니다. 설치 출력에는 15% 여유가 들어 있습니다.</li>
-<li><b>복원성:</b> GM = KB + BM − KG. KG는 모든 중량 그룹과 장비 높이를 합해 구하고 여유를 더합니다.</li>
-<li><b>연료:</b> 원하는 항속 거리에 대해 순항 출력과 선내 전력 × 연료 소비율 × 항해 시간, 그리고 예비 10%.</li>
-</ul>
+<li><b>마력:</b> 단동선은 Holtrop–Mennen 방법(Holtrop &amp; Mennen 1982, Holtrop 1984)을 씁니다. 주형계수, 부심 위치, 입사각, 트랜섬을 통해 선형이 저항에 반영됩니다. 프루드 수 0.55를 넘으면 고속 경험식으로 이어 붙이고, 다동선은 경험식을 씁니다. 설치 출력에는 15% 여유가 들어 있습니다.</li>
+<li><b>복원성:</b> GM = KB + BM − KG. KG는 모든 중량 그룹과 장비 높이를 합해 구하고 여유를 더합니다. 복원력 곡선(GZ)은 배수량을 유지한 채 단면별로 선체를 기울여 구하고, IMO 2008 비손상 복원성 코드 일반 기준과 비교합니다(다동선은 HSC 코드처럼 최대 GZ 각도 10°).</li>
+<li><b>연료:</b> 원하는 항속 거리에 대해 순항 출력과 선내 전력 × 연료 소비율 × 항해 시간, 그리고 예비 10%.</li><li><b>횡동요 주기:</b> T = 2·C·B / √GM, C는 IMO 기상 기준식.</li><li><b>크기 찾기:</b> 세 가지 비율로 길이·폭·깊이를 바꿔 가며, 내 속력·항속·장비로 모든 점검을 통과하는 가장 작은 배를 찾습니다.</li>
+<li>선체 탭의 "속력에 맞추기"를 누르면 내 프루드 수에 보통 잘 맞는 Cp와 LCB로 바꿔 줍니다. Cp를 낮추고 입사각을 줄이면 고속 마력이 줄지만 배수량과 갑판 면적도 줄어듭니다.</li><li>첫 탭의 도전 과제에 도전하고, 최고 기록을 저장해 친구에게 링크를 보내 보세요.</li></ul>
 <h2>좋은 설계를 위한 팁</h2>
 <ul>
 <li>날씬한 선체(길이가 폭의 약 8배)는 빠르고, 넓은 선체는 안정적입니다. 대부분의 호위함과 구축함은 L/B가 7.5~9입니다.</li>
@@ -70,4 +83,4 @@
 <li>사진 모드에서 해 높이를 5°로 낮추면 노을 장면이 됩니다. PNG로 저장해 보세요.</li>
 </ul>
 <p class="hint">이 도구의 설계, 장비, 수치는 모두 일반적인 가상 값이며 실제 함정, 제품, 해군을 나타내지 않습니다.</p>
-<script src="{{P}}assets/js/warship.bundle.js" defer></script>
+<script src="{{P}}assets/js/warship.bundle.js?v=rl1" defer></script>

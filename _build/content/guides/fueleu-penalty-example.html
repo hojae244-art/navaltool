@@ -1,0 +1,31 @@
+<h1>FuelEU Maritime Penalty for One Ship and One Year: A Worked Example</h1>
+<p class="lead">FuelEU does not tax tonnes of CO2 like the ETS. It caps the greenhouse gas intensity of the energy a ship uses and fines the shortfall. Here is how the penalty is worked out for a ship burning plain VLSFO.</p>
+<p class="meta">Published {{PUBDATE}} · Weekly worked example</p>
+<h2>The limit</h2>
+<p>The reference is <b>91.16 gCO2e per MJ</b>. Ships must stay 2% below it from 2025 (89.34), 6% from 2030, 14.5% from 2035, 31% from 2040, 62% from 2045 and 80% from 2050. The intensity is counted <b>well to wake</b>: emissions from producing the fuel as well as burning it.</p>
+<figure class="pfig"><svg viewBox="0 0 640 240" role="img" aria-label="FuelEU GHG intensity limit"><line x1="50" x2="620" y1="206.0" y2="206.0" stroke="#e6ecf3"/><text x="44" y="210.0" font-size="10" fill="#5b6b7f" text-anchor="end">30.0</text><line x1="50" x2="620" y1="159.5" y2="159.5" stroke="#e6ecf3"/><text x="44" y="163.5" font-size="10" fill="#5b6b7f" text-anchor="end">47.5</text><line x1="50" x2="620" y1="113.0" y2="113.0" stroke="#e6ecf3"/><text x="44" y="117.0" font-size="10" fill="#5b6b7f" text-anchor="end">65.0</text><line x1="50" x2="620" y1="66.5" y2="66.5" stroke="#e6ecf3"/><text x="44" y="70.5" font-size="10" fill="#5b6b7f" text-anchor="end">82.5</text><line x1="50" x2="620" y1="20.0" y2="20.0" stroke="#e6ecf3"/><text x="44" y="24.0" font-size="10" fill="#5b6b7f" text-anchor="end">100.0</text><text x="53.0" y="62.3" font-size="10.5" fill="#0e9aa7">89.3</text><text x="167.0" y="72.0" font-size="10.5" fill="#0e9aa7">85.7</text><text x="281.0" y="92.6" font-size="10.5" fill="#0e9aa7">77.9</text><text x="395.0" y="132.6" font-size="10.5" fill="#0e9aa7">62.9</text><text x="509.0" y="207.7" font-size="10.5" fill="#0e9aa7">34.6</text><path d="M50.0,48.3 L164.0,48.3 L164.0,58.0 L278.0,58.0 L278.0,78.6 L392.0,78.6 L392.0,118.6 L506.0,118.6 L506.0,193.7 L620.0,193.7 " fill="none" stroke="#0e9aa7" stroke-width="2.5"/><line x1="50" x2="620" y1="42.9" y2="42.9" stroke="#c62828" stroke-width="2" stroke-dasharray="6 4"/><text x="620" y="36.9" font-size="11" fill="#c62828" text-anchor="end">Plain VLSFO 91.4</text><text x="50.0" y="228" font-size="10.5" fill="#5b6b7f" text-anchor="middle">2025</text><text x="164.0" y="228" font-size="10.5" fill="#5b6b7f" text-anchor="middle">2030</text><text x="278.0" y="228" font-size="10.5" fill="#5b6b7f" text-anchor="middle">2035</text><text x="392.0" y="228" font-size="10.5" fill="#5b6b7f" text-anchor="middle">2040</text><text x="506.0" y="228" font-size="10.5" fill="#5b6b7f" text-anchor="middle">2045</text></svg><figcaption>FuelEU limit on well-to-wake GHG intensity (gCO2e/MJ) against plain VLSFO. From 2025 the fuel is already just over the line.</figcaption></figure>
+<h2>Step 1: the fuel's intensity</h2>
+<p>For VLSFO the regulation's default values give about 13.2 g/MJ well to tank, plus the combustion part: (3.151 t CO2 + methane and nitrous oxide in CO2 equivalent) per tonne ÷ 41,000 MJ per tonne ≈ 78.2 g/MJ. Total <b>≈ 91.4 gCO2e/MJ</b>, just over the 2025 limit of 89.34.</p>
+<h2>Step 2: the energy in scope</h2>
+<p>The ship burns 10,000 t of VLSFO a year; half of it is on voyages that count (EU to EU and at berth at 100%, into and out of the EU at 50%). Energy in scope: 5,000 t × 41,000 MJ/t = <b>205 million MJ</b>.</p>
+<h2>Step 3: the compliance balance</h2>
+<p><span class="f">Compliance balance = (limit − actual) × energy = (89.34 − 91.39) × 205,000,000 = −421 t CO2e</span></p>
+<h2>Step 4: the penalty</h2>
+<p>The penalty converts the deficit into tonnes of VLSFO-equivalent energy and charges EUR 2,400 for each:</p>
+<p><span class="f">Penalty = 421,000,000 g ÷ (91.39 × 41,000) × 2,400 = 112 t × 2,400 ≈ EUR 270,000</span></p>
+<p>With the same fuel the bill climbs to about <b>EUR 750,000 in 2030</b> and <b>EUR 1.8 million in 2035</b>.</p>
+<h2>How ships avoid paying it</h2>
+<ul>
+<li><b>Blend biofuel.</b> A certified biofuel at around 20 g/MJ makes up the gap at roughly <b>3% of the energy</b> in 2025-2029.</li>
+<li><b>Pool.</b> A ship with a surplus (LNG, biofuel, wind-assisted) can be pooled with ships in deficit, and pooling surplus is now a traded service.</li>
+<li><b>Bank and borrow.</b> A surplus can be banked for later years; a small deficit can be borrowed once from the next year, with a 10% surcharge.</li>
+</ul>
+<div class="callout"><b>Check a voyage.</b> The <a href="{{P}}voyage-carbon/">Voyage Carbon Cost calculator</a> shows the FuelEU balance and penalty next to the EU ETS and CII for one voyage and any fuel.</div>
+<h2>From the editor</h2>
+<p>What I like about working the formula through is that it explains the market: a penalty of EUR 2,400 per tonne of fuel-equivalent sets a ceiling on what anyone will pay for a pooling surplus.</p>
+<p class="hint">Default emission factors are used; certified actual values can differ. Not legal advice.</p>
+<h2>Sources</h2>
+<ul class="sources">
+<li>Regulation (EU) 2023/1805 (FuelEU Maritime), Articles 4, 20, 21, 23 and Annexes I, II and IV.</li>
+<li>Annex II default well-to-tank and tank-to-wake factors for fossil fuels.</li>
+</ul>

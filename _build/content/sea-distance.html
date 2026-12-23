@@ -1,5 +1,5 @@
-<h1>Sea Distance Calculator</h1>
-<p class="lead">Distance between ports in nautical miles, sailing time at any speed and your estimated arrival. Compare Suez, Panama and Cape of Good Hope routes, add stops and share the result.</p>
+<h1>Sea Distance Calculator: Port to Port Distances and Sea Routes</h1>
+<p class="lead">Find the sea distance between ports in nautical miles and km, the sea route a ship would take, sailing time at any speed and your ETA. Compare Suez, Panama and Cape of Good Hope routes, add stops and share the result. It works as a marine distance calculator for cargo ships, tankers, yachts or any vessel, and the sea distance table below lists 145 major port pairs.</p>
 <div class="tool split">
 <div class="card" id="sdForm">
 <datalist id="portlist"></datalist>
@@ -29,13 +29,20 @@
 <div class="card out-card"><div class="out-title"><h2>Result</h2><span class="live">Updates as you type</span></div><div id="out"></div></div>
 </div>
 <div class="ad-slot"></div>
-<h2>Popular routes</h2>
-<p class="hint">Distance, sailing days at every speed and the Suez, Panama and Cape options for the routes people ask about most.</p>
+<h2>Sea distance table: distances between major ports</h2>
+<p class="hint">Sea distances between 145 popular port pairs in nautical miles and km, with sailing days at 14 knots and the canal or cape on the shortest sea route. Tap a destination for sailing time at every speed, the route map and the Suez, Panama and Cape options.</p>
 {{ROUTEDIR}}
 <h2>How the distance is calculated</h2>
-<p>Ships cannot sail in a straight line on a map. The calculator finds the shortest path through a network of about 150 ports and 60 ocean waypoints at straits, canals and capes (Singapore Strait, Suez, Gibraltar, Dover, Panama, the Cape of Good Hope and others). Each leg is a great circle, the shortest line on the globe, bent around coastlines where needed (coastlines from Natural Earth). Sailing time is <span class="f">distance ÷ (speed × 24)</span> days, plus the weather margin, canal transit and waiting time (default 1 day for Suez, 1.5 days for Panama) and any port time you add for stops. The arrival estimate does not include time in the load or discharge port.</p>
+<p>Ships cannot sail in a straight line on a map. The calculator finds the shortest path through a network of about 150 ports and 60 ocean waypoints at straits, canals and capes (Singapore Strait, Suez, Gibraltar, Dover, Panama, the Cape of Good Hope and others). Each leg is a great circle, the shortest line on the globe, bent around coastlines where needed (coastlines from Natural Earth). Ports that lie close to each other are joined by a direct sea track, so a short hop such as Seattle to Tacoma is not sent out to an ocean waypoint and back. Sailing time is <span class="f">distance ÷ (speed × 24)</span> days, plus the weather margin, canal transit and waiting time (default 1 day for Suez, 1.5 days for Panama) and any port time you add for stops. The arrival estimate does not include time in the load or discharge port.</p>
 <h2>Nautical miles and knots</h2>
 <p>One nautical mile is exactly 1,852 m, roughly one minute of latitude. A knot is one nautical mile per hour, so a ship at 14 knots covers 336 nm a day. Container ships typically sail at 14-20 knots, bulk carriers and tankers at 11-14 knots, and many ships slow steam below their design speed to save fuel.</p>
+<h2>Worked example</h2>
+<p>A container ship leaves Shanghai for Rotterdam and plans to sail at 14 knots.</p>
+<ul>
+<li>Distance via the Suez Canal: <b>10,753 nm</b> (19,915 km). Sailing time: 10,753 ÷ (14 × 24) = <b>32.0 days</b>, before canal waiting and weather margin.</li>
+<li>At 12 knots the same passage takes 37.3 days: 5.3 days longer, but with roughly a quarter less fuel per mile.</li>
+<li>Around the Cape of Good Hope it is 14,735 nm, 3,982 nm further, or <b>43.9 days</b> at 14 knots. That 12-day difference is what shipping lines weighed when Red Sea attacks pushed them round the Cape in 2024.</li>
+</ul>
 <h2>FAQ</h2>
 <p><b>How accurate is it?</b><br>Usually within a few percent of commercial distance tables. Real passages follow traffic separation schemes, pilot stations and weather routing, so treat the result as a planning estimate, not a navigational route.</p>
 <p><b>Can I use my own position?</b><br>Yes. Type coordinates like <code>35.1, 129.0</code> (latitude, longitude) in any port box.</p>

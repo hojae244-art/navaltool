@@ -2,6 +2,36 @@
 // Ship axes: x forward from the transom (0) to the bow (L), y to starboard, z up from the baseline.
 // Three.js axes: X = ship x, Y = ship z (up), Z = ship y.
 import * as THREE from 'three';
+import { makeFormPart } from './form.js';
+
+// Stations of the drawn waterline, as a fraction of the length from the transom to the stem.
+export const PLAN_U = [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9];
+export const LINE_KEYS = ['rake', 'cut', 'sheer', 'flare', 'qAft', 'qMid', 'qFwd'];
+
+// Monotone cubic interpolation (Fritsch–Carlson): no overshoot between the points the user drags.
+function monotone(xs, ys) {
+  const n = xs.length, dk = [], m = new Array(n);
+  for (let i = 0; i < n - 1; i++) dk.push((ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]));
+  m[0] = dk[0]; m[n - 1] = dk[n - 2];
+  for (let i = 1; i < n - 1; i++) m[i] = dk[i - 1] * dk[i] <= 0 ? 0 : (dk[i - 1] + dk[i]) / 2;
+  for (let i = 0; i < n - 1; i++) {
+    if (dk[i] === 0) { m[i] = m[i + 1] = 0; continue; }
+    const a = m[i] / dk[i], b = m[i + 1] / dk[i], h = a * a + b * b;
+    if (h > 9) { const t = 3 / Math.sqrt(h); m[i] = t * a * dk[i]; m[i + 1] = t * b * dk[i]; }
+  }
+  return (x) => {
+    if (x <= xs[0]) return ys[0];
+    if (x >= xs[n - 1]) return ys[n - 1];
+    let i = 0; while (x > xs[i + 1]) i++;
+    const h = xs[i + 1] - xs[i], t = (x - xs[i]) / h, t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * ys[i] + (t3 - 2 * t2 + t) * h * m[i] + (-2 * t3 + 3 * t2) * ys[i + 1] + (t3 - t2) * h * m[i + 1];
+  };
+}
+
+// The standard waterline of a part, sampled at PLAN_U (used to start the drawing).
+export function standardPlan(tw) {
+  return PLAN_U.map((uf) => (uf < 0.4 ? tw + (1 - tw) * Math.sin((Math.PI / 2) * (uf / 0.4)) : uf < 0.56 ? 1 : Math.pow(Math.cos((Math.PI / 2) * ((uf - 0.56) / 0.44)), 0.95)));
+}
 
 // A demihull ("part"): length L, max beam b, depth D, placed at (x0, y0, z0).
 export function makePart(o) {
@@ -10,6 +40,8 @@ export function makePart(o) {
   const deckH = (u) => D * (1 + p.sheer * Math.pow(Math.max(0, (u - 0.5) / 0.5), 2));
   const keel = (u) => (u < 0.14 ? D * 0.4 * p.cut * Math.pow(1 - u / 0.14, 1.6) : 0);
   const Dbow = deckH(1);
+  // optional drawn waterline: half-breadth fractions at PLAN_U (the bow point at 1 is always 0)
+  const planFn = Array.isArray(p.plan) && p.plan.length === PLAN_U.length ? monotone([...PLAN_U, 1], [...p.plan.map((v) => Math.min(1, Math.max(0, v))), 0]) : null;
   // x of the stem at height z (raked bow)
   const stemX = (z) => L - p.rake * Dbow * Math.max(0, 1 - z / Dbow);
   function hb(x, z) {
@@ -21,7 +53,8 @@ export function makePart(o) {
     // plan shape
     const kz0 = keel(0), twz = p.tw * Math.sqrt(Math.min(1, Math.max(0, (z - kz0) / (0.35 * D))));
     let plan;
-    if (uf < 0.4) plan = twz + (1 - twz) * Math.sin((Math.PI / 2) * (uf / 0.4));
+    if (planFn) plan = Math.max(0, planFn(uf) - (p.tw - twz) * Math.max(0, 1 - uf / 0.4));
+    else if (uf < 0.4) plan = twz + (1 - twz) * Math.sin((Math.PI / 2) * (uf / 0.4));
     else if (uf < 0.56) plan = 1;
     else plan = Math.pow(Math.cos((Math.PI / 2) * ((uf - 0.56) / 0.44)), 0.95);
     // section shape: round bilge amidships, V forward, flatter aft
@@ -36,9 +69,39 @@ export function makePart(o) {
 }
 
 // Build the parts for a hull family. L overall length, B overall beam, D depth.
-export function buildParts(kind, L, B, D) {
+// Default shape parameters of the main hull for a family and length (what the line drawing starts from).
+export function standardLines(kind, L) {
+  const p = Object.assign({ tw: 0.78, rake: 0.9, sheer: 0.16, flare: 0.22, qMid: 6, qFwd: 1.3, qAft: 3, cut: 0.45 },
+    L < 50 ? { tw: 0.9, rake: 0.7, sheer: 0.12, flare: 0.15, qMid: 4, qFwd: 1.5, qAft: 2.2, cut: 0.2 } : {},
+    kind === 'cat' ? { qMid: 3, qAft: 2, tw: 0.75 } : kind === 'tri' ? { qMid: 3.2, qAft: 2.2, tw: 0.7, rake: 0.4 } : {});
+  return { plan: standardPlan(p.tw), rake: p.rake, cut: p.cut, sheer: p.sheer, flare: p.flare, qAft: p.qAft, qMid: p.qMid, qFwd: p.qFwd };
+}
+
+// form: { F, Td } builds the main hull(s) from form parameters (form.js); otherwise the older drawn-line hull is used,
+// so links saved before the form hull existed open exactly as they were.
+export function buildParts(kind, L, B, D, lines, form) {
+  if (form && form.F) {
+    const fp = (o) => makeFormPart({ L, D, Td: form.Td, F: form.F, ...o });
+    if (kind === 'cat') { const bh = B * 0.3, off = B / 2 - bh / 2; return [fp({ b: bh, y0: -off }), fp({ b: bh, y0: off })]; }
+    if (kind === 'tri') { const pr = buildParts(kind, L, B, D); pr[0] = fp({ b: Math.min(B * 0.4, L / 8) }); return pr; }
+    return [fp({ b: B })];
+  }
   const small = L < 50;
   const base = small ? { tw: 0.9, rake: 0.7, sheer: 0.12, flare: 0.15, qMid: 4, qFwd: 1.5, qAft: 2.2, cut: 0.2 } : {};
+  // drawn lines override the main hull(s); the trimaran's outriggers keep their own shape
+  const ln = lines && Array.isArray(lines.plan) ? Object.assign({ plan: lines.plan, tw: lines.plan[0] }, ...LINE_KEYS.filter((k) => isFinite(lines[k])).map((k) => ({ [k]: +lines[k] }))) : {};
+  if (lines && Array.isArray(lines.plan)) {
+    if (kind === 'cat') {
+      const bh = B * 0.3, off = B / 2 - bh / 2;
+      return [-1, 1].map((s) => makePart({ ...base, L, b: bh, D, y0: s * off, qMid: 3, qAft: 2, tw: 0.75, ...ln }));
+    }
+    if (kind === 'tri') {
+      const pr = buildParts(kind, L, B, D);
+      pr[0] = makePart({ ...base, L, b: Math.min(B * 0.4, L / 8), D, qMid: 3.2, qAft: 2.2, tw: 0.7, rake: 0.4, ...ln });
+      return pr;
+    }
+    return [makePart({ ...base, L, b: B, D, ...ln })];
+  }
   if (kind === 'cat') {
     const bh = B * 0.3;
     const off = B / 2 - bh / 2;
@@ -57,10 +120,10 @@ export function buildParts(kind, L, B, D) {
 }
 
 // Hydrostatics at draught T (measured from the main hull baseline).
-export function hydro(parts, T) {
+export function hydro(parts, T, NX = 70, NZ = 36) {
   let V = 0, Mz = 0, Mx = 0, Awp = 0, It = 0, Il = 0, S = 0, LwlMax = 0, BwlMax = 0, xa = 1e9, xf = -1e9;
   for (const p of parts) {
-    const nx = 70, nz = 36, dx = p.L / nx, Tl = T - p.z0;
+    const nx = NX, nz = NZ, dx = p.L / nx, Tl = T - p.z0;
     if (Tl <= 0) continue;
     let aw = 0, mxw = 0, ixx = 0, ixl = 0;
     let lwlA = 1e9, lwlF = -1e9, bmax = 0;
@@ -83,14 +146,15 @@ export function hydro(parts, T) {
       ixl += 2 * yw * dx * Math.pow(p.x0 + x, 2);
     }
     Awp += aw; It += ixx; Il += ixl; Mx += 0;
-    if (lwlF > lwlA) { LwlMax = Math.max(LwlMax, lwlF - lwlA + dx); xa = Math.min(xa, p.x0 + lwlA); xf = Math.max(xf, p.x0 + lwlF); }
+    if (p.lwlAt) { const [a, f] = p.lwlAt(Tl); LwlMax = Math.max(LwlMax, f - a); xa = Math.min(xa, p.x0 + a); xf = Math.max(xf, p.x0 + f); } // exact for generated hulls
+    else if (lwlF > lwlA) { LwlMax = Math.max(LwlMax, lwlF - lwlA + dx); xa = Math.min(xa, p.x0 + lwlA); xf = Math.max(xf, p.x0 + lwlF); }
     BwlMax += bmax;
     Mx += 0;
     p._mxw = mxw;
   }
   if (V <= 0) return { V: 0, disp: 0 };
   const KB = Mz / V, BM = It / V, LCB = Mx / V;
-  return { V, disp: V * 1.025, KB, BM, LCB, Awp, S: S * 1.02, Lwl: LwlMax, Bwl: BwlMax, T };
+  return { V, disp: V * 1.025, KB, BM, LCB, Awp, S: S * 1.02, Lwl: LwlMax, Bwl: BwlMax, T, xa };
 }
 
 export function solveDraught(parts, disp, Dmax) {
@@ -157,9 +221,9 @@ export function hullMesh(parts, T, paint, mats) {
 }
 
 // Hydrostatic table: properties at evenly spaced draughts, interpolated by displacement.
-export function hydroTable(parts, Dmax, n = 44) {
+export function hydroTable(parts, Dmax, n = 44, nx = 70, nz = 36) {
   const rows = [];
-  for (let i = 1; i <= n; i++) rows.push(hydro(parts, (Dmax * i) / n));
+  for (let i = 1; i <= n; i++) rows.push(hydro(parts, (Dmax * i) / n, nx, nz));
   return rows;
 }
 export function solveTab(rows, disp) {

@@ -1,0 +1,33 @@
+<h1>Draft Survey Worked Example: From Six Draft Readings to Cargo Weight</h1>
+<p class="lead">A draft survey turns six numbers read off the hull into the tonnes of cargo on board. Here is one final survey worked through with every correction, so the method is clear before you trust a calculator.</p>
+<p class="meta">Published {{PUBDATE}} · Weekly worked example</p>
+
+<h2>The readings</h2>
+<p>A bulk carrier with 180 m between perpendiculars has finished loading. The surveyor reads both sides and averages them: forward <b>6.21 m</b>, midship <b>6.96 m</b>, aft <b>7.71 m</b>. To keep the example short we assume the marks sit at the perpendiculars, so no perpendicular correction is needed.</p>
+<figure class="pfig"><svg viewBox="0 0 640 200" role="img" aria-label="Draft marks and trim"><path d="M60 70 L560 70 L600 100 L590 150 L80 150 L40 110 Z" fill="#eef3f8" stroke="#0b2545" stroke-width="2"/><line x1="20" y1="86" x2="620" y2="106" stroke="#0e9aa7" stroke-width="2.5"/><text x="24" y="82" font-size="11" fill="#0e9aa7">waterline, 1.50 m trim by the stern</text>
+<g font-size="12" fill="#0b2545"><text x="560" y="190" text-anchor="middle">Forward 6.21 m</text><text x="320" y="190" text-anchor="middle">Midship 6.96 m</text><text x="80" y="190" text-anchor="middle">Aft 7.71 m</text></g>
+<g stroke="#c62828" stroke-width="2"><line x1="560" y1="150" x2="560" y2="104"/><line x1="320" y1="150" x2="320" y2="96"/><line x1="80" y1="150" x2="80" y2="88"/></g></svg><figcaption>Mean drafts at the three marks. The ship trims 1.50 m by the stern.</figcaption></figure>
+<h2>Step 1: quarter mean draft</h2>
+<p><span class="f">(F + A + 6 × M) ÷ 8 = (6.21 + 7.71 + 6 × 6.96) ÷ 8 = 6.96 m</span></p>
+<p>The weighting allows for the hull bending between the ends (hog or sag). Here the midship reading sits exactly on the line between the ends, so there is no deflection.</p>
+<h2>Step 2: read the hydrostatic table</h2>
+<p>At 6.96 m in sea water of 1.025 t/m³: displacement <b>38,000 t</b>, TPC <b>45.0 t/cm</b>, LCF <b>2.0 m aft</b> of midships, and the change of MTC across one metre of draft about the mean (dM/dZ) <b>20 t·m</b>.</p>
+<h2>Step 3: trim corrections</h2>
+<ul><li>First trim correction: trim × LCF × TPC × 100 ÷ LBP = 1.50 × 2.0 × 45 × 100 ÷ 180 = <b>+75.0 t</b> (positive because the ship trims towards the side the LCF is on).</li>
+<li>Second (Nemoto) correction: 50 × trim² × dM/dZ ÷ LBP = 50 × 2.25 × 20 ÷ 180 = <b>+12.5 t</b> (always positive).</li></ul>
+<p>Corrected displacement: 38,000 + 75 + 12.5 = 38,087.5 t.</p>
+<h2>Step 4: density</h2>
+<p>The dock water was measured at 1.015 t/m³, lighter than the table's 1.025: 38,087.5 × 1.015 ÷ 1.025 = <b>37,715.9 t</b>.</p>
+<h2>Step 5: take out what is not cargo</h2>
+<p>Ballast 2,500 t, fuel 900 t, fresh water 250 t, other 50 t: 3,700 t. Net displacement 34,015.9 t. The initial survey before loading gave 9,800 t on the same basis (light ship plus constant), so the cargo loaded is <b>24,216 t</b>.</p>
+<h2>Where the errors come from</h2>
+<ul><li>A 1 cm misreading of the mean draft is 45 t of cargo on this ship.</li>
+<li>Ballast soundings are usually the largest uncertainty; a tank with trim can hide tens of tonnes.</li>
+<li>Density should be sampled at several depths and positions around the hull.</li></ul>
+<div class="callout"><b>Use your own hydrostatics.</b> The <a href="{{P}}draft-survey-calculator/">Draft Survey calculator</a> takes all six readings, applies the perpendicular corrections from the mark distances and does the same steps for an initial and a final survey.</div>
+<h2>From the editor</h2>
+<p>Hydrostatic tables are one of the first things a naval architecture student learns to produce. It is satisfying to see them used for something as concrete as settling how much coal was sold.</p>
+<p class="hint">Example figures; a real survey uses the ship's approved tables and the full UN ECE procedure.</p>
+<h2>Sources</h2>
+<ul class="sources"><li>UN ECE, Code of Uniform Standards and Procedures for the Performance of Draught Surveys of Coal Cargoes (1992).</li>
+<li>C.B. Barrass, D.R. Derrett, Ship Stability for Masters and Mates, 7th ed. (2012), chapter on draft surveys.</li></ul>

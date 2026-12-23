@@ -1,0 +1,66 @@
+<h1>HTS Code Lookup and US Import Duty Estimate</h1>
+<p class="lead">Find the US tariff code (HTS) for a product by everyday words or by number, see the duty rate for most countries and for free trade partners such as Korea, and estimate the duty and port fees due on arrival. Rates come from the current official schedule and are refreshed twice a week.</p>
+<div class="tool split hs-tool">
+<div class="card" id="form">
+<label for="hsQ">Product or HTS code</label>
+<div class="nt-find"><input id="hsQ" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="bicycle, leather shoes, 8517.13…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hsList" data-nostate="1"></div>
+<div id="hsList"></div>
+</div>
+<div class="card out-card" id="hsCard"><div class="out-title"><h2 id="hsName">HTS code and duty rate</h2></div><div id="hsOut"></div><div class="actions"><button class="ghost" id="share" type="button">Copy link</button></div></div>
+</div>
+<div class="ad-slot"></div>
+<h2>How to read an HTS code</h2>
+<figure class="pfig cs-fig"><svg viewBox="0 0 360 132" role="img" aria-label="The code 8712.00.15.10 split into five pairs of digits"><rect x="10" y="30" width="60" height="46" rx="6" fill="#1d4e89"/><text x="40" y="62" text-anchor="middle" font-size="25" font-weight="700" fill="#fff" font-family="ui-monospace,Menlo,Consolas,monospace">87</text><g transform="translate(40 15)"><circle r="9.5" fill="#fff" stroke="#152238" stroke-width="1.5"/><text text-anchor="middle" y="4.3" font-size="12" font-weight="700" fill="#152238">1</text></g><rect x="78" y="30" width="60" height="46" rx="6" fill="#1d4e89"/><text x="108" y="62" text-anchor="middle" font-size="25" font-weight="700" fill="#fff" font-family="ui-monospace,Menlo,Consolas,monospace">12</text><g transform="translate(108 15)"><circle r="9.5" fill="#fff" stroke="#152238" stroke-width="1.5"/><text text-anchor="middle" y="4.3" font-size="12" font-weight="700" fill="#152238">2</text></g><rect x="146" y="30" width="60" height="46" rx="6" fill="#1d4e89"/><text x="176" y="62" text-anchor="middle" font-size="25" font-weight="700" fill="#fff" font-family="ui-monospace,Menlo,Consolas,monospace">00</text><g transform="translate(176 15)"><circle r="9.5" fill="#fff" stroke="#152238" stroke-width="1.5"/><text text-anchor="middle" y="4.3" font-size="12" font-weight="700" fill="#152238">3</text></g><rect x="214" y="30" width="60" height="46" rx="6" fill="#0e9aa7"/><text x="244" y="62" text-anchor="middle" font-size="25" font-weight="700" fill="#fff" font-family="ui-monospace,Menlo,Consolas,monospace">15</text><g transform="translate(244 15)"><circle r="9.5" fill="#fff" stroke="#152238" stroke-width="1.5"/><text text-anchor="middle" y="4.3" font-size="12" font-weight="700" fill="#152238">4</text></g><rect x="282" y="30" width="60" height="46" rx="6" fill="#7b8ba0"/><text x="312" y="62" text-anchor="middle" font-size="25" font-weight="700" fill="#fff" font-family="ui-monospace,Menlo,Consolas,monospace">10</text><g transform="translate(312 15)"><circle r="9.5" fill="#fff" stroke="#152238" stroke-width="1.5"/><text text-anchor="middle" y="4.3" font-size="12" font-weight="700" fill="#152238">5</text></g><circle cx="142" cy="70" r="2" fill="#152238"/><circle cx="210" cy="70" r="2" fill="#152238"/><circle cx="278" cy="70" r="2" fill="#152238"/><path d="M10 86v8h196v-8" fill="none" stroke="#1d4e89" stroke-width="2"/><path d="M214 86v8h128v-8" fill="none" stroke="#0e9aa7" stroke-width="2"/><text x="108" y="112" text-anchor="middle" font-size="12.5" fill="#152238">same in every country (HS)</text><text x="278" y="112" text-anchor="middle" font-size="12.5" fill="#152238">added by the United States</text></svg><ol class="cs-leg"><li><b>87</b>: the chapter. Chapter 87 is vehicles.</li><li><b>8712</b>: the heading, here bicycles.</li><li><b>8712.00</b>: the subheading. These first six digits are the international Harmonized System (HS) and mean the same in every country that uses it.</li><li><b>8712.00.15</b>: the US tariff line. The duty rate is set at this eight-digit level.</li><li><b>8712.00.15.10</b>: the statistical suffix. It is needed on the customs entry but does not change the rate.</li></ol><figcaption>Drawing by NavalTool. The example is the line for bicycles with wheels up to 63.5 cm.</figcaption></figure>
+<h2>The three duty columns</h2>
+<ul>
+<li><b>General.</b> The normal rate for goods from most countries (those with normal trade relations with the United States). This is the rate the estimate uses unless you choose another.</li>
+<li><b>Special.</b> Lower or zero rates under free trade agreements and preference programs, shown with a program code such as KR for Korea or S for Mexico and Canada. They apply only when the goods meet that program's rules of origin and the importer claims the preference.</li>
+<li><b>Column 2.</b> Higher rates for the few countries that do not have normal trade relations with the United States.</li>
+</ul>
+<h2>What the arrival cost estimate includes</h2>
+<p>The estimate adds three things to the value of the goods. The customs value is usually the price actually paid for the goods, without international freight and insurance.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Charge</th><th>How it is worked out</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Base duty</td><td>The rate of the tariff line times the customs value. Some lines also charge an amount per kilogram, litre or piece; the tool then asks for the quantity.</td><td>Harmonized Tariff Schedule, current edition</td></tr>
+<tr><td>Merchandise Processing Fee</td><td>0.3464% of the value on a formal entry, at least $34.58 and at most $670.86 from 1 October 2026 to 30 September 2027. Shipments worth $2,500 or less can usually be entered informally and pay a flat $2.77 (automated), $8.30 (manual) or $12.45 (prepared by CBP). Waived for originating goods under the agreements marked below.</td><td>19 CFR 24.23; CBP Dec. 26-14</td></tr>
+<tr><td>Harbor Maintenance Fee</td><td>0.125% of the value of commercial cargo unloaded from a ship at a US port. Not charged on air or land shipments, or on cargo that qualifies for informal entry.</td><td>19 CFR 24.24</td></tr>
+</tbody></table></div>
+<div class="hs-warn"><b>What it leaves out</b><p>The estimate does <b>not</b> include additional duties under chapter 99 of the schedule (Section 232 duties on steel, aluminum and other goods, Section 301 duties, and country-specific or temporary tariffs), antidumping and countervailing duties, over-quota rates, federal excise tax, or broker, carrier and port charges. These additional duties change often and, for many goods and countries, are far larger than the base duty. Where a tariff line carries a footnote pointing to a chapter 99 provision, the tool shows that text as written but does not calculate it.</p></div>
+<h2>Special program codes</h2>
+<p>The codes that appear most often in the Special column. A star marks agreements whose originating goods are also exempt from the Merchandise Processing Fee.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Code</th><th>Program</th></tr></thead>
+<tbody>
+<tr><td class="hs-digits">KR</td><td>Korea free trade agreement (KORUS) ★</td></tr>
+<tr><td class="hs-digits">S, S+</td><td>United States-Mexico-Canada Agreement (USMCA) ★</td></tr>
+<tr><td class="hs-digits">AU</td><td>Australia ★</td></tr>
+<tr><td class="hs-digits">SG</td><td>Singapore ★</td></tr>
+<tr><td class="hs-digits">CL</td><td>Chile ★</td></tr>
+<tr><td class="hs-digits">CO</td><td>Colombia ★</td></tr>
+<tr><td class="hs-digits">PE</td><td>Peru ★</td></tr>
+<tr><td class="hs-digits">PA</td><td>Panama ★</td></tr>
+<tr><td class="hs-digits">P, P+</td><td>Dominican Republic and Central America (CAFTA-DR) ★</td></tr>
+<tr><td class="hs-digits">IL</td><td>Israel ★</td></tr>
+<tr><td class="hs-digits">BH</td><td>Bahrain ★</td></tr>
+<tr><td class="hs-digits">OM</td><td>Oman ★</td></tr>
+<tr><td class="hs-digits">JO</td><td>Jordan</td></tr>
+<tr><td class="hs-digits">MA</td><td>Morocco</td></tr>
+<tr><td class="hs-digits">JP</td><td>United States-Japan Trade Agreement</td></tr>
+<tr><td class="hs-digits">A, A*, A+</td><td>Generalized System of Preferences (GSP)</td></tr>
+<tr><td class="hs-digits">D</td><td>African Growth and Opportunity Act (AGOA)</td></tr>
+<tr><td class="hs-digits">E, E*</td><td>Caribbean Basin Economic Recovery Act</td></tr>
+</tbody></table></div>
+<p class="hint">A code in the schedule does not by itself mean the program is in effect today for your country: programs lapse and are renewed, and each has its own conditions. Confirm with CBP or a customs broker before you rely on a special rate.</p>
+<p>Shipping the goods by container? Work out the volume with the <a href="../container-load/">container load calculator</a>, check the box sizes on the <a href="../container-dimensions/">container dimensions</a> page, and find your shipment with <a href="../container-tracking/">container tracking</a>.</p>
+<h2>Questions people ask</h2>
+<p><b>Is an HTS code the same as an HS code?</b><br>The first six digits are the same. The HS (Harmonized System) is the international six-digit system; the HTS is the US version, which adds two digits for the duty rate and two more for statistics.</p>
+<p><b>Can I use a US HTS code in another country?</b><br>Only the first six digits carry over. Every country adds its own digits after that, so look up the last digits in the tariff of the country you import into.</p>
+<p><b>Who decides which code applies?</b><br>The importer is responsible for classifying the goods, and US Customs and Border Protection (CBP) has the final say. When the code is not obvious, a licensed customs broker can classify the goods, and CBP issues binding rulings on request.</p>
+<p><b>Why is the duty I was charged higher than this estimate?</b><br>Most likely because of additional duties that sit on top of the base rate: chapter 99 measures such as Section 232 and Section 301, country-specific tariffs, or antidumping and countervailing duties. They depend on the country of origin and the date, and this tool does not calculate them.</p>
+<p><b>How current are the rates?</b><br>The site downloads the whole schedule from the U.S. International Trade Commission twice a week. The edition and the date it took effect are shown under every result. The schedule was revised more than twenty times in 2026, so always confirm on the official site before you file.</p>
+<p><b>Does this cover exports from the United States?</b><br>No. This page is for imports into the United States. US exports are reported with Schedule B numbers, which the Census Bureau keeps.</p>
+<p><b>Where do the figures come from?</b><br>Tariff lines and rates are the Harmonized Tariff Schedule published by the U.S. International Trade Commission, a US government work in the public domain. The two fees come from Title 19 of the Code of Federal Regulations and the CBP notice that sets the amounts for fiscal year 2027.</p>
+<p class="hint">This page is a planning aid, not customs advice. Classification and duty are decided by US Customs and Border Protection. Confirm the code, the rate and any additional duties on the official sites or with a licensed customs broker before you price or ship goods.</p>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/hts-lookup.js"></script>

@@ -1,0 +1,33 @@
+<h1>드래프트 서베이 계산 예시: 흘수 여섯 개로 화물 무게 구하기</h1>
+<p class="lead">드래프트 서베이는 선체에서 읽은 숫자 여섯 개로 실린 화물이 몇 톤인지 구해요. 최종 검정 하나를 보정 하나하나 따라가 봐요.</p>
+<p class="meta">{{PUBDATE}} · 주간 계산 예시</p>
+
+<h2>읽은 흘수</h2>
+<p>수선간 길이 180 m 벌크선이 적하를 마쳤어요. 검정인이 양현을 읽어 평균하니 선수 <b>6.21 m</b>, 중앙 <b>6.96 m</b>, 선미 <b>7.71 m</b>예요. 예시를 짧게 하려고 흘수표가 수선 위치에 있다고 가정해 수선 보정은 생략해요.</p>
+<figure class="pfig"><svg viewBox="0 0 640 200" role="img" aria-label="Draft marks and trim"><path d="M60 70 L560 70 L600 100 L590 150 L80 150 L40 110 Z" fill="#eef3f8" stroke="#0b2545" stroke-width="2"/><line x1="20" y1="86" x2="620" y2="106" stroke="#0e9aa7" stroke-width="2.5"/><text x="24" y="82" font-size="11" fill="#0e9aa7">수선, 선미 트림 1.50 m</text>
+<g font-size="12" fill="#0b2545"><text x="560" y="190" text-anchor="middle">선수 6.21 m</text><text x="320" y="190" text-anchor="middle">중앙 6.96 m</text><text x="80" y="190" text-anchor="middle">선미 7.71 m</text></g>
+<g stroke="#c62828" stroke-width="2"><line x1="560" y1="150" x2="560" y2="104"/><line x1="320" y1="150" x2="320" y2="96"/><line x1="80" y1="150" x2="80" y2="88"/></g></svg><figcaption>세 곳의 평균 흘수. 선미 쪽으로 1.50 m 트림이에요.</figcaption></figure>
+<h2>1단계: 쿼터 민 흘수</h2>
+<p><span class="f">(선수 + 선미 + 6 × 중앙) ÷ 8 = (6.21 + 7.71 + 6 × 6.96) ÷ 8 = 6.96 m</span></p>
+<p>가중치는 선체가 휘는 것(호깅·새깅)을 반영해요. 여기서는 중앙 흘수가 양 끝을 잇는 선 위에 있어서 휨이 없어요.</p>
+<h2>2단계: 수선표 읽기</h2>
+<p>바닷물 1.025 t/m³ 기준 6.96 m에서 배수량 <b>38,000 t</b>, TPC <b>45.0 t/cm</b>, LCF 중앙에서 <b>선미 쪽 2.0 m</b>, 평균 흘수 ±0.5 m 사이 MTC 차이(dM/dZ) <b>20 t·m</b>예요.</p>
+<h2>3단계: 트림 보정</h2>
+<ul><li>1차 트림 보정: 트림 × LCF × TPC × 100 ÷ LBP = 1.50 × 2.0 × 45 × 100 ÷ 180 = <b>+75.0 t</b> (LCF가 있는 쪽으로 트림이라 더해요)</li>
+<li>2차(네모토) 보정: 50 × 트림² × dM/dZ ÷ LBP = 50 × 2.25 × 20 ÷ 180 = <b>+12.5 t</b> (항상 더해요)</li></ul>
+<p>보정 배수량: 38,000 + 75 + 12.5 = 38,087.5 t</p>
+<h2>4단계: 밀도</h2>
+<p>부두 물의 밀도가 1.015 t/m³로 표의 1.025보다 가벼워요: 38,087.5 × 1.015 ÷ 1.025 = <b>37,715.9 t</b></p>
+<h2>5단계: 화물이 아닌 것 빼기</h2>
+<p>밸러스트 2,500 t, 연료 900 t, 청수 250 t, 기타 50 t, 합계 3,700 t. 순 배수량 34,015.9 t. 적하 전 최초 검정에서 같은 방식으로 9,800 t(경하중량+상수)이었으니 실린 화물은 <b>24,216 t</b>이에요.</p>
+<h2>오차가 생기는 곳</h2>
+<ul><li>평균 흘수를 1 cm 잘못 읽으면 이 배에서는 화물 45 t이 틀려요.</li>
+<li>밸러스트 측심이 보통 가장 큰 불확실성이에요. 트림이 있는 탱크는 수십 톤을 숨길 수 있어요.</li>
+<li>밀도는 선체 주변 여러 곳·여러 깊이에서 재야 해요.</li></ul>
+<div class="callout"><b>내 배 수선표로.</b> <a href="{{P}}ko/draft-survey-calculator/">드래프트 서베이 계산기</a>는 흘수 여섯 개와 흘수표 위치로 수선 보정까지 하고 최초·최종 검정을 같은 순서로 계산해요.</div>
+<h2>운영자의 한마디</h2>
+<p>수선표는 조선공학을 배우면 가장 먼저 만들어 보는 것 중 하나예요. 그게 석탄이 몇 톤 팔렸는지 정하는 데 쓰이는 걸 보니 뿌듯했어요.</p>
+<p class="hint">예시 숫자예요. 실제 검정은 승인된 선박 수선표와 UN ECE 절차 전체를 따라요.</p>
+<h2>출처</h2>
+<ul class="sources"><li>UN ECE, Code of Uniform Standards and Procedures for the Performance of Draught Surveys of Coal Cargoes (1992)</li>
+<li>C.B. Barrass, D.R. Derrett, Ship Stability for Masters and Mates, 7th ed. (2012), 드래프트 서베이 장</li></ul>

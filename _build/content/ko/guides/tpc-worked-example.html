@@ -1,0 +1,23 @@
+<h1>매 cm 배수톤수(TPC): 흘수까지 화물을 얼마나 더 실을까</h1>
+<p class="lead">선적 부두에서 마지막 몇백 톤은 TPC 숫자 하나로 계획해요. 수프라막스 계산 예시, 민물 함정, 이 지름길이 통하지 않는 경우를 정리해요.</p>
+<p class="meta">{{PUBDATE}} · 조선공학 쉽게 풀기</p>
+
+<h2>공식</h2>
+<p><span class="f">TPC = Awp × ρ ÷ 100</span> (Awp는 수선면적 m², ρ는 물 밀도 t/m³). Awp ≈ Cwp × L × B예요.</p>
+<h2>계산 예시: 수프라막스 마무리 선적</h2>
+<ul><li>길이 190 m, 폭 32.26 m, 수선면계수 0.88: Awp = 0.88 × 190 × 32.26 = <b>5,394 m²</b></li>
+<li>바닷물에서 TPC = 5,394 × 1.025 ÷ 100 = <b>55.3 t/cm</b></li>
+<li>평균 흘수 12.62 m, 만재흘수 12.83 m이면 21 cm 남았어요. 더 실을 수 있는 화물 ≈ 21 × 55.3 = <b>1,161 t</b>에서 앞으로 받을 연료·청수를 빼요.</li>
+<li>민물 강가 부두라면 TPC = 5,394 × 1.000 ÷ 100 = <b>53.9 t/cm</b>로 줄고, 바다로 나가면 배가 떠올라요. 만재흘수선의 민물 허용치(FWA)가 이걸 반영해요.</li></ul>
+<figure class="pfig"><svg viewBox="0 0 640 190" role="img" aria-label="추가 화물에 따른 침하"><text x="172" y="46.3" font-size="13" fill="#0b2545" text-anchor="end">+500 t</text><rect x="180" y="30" width="72.3" height="24" rx="4" fill="#0e9aa7"/><text x="258.3" y="46.3" font-size="12" fill="#0b2545">9.0 cm</text><text x="172" y="80.3" font-size="13" fill="#0b2545" text-anchor="end">+1,200 t</text><rect x="180" y="64" width="173.6" height="24" rx="4" fill="#0e9aa7"/><text x="359.6" y="80.3" font-size="12" fill="#0b2545">21.7 cm</text><text x="172" y="114.3" font-size="13" fill="#0b2545" text-anchor="end">+2,500 t</text><rect x="180" y="98" width="361.7" height="24" rx="4" fill="#f4b942"/><text x="547.7" y="114.3" font-size="12" fill="#0b2545">45.2 cm</text><text x="172" y="148.3" font-size="13" fill="#0b2545" text-anchor="end">+2,500 t (민물)</text><rect x="180" y="132" width="371.1" height="24" rx="4" fill="#c62828"/><text x="557.1" y="148.3" font-size="12" fill="#0b2545">46.4 cm</text><text x="180" y="186" font-size="10" fill="#5b6b7f">0.0</text><text x="580" y="186" font-size="10" fill="#5b6b7f" text-anchor="end">50.0</text></svg><figcaption>수프라막스(TPC 바닷물 55.3, 민물 53.9 t/cm)에 화물을 더 실을 때 더 잠기는 깊이</figcaption></figure>
+<h2>지름길이 안 통하는 경우</h2>
+<ul><li><b>변화가 클 때:</b> 흘수에 따라 수선면이 넓어지거나 좁아져서 TPC도 변해요. 약 50 cm 넘게 바뀌면 중간 흘수의 TPC를 배수량 등 곡선표에서 읽어요.</li>
+<li><b>트림:</b> TPC는 평균 침하만 알려 줘요. 앞이나 뒤에 실으면 트림도 바뀌어 선수·선미 흘수가 다르게 움직여요.</li>
+<li><b>호깅·새깅:</b> 선체가 휘면 중앙 흘수가 선수·선미 평균과 달라요. 흘수 검정에서는 "평균의 평균"으로 보정해요.</li></ul>
+<div class="callout"><b>숫자 확인.</b> <a href="{{P}}ko/hull-coefficients/">선형 계수 계산기</a>로 치수에서 TPC를, <a href="{{P}}ko/draft-survey-calculator/">흘수 검정 계산기</a>로 흘수에서 화물 무게를 구할 수 있어요.</div>
+<h2>운영자의 한마디</h2>
+<p>저에게 TPC는 시험에 나오는 공식이었는데, 부두에서 마지막 화물 양을 정할 때 쓴다는 걸 알고 나니 실감이 났어요.</p>
+<p class="hint">단순화한 예시예요. 배에서는 승인된 배수량 등 곡선표와 적하 컴퓨터를 쓰세요.</p>
+<h2>출처</h2>
+<ul class="sources"><li>조선공학 정역학 교재</li>
+<li>UNECE 석탄 화물 흘수 검정 통일 기준 및 절차(1992)</li></ul>

@@ -1,11 +1,13 @@
-<h1>Warship Builder: Design Your Own Naval Ship in 3D</h1>
-<p class="lead">Pick a hull, set the size and speed, fit guns, missiles, radars and a helicopter deck, and watch your ship come to life on a realistic ocean. Displacement, power, stability and range update as you build.</p>
+<h1>Warship Builder: Design Your Own Warship or Battleship in 3D</h1>
+<p class="lead">A free warship designer: pick a hull, set the size and speed, fit guns, missiles, radars and a helicopter deck, and watch your ship come to life on a realistic ocean. Build anything from a 12 m patrol boat to a 220 m battleship-sized hull. Displacement, power, stability and range update as you build.</p>
 <div class="wb-wrap">
 <div class="wb-view" id="view" data-root="{{P}}">
 <div class="wb-top">
 <div class="wb-views"><button type="button" data-view="hero">3/4</button><button type="button" data-view="side">Side</button><button type="button" data-view="bow">Bow</button><button type="button" data-view="stern">Stern</button><button type="button" data-view="top">Top</button><button type="button" data-view="low">Low</button></div>
 <div class="wb-acts"><button type="button" id="photo">Photo mode</button><button type="button" id="png">Save PNG</button><button type="button" id="opts" class="wb-optbtn" aria-label="Scene settings">⚙</button><button type="button" id="full" aria-label="Full screen">⛶</button></div>
 </div>
+<div class="wb-chalbar" id="chalBar" hidden></div>
+<div class="wb-sel" id="sel" hidden><b></b><span><button type="button" id="selAft">◀ Aft</button><button type="button" id="selFwd">Forward ▶</button><button type="button" id="selReset">Standard spot</button><button type="button" id="selClose" aria-label="close">✕</button></span></div>
 <div class="wb-bottom">
 <div class="wb-badge" id="badge"></div>
 <div class="wb-sliders">
@@ -23,6 +25,10 @@
 <div class="card" id="form">
 <div class="wb-pane on" data-pane="1"><div class="step"><i>1</i><span>Start from a design</span></div>
 <div class="chips" id="presets"></div>
+<h3 class="wb-sub">Find a size from your requirements</h3>
+<div id="sizer"><p class="hint" id="szInfo"></p><button type="button" id="szGo">Find sizes</button><div id="szOut"></div></div>
+<h3 class="wb-sub">Design challenges</h3>
+<div id="chal"></div>
 </div>
 <div class="wb-pane" data-pane="2"><div class="step"><i>2</i><span>Hull</span></div>
 <div class="grid">
@@ -34,6 +40,11 @@
 <div><label for="name">Ship name</label><input id="name" maxlength="24"></div>
 <div><label for="num">Hull number</label><input id="num" maxlength="4"></div>
 </div>
+<div class="wb-lnhead"><h3 class="wb-sub">Hull form</h3><button type="button" class="ghost" id="linesReset">Reset hull form</button></div>
+<p class="hint" id="formHint">Set the form coefficients and a fair hull is generated for you. To change one part, drag a dot: the hull around it follows smoothly, and the rest is re-solved so Cp, LCB and Cwp stay where you set them. The Results tab compares your hull with the automatic one.</p>
+<div id="legacyNote" class="wb-legacy" hidden><span>This link was saved with the older hand-drawn hull, so it opens as it was.</span> <button type="button" class="ghost" id="toForm">Switch to the generated hull</button></div>
+<div id="hullform" class="wb-lines"></div>
+<div id="lines" class="wb-lines" hidden></div>
 </div>
 <div class="wb-pane" data-pane="3"><div class="step"><i>3</i><span>Speed and range</span></div>
 <div class="grid">
@@ -45,8 +56,9 @@
 <label class="ck" style="margin-top:10px"><input type="checkbox" id="crewless"> Unmanned (no crew on board)</label>
 </div>
 <div class="wb-pane" data-pane="4"><div class="step"><i>4</i><span>Weapons and sensors</span></div>
+<p class="hint wb-dragtip">Tip: drag a weapon on the 3D ship to move it fore and aft. A red box means it clashes with something.</p>
 <div id="slots" class="wb-slots"></div>
-<div class="actions"><button class="ghost" id="share" type="button">Copy link to this ship</button></div>
+<div class="actions"><button class="ghost" id="share" type="button">Copy link to this ship</button><button class="ghost" id="autoArr" type="button">Auto-arrange</button></div>
 </div>
 </div>
 <div class="wb-pane" data-pane="5"><div class="card out-card"><div class="out-title"><h2>Your ship</h2><span class="live">Updates as you build</span></div><div id="out"></div></div></div>
@@ -56,12 +68,13 @@
 <h2>How the numbers are worked out</h2>
 <p>This is a concept-design model, the kind of quick estimate naval architects make before any drawings exist. Every number comes from the hull you shape and the equipment you fit:</p>
 <ul>
-<li><b>Hull and hydrostatics:</b> the hull surface is generated from your length, beam and depth. The tool integrates the underwater volume section by section and finds the draught at which buoyancy equals weight. KB, BM and the waterplane come from the same integration.</li>
+<li><b>Hull form:</b> the underwater hull is built from three smooth curves: the sectional-area curve (set by Cp and LCB), the design waterline (Cwp, entrance angle, transom width) and the keel profile (transom immersion and forefoot). At each station the frame is the shape that holds exactly that area inside that breadth and depth, from a round bilge amidships to a V forward, and the topsides flare out to the deck edge. The design waterline is set to the draught the ship floats at, so the coefficients you ask for are the ones you get. A dot you drag adds a smooth local change, and the base curves are solved again to keep the coefficients.</li>
+<li><b>Hydrostatics:</b> the tool integrates the underwater volume section by section and finds the draught at which buoyancy equals weight. KB, BM and the waterplane come from the same integration.</li>
 <li><b>Weight:</b> structure and outfit scale with length × beam × depth (steel above 55 m, aluminium for small craft and multihulls), machinery with installed power, plus every weapon and sensor, crew, fuel and an 8% margin.</li>
-<li><b>Power:</b> friction from the ITTC-1957 line with a form factor, plus an empirical wave-making term that depends on Froude number and slenderness. Installed power includes a 15% margin.</li>
-<li><b>Stability:</b> GM = KB + BM − KG, with KG summed from every weight group and item height, plus allowances.</li>
-<li><b>Fuel:</b> cruise power and hotel load × specific fuel consumption × time at sea for the range you ask for, plus 10% reserve.</li>
-</ul>
+<li><b>Power:</b> monohulls use the Holtrop–Mennen method (Holtrop &amp; Mennen 1982, Holtrop 1984), which reacts to your hull form through the prismatic coefficient, LCB, entrance angle and transom. Above Froude number 0.55 it blends into an empirical high-speed model; multihulls use the empirical model. Installed power includes a 15% margin.</li>
+<li><b>Stability:</b> GM = KB + BM − KG, with KG summed from every weight group and item height, plus allowances. The righting-arm (GZ) curve is found by heeling the hull section by section at constant displacement, and compared with the IMO 2008 Intact Stability Code general criteria (multihulls: 10° maximum-GZ angle as in the HSC Code).</li>
+<li><b>Fuel:</b> cruise power and hotel load × specific fuel consumption × time at sea for the range you ask for, plus 10% reserve.</li><li><b>Roll period:</b> T = 2·C·B / √GM, with C from the IMO weather criterion.</li><li><b>Find a size</b> searches length, beam and depth in three proportions for the smallest ship that meets every check with your speed, range and equipment.</li>
+<li>In the Hull tab, "Fit to speed" sets Cp and LCB to values that usually suit your Froude number. A lower Cp and a finer entrance cut power at high speed but cost displacement and deck area.</li><li>Try the challenges in the first tab, save your best score and send the link to a friend.</li></ul>
 <h2>Tips for a good design</h2>
 <ul>
 <li>A slender hull (length about 8 times the beam) is fast; a wide hull is stable. Most frigates and destroyers have L/B between 7.5 and 9.</li>
@@ -70,4 +83,4 @@
 <li>Use Photo mode, drop the sun to 5° for golden hour and save a PNG of your ship.</li>
 </ul>
 <p class="hint">All designs, equipment and figures in this tool are generic and fictional. They do not describe any real ship, product or navy.</p>
-<script src="{{P}}assets/js/warship.bundle.js" defer></script>
+<script src="{{P}}assets/js/warship.bundle.js?v=rl1" defer></script>

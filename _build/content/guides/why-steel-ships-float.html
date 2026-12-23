@@ -1,0 +1,25 @@
+<h1>Why Does a Steel Ship Float? Archimedes With Real Numbers</h1>
+<p class="lead">Steel is almost eight times denser than water, yet a 200,000-tonne ship floats. One steel box, two loading cases and the arithmetic that explains draft, freeboard and the load line.</p>
+<p class="meta">Published {{PUBDATE}} · Naval architecture, explained</p>
+
+<h2>The rule</h2>
+<p>A floating body sinks until the water it pushes aside weighs exactly as much as the body. Steel (about 7.85 t/m³) sinks as a solid block, but a hull is mostly air, so its average density is far lower than seawater (1.025 t/m³).</p>
+<figure class="pfig"><svg viewBox="0 0 640 250" role="img" aria-label="Box barge drafts"><rect x="80" y="40" width="360" height="180" fill="#e8eef5" stroke="#0b2545" stroke-width="2"/><line x1="20" x2="620" y1="202.4" y2="202.4" stroke="#0e9aa7" stroke-width="2.5" stroke-dasharray="0"/><text x="446" y="197.4" font-size="12" fill="#0e9aa7">Empty: 0.98 m</text><line x1="20" x2="620" y1="114.7" y2="114.7" stroke="#f4b942" stroke-width="2.5" stroke-dasharray="0"/><text x="446" y="109.7" font-size="12" fill="#f4b942">+10,000 t cargo: 5.85 m</text><line x1="20" x2="620" y1="40.0" y2="40.0" stroke="#c62828" stroke-width="2.5" stroke-dasharray="6 4"/><text x="446" y="35.0" font-size="12" fill="#c62828">Deck edge: 10 m</text><text x="260.0" y="180.0" font-size="13" fill="#0b2545" text-anchor="middle">100 m × 20 m × 10 m steel box, 2,000 t</text><line x1="60" x2="60" y1="114.7" y2="40" stroke="#0b2545"/><text x="54" y="81.3" font-size="11" fill="#0b2545" text-anchor="end">Reserve 4.15 m</text></svg><figcaption>The same steel box empty and loaded. It floats because the water it pushes aside weighs as much as the box and its cargo.</figcaption></figure>
+<h2>Worked example: a steel box barge</h2>
+<p>A box 100 m long, 20 m wide and 10 m deep, made of 2,000 t of steel.</p>
+<ul><li>Every metre it sinks displaces 100 × 20 × 1 × 1.025 = <b>2,050 t</b> of seawater.</li>
+<li>Empty: 2,000 ÷ 2,050 = <b>0.98 m</b> draft.</li>
+<li>With 10,000 t of cargo: 12,000 ÷ 2,050 = <b>5.85 m</b> draft.</li>
+<li>Freeboard (deck edge above water) is 10 − 5.85 = <b>4.15 m</b>. That unused watertight volume is the <b>reserve buoyancy</b>: it is what keeps the barge afloat when a wave breaks over it or a compartment floods.</li>
+<li>To sink the box you would need 20,500 t in total, so it could in theory carry 18,500 t, but then it would have no reserve at all.</li></ul>
+<h2>Why ships have a load line</h2>
+<p>The Plimsoll mark on the hull side sets the deepest legal draft so that enough reserve buoyancy always remains. In fresh water (1.000 t/m³) the same barge would sit 2.5% deeper: 5.85 × 1.025 = 6.00 m. That is why the mark has separate lines for fresh and tropical water.</p>
+<h2>Real hulls are not boxes</h2>
+<p>A ship's underwater shape fills only part of its bounding box. The fraction is the <b>block coefficient</b>: about 0.8 for a tanker, 0.6 to 0.7 for a container ship and around 0.5 for a fast warship. Displacement = length × beam × draft × Cb × 1.025.</p>
+<div class="callout"><b>Try your own hull.</b> The <a href="{{P}}hull-coefficients/">hull coefficients calculator</a> gives displacement, Cb and tonnes per centimetre from main dimensions.</div>
+<h2>From the editor</h2>
+<p>This is one of the first things a naval architecture student learns, and it still surprises friends. The box example is the one I use when someone asks me how a ship made of steel can float.</p>
+<p class="hint">Simplified example for learning; real ships also need structural strength and stability checks.</p>
+<h2>Sources</h2>
+<ul class="sources"><li>Archimedes' principle; standard naval architecture texts (e.g. Tupper, Introduction to Naval Architecture).</li>
+<li>IMO International Convention on Load Lines, 1966, as amended.</li></ul>

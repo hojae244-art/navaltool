@@ -1,0 +1,25 @@
+<h1>어드미럴티 계수: 새 속력이나 적재 상태의 기관 동력 추정하기</h1>
+<p class="lead">100년 넘은 경험식이지만 첫 추정에는 지금도 쓸 만해요. 동력, 속력, 배수량을 잇는 어드미럴티 계수를 만재·밸러스트 예시로 계산해 봐요.</p>
+<p class="meta">{{PUBDATE}} · 조선공학 쉽게 풀기</p>
+
+<h2>공식</h2>
+<p><span class="f">Ac = Δ<sup>2/3</sup> × V³ ÷ P</span> (Δ 배수량 t, V 속력 노트, P 동력 kW). 같은 배가 비슷한 조건이면 Ac가 거의 일정해서, 아는 한 점으로 다른 점을 추정할 수 있어요.</p>
+<h2>계산 예시 1: 속력 줄이기</h2>
+<p>만재 상태에서 20노트에 20,000 kW가 필요한 배예요. 배수량이 같으면 동력은 V³를 따라요.</p>
+<ul><li>16노트: 20,000 × (16/20)³ = 20,000 × 0.512 = <b>10,240 kW</b></li>
+<li>12노트: 20,000 × 0.216 = <b>4,320 kW</b></li>
+<li>하루 연료는 동력을 따르지만 1마일당 연료는 V²를 따라요. 16노트에서는 1마일에 20노트의 0.64배 연료를 쓰고, 항해는 25% 길어져요.</li></ul>
+<figure class="pfig"><svg viewBox="0 0 640 260" role="img" aria-label="속력별 동력"><line x1="60" x2="620" y1="220.0" y2="220.0" stroke="#e6ecf3"/><text x="54" y="224.0" font-size="10" fill="#5b6b7f" text-anchor="end">0.0</text><line x1="60" x2="620" y1="172.5" y2="172.5" stroke="#e6ecf3"/><text x="54" y="176.5" font-size="10" fill="#5b6b7f" text-anchor="end">5.5</text><line x1="60" x2="620" y1="125.0" y2="125.0" stroke="#e6ecf3"/><text x="54" y="129.0" font-size="10" fill="#5b6b7f" text-anchor="end">11.0</text><line x1="60" x2="620" y1="77.5" y2="77.5" stroke="#e6ecf3"/><text x="54" y="81.5" font-size="10" fill="#5b6b7f" text-anchor="end">16.5</text><line x1="60" x2="620" y1="30.0" y2="30.0" stroke="#e6ecf3"/><text x="54" y="34.0" font-size="10" fill="#5b6b7f" text-anchor="end">22.0</text><rect x="76.8" y="182.9" width="75.4" height="37.1" rx="3" fill="#0e9aa7"/><text x="114.5" y="178.9" font-size="10.5" fill="#0b2545" text-anchor="middle">4.3</text><text x="116.0" y="236" font-size="12" fill="#0b2545" text-anchor="middle">12 kn</text><rect x="188.8" y="160.4" width="75.4" height="59.6" rx="3" fill="#0e9aa7"/><text x="226.5" y="156.4" font-size="10.5" fill="#0b2545" text-anchor="middle">6.9</text><text x="228.0" y="236" font-size="12" fill="#0b2545" text-anchor="middle">14 kn</text><rect x="300.8" y="131.9" width="75.4" height="88.1" rx="3" fill="#0e9aa7"/><text x="338.5" y="127.9" font-size="10.5" fill="#0b2545" text-anchor="middle">10.2</text><text x="340.0" y="236" font-size="12" fill="#0b2545" text-anchor="middle">16 kn</text><rect x="412.8" y="93.9" width="75.4" height="126.1" rx="3" fill="#0e9aa7"/><text x="450.5" y="89.9" font-size="10.5" fill="#0b2545" text-anchor="middle">14.6</text><text x="452.0" y="236" font-size="12" fill="#0b2545" text-anchor="middle">18 kn</text><rect x="524.8" y="47.3" width="75.4" height="172.7" rx="3" fill="#0e9aa7"/><text x="562.5" y="43.3" font-size="10.5" fill="#0b2545" text-anchor="middle">20.0</text><text x="564.0" y="236" font-size="12" fill="#0b2545" text-anchor="middle">20 kn</text><rect x="60" y="6" width="12" height="12" rx="2" fill="#0e9aa7"/><text x="76" y="16" font-size="11.5" fill="#0b2545">동력, MW(만재)</text></svg><figcaption>동력은 속력의 세제곱을 따라요. 20노트 20 MW가 16노트에서 10.2 MW, 12노트에서 4.3 MW로 떨어져요.</figcaption></figure>
+<h2>계산 예시 2: 만재 vs 밸러스트</h2>
+<p>같은 배, 같은 20노트인데 배수량이 만재 60,000 t에서 밸러스트 40,000 t으로 줄면, 동력은 Δ<sup>2/3</sup>를 따라 (40,000/60,000)<sup>2/3</sup> = 0.763, 즉 20,000 대신 약 <b>15,300 kW</b>예요.</p>
+<h2>안 맞는 경우</h2>
+<ul><li>속력 변화가 클 때, 특히 조파 저항이 V³보다 빨리 오르는 프루드 "고개" 근처</li>
+<li>기준점과 선체 오손, 날씨, 트림이 다를 때</li>
+<li>다른 배끼리 비교할 때: Ac는 한 선체·프로펠러의 지문이지 보편 상수가 아니에요(비슷한 배는 비슷한 값이긴 해요).</li></ul>
+<div class="callout"><b>직접 계산.</b> <a href="{{P}}ko/admiralty-coefficient/">어드미럴티 계수 계산기</a>가 시운전 한 점으로 Ac를 구하고 원하는 속력·배수량의 동력을 추정해요.</div>
+<h2>운영자의 한마디</h2>
+<p>종이에 계산할 수 있을 만큼 간단한데, 감속 운항이 왜 연료를 그렇게 아끼는지 설명해 줘서 좋아하는 공식이에요. 본격적인 저항 추정 전에 먼저 해 보는 확인용으로 좋아요.</p>
+<p class="hint">대략적인 추정법이에요. 실제 결정에는 시운전 자료와 모형 시험을 쓰세요.</p>
+<h2>출처</h2>
+<ul class="sources"><li>선박 저항·추진 교재의 어드미럴티 계수 설명</li>
+<li>ITTC 속력·동력 시운전 권장 절차</li></ul>

@@ -1,0 +1,30 @@
+<h1>DWT, GT, 배수량, TEU: 배 크기를 말하는 네 가지 방법</h1>
+<p class="lead">뉴스에 "20만 톤급"이라고 나오면 어떤 톤일까요? 재화중량, 총톤수, 배수량, TEU가 각각 무엇을 재는지, GT 공식을 계산하며 정리해요.</p>
+<p class="meta">{{PUBDATE}} · 조선공학 쉽게 풀기</p>
+
+<h2>둘은 무게, 하나는 부피, 하나는 상자</h2>
+<div class="tablewrap"><table>
+<tr><th>단위</th><th>뜻</th><th>쓰는 곳</th></tr>
+<tr><td>배수량</td><td>떠 있는 배 전체의 무게(밀어낸 물의 질량)</td><td>군함, 복원성, 동력</td></tr>
+<tr><td>경하배수량(LDT)</td><td>빈 배의 무게</td><td>고철값</td></tr>
+<tr><td>재화중량(DWT)</td><td>배수량 − 경하: 화물, 연료, 물, 선용품, 선원</td><td>벌크선·탱커 크기, 용선</td></tr>
+<tr><td>총톤수(GT)</td><td>닫힌 공간의 부피로 정한 숫자, 단위 없음</td><td>규정, 수수료, 승무 정원, 증서</td></tr>
+<tr><td>TEU</td><td>20피트 컨테이너 칸 수(명목)</td><td>컨테이너선</td></tr>
+</table></div>
+<figure class="pfig"><svg viewBox="0 0 640 260" role="img" aria-label="DWT와 GT"><line x1="60" x2="620" y1="220.0" y2="220.0" stroke="#e6ecf3"/><text x="54" y="224.0" font-size="10" fill="#5b6b7f" text-anchor="end">0</text><line x1="60" x2="620" y1="172.5" y2="172.5" stroke="#e6ecf3"/><text x="54" y="176.5" font-size="10" fill="#5b6b7f" text-anchor="end">62</text><line x1="60" x2="620" y1="125.0" y2="125.0" stroke="#e6ecf3"/><text x="54" y="129.0" font-size="10" fill="#5b6b7f" text-anchor="end">125</text><line x1="60" x2="620" y1="77.5" y2="77.5" stroke="#e6ecf3"/><text x="54" y="81.5" font-size="10" fill="#5b6b7f" text-anchor="end">188</text><line x1="60" x2="620" y1="30.0" y2="30.0" stroke="#e6ecf3"/><text x="54" y="34.0" font-size="10" fill="#5b6b7f" text-anchor="end">250</text><rect x="88.0" y="83.2" width="62.3" height="136.8" rx="3" fill="#0b2545"/><text x="119.2" y="79.2" font-size="10.5" fill="#0b2545" text-anchor="middle">180</text><rect x="153.3" y="149.3" width="62.3" height="70.7" rx="3" fill="#0e9aa7"/><text x="184.5" y="145.3" font-size="10.5" fill="#0b2545" text-anchor="middle">93</text><text x="153.3" y="236" font-size="12" fill="#0b2545" text-anchor="middle">케이프 벌크선</text><rect x="274.7" y="106.0" width="62.3" height="114.0" rx="3" fill="#0b2545"/><text x="305.8" y="102.0" font-size="10.5" fill="#0b2545" text-anchor="middle">150</text><rect x="340.0" y="109.8" width="62.3" height="110.2" rx="3" fill="#0e9aa7"/><text x="371.2" y="105.8" font-size="10.5" fill="#0b2545" text-anchor="middle">145</text><text x="340.0" y="236" font-size="12" fill="#0b2545" text-anchor="middle">1.4만 TEU 컨테이너선</text><rect x="461.3" y="206.3" width="62.3" height="13.7" rx="3" fill="#0b2545"/><text x="492.5" y="202.3" font-size="10.5" fill="#0b2545" text-anchor="middle">18</text><rect x="526.7" y="45.2" width="62.3" height="174.8" rx="3" fill="#0e9aa7"/><text x="557.8" y="41.2" font-size="10.5" fill="#0b2545" text-anchor="middle">230</text><text x="526.7" y="236" font-size="12" fill="#0b2545" text-anchor="middle">대형 크루즈선</text><rect x="60" y="6" width="12" height="12" rx="2" fill="#0b2545"/><text x="76" y="16" font-size="11.5" fill="#0b2545">재화중량(DWT), 천 t</text><rect x="199.0" y="6" width="12" height="12" rx="2" fill="#0e9aa7"/><text x="215.0" y="16" font-size="11.5" fill="#0b2545">총톤수(GT), 천</text></svg><figcaption>반올림한 대표값. 크루즈선은 부피(GT)는 크지만 싣는 무게(DWT)는 작고, 벌크선은 그 반대예요.</figcaption></figure>
+<h2>계산 예시: 케이프사이즈 한 척, 숫자 넷</h2>
+<ul><li>경하 약 22,000 t, 재화중량 180,000 t이면 하기 만재흘수에서 배수량은 약 <b>202,000 t</b>이에요.</li>
+<li>총톤수는 1969년 톤수측정협약 공식으로 구해요. <span class="f">GT = K1 × V</span> (V는 닫힌 공간 전체 부피 m³), <span class="f">K1 = 0.2 + 0.02 × log10(V)</span></li>
+<li>닫힌 부피가 300,000 m³이면 K1 = 0.2 + 0.02 × 5.477 = 0.3095, GT = 0.3095 × 300,000 ≈ <b>92,900</b>이에요.</li>
+<li>부피 500,000 m³인 크루즈선은 같은 공식으로 K1 = 0.3140, GT ≈ <b>157,000</b>이 나와요. 재화중량은 2만 t도 안 될 수 있는데도요.</li></ul>
+<h2>TEU 함정</h2>
+<p>TEU 숫자는 칸 수이지 매 항차 실을 수 있는 양이 아니에요. TEU당 평균 14 t이면 14,000칸짜리 배도 무게 때문에 실제로는 1만~1.1만 개 정도에서 한계가 올 수 있어요. 그래서 선사들은 "14 t 균일 적재" 기준 숫자를 따로 말하기도 해요.</p>
+<h2>그래서 "크기"는 어떤 숫자?</h2>
+<p>탱커·벌크선은 DWT, 컨테이너선은 TEU, 크루즈선·여객선은 GT, 군함은 배수량을 물어보세요. 기사에서 이걸 섞어 비교하면 대개 맞지 않아요.</p>
+<div class="callout"><b>크기 비교.</b> <a href="{{P}}ko/ship-size-comparison/">선박 크기 비교</a>에서 파나막스, 케이프사이즈, VLCC 같은 선형을 나란히 볼 수 있어요.</div>
+<h2>운영자의 한마디</h2>
+<p>총톤수는 무게처럼 들려서 오래 헷갈렸어요. GT는 로그가 들어간 부피 숫자라고 기억하고 나서야 정리가 됐어요.</p>
+<p class="hint">예시 값은 반올림한 대표값이고 특정 선박이 아니에요.</p>
+<h2>출처</h2>
+<ul class="sources"><li>IMO 1969 선박톤수측정협약 부속서 I 규칙 3</li>
+<li>조선공학·선박 설계 교재</li></ul>
