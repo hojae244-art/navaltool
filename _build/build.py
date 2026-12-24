@@ -92,6 +92,11 @@ TOOLS = [
    "Port Holiday Calendar 2026-2028 - Public Holidays in 240+ Countries | NavalTool", "Free port holiday calendar: national public holidays and weekend days for 240+ countries in 2026, 2027 and 2028. Compare the countries on your route on one chart, download calendars and plan laytime."),
   ("항구 공휴일", "240여 개 나라의 공휴일과 주말을 한 차트로. 주요 항구 150곳의 2주 일정과 항구별 정보까지 한곳에서.",
    "세계 항구 공휴일 달력 2026~2028 - 240여 개 나라 공휴일 | NavalTool", "무료 항구 공휴일 달력: 240여 개 나라의 2026, 2027, 2028년 법정 공휴일과 주말 요일. 항로의 나라를 한 차트로 비교하고, 달력 파일을 받고, 정박 기간을 계획하세요.")),
+ ("beaufort-scale/", "beaufort.html", "util", "wave", "n", True,
+  ("Beaufort Wind Scale", "Watch the sea at every force from 0 to 12: waves, whitecaps and spray, with knots, wave height and sea state.",
+   "Beaufort Wind Scale - Animated Sea for Force 0 to 12 (Knots, Wave Height, Sea State)", "Beaufort wind scale with an animated sea for every force from 0 to 12: wind speed in knots, m/s, km/h and mph, wave height, sea state and what people often miss."),
+  ("보퍼트 풍력계급", "풍력 0부터 12까지 바다가 어떻게 보이는지 움직이는 그림으로: 풍속, 파고, 해상 상태까지.",
+   "보퍼트 풍력계급표 - 계급별 바다 모습 애니메이션 (풍속 m/s·노트, 파고, 해상 상태)", "보퍼트 풍력계급 0~12를 움직이는 바다 그림으로 봅니다. 계급별 풍속(m/s, 노트, km/h), 예상 파고, 해상 상태, 풍랑특보 기준과 놓치기 쉬운 점까지.")),
  ("seasickness/", "seasickness.html", "crew", "wave", "n", True,
   ("Seasickness Risk", "Will you get seasick? Pick the sea, month, ship and cabin and see the risk, the calmest cabin and the best month.",
    "Seasickness Risk Planner - Will I Get Seasick on a Cruise or Ferry? (Free)", "Free seasickness calculator for cruises and ferries: choose the sea area, month, ship size and cabin to see how many people feel queasy, the calmest cabin, the best month to go and tips."),
@@ -266,6 +271,7 @@ KEYS = {
  "ports/": "port directory port information local time port of busan shanghai singapore rotterdam holiday distance eca sulphur eu ets seasonal risk typhoon 항구 정보 항구 목록 현지 시각 부산항 공휴일 거리 배출규제 황 규제 계절 태풍",
  "port-week/": "port week ahead next two weeks 2 weeks closed ports holiday weekend this week next week typhoon monsoon fog ice season rule deadline schedule planner busan shanghai singapore rotterdam 항구 일정 2주 다음주 이번주 쉬는 항구 공휴일 주말 태풍 몬순 안개 결빙 계절 규제 기한 입항 계획",
  "port-holidays/": "public holiday bank holiday calendar port closed chinese new year eid ramadan christmas golden week weekend friday shex fhex laytime national day 공휴일 휴일 항구 춘절 설날 추석 이드 라마단 크리스마스 국경절 주말 달력 port week ahead next two weeks 2 weeks closed ports holiday weekend this week next week typhoon monsoon fog ice season rule deadline schedule planner busan shanghai singapore rotterdam 항구 일정 2주 다음주 이번주 쉬는 항구 공휴일 주말 태풍 몬순 안개 결빙 계절 규제 기한 입항 계획 port directory port information local time port of busan shanghai singapore rotterdam holiday distance eca sulphur eu ets seasonal risk typhoon 항구 정보 항구 목록 현지 시각 부산항 공휴일 거리 배출규제 황 규제 계절 태풍",
+ "beaufort-scale/": "beaufort scale wind force table knots mph gale storm hurricane force sea state douglas scale wave height whitecaps wind speed 보퍼트 풍력계급 풍력 계급표 풍속 노트 파고 해상 상태 더글러스 해황 풍랑주의보 바람 세기 센바람 된바람",
  "seasickness/": "seasick motion sickness nausea cruise ferry cabin waves rough sea which cabin best month 멀미 뱃멀미 크루즈 여객선 객실 파도 울릉도 제주 배멀미",
  "boat-propeller-calculator/": "prop slip pitch rpm wot gear ratio outboard sterndrive stainless aluminum prop 프로펠러 피치 슬립 선외기 기어비 rpm",
  "boat-capacity/": "boat capacity plate persons weight uscg how many people overload pontoon jon boat 정원 인원 몇 명 적재 과적 보트",
@@ -337,7 +343,7 @@ AUD = {
              ["container-tracking/", "sea-distance/", "container-load/", "container-dimensions/", "hts-code-lookup/", "cii-calculator/", "laytime-calculator/", "tce-calculator/", "voyage-carbon/", "ports/", "port-week/", "port-holidays/", "regulation-timeline/", "rest-hours/", "glossary/",
               "eca-route-planner/", "eca-fuel-planner/", "swept-path/", "hull-coefficients/", "admiralty-coefficient/", "marine-unit-converter/"]),
     "boat": (("⛵", "Boat owners", "Fuel, propeller, capacity"), ("⛵", "보트", "연료, 프로펠러, 정원"),
-             ["boat-fuel/", "boat-propeller-calculator/", "boat-capacity/", "seasickness/", "island-ferry/", "marine-unit-converter/"]),
+             ["boat-fuel/", "boat-propeller-calculator/", "boat-capacity/", "beaufort-scale/", "seasickness/", "island-ferry/", "marine-unit-converter/"]),
     "fun": (("🎮", "Just for fun", "Game, 3D globe, quiz"), ("🎮", "재미로", "게임, 3D 지구본, 테스트"),
             ["game/", "ship-globe/", "ship-personality/", "warship-builder/", "naval-ship-types/", "ship-on-map/", "ship-size-comparison/"]),
 }
@@ -366,6 +372,7 @@ LANES = [
       ("game/", "free boat game", "무료 보트 게임")],
      ["ship-size-comparison/", "naval-ship-types/", "ship-personality/", "boat-fuel/"]),
 ]
+LANES[2][5].append("beaufort-scale/")  # Beaufort wind scale sits in "Travel, boats & fun"
 LANE_OF = {p: ln[0] for ln in LANES for p in [x[0] for x in ln[4]] + ln[5]}
 assert sorted(LANE_OF) == sorted(t[0] for t in LISTED), sorted(set(t[0] for t in LISTED) ^ set(LANE_OF))
 
@@ -503,6 +510,7 @@ REFS = {
                         "Merchandise Processing Fee: 19 CFR 24.23 and CBP Dec. 26-14, Customs User Fees to Be Adjusted for Inflation in Fiscal Year 2027 (Federal Register, 31 July 2026)",
                         "Harbor Maintenance Fee: 19 CFR 24.24. Informal entry limit: 19 CFR 143.21",
                         "Special program symbols: U.S. Census Bureau reference table of special program indicators"],
+    "beaufort-scale/": ["UK Met Office: Beaufort wind force scale (wind in knots, probable wave heights, sea state) and marine forecast glossary (gale warnings, sea state terms)", "US National Weather Service and Hong Kong Observatory Beaufort tables (cross-check; km/h ranges and land and sea criteria)", "WMO code table 3700, sea state, as published by NOAA NCEI", "NOAA: significant wave height; Bureau of Meteorology, Australia: gusts; Korea Meteorological Administration: high seas advisory and warning criteria", "NASA Glenn Research Center: the drag equation"],
     "container-dimensions/": ["Hapag-Lloyd container specification pages for each container type (example inside sizes, door openings and weights; checked December 2026) and its Container Specification brochure (2017) for what each type is built for",
                               "IMO: SOLAS regulation VI/2 on the verified gross mass of packed containers, and the IMDG Code under SOLAS chapter VII",
                               "IMO/ILO/UNECE CTU Code, as summarised in the Cargo Integrity Group quick guide (2022)",
