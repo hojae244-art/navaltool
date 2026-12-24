@@ -1,0 +1,7 @@
+# Cloudflare 임시 주소(workers.dev)에만 붙는 머리글. navaltool.com 에는 붙지 않는다.
+# X-Robots-Tag: 시험판이 구글 검색에 따로 잡히지 않게 한다.
+# Content-Security-Policy: 시험판 방문이 애널리틱스에 섞이거나 광고가 불리지 않게,
+#   우리 사이트와 gumroad 의 스크립트만 허용한다(구글 태그와 애드센스는 막힌다).
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex
+  Content-Security-Policy: script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data: https://gumroad.com https://*.gumroad.com
