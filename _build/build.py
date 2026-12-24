@@ -1226,8 +1226,8 @@ def route_page(r, lang):
     b += '<!--norelated-->' + scripts
     return title, desc, b
 
-page("index.html", "NavalTool - Free Maritime Calculators: Sea Distance, Container Load & Ship Design",
-     "Free maritime calculators: sea distance between ports, container load and CBM with 3D plan, ECA fuel and EU ETS planning, swept path, hull coefficients and ship speed-power.",
+page("index.html", "NavalTool - Free Maritime Calculators and 3D Ship Tools",
+     "Free maritime tools in your browser: sea distance and container load calculators, a 3D warship builder, ship size comparisons and an animated Beaufort scale.",
      load("index.html"))
 
 RISK_BY = {x["id"]: x for x in _json.loads(__import__("subprocess").check_output(["node", "-e",
@@ -1438,8 +1438,8 @@ for cc in HOLC:
 for x in PORTS_L:
     for lang in ("en", "ko"):
         page(f"ports/{x['s']}/index.html", *port_page(x, lang), lang)
-TL = {"en": ("All tools", "All Free Maritime Calculators - Shipping, Cargo & Ship Design | NavalTool", "Every NavalTool calculator in one place: sea distance, container load, ECA and fuel planning, swept path, hull coefficients, speed and power, unit conversion.", "Free calculators for shipping, cargo and ship design. Every tool runs in your browser and shows its formulas."),
-      "ko": ("전체 도구", "전체 무료 해양 계산기 - 해운, 화물, 선박 설계 | NavalTool", "해상 거리, 컨테이너 적재, ECA·연료 계획, 회전 궤적, 선형 계수, 속력·마력, 단위 변환까지 NavalTool의 모든 계산기.", "해운, 화물, 선박 설계를 위한 무료 계산기입니다. 모두 브라우저에서 계산하고 공식을 공개합니다.")}
+TL = {"en": ("All tools", "All Free Maritime Calculators and Ship Tools | NavalTool", "Every free NavalTool tool in one place: shipping and cargo calculators, ship design tools, a 3D warship builder, ship size comparisons and the Beaufort scale.", "Free calculators and visual tools for shipping, cargo, ship design and boating. Every tool runs in your browser, and the calculators show their formulas."),
+      "ko": ("전체 도구", "무료 해상·선박 도구 전체 보기 | NavalTool", "NavalTool의 무료 해상·선박 도구를 한곳에 모았어요. 해운·화물 계산기, 선박 설계 도구, 3D 함정 만들기, 배 크기 비교, 함정 종류, 보퍼트 풍력계급까지 골라 쓰세요.", "해운, 화물, 선박 설계 계산기부터 3D로 만들고 같은 축척으로 비교해 보는 도구까지 모두 무료입니다. 설치 없이 브라우저에서 바로 쓰고, 계산기는 공식을 공개합니다.")}
 for lang in ("en", "ko"):
     h, title, desc, lead = TL[lang]
     body = f'<h1>{h}</h1>\n<p class="lead">{lead}</p>\n'
@@ -1468,7 +1468,7 @@ for lang in ("en", "ko"):
 
 
 KO = [
- ("index.html", "NavalTool - 무료 해양 계산기: 해상 거리, 컨테이너 적재, 선박 설계", "무료 해양 계산기: 항구 간 해상 거리, 컨테이너 적재·CBM 3D, ECA 연료·EU ETS, 회전 궤적, 선형 계수, 속력·마력.", "ko/index.html"),
+ ("index.html", "NavalTool - 무료 해상·선박 도구: 계산기와 3D 함정 만들기", "해상 거리, 컨테이너 적재, 선박 설계 계산기부터 3D 함정 만들기, 크루즈선·배 크기 비교, 보퍼트 풍력계급 바다 애니메이션까지. 무료 해상·선박 도구 모음이에요.", "ko/index.html"),
  ("about.html", "소개 - NavalTool", "NavalTool 소개", "ko/about.html"),
  ("privacy.html", "개인정보처리방침 - NavalTool", "NavalTool 개인정보처리방침", "ko/privacy.html"),
  ("game/privacy.html", "마지막 항해 개인정보처리방침 - NavalTool", "웹과 안드로이드 게임 마지막 항해의 개인정보처리방침", "ko/game-privacy.html"),

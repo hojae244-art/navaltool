@@ -65,7 +65,7 @@ function card({ title, desc, icon, shot, lang }) {
   }
   if (!only) for (const lang of ['en', 'ko']) {
     await cardPage.setContent(card({
-      title: lang === 'ko' ? '무료 해양·선박 계산기' : 'Free Maritime Calculators',
+      title: lang === 'ko' ? '무료 해상·선박 도구' : 'Free Maritime Calculators and Ship Tools',
       desc: lang === 'ko' ? '해상 거리, 컨테이너 적재, 뱃멀미, 3D 함정 만들기 등 브라우저에서 바로 쓰는 도구.' : 'Sea distance, container load, seasickness, a 3D warship builder and more. Runs in your browser.',
       icon: tools.find((x) => x.path === 'ship-globe/')?.icon || '', shot: null, lang }));
     await cardPage.screenshot({ path: path.join(OUT, `default-${lang}.jpg`), type: 'jpeg', quality: 80 });
