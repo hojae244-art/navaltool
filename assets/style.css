@@ -1516,3 +1516,16 @@ details.cs-stage>summary{flex-wrap:wrap}
   .hs-td{grid-column:1/-1;grid-row:2}
   .hs-pn{grid-template-columns:1fr}
 }
+/* Largest cruise ships: reuses the .nt- drawing and search styles of the naval ship types page */
+.cz-ctl{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:flex-end;margin:4px 0 10px}
+.cz-ctl>div{min-width:0}
+.cz-ctl select{width:auto;max-width:100%}
+.cz-lab{display:block;font-weight:600;margin:0 0 5px;font-size:.9rem;color:#24344d}
+.cz-ctl .chips{margin-top:0}
+.cz-ctl .chips button{min-height:34px;padding:5px 12px;font-size:.86rem}
+.cz-tiles button.cz-tile{margin:0;font:inherit;font-weight:400;cursor:pointer;color:inherit}
+.cz-tiles button.cz-tile:hover{border-color:var(--sea);background:var(--sea-soft)}
+.cz-tiles .stat b{font-size:1rem;white-space:normal}
+.cz-tiles .stat b small{font-weight:600;font-size:.78rem;color:var(--muted)}
+#czMore{margin:10px 0 0}
+#czNote{margin:8px 0 0}

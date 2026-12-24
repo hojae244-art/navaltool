@@ -182,6 +182,11 @@ TOOLS = [
    "Types of Naval Ships - Carrier, Destroyer, Frigate, Corvette Compared (to Scale)", "15 types of naval ships explained and drawn to the same scale: aircraft carrier, cruiser, destroyer, frigate, corvette, submarine, landing ship and more, with size, hull codes (DDG, FFG, CVN), example classes and photos. Compare any two."),
   ("함정 종류 한눈에 보기", "항공모함, 구축함, 호위함, 초계함, 잠수함까지: 하는 일과 크기를 같은 축척 그림과 사진으로.",
    "함정 종류 한눈에 보기 - 항공모함·구축함·호위함·초계함 차이와 크기 비교", "함정 15종을 같은 축척으로 그려 비교합니다: 항공모함, 순양함, 구축함, 호위함, 초계함, 잠수함, 상륙함 등 종류별 임무, 크기, 함종 기호(DDG, FFG, CVN), 대표 함급과 사진. 두 함종 나란히 비교.")),
+ ("largest-cruise-ships/", "cruise-size.html", "util", "size", "n", True,
+  ("Largest Cruise Ships", "The 25 biggest cruise ships drawn to one scale: rank by size, guests or space, and compare with the Titanic.",
+   "Largest Cruise Ships in the World 2026 - Size Comparison to Scale (vs Titanic)", "The 25 largest cruise ships in the world drawn to one scale. Rank by gross tonnage, length, guests or space per guest and compare any ship with the Titanic."),
+  ("가장 큰 크루즈선", "가장 큰 크루즈선 25척을 같은 축척으로: 크기, 승객 수, 1명당 공간 순위와 타이타닉 비교.",
+   "세계에서 가장 큰 크루즈선 순위 2026 - 같은 축척 크기 비교 (타이타닉 대비)", "세계에서 가장 큰 크루즈선 25척을 같은 축척으로 비교합니다. 아이콘 오브 더 시즈부터 디즈니 어드벤처까지 총톤수, 길이, 승객 수, 1명당 공간 순위와 타이타닉 비교.")),
  ("ship-size-comparison/", "ship-size.html", "util", "size", "n", True,
   ("Ship Size Comparison", "Container ships, tankers, carriers and the Titanic side by side, to scale, with canal fit.",
    "Free Ship Size Comparison - Container Ship vs Titanic", "Compare ship sizes to scale: ultra large container ships, VLCC, Valemax, LNG carriers, cruise ships, aircraft carriers, the Titanic, a football pitch and the Eiffel Tower."),
@@ -274,6 +279,7 @@ KEYS = {
  "ship-personality/": "mbti personality test quiz type fun share which ship am i 16 types 성격 테스트 심리 유형 엠비티아이 재미 공유 나는 어떤 배",
  "ship-on-map/": "map city street overlay compare real size how big titanic carrier cruise container fun share 지도 동네 실제 크기 얼마나 큰지 타이타닉 항공모함 크루즈 재미 공유",
  "naval-ship-types/": "naval vessel navy ship warship types destroyer frigate corvette cruiser carrier submarine ddg ffg cvn 함정 군함 해군 구축함 호위함 초계함 순양함 항공모함 잠수함 함종",
+ "largest-cruise-ships/": "largest biggest cruise ship ships in the world size comparison icon of the seas star legend wonder oasis royal caribbean msc world disney carnival norwegian princess titanic gross tonnage passengers 크루즈 크루즈선 가장 큰 제일 큰 유람선 크기 비교 순위 아이콘 오브 더 시즈 로열 캐리비안 타이타닉 총톤수 승객",
  "ship-size-comparison/": "panamax suezmax capesize vlcc ulcv titanic aircraft carrier length size 파나막스 크기 길이 타이타닉 항공모함",
  "eca-route-planner/": "emission control area map sulphur mgo vlsfo ets eu carbon cost route 배출규제 황 연료 지도 탄소 mgo hfo vlsfo bunker changeover fuel switch ets 벙커 연료 전환 voyage carbon cost emissions co2 eu ets emission allowance eua fueleu fuel eu maritime penalty surplus ghg intensity well to wake cii rating carbon price per voyage lng vlsfo mgo decarbonisation 탄소 비용 배출권 배출 이산화탄소 벌금 퓨얼 연료 온실가스 집약도 항차 탄소세 탄소 가격 등급",
  "eca-fuel-planner/": "mgo hfo vlsfo bunker changeover fuel switch ets 벙커 연료 전환",
@@ -332,14 +338,14 @@ FEATURED = [
 ]
 AUD = {
     "trip": (("🧳", "Travel & islands", "Ferries, seasickness, ship sizes"), ("🧳", "여행·섬", "배편, 뱃멀미, 배 크기"),
-             ["island-ferry/", "seasickness/", "ship-on-map/", "ship-size-comparison/", "ship-personality/", "sea-distance/"]),
+             ["island-ferry/", "seasickness/", "largest-cruise-ships/", "ship-on-map/", "ship-size-comparison/", "ship-personality/", "sea-distance/"]),
     "work": (("🚢", "Shipping work", "Distance, CII, laytime, rules"), ("🚢", "해운 실무", "거리, CII, 정박기간, 규제"),
              ["container-tracking/", "sea-distance/", "container-load/", "container-dimensions/", "hts-code-lookup/", "cii-calculator/", "laytime-calculator/", "tce-calculator/", "voyage-carbon/", "ports/", "port-week/", "port-holidays/", "regulation-timeline/", "rest-hours/", "glossary/",
               "eca-route-planner/", "eca-fuel-planner/", "swept-path/", "hull-coefficients/", "admiralty-coefficient/", "marine-unit-converter/"]),
     "boat": (("⛵", "Boat owners", "Fuel, propeller, capacity"), ("⛵", "보트", "연료, 프로펠러, 정원"),
              ["boat-fuel/", "boat-propeller-calculator/", "boat-capacity/", "seasickness/", "island-ferry/", "marine-unit-converter/"]),
     "fun": (("🎮", "Just for fun", "Game, 3D globe, quiz"), ("🎮", "재미로", "게임, 3D 지구본, 테스트"),
-            ["game/", "ship-globe/", "ship-personality/", "warship-builder/", "naval-ship-types/", "ship-on-map/", "ship-size-comparison/"]),
+            ["game/", "ship-globe/", "ship-personality/", "warship-builder/", "naval-ship-types/", "ship-on-map/", "ship-size-comparison/", "largest-cruise-ships/"]),
 }
 
 AUD["work"][2].insert(2, "ukc-squat-calculator/")  # UKC & squat sits next to sea distance in "Shipping work"
@@ -364,7 +370,7 @@ LANES = [
      [("island-ferry/", "26 Korean islands", "섬 26곳"), ("seasickness/", "calmest cabin", "덜 흔들리는 객실"),
       ("ship-on-map/", "real size, any street", "실제 크기"), ("ship-globe/", "watch your ship sail", "내 배 항해"),
       ("game/", "free boat game", "무료 보트 게임")],
-     ["ship-size-comparison/", "naval-ship-types/", "ship-personality/", "boat-fuel/"]),
+     ["ship-size-comparison/", "largest-cruise-ships/", "naval-ship-types/", "ship-personality/", "boat-fuel/"]),
 ]
 LANE_OF = {p: ln[0] for ln in LANES for p in [x[0] for x in ln[4]] + ln[5]}
 assert sorted(LANE_OF) == sorted(t[0] for t in LISTED), sorted(set(t[0] for t in LISTED) ^ set(LANE_OF))
@@ -508,6 +514,7 @@ REFS = {
                               "IMO/ILO/UNECE CTU Code, as summarised in the Cargo Integrity Group quick guide (2022)",
                               "Road limits: US Federal Highway Administration (23 CFR Part 658), EU Directive 96/53/EC Annex I, Korean Road Act article 77 and Enforcement Decree article 79",
                               "Outside sizes and stowage practice: Wikipedia articles on intermodal containers and on stowage plans for container ships; demurrage and detention as defined by DHL Global Forwarding"],
+    "largest-cruise-ships/": ["English Wikipedia article of each ship and Wikipedia's List of largest cruise ships for gross tonnage, length, beam, guests and crew (checked December 2026)", "Norwegian Cruise Line fact sheet for Norwegian Aqua (January 2025)", "Wikipedia's Timeline of largest passenger ships for the record chart", "Photos: Wikimedia Commons, each shown with the author and licence that Commons reports"],
     "naval-ship-types/": ["English Wikipedia article of each ship class for length, displacement and crew (rounded; checked December 2026)", "Photos: Wikimedia Commons, each shown with the author and licence that Commons reports"],
     "warship-builder/": ["J. Holtrop, G.G.J. Mennen, An approximate power prediction method, International Shipbuilding Progress (1982), and Holtrop (1984)", "IMO 2008 Intact Stability Code, Part A, general criteria"],
 }
