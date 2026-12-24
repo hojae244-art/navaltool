@@ -13,7 +13,7 @@
     pitches: (n) => `축구장 ${n}개를 이은 길이`, rank: (n) => `${n}위`, more: (n) => `나머지 ${n}척 더 보기`, less: '위쪽만 보기', scale: '같은 축척으로 그린 크루즈선',
     sayShip: (a, b, xl, xg) => `${a}${jo(a, '은', '는')} ${b}보다 길이가 ${xl}배, 총톤수가 ${xg}배예요.`, sayRef: (a, b, x) => `${a}의 길이는 ${b}의 ${x}배예요.`, sayRefS: (a, b, x) => `${a}의 길이는 ${b}의 ${x}%예요.`,
     same: (a, b) => `${a}${jo(a, '과', '와')} ${b}${jo(b, '은', '는')} 총톤수가 같아요.`,
-    close: (a, b, dg, dl) => `${a}${jo(a, '은', '는')} ${b}보다 총톤수가 ${dg} GT 크고, 길이는 ${dl ? Math.abs(dl) + ' m ' + (dl > 0 ? '길어요' : '짧아요') : '거의 같아요'}.`, noteGt: '총톤수 순서예요. 1~12위는 세계 순위와 같고, 그 아래는 선사·급별 대표 배만 실었어요.', noteOther: '이 목록에 실린 배들끼리의 순서예요.',
+    close: (a, b, dg, dl) => `${a}${jo(a, '은', '는')} ${b}보다 총톤수가 ${dg} GT 크고, 길이는 ${dl ? Math.abs(dl) + ' m ' + (dl > 0 ? '길어요' : '짧아요') : '거의 같아요'}.`, noteGt: (n) => `총톤수 순서예요. 1~${n}위는 세계 순위와 같고, 그 아래는 선사·급별 대표 배만 실었어요.`, noteOther: '이 목록에 실린 배들끼리의 순서예요.',
     tBig: '가장 큰 배 (총톤수)', tLong: '가장 긴 배', tPax: '승객이 가장 많은 배 (2인 1실)', tRoom: '1명당 공간이 가장 넓은 배', tie: (n) => `외 ${n}척`,
     recTitle: '가장 큰 여객선 기록', recCap: '그 시대에 가장 컸던 여객선의 총톤수예요. 1972~1987년에는 더 큰 배가 없어져 기록이 내려갔어요.', inService: '년 취항', ft: ''
   } : {
@@ -24,7 +24,7 @@
     pitches: (n) => `${n} pitches end to end`, rank: (n) => `#${n}`, more: (n) => `Show ${n} more ships`, less: 'Show fewer', scale: 'Cruise ships drawn to the same scale',
     sayShip: (a, b, xl, xg) => `${a} is ${xl} times as long as ${b} and has ${xg} times its gross tonnage.`, sayRef: (a, b, x) => `${a} is ${x} times as long as ${b}.`, sayRefS: (a, b, x) => `${a} is ${x}% as long as ${b}.`,
     same: (a, b) => `${a} and ${b} have the same gross tonnage.`,
-    close: (a, b, dg, dl) => `${a} is ${dg} GT larger than ${b} and ${dl ? Math.abs(dl) + ' m ' + (dl > 0 ? 'longer' : 'shorter') : 'about the same length'}.`, noteGt: 'Ranked by gross tonnage. Places 1 to 12 match the world ranking; below that only one or two ships per line and class are listed.', noteOther: 'Order among the ships listed on this page.',
+    close: (a, b, dg, dl) => `${a} is ${dg} GT larger than ${b} and ${dl ? Math.abs(dl) + ' m ' + (dl > 0 ? 'longer' : 'shorter') : 'about the same length'}.`, noteGt: (n) => `Ranked by gross tonnage. Places 1 to ${n} match the world ranking; below that only one or two ships per line and class are listed.`, noteOther: 'Order among the ships listed on this page.',
     tBig: 'Largest (gross tonnage)', tLong: 'Longest', tPax: 'Most guests (double occupancy)', tRoom: 'Most space per guest', tie: (n) => `+${n} more`,
     recTitle: 'The record for the largest passenger ship', recCap: 'Gross tonnage of the largest passenger ship of its day. From 1972 to 1987 the record fell because the bigger ships were gone.', inService: '', ft: 'ft'
   };
@@ -113,7 +113,7 @@
     $('czScale').innerHTML = `<svg viewBox="0 0 ${W} ${y}" class="nt-lineup" role="group" aria-label="${T.scale}">${h}</svg>`;
     const rest = full.length - list.length, btn = $('czMore');
     btn.hidden = full.length <= FIRST + 2; btn.textContent = all ? T.less : T.more(rest);
-    $('czNote').textContent = sort === 'gt' && !line ? T.noteGt : T.noteOther;
+    $('czNote').textContent = sort === 'gt' && !line ? T.noteGt(SHIPS.filter((x) => x.top).length) : T.noteOther;
   }
 
   // ---- photo: lead picture of the ship's English Wikipedia article, with the credit Commons reports ----
