@@ -1,10 +1,12 @@
-// Cloudflare 시험판 설정 (https://navaltool.<계정>.workers.dev).
+// Cloudflare 시험판 설정. 2026-12-24 에 시험을 마치고 임시 주소를 닫았다.
+// 다시 켜려면 아래 workers_dev 를 true 로 바꾼다.
 // navaltool.com 은 지금처럼 GitHub Pages 에서 나가고, 이 파일은 거기에 영향을 주지 않는다.
 {
   "name": "navaltool",
   "main": "_cloudflare/worker.js",
   "compatibility_date": "2026-12-01",
-  "workers_dev": true,
+  "workers_dev": false,
+  "preview_urls": false,
   "assets": {
     // 저장소 맨 위 폴더를 그대로 올린다. 뺄 것은 .assetsignore, 머리글(헤더)은 _headers.
     "directory": ".",
