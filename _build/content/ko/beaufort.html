@@ -1,0 +1,82 @@
+<h1>보퍼트 풍력계급: 계급마다 바다가 어떻게 보이는지 움직이는 그림으로</h1>
+<p class="lead">풍력 0부터 12까지 올려 보면서 바다가 어떻게 달라지는지 보세요. 파도 높이는 길이 60 m 배와 같은 축척으로 그렸고, 공식 계급표가 설명하는 흰 물마루, 거품 줄무늬, 물보라를 넣었어요. 계급마다 풍속(노트, m/s, km/h, mph), 예상 파고와 해상 상태, 그리고 놓치기 쉬운 점을 함께 보여 줘요.</p>
+<div class="bf-tool">
+<div class="card bf-stage">
+<div class="bf-head"><h2 id="bfName">풍력 5 흔들바람</h2><span class="bf-speed" id="bfSpeed">17–21 kn</span></div>
+<div class="bf-canvas"><canvas id="bfCv" role="img" aria-label="고른 보퍼트 풍력계급의 바다 모습"></canvas><button type="button" class="ghost bf-play" id="bfPlay" aria-pressed="true">멈추기</button></div>
+<div class="bf-ctl"><button type="button" class="ghost" id="bfDown" aria-label="한 계급 낮추기">−</button><input type="range" id="bfF" min="0" max="12" step="1" value="5" aria-label="보퍼트 풍력계급" data-nostate="1"><button type="button" class="ghost" id="bfUp" aria-label="한 계급 올리기">+</button></div>
+<div class="bf-ticks" id="bfTicks" role="group" aria-label="보퍼트 풍력계급"></div>
+<div class="bf-row"><div class="chips" id="bfUnit" role="group" aria-label="풍속 단위"><button type="button" data-u="kn">노트</button><button type="button" data-u="ms">m/s</button><button type="button" data-u="kmh">km/h</button><button type="button" data-u="mph">mph</button></div>
+<button type="button" class="ghost" id="bfTour">0부터 12까지 차례로 보기</button><button type="button" class="ghost" id="share">링크 복사</button></div>
+<div class="bf-conv"><label for="bfConv">내 풍속은 몇 계급일까?</label><div class="bf-convrow"><input id="bfConv" type="text" inputmode="decimal" autocomplete="off" placeholder="25" data-nostate="1"><span id="bfConvU">kn</span><span class="bf-convout" id="bfConvOut" aria-live="polite"></span></div></div>
+<p class="hint">파도 높이는 배와 같은 축척이에요. 파장, 배의 흔들림, 깃발, 연기는 단순하게 그렸어요.</p>
+</div>
+<div class="card out-card bf-info">
+<div class="grid bf-stats" id="bfStats"></div>
+<dl class="nt-dl" id="bfDesc"></dl>
+<div class="bf-watch" id="bfWatch"></div>
+</div>
+</div>
+<div class="ad-slot"></div>
+<h2>보퍼트 풍력계급표: 풍속, 파고, 해상 상태</h2>
+<div class="tablewrap"><table id="bfTable" class="bf-table">
+<thead><tr><th>계급</th><th>이름</th><th>노트</th><th>m/s</th><th>km/h</th><th>mph</th><th>예상 파고</th><th>해상 상태</th><th>바다 모습</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>고요</td><td><1</td><td>0–0.2</td><td><2</td><td><1</td><td>–</td><td>0 · 잔잔함 (거울 같음)</td><td>바다가 거울처럼 매끈해요.</td></tr>
+<tr><td>1</td><td>실바람</td><td>1–3</td><td>0.3–1.5</td><td>2–6</td><td>1–3</td><td>0.1 m</td><td>1 · 잔잔함 (잔물결)</td><td>물고기 비늘 같은 잔물결이 일고, 물마루에 거품은 없어요.</td></tr>
+<tr><td>2</td><td>남실바람</td><td>4–6</td><td>1.6–3.3</td><td>7–12</td><td>4–7</td><td>0.2 m (최대 0.3 m)</td><td>2 · 매끄러움 (작은 물결)</td><td>작은 물결이 또렷해져요. 물마루는 유리처럼 매끈하고 부서지지 않아요.</td></tr>
+<tr><td>3</td><td>산들바람</td><td>7–10</td><td>3.4–5.4</td><td>13–19</td><td>8–12</td><td>0.6 m (최대 1 m)</td><td>3 · 약간 읾</td><td>물결이 커지고 물마루가 부서지기 시작해요. 흰 물마루(백파)가 드문드문 보여요.</td></tr>
+<tr><td>4</td><td>건들바람</td><td>11–16</td><td>5.5–7.9</td><td>20–30</td><td>13–18</td><td>1 m (최대 1.5 m)</td><td>3–4 · 약간 읾~보통</td><td>작은 파도가 길어지고 흰 물마루가 꽤 자주 보여요.</td></tr>
+<tr><td>5</td><td>흔들바람</td><td>17–21</td><td>8.0–10.7</td><td>31–40</td><td>19–24</td><td>2 m (최대 2.5 m)</td><td>4 · 보통</td><td>보통 크기의 파도가 길게 이어지고 흰 물마루가 많아요. 물보라가 조금 날릴 수 있어요.</td></tr>
+<tr><td>6</td><td>된바람</td><td>22–27</td><td>10.8–13.8</td><td>41–51</td><td>25–31</td><td>3 m (최대 4 m)</td><td>5 · 거침</td><td>큰 파도가 생기기 시작해요. 흰 거품 물마루가 온 바다에 퍼지고 물보라가 날려요.</td></tr>
+<tr><td>7</td><td>센바람</td><td>28–33</td><td>13.9–17.1</td><td>52–62</td><td>32–38</td><td>4 m (최대 5.5 m)</td><td>5–6 · 거침~매우 거침</td><td>바다가 쌓이듯 높아지고, 부서진 파도의 흰 거품이 바람을 따라 줄지어 날리기 시작해요.</td></tr>
+<tr><td>8</td><td>큰바람</td><td>34–40</td><td>17.2–20.7</td><td>63–75</td><td>39–46</td><td>5.5 m (최대 7.5 m)</td><td>6–7 · 매우 거침~높음</td><td>꽤 높고 긴 파도가 쳐요. 물마루 끝이 물보라로 부서져 날리고, 거품이 뚜렷한 줄무늬로 날려요.</td></tr>
+<tr><td>9</td><td>큰센바람</td><td>41–47</td><td>20.8–24.4</td><td>76–87</td><td>47–54</td><td>7 m (최대 10 m)</td><td>7 · 높음</td><td>높은 파도에 거품 줄무늬가 짙어져요. 물마루가 무너져 구르고, 물보라 때문에 시야가 나빠질 수 있어요.</td></tr>
+<tr><td>10</td><td>노대바람</td><td>48–55</td><td>24.5–28.4</td><td>88–103</td><td>55–63</td><td>9 m (최대 12.5 m)</td><td>8 · 매우 높음</td><td>매우 높은 파도에 물마루가 길게 덮치듯 넘어와요. 바다 전체가 거품으로 하얗게 보이고 시야가 나빠져요.</td></tr>
+<tr><td>11</td><td>왕바람</td><td>56–63</td><td>28.5–32.6</td><td>104–117</td><td>64–72</td><td>11.5 m (최대 16 m)</td><td>8 · 매우 높음</td><td>작은 배나 중간 크기 배가 파도 뒤로 사라질 만큼 파도가 높아요. 길고 흰 거품 덩어리가 바다를 덮고 시야가 나빠져요.</td></tr>
+<tr><td>12</td><td>싹쓸바람</td><td>64+</td><td>32.7+</td><td>118+</td><td>73+</td><td>14 m 이상</td><td>9 · 이상 파랑</td><td>공기가 거품과 물보라로 가득 차요. 바다가 온통 하얗고 시야가 아주 나빠져요.</td></tr>
+</tbody></table></div>
+<p class="hint">줄을 누르면 그 계급의 바다가 움직여요. 풍속은 10 m 높이에서 잰 10분 평균이고, 파고는 넓은 바다에서 충분히 자란 풍파 기준이에요.</p>
+<h2>표의 파고를 볼 때 놓치기 쉬운 점</h2>
+<p>표의 파고는 육지에서 먼 넓은 바다에서, 바람이 충분히 긴 거리를 충분히 오래 불었을 때 그 바람이 만드는 파도예요. 실제 바다는 자주 달라요.</p>
+<ul>
+<li><b>바람이 분 거리와 시간.</b> 섬이나 육지 뒤, 항구 안, 바람이 막 세진 때에는 표보다 낮아요. 바다는 바람보다 늦게 커지고 늦게 가라앉아요.</li>
+<li><b>너울.</b> 만들어진 곳을 벗어나 멀리서 밀려온 파도가 너울이에요. 보퍼트 표에는 들어 있지 않아서, 바람이 약한데도 너울이 클 수 있어요.</li>
+<li><b>가장 큰 파도.</b> 예보의 유의파고는 높은 파도 3분의 1의 평균이에요. 가장 높은 10분의 1은 평균이 그 1.3배쯤이고, 가장 큰 파도는 2배쯤까지 될 수 있어요.</li>
+<li><b>돌풍.</b> 계급은 평균 풍속으로 정해요. 같은 10분 안의 돌풍은 평균보다 40%쯤 셀 수 있어요.</li>
+<li><b>풍랑특보.</b> 기상청 풍랑주의보는 해상 풍속 14 m/s 이상이 3시간 이상 이어지거나 유의파고 3 m 이상이 예상될 때, 풍랑경보는 21 m/s 이상 또는 5 m 이상일 때 나와요. 풍속으로는 풍력 7과 풍력 9에 드는 값이에요.</li>
+</ul>
+<h2>풍력계급 숫자와 해상 상태 숫자는 달라요</h2>
+<p>두 가지 척도가 나란히 쓰이는데 숫자가 서로 맞지 않아요. 보퍼트 풍력계급은 <b>바람</b>의 등급이고, 더글러스 해황계급이라고도 하는 해상 상태 숫자는 <b>파도 높이</b>를 0부터 9까지 나눈 등급이에요. 풍력 6은 보통 해상 상태 5(거침)와 짝이고 6이 아니에요. 바람이 막 세졌거나 너울이 있으면 둘은 크게 벌어져요.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>해상 상태 숫자</th><th>이름</th><th>파고</th><th>짝이 되는 풍력계급</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>잔잔함 (거울 같음)</td><td>0 m</td><td>0</td></tr>
+<tr><td>1</td><td>잔잔함 (잔물결)</td><td>0–0.1 m</td><td>1</td></tr>
+<tr><td>2</td><td>매끄러움 (작은 물결)</td><td>0.1–0.5 m</td><td>2</td></tr>
+<tr><td>3</td><td>약간 읾</td><td>0.5–1.25 m</td><td>3–4</td></tr>
+<tr><td>4</td><td>보통</td><td>1.25–2.5 m</td><td>4–5</td></tr>
+<tr><td>5</td><td>거침</td><td>2.5–4 m</td><td>6–7</td></tr>
+<tr><td>6</td><td>매우 거침</td><td>4–6 m</td><td>7–8</td></tr>
+<tr><td>7</td><td>높음</td><td>6–9 m</td><td>8–9</td></tr>
+<tr><td>8</td><td>매우 높음</td><td>9–14 m</td><td>10–11</td></tr>
+<tr><td>9</td><td>이상 파랑</td><td>14 m 초과</td><td>12</td></tr>
+</tbody></table></div>
+<h2>헷갈리기 쉬운 다른 것들</h2>
+<ul>
+<li><b>풍력계급과 풍력계수는 다른 말이에요.</b> 풍력계급은 바람이 얼마나 센지 눈으로 가늠하는 등급이에요. 풍력계수(항력계수, 풍하중 계수)는 물체 모양에 따라 정해지는 값으로, 바람이 미는 힘을 구하는 식에 들어가요. 그 식은 공기 밀도의 절반 × 풍속의 제곱 × 바람 받는 면적 × 계수이고 파도는 들어가지 않아요. 설계 기준에서도 풍하중과 파랑하중을 따로 다뤄요.</li>
+<li><b>계급이 두 배면 힘이 두 배가 아니에요.</b> 힘은 풍속의 제곱에 비례해서, 풍력 8은 풍력 4보다 약 8배 세게 밀어요.</li>
+<li><b>풍력 12와 태풍·허리케인 등급.</b> 풍력 12는 64노트(32.7 m/s) 이상을 모두 가리켜요. 허리케인 등급(사피어-심프슨)은 그 위를 1~5등급으로 다시 나누고 1분 평균 풍속을 써요. 보퍼트 풍속은 10분 평균이에요.</li>
+<li><b>풍력 13~17.</b> 1946년에 덧붙인 확장 계급으로, 중국·대만·베트남에서 태풍에 써요. 국제 계급은 12까지예요.</li>
+</ul>
+<h2>보퍼트 풍력계급의 유래</h2>
+<p>영국 해군의 수로 측량가 프랜시스 보퍼트가 1805년에 만들었어요. 처음에는 파도 이야기가 전혀 없었고, 바람이 군함(프리깃)의 돛에 미치는 영향으로 계급을 설명했어요. 바다 모습으로 판단하는 설명은 1916년에 들어갔고, 풍속계로 잰 풍속은 1923년에 계급과 짝지어졌어요.</p>
+<h2>자주 묻는 질문</h2>
+<p><b>풍속 10 m/s는 몇 계급인가요?</b><br>풍력 5 흔들바람(8.0~10.7 m/s)이에요. 위 칸에 풍속을 넣으면 계급을 알려 줘요.</p>
+<p><b>풍랑주의보는 풍력 몇부터인가요?</b><br>풍속 기준인 14 m/s는 풍력 7 센바람(13.9~17.1 m/s)에 들어요. 다만 3시간 이상 이어질 때이고, 풍속이 약해도 유의파고가 3 m 이상이면 나와요.</p>
+<p><b>풍력 6이면 파도가 얼마나 높나요?</b><br>넓은 바다에서 바람이 충분히 분 뒤라면 약 3 m, 최대 4 m쯤이에요.</p>
+<p><b>숫자는 어디서 왔나요?</b><br>노트 풍속 구간, 파고, 해상 상태는 영국 기상청 표를 따랐고 미국 기상청, 홍콩 천문대 표와 맞춰 봤어요. km/h 구간은 홍콩 천문대, 해상 상태 숫자는 세계기상기구 부호표 3700, 풍랑특보 기준은 기상청 자료예요. 바다와 땅의 모습은 공식 기준을 우리말로 풀어 썼어요. 움직이는 그림은 이해를 돕는 단순한 그림이고 모의 계산이 아니에요.</p>
+<p class="hint">배움과 참고용이에요. 바다에 나갈 때는 그 해역의 공식 예보와 특보를 보세요.</p>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/beaufort-data.js"></script>
+<script src="{{P}}assets/js/beaufort.js"></script>

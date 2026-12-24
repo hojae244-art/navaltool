@@ -682,7 +682,7 @@ T("dead-reckoning", "nav", "Dead reckoning", "추측 항법", "dr",
 T("beaufort", "nav", "Beaufort scale", "보퍼트 풍력 계급", "beaufort force bft wind force",
   "Wind force from 0 (calm) to 12 (hurricane), judged by its effect on the sea. Force 7 is a near gale of 28 to 33 knots.",
   "바다의 모습으로 판단하는 풍력 계급으로 0(고요)부터 12(싹쓸바람)까지 있어요. 7은 28~33노트의 센바람이에요.",
-  tool="island-ferry/", rel="sea-state,hs")
+  tool="beaufort-scale/", rel="sea-state,hs")
 T("hs", "nav", "Significant wave height (Hs)", "유의 파고(Hs)", "hs swh wave height",
   "The average height of the highest third of the waves, close to what an observer judges by eye. The largest single waves can be about twice Hs.",
   "파도 중 높은 1/3의 평균 높이로, 눈으로 본 파고와 비슷해요. 가장 큰 파도는 Hs의 약 2배까지 될 수 있어요.",
