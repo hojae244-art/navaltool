@@ -137,7 +137,7 @@
     box.innerHTML = `<p class="hint">${T.loading}</p>`;
     photo(s.wiki).then((p) => {
       if (key !== cur || !$('czPhoto')) return;
-      if (!p || !/^https:\/\/upload\.wikimedia\.org\//.test(p.src)) { box.innerHTML = `<p class="hint">${T.noPhoto}</p>`; return; }
+      if (!p || !/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(p.src)) { box.innerHTML = `<p class="hint">${T.noPhoto}</p>`; return; }
       box.innerHTML = `<figure class="nt-fig"><img src="${esc(p.src)}" width="${+p.w || 960}" height="${+p.h || 640}" alt="${esc(s.n)}" loading="lazy" decoding="async">`
         + `<figcaption>${T.photoBy}: ${p.artist ? esc(p.artist) + ' · ' : ''}${esc(p.lic)} · <a href="${esc(p.page)}" target="_blank" rel="noopener">${T.via}</a></figcaption></figure>`;
       box.querySelector('img').addEventListener('error', () => { box.innerHTML = `<p class="hint">${T.noPhoto}</p>`; });
