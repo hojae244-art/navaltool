@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25 10:01 KST",
+ "updated": "2026-12-25 18:48 KST",
  "day": "20261225",
  "weather": {
   "low": 0.0,
@@ -10,14 +10,13 @@
  },
  "air": {
   "station": "Jung-gu (central Seoul)",
-  "time": "2026-12-25 09:00",
-  "pm25": "52",
-  "pm10": "63",
-  "pm25_grade": "Bad",
-  "pm10_grade": "Moderate"
+  "time": "2026-12-25 18:00",
+  "pm25": "22",
+  "pm10": "27",
+  "pm25_grade": "Moderate",
+  "pm10_grade": "Good"
  },
  "tips": [
-  "Cold: warm coat and layers.",
-  "Fine dust is high: wear a KF94 mask outside, sold at convenience stores."
+  "Cold: warm coat and layers."
  ]
 }
