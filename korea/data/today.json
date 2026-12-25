@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-24 18:46 KST",
- "day": "20261224",
+ "updated": "2026-12-25 10:01 KST",
+ "day": "20261225",
  "weather": {
-  "low": 1.0,
-  "high": 5.0,
+  "low": 0.0,
+  "high": 2.0,
   "rain_chance": 30,
   "precip": "",
   "precip_from": ""
  },
  "air": {
   "station": "Jung-gu (central Seoul)",
-  "time": "2026-12-24 18:00",
-  "pm25": "76",
-  "pm10": "90",
-  "pm25_grade": "Very bad",
-  "pm10_grade": "Bad"
+  "time": "2026-12-25 09:00",
+  "pm25": "52",
+  "pm10": "63",
+  "pm25_grade": "Bad",
+  "pm10_grade": "Moderate"
  },
  "tips": [
   "Cold: warm coat and layers.",
