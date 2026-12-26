@@ -1,120 +1,99 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-26",
  "items": [
   {
-   "term": "배당",
-   "traffic": "5000+",
+   "term": "정철원",
+   "traffic": "2000+",
    "news": [
     {
-     "title": "대주주 12만원 받을 때 일반주주는 91만원… 소액주주 우대하는 차등배당 기업들",
-     "url": "https://www.hankyung.com/article/202612101920i",
+     "title": "300억은 아니지만, 55억도 우리에겐 그만큼 큰 돈이다...그래서, 탈꼴찌 가능할까",
+     "url": "https://www.chosun.com/sports/baseball/2026/12/25/GM2WCYTGMM3DKN3FGYYTAY3EMI/",
+     "source": "조선일보"
+    },
+    {
+     "title": "포기하지 않으면 기회 잡는다…김호령·홍창기·최지훈 대졸 FA 대박 사례",
+     "url": "https://sports.donga.com/sports/article/all/20261224/135264068/1",
+     "source": "스포츠동아"
+    },
+    {
+     "title": "[무등의 아침] “키움으로 떠난 김호령…KIA의 새 중견수는 박재현?”",
+     "url": "https://news.kbs.co.kr/news/view.do?ncd=8745197",
+     "source": "KBS 뉴스"
+    }
+   ],
+   "why": ""
+  },
+  {
+   "term": "김포시",
+   "traffic": "500+",
+   "news": [],
+   "why": ""
+  },
+  {
+   "term": "음악회",
+   "traffic": "200+",
+   "news": [
+    {
+     "title": "베토벤으로 채우는 1년…울산시향의 2027년 공연[울산톡톡]",
+     "url": "https://www.sedaily.com/article/20130555",
+     "source": "서울경제"
+    },
+    {
+     "title": "왈츠부터 국악까지…골라 즐기는 신년음악회",
+     "url": "https://www.hankyung.com/article/202612249873i",
      "source": "한국경제"
     },
     {
-     "title": "“매년 배당금 2배 올려준다…코스피 폭락 질렸다면 이게 딱”",
-     "url": "https://www.joongang.co.kr/article/25485485",
-     "source": "중앙일보"
-    },
-    {
-     "title": "상장사 배당 방식 다변화…감액배당·차등배당·현물배당 확대",
-     "url": "https://isplus.com/article/view/isp202612110117",
-     "source": "일간스포츠"
+     "title": "“포옹하라, 만인이여”…세밑에 울려 퍼지는 ‘환희의 송가’",
+     "url": "https://news.kbs.co.kr/news/view.do?ncd=8746641",
+     "source": "KBS 뉴스"
     }
    ],
-   "why": "Listed companies in Korea are diversifying and expanding dividends, including special payouts favoring minority retail investors.",
-   "title_en": "Stock Dividends"
+   "why": ""
   },
   {
-   "term": "황희찬",
-   "traffic": "1000+",
+   "term": "야구",
+   "traffic": "5000+",
    "news": [
     {
-     "title": "[분데스·리뷰] ‘쾅!’ 황희찬 ‘무려 281일’ 걸렸다···득점포 가동→쐐기골 작렬 샬케 04, 함부르크에 3...",
-     "url": "https://sports.khan.co.kr/article/202612120648003",
-     "source": "스포츠경향"
+     "title": "\"미국서 야구 다시 배웠다… 이대로 끝내고 싶지 않아\"",
+     "url": "https://www.chosun.com/sports/world-baseball/2026/12/26/LYU4QFCKL5HUTAPSVCBRW5MCDU/",
+     "source": "조선일보"
     },
     {
-     "title": "‘데뷔골’ 터트리고도 세리머니 자제하는 품격 보였다… 韓 국가대표 황희찬, 친정팀 함부르크 상대 분데스리가 첫 골 작렬→ 팀은 3-1 승리",
-     "url": "https://www.besteleven.com/news/articleView.html?idxno=314832",
-     "source": "www.besteleven.com"
+     "title": "'김혜성 경쟁자 왔다' 다저스, 토로 마이너 계약…빅리그 오르면 120만달러",
+     "url": "https://www.jemin.com/news/articleView.html?idxno=854810",
+     "source": "제민일보"
     },
     {
-     "title": "샬케 04·프로시노네, 원정서 나란히 승리…경기 결과 종합",
-     "url": "https://news.jkn.co.kr/post/1159796",
-     "source": "재경일보"
+     "title": "‘전체 2순위 출신’ 외야수 커스타드, 다저스와 마이너 계약",
+     "url": "https://www.mk.co.kr/news/sports/12242129",
+     "source": "매일경제"
     }
    ],
-   "why": "South Korean footballer Hwang Hee-chan scored his first Bundesliga goal for Schalke 04 against his former team Hamburg.",
-   "title_en": "Hwang Hee-chan"
+   "why": ""
   },
   {
-   "term": "휘발유",
+   "term": "대한민국 축구 국가대표팀",
    "traffic": "200+",
    "news": [
     {
-     "title": "석유 최고가격 리터당 60원 인하…휘발유 1724원·경유 1713원",
-     "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977826",
-     "source": "대한민국 정책브리핑"
+     "title": "'대한민국 캡틴' 손흥민 새삼 대단하다...월드컵 우승하고 대표팀 은퇴한 요렌테 \"A매치 휴식기가 정말 큰 도움...예전에는 훈련할 시간도 없었다\"",
+     "url": "https://www.interfootball.co.kr/news/articleView.html?idxno=701428",
+     "source": "인터풋볼"
     },
     {
-     "title": "주유소 기름값 30주째 하락…서울 4주 연속 평균 1천800원대",
-     "url": "https://www.yna.co.kr/view/AKR20261211105800003",
-     "source": "연합뉴스"
+     "title": "\"아틀레티코서 450경기 뛰고 은퇴하고 싶다\" 이강인 동료 깜짝 고백…계약 만료 6개월 앞둔 베테랑 미친 충성심",
+     "url": "https://www.fourfourtwo.co.kr/news/articleView.html?idxno=102636",
+     "source": "포포투"
     },
     {
-     "title": "국제유가 하락에 최고가격제 출구전략 고심…\"단계적 완화 검토\"",
-     "url": "https://www.mt.co.kr/economy/2026/12/11/2026121116350459506",
-     "source": "머니투데이"
+     "title": "FC온라인, 서비스 종료 우려에 운영진까지 나섰으나... 차가운 시선은 계속",
+     "url": "https://www.ggilbo.com/news/articleView.html?idxno=1200731",
+     "source": "금강일보"
     }
    ],
-   "why": "Gasoline prices in Korea are trending downward as authorities cut price caps amid falling global crude oil costs.",
-   "title_en": "Gasoline Prices"
-  },
-  {
-   "term": "겨울",
-   "traffic": "500+",
-   "news": [
-    {
-     "title": "쑥떡에 흑임자까지…이색 붕어빵 인기",
-     "url": "https://ichannela.com/news/detail/000000564158.do",
-     "source": "채널A"
-    },
-    {
-     "title": "[쇼츠뉴스] 붕어빵 한 마리가 4200원이라고요?",
-     "url": "https://www.bigtanews.co.kr/article/view/big202612100020",
-     "source": "빅터뉴스"
-    },
-    {
-     "title": "팥붕·슈붕 다음은 ‘피자붕’?…따라가기 힘든 요즘 붕어빵의 세계 [유희태 기자의 ‘있었다’]",
-     "url": "https://www.segye.com/newsView/20261209514149",
-     "source": "세계일보"
-    }
-   ],
-   "why": "Koreans are buzzing about creative winter bungeoppang fillings ranging from mugwort and black sesame to pizza.",
-   "title_en": "Winter Street Food"
-  },
-  {
-   "term": "lpba 당구",
-   "traffic": "200+",
-   "news": [
-    {
-     "title": "“이게 얼마만인가?” 김진아, 이미래 물리치고 LPBA 데뷔 4년6개월 만에 첫 결승行…박정현과 우승 격돌[하림LPBA]",
-     "url": "https://mkbn.mk.co.kr/news/sports/12232157",
-     "source": "mkbn.mk.co.kr"
-    },
-    {
-     "title": "‘캄보디아 특급’ 스롱, ‘여제’ 김가영 꺾고 LPBA 7차투어 4강행",
-     "url": "https://www.donga.com/news/Sports/article/all/20261211/135183718/1",
-     "source": "동아일보"
-    },
-    {
-     "title": "프로당구 스롱, 김가영에 설욕…‘신흥 강호’ 박정현과 결승행 대결",
-     "url": "https://www.hani.co.kr/arti/sports/sports_general/1291558.html",
-     "source": "한겨레"
-    }
-   ],
-   "why": "Interest is high in the women's professional billiards tournament as players Kim Jin-a and Sroung Pheavy advance.",
-   "title_en": "LPBA Tour Billiards"
+   "why": ""
   }
  ]
 }
