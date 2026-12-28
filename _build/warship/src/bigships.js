@@ -34,6 +34,28 @@ function skirt(pts, y0, y1, half, x0, x1, mat) {
   const bot = pts.map(([x, z]) => new THREE.Vector3(clamp(x, x0, x1), y1, clamp(z, -half, half)));
   return mesh(sweep([top, bot], false), mat);
 }
+// half-width of a deck outline at x on one side (s = 1 starboard, -1 port)
+function deckEdge(pts, x, s) {
+  let m = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const [x0, z0] = pts[i], [x1, z1] = pts[(i + 1) % pts.length];
+    if ((x - x0) * (x - x1) > 0 || x0 === x1) continue;
+    const z = z0 + ((x - x0) / (x1 - x0)) * (z1 - z0);
+    m = Math.max(m, s * z);
+  }
+  return m;
+}
+// self-defence sponson: a platform just below the deck edge, braced down to the hull side so it never floats
+function sponsonMount(ship, M, main, pts, x, s, yTop, w, yLow, halfLow, kind) {
+  const zc = deckEdge(pts, x, s) + w / 2 - 1.5;
+  const cx = Math.min(x, main.stemX(yLow) - 1.5), zb = Math.max(1, Math.min(halfLow, main.hb(cx, yLow) - 0.2));
+  ship.add(mesh(new THREE.BoxGeometry(w, 1, w), M.sup, x, yTop - 0.5, s * zc));
+  const V = (a, y, z) => new THREE.Vector3(a, y, s * z);
+  const top = [V(x - w / 2, yTop - 1, zc - w / 2), V(x + w / 2, yTop - 1, zc - w / 2), V(x + w / 2, yTop - 1, zc + w / 2), V(x - w / 2, yTop - 1, zc + w / 2)];
+  const bot = [V(cx - w * 0.35, yLow, zb - 0.3), V(cx + w * 0.35, yLow, zb - 0.3), V(cx + w * 0.35, yLow, zb + 0.2), V(cx - w * 0.35, yLow, zb + 0.2)];
+  ship.add(mesh(sweep([top, bot]), M.sup));
+  const wpn = kind === 'c' ? ciws(M) : sam(M); wpn.position.set(x, yTop, s * zc); ship.add(wpn);
+}
 // canvas texture drawn in deck coordinates: P(x, z) gives the pixel
 function deckTex(box, px, draw, H) {
   const W = px, Hh = Math.round((px * (box.z1 - box.z0)) / (box.x1 - box.x0));
@@ -193,11 +215,7 @@ export function carrier(d, r, M, H, look) {
   const he2 = helicopter(M); he2.position.set(L * 0.12, yd, zs - 9); he2.rotation.y = -1.6; he2.userData.fx = null; ship.add(he2);
   // self-defence: close-in guns and short-range missiles on sponsons at the corners
   const dfn = kitOf(d, 'def').c > 2 ? [[0.6, 1, 'c'], [0.62, -1, 's'], [0.25, 1, 's'], [0.3, -1, 'c']] : [];
-  for (const [u, s, kind] of [[0.98, 1, 'c'], [0.95, -1, 's'], [0.03, 1, 's'], [0.05, -1, 'c'], ...dfn]) {
-    const x = L * u, z = s * (Math.abs(s > 0 ? zs : zp) * (u > 0.5 ? 0.55 : 0.85) + 2);
-    ship.add(mesh(new THREE.BoxGeometry(7, 1, 7), M.sup, x, yd - 4.5, z));
-    const w = kind === 'c' ? ciws(M) : sam(M); w.position.set(x, yd - 4, z); ship.add(w);
-  }
+  for (const [u, s, kind] of [[0.9, 1, 'c'], [0.88, -1, 's'], [0.04, 1, 's'], [0.06, -1, 'c'], ...dfn]) sponsonMount(ship, M, main, pts, L * u, s, yd - 4, 7, yd - 11, d.B / 2 - 0.5, kind);
   ship.traverse((o) => { if (o.userData && o.userData.fx) fx.push(Object.assign({ o, home: o.position.clone(), rot: o.rotation.y }, o.userData.fx)); });
   ship.userData = { fx, anim, mastTop: yd + ih + mh, xa: xi - il / 2, xb: xi + il / 2, length: L, items: [], conflicts: [], deckZ: () => yd };
   return ship;
@@ -260,11 +278,7 @@ export function lhd(d, r, M, H, look) {
     if (i > 0 && a.userData.fx) a.userData.fx = null;
     a.position.set(x, yd, zc); a.rotation.y = Math.PI / 2 + 0.6; ship.add(a);
   }
-  for (const [u, s, kind] of [[0.99, -1, 'c'], [0.97, 1, 's'], [0.01, 1, 'c'], [0.01, -1, 's']]) {
-    const x = L * u, z = s * (zs * 0.55);
-    ship.add(mesh(new THREE.BoxGeometry(6, 1, 6), M.sup, x, yd - 3.6, z));
-    const w = kind === 'c' ? ciws(M) : sam(M); w.position.set(x, yd - 3.1, z); ship.add(w);
-  }
+  for (const [u, s, kind] of [[0.92, -1, 'c'], [0.9, 1, 's'], [0.03, 1, 'c'], [0.03, -1, 's']]) sponsonMount(ship, M, main, pts, L * u, s, yd - 3.1, 6, yd - 9, d.B / 2 - 0.4, kind);
   ship.traverse((o) => { if (o.userData && o.userData.fx) fx.push(Object.assign({ o, home: o.position.clone(), rot: o.rotation.y }, o.userData.fx)); });
   ship.userData = { fx, anim, mastTop: yd + ih + mh, xa: xi - il / 2, xb: xi + il / 2, length: L, items: [], conflicts: [], deckZ: () => yd };
   return ship;
