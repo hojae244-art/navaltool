@@ -22,9 +22,11 @@
 </div>
 <div class="wb-panel">
 <div class="wb-kpi" id="kpi" role="button" tabindex="0"></div>
-<div class="wb-tabs" role="tablist"><button type="button" role="tab" data-tab="1" class="on" aria-selected="true">Presets</button><button type="button" role="tab" data-tab="2" aria-selected="false">Hull</button><button type="button" role="tab" data-tab="3" aria-selected="false">Speed</button><button type="button" role="tab" data-tab="4" aria-selected="false">Weapons</button><button type="button" role="tab" data-tab="5" aria-selected="false">Results</button></div>
+<div class="wb-tabs" role="tablist"><button type="button" role="tab" data-tab="1" class="on" aria-selected="true">Start</button><button type="button" role="tab" data-tab="2" aria-selected="false">Hull</button><button type="button" role="tab" data-tab="3" aria-selected="false">Speed</button><button type="button" role="tab" data-tab="4" aria-selected="false">Weapons</button><button type="button" role="tab" data-tab="5" aria-selected="false">Results</button></div>
 <div class="card" id="form">
 <div class="wb-pane on" data-pane="1"><div class="step"><i>1</i><span>Start from a design</span></div>
+<div id="quick" class="wb-quick"></div>
+<h3 class="wb-sub">Or start from a finished design</h3>
 <div class="chips" id="presets"></div>
 <h3 class="wb-sub">Find a size from your requirements</h3>
 <div id="sizer"><p class="hint" id="szInfo"></p><button type="button" id="szGo">Find sizes</button><div id="szOut"></div></div>
@@ -74,7 +76,7 @@
 <li><b>Weight:</b> structure and outfit scale with length × beam × depth (steel above 55 m, aluminium for small craft and multihulls), machinery with installed power, plus every weapon and sensor, crew, fuel and an 8% margin.</li>
 <li><b>Power:</b> monohulls use the Holtrop–Mennen method (Holtrop &amp; Mennen 1982, Holtrop 1984), which reacts to your hull form through the prismatic coefficient, LCB, entrance angle and transom. Above Froude number 0.55 it blends into an empirical high-speed model; multihulls use the empirical model. Installed power includes a 15% margin.</li>
 <li><b>Stability:</b> GM = KB + BM − KG, with KG summed from every weight group and item height, plus allowances. The righting-arm (GZ) curve is found by heeling the hull section by section at constant displacement, and compared with the IMO 2008 Intact Stability Code general criteria (multihulls: 10° maximum-GZ angle as in the HSC Code).</li>
-<li><b>Fuel:</b> cruise power and hotel load × specific fuel consumption × time at sea for the range you ask for, plus 10% reserve.</li><li><b>Roll period:</b> T = 2·C·B / √GM, with C from the IMO weather criterion.</li><li><b>Find a size</b> searches length, beam and depth in three proportions for the smallest ship that meets every check with your speed, range and equipment.</li>
+<li><b>Fuel:</b> cruise power and hotel load × specific fuel consumption × time at sea for the range you ask for, plus 10% reserve.</li><li><b>Roll period:</b> T = 2·C·B / √GM, with C from the IMO weather criterion.</li><li><b>Find a size</b> searches length, beam and depth in three proportions for the smallest ship that meets every check with your speed, range and equipment.</li><li><b>Start from a mission</b> gives each mission a fixed, fictional equipment fit. With the speed and range you pick, the size search runs at once and shows the smallest ship that passes every check. Ocean escorts start from a minimum length for working in waves (anti-submarine 90 m, general-purpose 95 m, air defence 120 m), and if no monohull fits it tries a trimaran, then a catamaran.</li>
 <li>In the Hull tab, "Fit to speed" sets Cp and LCB to values that usually suit your Froude number. A lower Cp and a finer entrance cut power at high speed but cost displacement and deck area.</li><li>Try the challenges in the first tab, save your best score and send the link to a friend.</li></ul>
 <h2>Tips for a good design</h2>
 <ul>
@@ -84,4 +86,4 @@
 <li>Use Photo mode, drop the sun to 5° for golden hour and save a PNG of your ship.</li>
 </ul>
 <p class="hint">All designs, equipment and figures in this tool are generic and fictional. They do not describe any real ship, product or navy.</p>
-<script src="{{P}}assets/js/warship.bundle.js?v=fx1" defer></script>
+<script src="{{P}}assets/js/warship.bundle.js?v=qc1" defer></script>

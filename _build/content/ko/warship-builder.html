@@ -22,9 +22,11 @@
 </div>
 <div class="wb-panel">
 <div class="wb-kpi" id="kpi" role="button" tabindex="0"></div>
-<div class="wb-tabs" role="tablist"><button type="button" role="tab" data-tab="1" class="on" aria-selected="true">기본형</button><button type="button" role="tab" data-tab="2" aria-selected="false">선체</button><button type="button" role="tab" data-tab="3" aria-selected="false">속력</button><button type="button" role="tab" data-tab="4" aria-selected="false">장비</button><button type="button" role="tab" data-tab="5" aria-selected="false">결과</button></div>
+<div class="wb-tabs" role="tablist"><button type="button" role="tab" data-tab="1" class="on" aria-selected="true">시작</button><button type="button" role="tab" data-tab="2" aria-selected="false">선체</button><button type="button" role="tab" data-tab="3" aria-selected="false">속력</button><button type="button" role="tab" data-tab="4" aria-selected="false">장비</button><button type="button" role="tab" data-tab="5" aria-selected="false">결과</button></div>
 <div class="card" id="form">
 <div class="wb-pane on" data-pane="1"><div class="step"><i>1</i><span>기본 설계 고르기</span></div>
+<div id="quick" class="wb-quick"></div>
+<h3 class="wb-sub">완성된 기본 설계로 시작하기</h3>
 <div class="chips" id="presets"></div>
 <h3 class="wb-sub">요구 조건으로 크기 찾기</h3>
 <div id="sizer"><p class="hint" id="szInfo"></p><button type="button" id="szGo">크기 찾기</button><div id="szOut"></div></div>
@@ -74,7 +76,7 @@
 <li><b>중량:</b> 선체 구조와 의장은 길이 × 폭 × 깊이에 비례(55 m 이상은 강선, 소형선과 다동선은 알루미늄), 기관은 설치 출력에 비례하고, 여기에 무장·센서, 승조원, 연료, 8% 여유를 더합니다.</li>
 <li><b>마력:</b> 단동선은 Holtrop–Mennen 방법(Holtrop &amp; Mennen 1982, Holtrop 1984)을 씁니다. 주형계수, 부심 위치, 입사각, 트랜섬을 통해 선형이 저항에 반영됩니다. 프루드 수 0.55를 넘으면 고속 경험식으로 이어 붙이고, 다동선은 경험식을 씁니다. 설치 출력에는 15% 여유가 들어 있습니다.</li>
 <li><b>복원성:</b> GM = KB + BM − KG. KG는 모든 중량 그룹과 장비 높이를 합해 구하고 여유를 더합니다. 복원력 곡선(GZ)은 배수량을 유지한 채 단면별로 선체를 기울여 구하고, IMO 2008 비손상 복원성 코드 일반 기준과 비교합니다(다동선은 HSC 코드처럼 최대 GZ 각도 10°).</li>
-<li><b>연료:</b> 원하는 항속 거리에 대해 순항 출력과 선내 전력 × 연료 소비율 × 항해 시간, 그리고 예비 10%.</li><li><b>횡동요 주기:</b> T = 2·C·B / √GM, C는 IMO 기상 기준식.</li><li><b>크기 찾기:</b> 세 가지 비율로 길이·폭·깊이를 바꿔 가며, 내 속력·항속·장비로 모든 점검을 통과하는 가장 작은 배를 찾습니다.</li>
+<li><b>연료:</b> 원하는 항속 거리에 대해 순항 출력과 선내 전력 × 연료 소비율 × 항해 시간, 그리고 예비 10%.</li><li><b>횡동요 주기:</b> T = 2·C·B / √GM, C는 IMO 기상 기준식.</li><li><b>크기 찾기:</b> 세 가지 비율로 길이·폭·깊이를 바꿔 가며, 내 속력·항속·장비로 모든 점검을 통과하는 가장 작은 배를 찾습니다.</li><li><b>임무로 시작하기:</b> 임무마다 정해 둔 가상의 장비 구성과 고른 속력·항속 거리로 크기 찾기를 돌려, 모든 점검을 통과하는 가장 작은 배를 바로 보여 줍니다. 대양 호위 임무는 파도 속 운용을 생각해 최소 길이(대잠 90 m, 다목적 95 m, 방공 120 m)부터 찾고, 단동선으로 안 되면 삼동선, 쌍동선 순서로 찾습니다.</li>
 <li>선체 탭의 "속력에 맞추기"를 누르면 내 프루드 수에 보통 잘 맞는 Cp와 LCB로 바꿔 줍니다. Cp를 낮추고 입사각을 줄이면 고속 마력이 줄지만 배수량과 갑판 면적도 줄어듭니다.</li><li>첫 탭의 도전 과제에 도전하고, 최고 기록을 저장해 친구에게 링크를 보내 보세요.</li></ul>
 <h2>좋은 설계를 위한 팁</h2>
 <ul>
@@ -84,4 +86,4 @@
 <li>사진 모드에서 해 높이를 5°로 낮추면 노을 장면이 됩니다. PNG로 저장해 보세요.</li>
 </ul>
 <p class="hint">이 도구의 설계, 장비, 수치는 모두 일반적인 가상 값이며 실제 함정, 제품, 해군을 나타내지 않습니다.</p>
-<script src="{{P}}assets/js/warship.bundle.js?v=fx1" defer></script>
+<script src="{{P}}assets/js/warship.bundle.js?v=qc1" defer></script>

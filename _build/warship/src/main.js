@@ -6,6 +6,7 @@ import { buildShip, makeMaterials } from './models.js';
 import { createScene } from './scene.js';
 import { performance as perfOf, speedCurve, speedAtPower, standardTwin } from './perf.js';
 import { findSizes } from './size.js';
+import { MISSIONS, draft } from './quick.js';
 import { createLinesEditor, encodeLines, decodeLines } from './lines.js';
 import { createFormEditor, encodeForm, decodeForm } from './formed.js';
 import { CHALLENGES, judge, bests, saveBest } from './challenge.js';
@@ -360,9 +361,9 @@ function coefLine(P, twin) {
 let tm;
 const schedule = () => { clearTimeout(tm); tm = setTimeout(rebuild, 120); };
 
-$('form').addEventListener('input', (e) => { if (e.target.closest('#sizer, #chal, #lines, #hullform')) return; fromForm(); schedule(); });
+$('form').addEventListener('input', (e) => { if (e.target.closest('#quick, #sizer, #chal, #lines, #hullform')) return; fromForm(); schedule(); });
 $('form').addEventListener('change', (e) => {
-  if (e.target.closest('#sizer, #chal, #lines, #hullform')) return;
+  if (e.target.closest('#quick, #sizer, #chal, #lines, #hullform')) return;
   if (e.target.id === 'hull') { delete d.lines; delete d.form; }
   fromForm(); schedule();
 });
@@ -483,6 +484,92 @@ if ($('szGo')) {
     }));
     if (window.ntTrack) window.ntTrack('wb_size_find');
   });
+}
+
+// ---------- start from a mission ----------
+// one tap on a mission makes a full draft: equipment, speed, range, machinery and the smallest hull that passes every check
+const QT = ko ? {
+  q1: '어떤 일을 하는 배인가요?', q2: '최고 속력', q3: '항속 거리', q4: '뒷갑판 항공기',
+  sp: ['보통', '빠르게', '아주 빠르게'], rg: ['가깝게', '보통', '멀리'], kn: '노트', nm: '해리',
+  air: { none: '없음', uav: '무인기', helideck: '헬기 갑판', heli: '헬기 + 격납고' },
+  run: '알맞은 크기를 찾는 중…', ready: '초안이 나왔어요', other: '다른 비율로 보기',
+  pass: '이 크기에서 복원성·건현·마력·갑판 공간·항공기 점검을 모두 통과해요.', floor: (m) => `대양에서 파도를 견디며 작전하도록 ${m} m부터 찾았어요.`,
+  hullNote: { tri: '단동선으로는 220 m 안에서 맞출 수 없어 삼동선으로 만들었어요.', cat: '단동선과 삼동선으로는 맞출 수 없어 쌍동선으로 만들었어요.' },
+  none: '220 m 안에서 이 조건을 모두 맞추는 배를 찾지 못했어요. 속력이나 항속 거리를 한 단계 낮춰 보세요.', slower: '속력 한 단계 낮추기', shorter: '항속 한 단계 줄이기',
+  next: '3D 화면에 바로 나와요. 아래 탭에서 하나씩 고칠 수 있어요.', toHull: '선체 다듬기', toEq: '무장 바꾸기', toRes: '결과 보기',
+  facts: (h, r) => `길이 ${f(h.d.L)} m · 폭 ${f(h.d.B, 1)} m · 배수량 ${f(r.disp)} t · 출력 ${f(r.Pinst / 1000, 1)} MW · ${h.d.crewless ? '무인' : '승조원 ' + f(r.crew) + '명'}`,
+  presets: '완성된 기본 설계로 시작하기'
+} : {
+  q1: 'What is the ship for?', q2: 'Top speed', q3: 'Range', q4: 'Aircraft on the aft deck',
+  sp: ['Normal', 'Fast', 'Very fast'], rg: ['Short', 'Normal', 'Long'], kn: 'kn', nm: 'nm',
+  air: { none: 'None', uav: 'Drone', helideck: 'Helicopter deck', heli: 'Helicopter + hangar' },
+  run: 'Finding the right size…', ready: 'Your draft is ready', other: 'Other proportions',
+  pass: 'At this size it passes every check: stability, freeboard, power, deck space and aviation.', floor: (m) => `For open-ocean work in waves the search starts at ${m} m.`,
+  hullNote: { tri: 'No monohull up to 220 m meets this, so it is a trimaran.', cat: 'No monohull or trimaran meets this, so it is a catamaran.' },
+  none: 'No ship up to 220 m meets all of this. Try one step less speed or range.', slower: 'One step slower', shorter: 'One step less range',
+  next: 'It is on the 3D view now. Fine-tune it in the tabs below.', toHull: 'Refine the hull', toEq: 'Change weapons', toRes: 'See results',
+  facts: (h, r) => `${f(h.d.L)} m long · ${f(h.d.B, 1)} m beam · ${f(r.disp)} t · ${f(r.Pinst / 1000, 1)} MW · ${h.d.crewless ? 'no crew' : f(r.crew) + ' crew'}`,
+  presets: 'Or start from a finished design'
+};
+const Q = { mission: null, speed: 1, range: 1, air: 'none' };
+let qToken = 0, qLast = null;
+function renderQuick() {
+  const box = $('quick'); if (!box) return;
+  const m = Q.mission && MISSIONS[Q.mission];
+  const chip = (k, v, label, on) => `<button type="button" data-q="${k}" data-v="${v}" class="${on ? 'on' : ''}">${label}</button>`;
+  let h = `<p class="wb-qh">${QT.q1}</p><div class="wb-qm">` + Object.entries(MISSIONS).map(([k, x]) => `<button type="button" data-q="mission" data-v="${k}" class="${Q.mission === k ? 'on' : ''}"><i>${x.icon}</i><b>${L(x)}</b><span>${ko ? x.kd : x.ed}</span></button>`).join('') + '</div>';
+  if (m) {
+    h += `<div class="wb-qrow"><p class="wb-qh">${QT.q2}</p><div class="chips">${m.speeds.map((v, i) => chip('speed', i, `${QT.sp[i]} <small>${v}${ko ? '' : ' '}${QT.kn}</small>`, Q.speed === i)).join('')}</div></div>`;
+    h += `<div class="wb-qrow"><p class="wb-qh">${QT.q3}</p><div class="chips">${m.ranges.map((v, i) => chip('range', i, `${QT.rg[i]} <small>${f(v)}${ko ? '' : ' '}${QT.nm}</small>`, Q.range === i)).join('')}</div></div>`;
+    if (m.airs.length > 1) h += `<div class="wb-qrow"><p class="wb-qh">${QT.q4}</p><div class="chips">${m.airs.map((a) => chip('air', a, QT.air[a], Q.air === a)).join('')}</div></div>`;
+    h += '<div id="qOut" class="wb-qout"></div>';
+  }
+  box.innerHTML = h;
+  if (m && qLast) showDraft(qLast);
+}
+function useDraft(hit) {
+  const keep = { name: d.name, num: d.num, paint: d.paint };
+  d = JSON.parse(JSON.stringify(hit.d)); Object.assign(d, keep); delete d._fast; delete d.form; delete d.lines; d.off = {}; d.hv = 2;
+  document.querySelectorAll('#presets button').forEach((x) => x.classList.remove('on'));
+  toForm(); firstView = true; rebuild();
+}
+function showDraft(out) {
+  const el = $('qOut'); if (!el) return;
+  if (!out.res.length) {
+    const m = MISSIONS[Q.mission];
+    el.innerHTML = `<p class="wb-bad">${QT.none}</p><div class="chips">${Q.speed > 0 ? `<button type="button" data-qfix="speed">${QT.slower} (${m.speeds[Q.speed - 1]}${ko ? '' : ' '}${QT.kn})</button>` : ''}${Q.range > 0 ? `<button type="button" data-qfix="range">${QT.shorter} (${f(m.ranges[Q.range - 1])}${ko ? '' : ' '}${QT.nm})</button>` : ''}</div>`;
+    return;
+  }
+  const i = out.pick, h = out.res[i];
+  el.innerHTML = `<div class="wb-qres"><b class="wb-qok">✓ ${QT.ready}</b><p class="wb-qfacts">${QT.facts(h, h.r)}</p><p class="hint">${out.hull !== 'mono' ? QT.hullNote[out.hull] + ' ' : ''}${QT.pass}${out.minL ? ' ' + QT.floor(out.minL) : ''}</p>` +
+    (out.res.length > 1 ? `<p class="wb-qh">${QT.other}</p><div class="chips">${out.res.map((x, j) => `<button type="button" data-qpick="${j}" class="${j === i ? 'on' : ''}">${T.sz[x.shape]} <small>${f(x.d.L)} m · ${f(x.r.disp)} t</small></button>`).join('')}</div>` : '') +
+    `<p class="hint">${QT.next}</p><div class="chips"><button type="button" data-qtab="2">${QT.toHull}</button><button type="button" data-qtab="4">${QT.toEq}</button><button type="button" data-qtab="5">${QT.toRes}</button></div></div>`;
+}
+async function runQuick() {
+  const el = $('qOut'); if (!el || !Q.mission) return;
+  const tok = ++qToken; qLast = null;
+  el.innerHTML = `<p class="hint">${QT.run}</p><div class="wb-prog"><i id="qBar"></i></div>`;
+  const out = await draft({ mission: Q.mission, speed: Q.speed, range: Q.range, air: Q.air }, { name: d.name, num: d.num, paint: d.paint }, (p) => { const b = $('qBar'); if (b && tok === qToken) b.style.width = Math.round(p * 100) + '%'; });
+  if (tok !== qToken) return;
+  out.pick = Math.max(0, out.res.findIndex((x) => x.shape === 'balanced'));
+  qLast = out; showDraft(out);
+  if (out.res.length) useDraft(out.res[out.pick]);
+  if (window.ntTrack) window.ntTrack(out.res.length ? 'wb_quick_draft' : 'wb_quick_none');
+}
+if ($('quick')) {
+  $('quick').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.q) {
+      const k = b.dataset.q, v = b.dataset.v;
+      if (k === 'mission') { Q.mission = v; Q.speed = 1; Q.range = 1; Q.air = MISSIONS[v].air; }
+      else Q[k] = k === 'air' ? v : +v;
+      qLast = null; renderQuick(); runQuick(); return;
+    }
+    if (b.dataset.qfix) { Q[b.dataset.qfix] = Math.max(0, Q[b.dataset.qfix] - 1); qLast = null; renderQuick(); runQuick(); return; }
+    if (b.dataset.qpick && qLast) { qLast.pick = +b.dataset.qpick; showDraft(qLast); useDraft(qLast.res[qLast.pick]); return; }
+    if (b.dataset.qtab) openTab(+b.dataset.qtab);
+  });
+  renderQuick();
 }
 
 // ---------- challenges ----------

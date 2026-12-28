@@ -25,7 +25,8 @@ const passes = (r) => r.checks.every((c) => c.ok);
 // Runs in small slices so the page stays responsive. onProgress(0..1); resolves to up to three designs.
 export function findSizes(base, onProgress) {
   const shapes = SHAPES[base.hull] || SHAPES.mono;
-  const jobs = shapes.map((s) => ({ s, L: Math.max(minLen(base), base.hull === 'mono' ? 12 : 14), done: false, hit: null }));
+  // _minL: an optional floor, e.g. the length an ocean escort needs to keep working in rough seas
+  const jobs = shapes.map((s) => ({ s, L: Math.max(minLen(base), base._minL || 0, base.hull === 'mono' ? 12 : 14), done: false, hit: null }));
   const Lmax = 220;
   return new Promise((resolve) => {
     function step() {
