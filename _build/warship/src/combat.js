@@ -119,13 +119,33 @@ export const ENEMY = { ships: 2, eng: 4, pk: 0.5, ciws: 1, hOut: 1.5, decoy: 0.2
 export function strike(d, r, o) {
   const A = arms(d), out = { A, kind: null, salvo: 0, layers: [], hits: 0, kills: 0 };
   if (A.type === 'sub') {
-    // torpedoes cannot be shot down by missiles; only decoys and a miss stop them
-    out.kind = 'torp'; out.salvo = A.torp;
-    const dec = A.torp * 0.3, miss = (A.torp - dec) * 0.3;
-    out.layers = [{ id: 'edecoy', in: A.torp, killed: dec }, { id: 'miss', in: A.torp - dec, killed: miss }];
-    out.hits = A.torp - dec - miss;
-    if (A.cells > 0) out.cells = A.cells;
-    out.reveal = A.cells > 0 && o.useCells ? 0.4 : 0.15;
+    // salvos of six torpedoes from the tubes while torpedoes last; after each salvo the enemy may find the boat,
+    // which ends the attack. Stowage grows with the hull (one torpedo for every 300 t submerged, a game value), being
+    // found grows with speed, size and a missile launch. Torpedoes cannot be shot down; decoys and misses stop them.
+    const subm = r.sub || 3750, kn = o.subV || 8, stow = Math.max(6, Math.floor(subm / 300));
+    const pSpeed = kn <= 5 ? 0.06 : kn <= 8 ? 0.12 : 0.25, /* game values */ pSize = Math.sqrt(subm / 3750), useCells = A.cells > 0 && o.useCells !== false;
+    const salvos = [];
+    let left = stow, alive = 1, found = 0, torp = 0;
+    for (let i = 0; left > 0 && i < 4; i++) {
+      const n = Math.min(A.tubes, left), p = Math.min(0.9, pSpeed * pSize + (i === 0 && useCells ? 0.2 : 0));
+      salvos.push({ n, alive, p }); torp += n * alive; left -= n; found += alive * p; alive *= 1 - p;
+    }
+    out.kind = 'torp'; out.stow = stow; out.salvos = salvos; out.torp = torp; out.found = found; out.kn = kn; out.subm = subm; out.pSize = pSize;
+    const dec = torp * 0.35, miss = (torp - dec) * 0.75;
+    out.layers = [{ id: 'edecoy', in: torp, killed: dec }, { id: 'miss', in: torp - dec, killed: miss }];
+    let mh = 0;
+    if (useCells) {
+      // missiles from the launcher cells, taken in this game as anti-ship missiles, go through the enemy's defence
+      let n = A.cells; const ml = [];
+      const lr = layer(n, ENEMY.eng * ENEMY.ships, ENEMY.pk); ml.push({ id: 'elr', in: n, killed: lr }); n -= lr;
+      const cw = layer(n, ENEMY.ciws * ENEMY.ships * 0.75, 0.55); ml.push({ id: 'eciws', in: n, killed: cw }); n -= cw;
+      const dc = n * ENEMY.decoy; ml.push({ id: 'edecoy', in: n, killed: dc }); n -= dc;
+      out.mLayers = ml; mh = n; out.cells = A.cells;
+    } else out.cells = 0;
+    out.cellsHeld = A.cells > 0 && !useCells;
+    out.tHits = torp - dec - miss; out.mHits = mh; out.hits = out.tHits + mh; out.salvo = torp + (useCells ? A.cells : 0);
+    out.kills = Math.min(ENEMY.ships, out.hits / ENEMY.hOut);
+    return out;
   } else if (A.type === 'bb' && !A.ssm) {
     if (o.range === 'far') { out.kind = 'outranged'; out.gunKm = A.cal > 420 ? 42 : 38; return out; }
     // guns at 25 km for three minutes: two rounds a gun a minute, 3% of shells hit; shells cannot be shot down

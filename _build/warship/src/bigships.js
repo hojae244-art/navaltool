@@ -286,8 +286,12 @@ export function lhd(d, r, M, H, look) {
 
 // ---------- battleship ----------
 // triple big-gun turret: armoured house with a sloped face, three long barrels, rangefinder ears on the sides
+// Main guns follow public figures: the distance between gun axes (Iowa 3.10 m, Yamato 3.50 m, NavWeaps) sets the gunhouse width,
+// and about 13 m of an Iowa gun shows outside the gunhouse (Wikipedia, Armament of the Iowa class); Yamato's longer gun
+// (21.13 m against 20.73 m overall) is given the same share. Secondary turrets keep their scale factor.
+const GUN = { 406: { axis: 3.1, out: 13 }, 460: { axis: 3.5, out: 13.3 } };
 function bigTurret(M, cal, k = 1) {
-  const g = new THREE.Group(), W = (cal >= 450 ? 14.7 : 12.6) * k, Lh = W * 1.2, Hh = W * 0.27, bl = (cal / 1000) * (cal >= 450 ? 45 : 50) * 0.95;
+  const g = new THREE.Group(), G = GUN[cal], W = G ? G.axis / 0.27 : 12.6 * k, Lh = W * 1.2, Hh = W * 0.27, bl = G ? G.out + Lh * 0.08 : (cal / 1000) * 50 * 0.95;
   g.add(mesh(cyl(W * 0.47, W * 0.47, 1.6, 28), M.sup, 0, -0.6, 0));
   g.add(mesh(tower([
     { y: 0, x0: -Lh * 0.5, x1: Lh * 0.42, hz: W / 2, c: W * 0.1 },
@@ -327,7 +331,7 @@ export function battleship(d, r, M, H, look) {
     const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(rp, 3)); ship.add(new THREE.LineSegments(rg, M.rail));
   }
   // main turrets: A and B forward (B superfiring), C aft facing aft
-  const [ua, ub, uc] = look.turrets, tk = cal >= 450 ? 1.1 : 1;
+  const [ua, ub, uc] = look.turrets, tk = GUN[cal].axis / 0.27 / 12.6;
   const tA = bigTurret(M, cal, tk); tA.position.set(L * ua, deckZ(L * ua) + 1.6, 0); ship.add(tA);
   const yB = deckZ(L * ub) + 1.6 + 3.4;
   ship.add(mesh(cyl(6.6 * tk, 6.9 * tk, 4, 28), M.sup, L * ub, yB - 2.2, 0));
@@ -450,9 +454,9 @@ export function submarine(d, s, M, look) {
   sail.add(mesh(tower([sec(Dm + sh, 0.94), { ...sec(Dm + sh + 0.25, 0.9), hz: sw * 0.7 }]), M.subHull));
   for (const z of [1, -1]) { const c0 = 2.4, sp = 2.8; const th = mesh(new THREE.BoxGeometry(c0, 0.22, sp), M.subHull, xs + sl * 0.18, Dm + sh * 0.6, z * (sw + sp * 0.5)); ship.add(th); }
   for (const [dx, h, r] of [[0.28, 3.2, 0.22], [0.12, 2.4, 0.3], [-0.05, 2, 0.18], [-0.2, 1.5, 0.26]]) ship.add(mesh(cyl(r * 0.8, r, h, 8), M.subHull, xs + sl * dx, Dm + sh + h / 2, 0));
-  // launch hatches abaft the sail (2 rows of 3)
+  // launch hatches abaft the sail (2 rows of 3, or 5 for ten cells): about 1.2 m across, a little wider than a 0.9 m missile body
   const nv = subPayload(d).n;
-  for (let i = 0; i < Math.ceil(nv / 2); i++) for (const z of [-0.95, 0.95]) { const h = mesh(cyl(0.85, 0.85, 0.08, 18), M.hatch, xs - sl * 0.62 - i * 2.3, Dm + 0.16, z); h.castShadow = false; ship.add(h); }
+  for (let i = 0; i < Math.ceil(nv / 2); i++) for (const z of [-0.8, 0.8]) { const h = mesh(cyl(0.6, 0.6, 0.08, 18), M.hatch, xs - sl * 0.62 - i * 1.9, Dm + 0.16, z); h.castShadow = false; ship.add(h); }
   // cross-shaped tail: upper, lower and two side fins with control surfaces
   const xt = L * 0.05, fl = L * 0.08, rt = R(xt + fl * 0.3);
   for (const [ry, sp] of [[0, 3.1], [Math.PI / 2, 3.6], [Math.PI, 3.6], [-Math.PI / 2, 3.6]]) {

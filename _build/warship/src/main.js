@@ -766,8 +766,18 @@ const FT = ko ? {
   sGuns: (n) => `주포 9문이 3분 동안 ${n}발을 쏴요. 포탄은 미사일로 막을 수 없어요(명중률 3%, 게임 값).`,
   eLay: { elr: '적 대공 미사일', eciws: '적 근접 방어 무기', edecoy: '적 기만체', miss: '빗나감' },
   subT: '잠수함은 숨어서 싸워요', subIntro: '잠항 중에는 적 대함 미사일의 표적이 되지 않아, 막기 대신 들키지 않고 쏘는지를 봐요.',
-  subTorp: (n) => `어뢰 ${n}발은 미사일로 막을 수 없고 기만체와 빗나감만 피할 수 있어요.`, subReveal: (p) => `쏜 뒤 위치가 드러나 대잠 공격을 받을 확률 ${f(p * 100)}% (게임 값).`,
-  subCells: (n) => `수직발사관 ${n}셀은 이 게임에서 대함용으로 쓰지 않아요. 실제로 무엇을 싣는지 공개 자료가 적어서예요.`,
+  subTorp: (n) => `어뢰 ${f(n, 1)}발은 미사일로 막을 수 없고 기만체와 빗나감만 피할 수 있어요.`,
+  subSpeed: '다가가는 속력', subKn: (k) => `${k}노트`, subKnS: { 5: '조용함', 8: '보통', 12: '시끄러움' }, subCellsQ: '수직발사관 미사일', subUse: '쏘기', subHold: '아끼기',
+  sTorp: '쏜 어뢰', sMis: '쏜 미사일', sFound: '들켜서 반격받을 확률', sFoundS: '공격을 마칠 때까지',
+  sWhyT: '왜 이렇게 나왔나요',
+  stow: (n, t) => `잠항 배수량 ${f(t)} t에 어뢰 약 ${n}발을 실어요(300 t에 1발로 정한 게임 값). 발사관 6문으로 한 번에 6발씩 쏴요.`,
+  salvoL: (i, n, a, p) => `${i}번째 일제 사격 ${f(n)}발${a < 0.999 ? `, 그때까지 숨어 있을 확률 ${f(a * 100)}%` : ''}. 쏜 뒤 들킬 확률 ${f(p * 100)}%.`,
+  noise: (kn, k) => `${kn}노트로 다가가면 소음 때문에 들키기 쉬워져요. 배가 클수록 소나에 잘 잡혀요(지금 크기는 처음 기준 ${f(k * 100)}%).`,
+  cellsUse: (n) => `수직발사관 ${n}셀을 첫 사격 때 함께 쏴요. 이 게임에서는 대함 미사일로 쳐요(실제로 무엇을 싣는지 공개 자료가 적어요). 미사일이 물 밖으로 나오면 들킬 확률이 20%p 올라가요.`,
+  cellsHold: (n) => `수직발사관 ${n}셀을 아껴요. 그만큼 덜 들켜요.`, cellsNone: '수직발사관이 없어 어뢰로만 싸워요.',
+  mLay: '미사일이 적 방어를 지나는 동안', subFixHint: '누르면 바로 적용돼요. 옆 숫자는 같은 조건에서 적 전투 불능과 들킬 확률이에요.',
+  subFxPrev: (k, k0, p, p0) => `적 전투 불능 ${f(k0, 1)} → ${f(k, 1)}척 · 들킬 확률 ${f(p0 * 100)} → ${f(p * 100)}%`,
+  subLen: (s) => `길이 ${s}`, subBeam: '지름 +1 m', subNo3d: '잠수함은 물속에서 쏘기 때문에 3D 장면은 없어요.',
   bbOld: '이 시기의 전함에는 미사일을 막는 무기가 없어요. 대공포로 조금 막고, 두꺼운 장갑으로 오래 버텨요. 장비 탭에서 1980년대 현대화로 바꾸면 근접 방어 무기와 하푼이 생겨요.',
   show: '3D에서 보기', showRaid: '날아오는 미사일 막기', showStrike: '우리가 쏘기', back: '다시 고치러 가기', toEq: '장비 바꾸기', toSize: '크기 고치기 (항해 탭)',
   allStop: '이 공격은 다 막아요. 발수를 늘리거나 초음속으로 바꾸면 어디가 약한지 보여요.', noFix: '장비 하나로는 크게 달라지지 않아요. 장비 탭에서 여러 가지를 바꾸거나 다른 시기를 골라 보세요.',
@@ -800,14 +810,24 @@ const FT = ko ? {
   sGuns: (n) => `Nine main guns fire ${n} shells in three minutes. Shells cannot be shot down (3% hit, a game value).`,
   eLay: { elr: 'Enemy missiles', eciws: 'Enemy close-in guns', edecoy: 'Enemy decoys', miss: 'Missed' },
   subT: 'A submarine fights by hiding', subIntro: 'Submerged it is not a target for anti-ship missiles, so instead of defending it is about firing without being found.',
-  subTorp: (n) => `${n} torpedoes cannot be shot down by missiles; only decoys and a miss stop them.`, subReveal: (p) => `Chance of being found and attacked after firing: ${f(p * 100)}% (a game value).`,
-  subCells: (n) => `The ${n} launcher cells are not used against ships in this game: little is public about what they carry.`,
+  subTorp: (n) => `${f(n, 1)} torpedoes cannot be shot down by missiles; only decoys and a miss stop them.`,
+  subSpeed: 'Approach speed', subKn: (k) => `${k} kn`, subKnS: { 5: 'quiet', 8: 'usual', 12: 'noisy' }, subCellsQ: 'Launcher-cell missiles', subUse: 'Fire', subHold: 'Hold',
+  sTorp: 'Torpedoes fired', sMis: 'Missiles fired', sFound: 'Chance of being found', sFoundS: 'by the end of the attack',
+  sWhyT: 'Why it came out like this',
+  stow: (n, t) => `${f(t)} t submerged carries about ${n} torpedoes (one per 300 t, a game value). Six tubes fire six at a time.`,
+  salvoL: (i, n, a, p) => `Salvo ${i}: ${f(n)} torpedoes${a < 0.999 ? `, ${f(a * 100)}% chance it is still hidden by then` : ''}. ${f(p * 100)}% chance of being found after it.`,
+  noise: (kn, k) => `Approaching at ${kn} kn makes noise that gives the boat away. A bigger boat is easier for sonar to find (now ${f(k * 100)}% of the starting size).`,
+  cellsUse: (n) => `The ${n} launcher cells fire with the first salvo. This game counts them as anti-ship missiles (little is public about what they carry). A missile breaking the surface adds 20 points to the chance of being found.`,
+  cellsHold: (n) => `The ${n} launcher cells are held back, so the boat is harder to find.`, cellsNone: 'No launcher cells, so torpedoes only.',
+  mLay: 'Missiles through the enemy defence', subFixHint: 'A tap applies it. The figures are enemy ships out of the fight and the chance of being found, same conditions.',
+  subFxPrev: (k, k0, p, p0) => `enemy out ${f(k0, 1)} → ${f(k, 1)} · found ${f(p0 * 100)} → ${f(p * 100)}%`,
+  subLen: (s) => `Length ${s}`, subBeam: 'Diameter +1 m', subNo3d: 'A submarine fires from under water, so there is no 3D scene.',
   bbOld: 'A battleship of this period has nothing made to stop missiles. Its anti-aircraft guns stop a few and thick armour keeps it going. Switch to the 1980s refit on the Equipment tab for close-in guns and Harpoon.',
   show: 'See it in 3D', showRaid: 'Defend against the raid', showStrike: 'Fire our missiles', back: 'Go back and change', toEq: 'Change equipment', toSize: 'Change size (Sail tab)',
   allStop: 'Everything in this attack is stopped. Send more missiles or switch to supersonic to find the weak spot.', noFix: 'No single change makes much difference. Change several things on the Equipment tab, or pick another period.',
   base: 'Start', none3d: 'This ship has no launch to show in 3D.'
 };
-const FB = { threat: 'sub', n: 16, range: 'far' };
+const FB = { threat: 'sub', n: 16, range: 'far', subV: 8, useCells: true };
 let lastFight = null;
 // radar height above the sea: 4-face arrays sit on the deckhouse, other radars near the mast top
 function radarH(dd, top, T) { const A = arms(dd); return Math.max(3, (A.radar === 'spy' ? dd.D + 0.5 * (top - dd.D) : top * 0.92) - T); }
@@ -831,6 +851,31 @@ function fightFixes(dd) {
   out.push({ k: 'Bp', label: FT.fx.Bp, ap: (x) => { x.B = +(x.B + 1).toFixed(1); } });
   return out;
 }
+// submarine: fire from hiding; the result moves with launcher cells, approach speed and the size of the hull
+function subFight(K, chip) {
+  const s = lastSub, b = base && base.sub; if (!s || !b) return '';
+  const x = strike(d, s, FB), x0 = strike(base.d, b, FB), A = x.A;
+  let h = `<div class="wb-qrow"><p class="wb-qh">${FT.subSpeed}</p><div class="chips">${[5, 8, 12].map((k) => chip('subV', k, FT.subKn(k), FB.subV === k, FT.subKnS[k])).join('')}</div></div>`;
+  if (A.cells > 0) h += `<div class="wb-qrow"><p class="wb-qh">${FT.subCellsQ}</p><div class="chips">${chip('useCells', '1', FT.subUse, FB.useCells !== false)}${chip('useCells', '0', FT.subHold, FB.useCells === false)}</div></div>`;
+  h += '<div class="grid kpis wb-sail">' + tile(FT.sKill, `/ ${ENEMY.ships}${FT.ships}`, x.kills, x0.kills, '', 1, 1) + tile(FT.sFound, FT.sFoundS, x.found * 100, x0.found * 100, '%', 0, -1) +
+    tile(FT.sTorp, '', x.torp, x0.torp, '', 1, 1) + tile(FT.sMis, '', x.cells, x0.cells, '', 0, 1) + tile(FT.sHit, FT.tHitS, x.hits, x0.hits, '', 1, 1) + '</div>';
+  const why = [FT.stow(x.stow, x.subm), FT.noise(FB.subV, x.pSize)];
+  why.push(A.cells > 0 ? (FB.useCells === false ? FT.cellsHold(A.cells) : FT.cellsUse(A.cells)) : FT.cellsNone);
+  x.salvos.forEach((q, i) => why.push(FT.salvoL(i + 1, q.n, q.alive, q.p)));
+  why.push(FT.subTorp(x.torp) + ' ' + x.layers.map((l) => `${FT.eLay[l.id]} ${f(l.in, 1)} → ${f(l.in - l.killed, 1)}`).join(', '));
+  if (x.mLayers) why.push(FT.mLay + ': ' + x.mLayers.map((l) => `${FT.eLay[l.id]} ${f(l.in, 1)} → ${f(l.in - l.killed, 1)}`).join(', '));
+  h += `<h3 class="wb-sub">${FT.sWhyT}</h3><ul class="wb-why">${why.map((t) => `<li>${t}</li>`).join('')}</ul>`;
+  // changes to try: launcher cells, length, diameter
+  const fx = [];
+  Object.entries(K.v.kit.vls.opts).forEach(([k, o]) => { if (k !== kitOf(d, 'vls').id) fx.push({ k: 'vls' + k, label: `${L(K.v.kit.vls)}: ${L(o)}`, ap: (q) => { q.kit = Object.assign({}, q.kit, { vls: k }); } }); });
+  fx.push({ k: 'Lp', label: FT.subLen('+5%'), ap: (q) => { q.L = Math.round(q.L * 1.05 * 10) / 10; } }, { k: 'Lm', label: FT.subLen('−5%'), ap: (q) => { q.L = Math.round(q.L * 0.95 * 10) / 10; } }, { k: 'Bp', label: FT.subBeam, ap: (q) => { q.B = +(q.B + 1).toFixed(1); } });
+  const pv = fx.map((q) => { const d2 = JSON.parse(JSON.stringify(d)); q.ap(d2); refreshExtra(d2); const s2 = subCompute(d2, K.v.ref), y = strike(d2, s2, FB); return { q, y }; });
+  h += `<h3 class="wb-sub">${FT.fixT}</h3><p class="hint">${FT.subFixHint}</p><div class="wb-fixes">${pv.map((p) => `<button type="button" data-ffix="${p.q.k}"><b>${p.q.label}</b><small>${FT.subFxPrev(p.y.kills, x.kills, p.y.found, x.found)}</small></button>`).join('')}</div>`;
+  $('fightBox')._ffix = Object.fromEntries(fx.map((q) => [q.k, q]));
+  h += `<p class="hint">${FT.subNo3d}</p>`;
+  h += `<h3 class="wb-sub">${FT.back}</h3><div class="chips"><button type="button" data-fgo="4">${FT.toEq}</button><button type="button" data-fgo="6">${FT.toSize}</button></div>`;
+  return h;
+}
 function renderFight(withPreview) {
   const el = $('fightBox'); if (!el) return;
   const pane = el.closest('.wb-pane'), open = pane && pane.classList.contains('on');
@@ -838,13 +883,7 @@ function renderFight(withPreview) {
   const K = classOf(d), type = K ? K.v.type : 'combatant';
   const chip = (k, v, label, on, sub) => `<button type="button" data-ft="${k}" data-v="${v}" class="${on ? 'on' : ''}">${label}${sub ? ` <small>${sub}</small>` : ''}</button>`;
   let h = `<h3 class="wb-sub">${type === 'sub' ? FT.subT : FT.title}</h3><p class="hint">${type === 'sub' ? FT.subIntro : FT.intro}</p><p class="wb-game">${FT.game}</p>`;
-  if (type === 'sub') {
-    const s = strike(d, lastSub || {}, FB);
-    h += '<div class="grid kpis wb-sail">' + `<div class="stat"><b>${s.salvo}</b><span>${FT.sSalvo}</span></div><div class="stat"><b>${f(s.hits, 1)}</b><span>${FT.sHit}</span><small>${FT.tHitS}</small></div><div class="stat"><b>${f(s.kills, 1)}${FT.ships}</b><span>${FT.sKill}</span><small>/ ${ENEMY.ships}</small></div>` + '</div>';
-    h += `<ul class="wb-why"><li>${FT.subTorp(s.salvo)}</li>${s.layers.map((l) => `<li>${FT.eLay[l.id]}: ${f(l.in, 1)} → ${f(l.in - l.killed, 1)}</li>`).join('')}<li>${FT.subReveal(s.reveal)}</li>${s.cells ? `<li>${FT.subCells(s.cells)}</li>` : ''}</ul>`;
-    h += `<h3 class="wb-sub">${FT.back}</h3><div class="chips"><button type="button" data-fgo="4">${FT.toEq}</button><button type="button" data-fgo="6">${FT.toSize}</button></div>`;
-    el.innerHTML = h; return;
-  }
+  if (type === 'sub') { el.innerHTML = h + subFight(K, chip); return; }
   const r = lastR; if (!r || !base || !lastSail) return;
   h += `<div class="wb-qrow"><p class="wb-qh">${FT.threat}</p><div class="chips">${['sub', 'sup'].map((k) => chip('threat', k, FT.th[k], FB.threat === k, FT.thS[k])).join('')}</div></div>`;
   h += `<div class="wb-qrow"><p class="wb-qh">${FT.raid}</p><div class="chips">${RAIDS.map((n) => chip('n', n, f(n), FB.n === n)).join('')}</div></div>`;
@@ -891,7 +930,7 @@ function renderFight(withPreview) {
 }
 if ($('fightBox')) $('fightBox').addEventListener('click', (e) => {
   const c = e.target.closest('[data-ft]'), fx = e.target.closest('[data-ffix]'), sh = e.target.closest('[data-fshow]'), go = e.target.closest('[data-fgo]');
-  if (c) { const k = c.dataset.ft; FB[k] = k === 'n' ? +c.dataset.v : c.dataset.v; renderFight(true); return; }
+  if (c) { const k = c.dataset.ft; FB[k] = k === 'n' || k === 'subV' ? +c.dataset.v : k === 'useCells' ? c.dataset.v === '1' : c.dataset.v; renderFight(true); return; }
   if (fx) { const q = $('fightBox')._ffix[fx.dataset.ffix]; if (!q) return; d.eq = d.eq || {}; q.ap(d); if (window.ntTrack) window.ntTrack('wb_ffix_' + q.k); toForm(); rebuild(); renderFight(true); return; }
   if (go) { openTab(go.dataset.fgo); return; }
   if (sh && S3 && lastFight) {
