@@ -1,120 +1,120 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-28",
  "items": [
   {
-   "term": "배당",
-   "traffic": "5000+",
-   "news": [
-    {
-     "title": "대주주 12만원 받을 때 일반주주는 91만원… 소액주주 우대하는 차등배당 기업들",
-     "url": "https://www.hankyung.com/article/202612101920i",
-     "source": "한국경제"
-    },
-    {
-     "title": "“매년 배당금 2배 올려준다…코스피 폭락 질렸다면 이게 딱”",
-     "url": "https://www.joongang.co.kr/article/25485485",
-     "source": "중앙일보"
-    },
-    {
-     "title": "상장사 배당 방식 다변화…감액배당·차등배당·현물배당 확대",
-     "url": "https://isplus.com/article/view/isp202612110117",
-     "source": "일간스포츠"
-    }
-   ],
-   "why": "Listed companies in Korea are diversifying and expanding dividends, including special payouts favoring minority retail investors.",
-   "title_en": "Stock Dividends"
-  },
-  {
-   "term": "황희찬",
-   "traffic": "1000+",
-   "news": [
-    {
-     "title": "[분데스·리뷰] ‘쾅!’ 황희찬 ‘무려 281일’ 걸렸다···득점포 가동→쐐기골 작렬 샬케 04, 함부르크에 3...",
-     "url": "https://sports.khan.co.kr/article/202612120648003",
-     "source": "스포츠경향"
-    },
-    {
-     "title": "‘데뷔골’ 터트리고도 세리머니 자제하는 품격 보였다… 韓 국가대표 황희찬, 친정팀 함부르크 상대 분데스리가 첫 골 작렬→ 팀은 3-1 승리",
-     "url": "https://www.besteleven.com/news/articleView.html?idxno=314832",
-     "source": "www.besteleven.com"
-    },
-    {
-     "title": "샬케 04·프로시노네, 원정서 나란히 승리…경기 결과 종합",
-     "url": "https://news.jkn.co.kr/post/1159796",
-     "source": "재경일보"
-    }
-   ],
-   "why": "South Korean footballer Hwang Hee-chan scored his first Bundesliga goal for Schalke 04 against his former team Hamburg.",
-   "title_en": "Hwang Hee-chan"
-  },
-  {
-   "term": "휘발유",
+   "term": "뉴데일리",
    "traffic": "200+",
    "news": [
     {
-     "title": "석유 최고가격 리터당 60원 인하…휘발유 1724원·경유 1713원",
-     "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977826",
+     "title": "\"현실판 K드라마\" 美·中 달군 탄핵 규탄 학생총회",
+     "url": "https://www.chosun.com/national/national_general/2026/12/28/6VSMCHC56JED3DM4A4ULBN5L7I/",
+     "source": "조선일보"
+    },
+    {
+     "title": "'과잠' 이어 '교복' 행진‥대학총회 줄이어",
+     "url": "https://imnews.imbc.com/replay/2026/nw930/article/10003538_36996.html",
+     "source": "MBC 뉴스"
+    },
+    {
+     "title": "내란 때와 달리 국회와 대립하는 광장의 대학생들…투쟁 동력 어디로?",
+     "url": "https://www.khan.co.kr/article/202612280600111",
+     "source": "경향신문"
+    }
+   ],
+   "why": "Korean university and high school students are holding assemblies and protest marches regarding ongoing impeachment controversies.",
+   "title_en": "Student Protests Over Impeachment"
+  },
+  {
+   "term": "장례",
+   "traffic": "2000+",
+   "news": [
+    {
+     "title": "3일장 치르는데 1700만원… 유족들은 장례 영수증에 한숨",
+     "url": "https://www.chosun.com/national/welfare-medical/2026/12/28/FWYONVQ2MNBB5JXUXCNBQIKLVA/",
+     "source": "조선일보"
+    },
+    {
+     "title": "[장례식장의 경영학 1] 사망자 늘어도 장례식장 경영환경은 제각각",
+     "url": "http://www.sjnews.co.kr/news/articleView.html?idxno=76097",
+     "source": "상조장례뉴스"
+    },
+    {
+     "title": "2026년 올해 상조·장례업계에 울린 가장 큰 경고음",
+     "url": "https://www.sjtv.co.kr/m/view.php?idx=1769",
+     "source": "장례인뉴스"
+    }
+   ],
+   "why": "Koreans are discussing the steep cost of funerals, with three-day services reaching an average of 17 million won.",
+   "title_en": "Rising Funeral Costs"
+  },
+  {
+   "term": "구제역",
+   "traffic": "100+",
+   "news": [
+    {
+     "title": "청주·충주 농장 5곳서 구제역 추가 발생…가축 151마리 처분",
+     "url": "https://www.ccdn.co.kr/news/articleView.html?idxno=1120071",
+     "source": "충청매일"
+    },
+    {
+     "title": "충북도, 구제역 추가 확산 차단 총력…긴급백신·이동 제한",
+     "url": "https://www.newspim.com/news/view/20261228000210",
+     "source": "뉴스핌"
+    },
+    {
+     "title": "[속보] 성탄절 구제역 5건 무더기 확진…청주 돼지 1곳·충주 염소 4곳",
+     "url": "https://www.pigpeople.net/news/article.html?no=20588",
+     "source": "돼지와사람"
+    }
+   ],
+   "why": "Authorities in North Chungcheong Province are executing culls and movement restrictions after foot-and-mouth disease was confirmed at five livestock farms.",
+   "title_en": "Foot-and-Mouth Disease Outbreak"
+  },
+  {
+   "term": "관광객",
+   "traffic": "100+",
+   "news": [
+    {
+     "title": "외국인 관광객 누적 2115만 명…비수도권 입국 전년비 28.5% ↑",
+     "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978729&pWise=main&pWiseMain=A2",
      "source": "대한민국 정책브리핑"
     },
     {
-     "title": "주유소 기름값 30주째 하락…서울 4주 연속 평균 1천800원대",
-     "url": "https://www.yna.co.kr/view/AKR20261211105800003",
+     "title": "'한국여행중 화재사고' 호주청년 중태…관광객 재난통계는 전무",
+     "url": "https://www.yna.co.kr/view/AKR20261225040800004",
      "source": "연합뉴스"
     },
     {
-     "title": "국제유가 하락에 최고가격제 출구전략 고심…\"단계적 완화 검토\"",
-     "url": "https://www.mt.co.kr/economy/2026/12/11/2026121116350459506",
-     "source": "머니투데이"
+     "title": "‘올다무편’ 찍고 태권도장으로…K일상에 지갑 연다",
+     "url": "https://www.sedaily.com/article/20131354",
+     "source": "서울경제"
     }
    ],
-   "why": "Gasoline prices in Korea are trending downward as authorities cut price caps amid falling global crude oil costs.",
-   "title_en": "Gasoline Prices"
+   "why": "Reports highlight record numbers of foreign visitors exploring daily Korean culture, alongside safety concerns following a severe injury to an Australian tourist.",
+   "title_en": "Foreign Tourists in Korea"
   },
   {
-   "term": "겨울",
-   "traffic": "500+",
+   "term": "삼성증권",
+   "traffic": "100+",
    "news": [
     {
-     "title": "쑥떡에 흑임자까지…이색 붕어빵 인기",
-     "url": "https://ichannela.com/news/detail/000000564158.do",
-     "source": "채널A"
+     "title": "삼성증권, 홈페이지 28일부터 내년 1월 3일 운영 중단",
+     "url": "https://www.financialpost.co.kr/news/articleView.html?idxno=308995",
+     "source": "파이낸셜포스트"
     },
     {
-     "title": "[쇼츠뉴스] 붕어빵 한 마리가 4200원이라고요?",
-     "url": "https://www.bigtanews.co.kr/article/view/big202612100020",
-     "source": "빅터뉴스"
+     "title": "불장 끝난 삼성증권, 이젠 성장보다 배당주로 주목[종목e슈]",
+     "url": "https://www.edaily.co.kr/News/Read?newsId=01095526645682456&mediaCodeNo=257",
+     "source": "이데일리"
     },
     {
-     "title": "팥붕·슈붕 다음은 ‘피자붕’?…따라가기 힘든 요즘 붕어빵의 세계 [유희태 기자의 ‘있었다’]",
-     "url": "https://www.segye.com/newsView/20261209514149",
-     "source": "세계일보"
+     "title": "연말 치킨값 벌어볼까…배당 막차 노릴 투자처는",
+     "url": "https://www.dailian.co.kr/news/view/1731580/%EC%97%B0%EB%A7%90-%EC%B9%98%ED%82%A8%EA%B0%92-%EB%B2%8C%EC%96%B4%EB%B3%BC%EA%B9%8C%EB%B0%B0%EB%8B%B9-%EB%A7%89%EC%B0%A8-%EB%85%B8%EB%A6%B4-2026",
+     "source": "데일리안"
     }
    ],
-   "why": "Koreans are buzzing about creative winter bungeoppang fillings ranging from mugwort and black sesame to pizza.",
-   "title_en": "Winter Street Food"
-  },
-  {
-   "term": "lpba 당구",
-   "traffic": "200+",
-   "news": [
-    {
-     "title": "“이게 얼마만인가?” 김진아, 이미래 물리치고 LPBA 데뷔 4년6개월 만에 첫 결승行…박정현과 우승 격돌[하림LPBA]",
-     "url": "https://mkbn.mk.co.kr/news/sports/12232157",
-     "source": "mkbn.mk.co.kr"
-    },
-    {
-     "title": "‘캄보디아 특급’ 스롱, ‘여제’ 김가영 꺾고 LPBA 7차투어 4강행",
-     "url": "https://www.donga.com/news/Sports/article/all/20261211/135183718/1",
-     "source": "동아일보"
-    },
-    {
-     "title": "프로당구 스롱, 김가영에 설욕…‘신흥 강호’ 박정현과 결승행 대결",
-     "url": "https://www.hani.co.kr/arti/sports/sports_general/1291558.html",
-     "source": "한겨레"
-    }
-   ],
-   "why": "Interest is high in the women's professional billiards tournament as players Kim Jin-a and Sroung Pheavy advance.",
-   "title_en": "LPBA Tour Billiards"
+   "why": "Samsung Securities is in the news for an upcoming website outage from December 28 to January 3 and its year-end dividend prospects.",
+   "title_en": "Samsung Securities Service Pause"
   }
  ]
 }
