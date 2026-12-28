@@ -18,23 +18,23 @@ function armour(d, a) {
 }
 
 export const CLASSES = {
-  aegis: {
-    ko: '이지스 구축함', en: 'Aegis destroyer', icon: '✦', kd: '상부구조 4면 레이더, 앞뒤 수직발사관', ed: 'Radar faces on the deckhouse, launchers fore and aft',
+  dd: {
+    ko: '구축함', en: 'Destroyer', icon: '✦', kd: '상부구조 4면 레이더, 앞뒤 수직발사관', ed: 'Radar faces on the deckhouse, launchers fore and aft',
     variants: {
-      sejong: {
-        ko: '세종대왕급 닮은꼴', en: 'Sejong the Great-like', type: 'combatant',
-        ref: { full: 10000, std: 7650, L: 166, B: 21.4, T: 6.25, note: { ko: '1차분 기준. 기준 배수량 7,650 t, 만재 10,000 t', en: 'Batch I. 7,650 t standard, 10,000 t full load' }, src: 'https://en.wikipedia.org/wiki/Sejong_the_Great-class_destroyer' },
+      dda: {
+        ko: '대형 구축함 · 긴 상부구조', en: 'Large destroyer, long superstructure', type: 'combatant',
+        ref: { full: 10000, std: 7650, L: 166, B: 21.4, T: 6.25 },
         // long continuous superstructure from the bridge back to the hangar, funnels spaced apart, one wide hangar
         look: { house: 0.3, funnelGap: 0.035, levels: 4 },
-        d: { hull: 'mono', L: 162, B: 21.4, D: 14, vmax: 30, vcr: 18, range: 5500, prop: 'cogag', paint: 'blue', num: '991', form: { flare: 0.3, sheer: 0.2, rake: 1.3 },
+        d: { hull: 'mono', L: 162, B: 21.4, D: 14, vmax: 30, vcr: 18, range: 5500, prop: 'cogag', paint: 'blue', num: '', form: { flare: 0.3, sheer: 0.2, rake: 1.3 },
           eq: { A: 'gun127', B: 'vls48', BR: 'ciws', M: 'spy', M1: 'ssm8', M2: 'vls80', SD: ['rhib', 'tt3', 'decoy'], H: 'ram', AF: 'heli', SN: 'sonarHT' } }
       },
-      burke: {
-        ko: '알레이버크급 닮은꼴', en: 'Arleigh Burke-like', type: 'combatant',
-        ref: { full: 9700, L: 155.3, B: 20, T: 9.4, note: { ko: 'Flight IIA 기준, 만재 9,700 t. 흘수는 소나 돔까지', en: 'Flight IIA, 9,700 t full load. Draught to the sonar dome' }, src: 'https://en.wikipedia.org/wiki/Arleigh_Burke-class_destroyer' },
+      ddb: {
+        ko: '구축함 · 격납고 둘', en: 'Destroyer, twin hangars', type: 'combatant',
+        ref: { full: 9700, L: 155.3, B: 20, T: 9.4 },
         // wide flaring bow, aft launcher between two outboard hangars, funnels well apart
         look: { split: true, house: 0.17, funnelGap: 0.13, aftUp: true },
-        d: { hull: 'mono', L: 152, B: 20, D: 13.2, vmax: 31, vcr: 20, range: 4400, prop: 'cogag', paint: 'haze', num: '79', form: { flare: 0.5, sheer: 0.4, rake: 1.2 },
+        d: { hull: 'mono', L: 152, B: 20, D: 13.2, vmax: 31, vcr: 20, range: 4400, prop: 'cogag', paint: 'haze', num: '', form: { flare: 0.5, sheer: 0.4, rake: 1.2 },
           eq: { A: 'gun127', B: 'vls32', BR: 'none', M: 'spy', M2: 'vls64', SD: ['rhib', 'tt3', 'decoy'], H: 'ciws', AF: 'heli', SN: 'sonarHT' } }
       }
     }
@@ -42,10 +42,10 @@ export const CLASSES = {
   frigate: {
     ko: '호위함', en: 'Frigate', icon: '◆', kd: '헬기·소나·대함 미사일을 고르게', ed: 'Helicopter, sonar and missiles in a mid-size hull',
     variants: {
-      daegu: {
-        ko: '대구급 닮은꼴', en: 'Daegu-like', type: 'combatant',
-        ref: { full: 3600, light: 3100, L: 122, B: 14, T: 4, note: { ko: '경하 3,100 t, 만재 3,600 t', en: '3,100 t light, 3,600 t full load' }, src: 'https://en.wikipedia.org/wiki/Daegu-class_frigate' },
-        d: { hull: 'mono', L: 120, B: 14.2, D: 9.6, vmax: 30, vcr: 16, range: 4500, prop: 'iep', paint: 'haze', num: '818', form: { flare: 0.16, sheer: 0.12, rake: 0.9 },
+      ff: {
+        ko: '호위함 · 3천 톤급', en: 'Frigate, 3,000 t class', type: 'combatant',
+        ref: { full: 3600, light: 3100, L: 122, B: 14, T: 4 },
+        d: { hull: 'mono', L: 120, B: 14.2, D: 9.6, vmax: 30, vcr: 16, range: 4500, prop: 'iep', paint: 'haze', num: '', form: { flare: 0.16, sheer: 0.12, rake: 0.9 },
           eq: { A: 'gun127', B: 'vls16', BR: 'eoir', M: 'radar2d', M1: 'ssm8', SD: ['rhib', 'tt3', 'decoy'], H: 'ram', AF: 'heli', SN: 'sonarHT' } }
       }
     }
@@ -53,19 +53,19 @@ export const CLASSES = {
   carrier: {
     ko: '항공모함', en: 'Aircraft carrier', icon: '▭', kd: '경사 갑판, 아일랜드, 함재기', ed: 'Angled deck, island, air wing',
     variants: {
-      nimitz: {
-        ko: '니미츠급 닮은꼴', en: 'Nimitz-like', type: 'carrier',
-        ref: { full: 104000, L: 332.8, Lwl: 317, B: 40.8, Bfd: 76.8, T: 11.3, note: { ko: '만재 약 101,600~106,300 t, 비행갑판 폭 76.8 m', en: 'About 101,600 to 106,300 t full load, flight deck 76.8 m wide' }, src: 'https://en.wikipedia.org/wiki/Nimitz-class_aircraft_carrier' },
-        look: { island: 0.57, islandL: 0.085, ford: false, elev: [['s', 0.62], ['s', 0.53], ['s', 0.33], ['p', 0.2]], cats: 4, deck: 76.8 },
-        d: { hull: 'mono', L: 318, B: 40.8, D: 30, vmax: 30, vcr: 20, range: 20000, prop: 'nuclear', paint: 'haze', num: '68', eq: {}, form: { Cp: 0.74, Cm: 0.94, lcb: -1, cwp: 0.86, wT: 0.92, sheer: 0.04, flare: 0.3, rake: 0.5 } },
+      cva: {
+        ko: '대형 항공모함 · 격자 마스트', en: 'Supercarrier, lattice mast', type: 'carrier',
+        ref: { full: 104000, L: 332.8, Lwl: 317, B: 40.8, Bfd: 76.8, T: 11.3 },
+        look: { island: 0.57, islandL: 0.085, flat: false, elev: [['s', 0.62], ['s', 0.53], ['s', 0.33], ['p', 0.2]], cats: 4, deck: 76.8 },
+        d: { hull: 'mono', L: 318, B: 40.8, D: 30, vmax: 30, vcr: 20, range: 20000, prop: 'nuclear', paint: 'haze', num: '', eq: {}, form: { Cp: 0.74, Cm: 0.94, lcb: -1, cwp: 0.86, wT: 0.92, sheer: 0.04, flare: 0.3, rake: 0.5 } },
         kit: carrierKit(64),
         extra: (d) => carrierExtra(d, 76.8)
       },
-      ford: {
-        ko: '포드급 닮은꼴', en: 'Gerald R. Ford-like', type: 'carrier',
-        ref: { full: 101600, L: 333, B: 41, Bfd: 78, T: 12, note: { ko: '만재 약 100,000 LT(101,600 t), 비행갑판 폭 78 m', en: 'About 100,000 long tons (101,600 t) full load, flight deck 78 m wide' }, src: 'https://en.wikipedia.org/wiki/Gerald_R._Ford-class_aircraft_carrier' },
-        look: { island: 0.68, islandL: 0.06, ford: true, elev: [['s', 0.6], ['s', 0.5], ['p', 0.2]], cats: 4, deck: 78 },
-        d: { hull: 'mono', L: 318, B: 41, D: 30, vmax: 30, vcr: 20, range: 20000, prop: 'nuclear', paint: 'haze', num: '78', eq: {}, form: { Cp: 0.7, Cm: 0.94, lcb: -1, cwp: 0.84, wT: 0.92, sheer: 0.04, flare: 0.3, rake: 0.5 } },
+      cvb: {
+        ko: '대형 항공모함 · 뒤로 옮긴 작은 아일랜드', en: 'Supercarrier, small island set aft', type: 'carrier',
+        ref: { full: 101600, L: 333, B: 41, Bfd: 78, T: 12 },
+        look: { island: 0.68, islandL: 0.06, flat: true, elev: [['s', 0.6], ['s', 0.5], ['p', 0.2]], cats: 4, deck: 78 },
+        d: { hull: 'mono', L: 318, B: 41, D: 30, vmax: 30, vcr: 20, range: 20000, prop: 'nuclear', paint: 'haze', num: '', eq: {}, form: { Cp: 0.7, Cm: 0.94, lcb: -1, cwp: 0.84, wT: 0.92, sheer: 0.04, flare: 0.3, rake: 0.5 } },
         kit: carrierKit(70),
         extra: (d) => carrierExtra(d, 78)
       }
@@ -74,19 +74,19 @@ export const CLASSES = {
   lhd: {
     ko: '강습상륙함', en: 'Amphibious assault ship', icon: '▬', kd: '곧은 비행갑판, 헬기, 웰 독', ed: 'Straight flight deck, helicopters, well deck',
     variants: {
-      dokdo: {
-        ko: '독도급 닮은꼴', en: 'Dokdo-like', type: 'lhd',
-        ref: { full: 19500, light: 14300, L: 199, B: 31, T: 7, note: { ko: '경하 14,300 t, 만재 19,500 t (본문에는 14,000 / 18,000 t으로도 나와요)', en: '14,300 t light, 19,500 t full load (the article text also gives 14,000 / 18,000 t)' }, src: 'https://en.wikipedia.org/wiki/Dokdo-class_amphibious_assault_ship' },
+      lha: {
+        ko: '강습상륙함 · 2만 톤급', en: 'Assault ship, 20,000 t class', type: 'lhd',
+        ref: { full: 19500, light: 14300, L: 199, B: 31, T: 7 },
         look: { island: 0.52, islandL: 0.2, spots: 5, elev: [['c', 0.12], ['c', 0.7]], funnels: 2, deck: 31 },
-        d: { hull: 'mono', L: 194, B: 31, D: 21, vmax: 23, vcr: 18, range: 10000, prop: 'codad', paint: 'haze', num: '6111', eq: {}, kStruct: 0.62, form: { Cp: 0.64, Cm: 0.92, lcb: -1.5, sheer: 0.03, flare: 0.12, rake: 0.6 } },
+        d: { hull: 'mono', L: 194, B: 31, D: 21, vmax: 23, vcr: 18, range: 10000, prop: 'codad', paint: 'haze', num: '', eq: {}, kStruct: 0.62, form: { Cp: 0.64, Cm: 0.92, lcb: -1.5, sheer: 0.03, flare: 0.12, rake: 0.6 } },
         kit: lhdKit('heli', 1500, 720),
         extra: (d) => lhdExtra(d, 31)
       },
-      wasp: {
-        ko: '와스프급 닮은꼴', en: 'Wasp-like', type: 'lhd',
-        ref: { full: 41150, L: 257, B: 31.8, Bfd: 42.7, T: 8.1, note: { ko: '만재 40,500 LT(41,150 t), 비행갑판 폭 약 42.7 m', en: '40,500 long tons (41,150 t) full load, flight deck about 42.7 m wide' }, src: 'https://en.wikipedia.org/wiki/Wasp-class_amphibious_assault_ship' },
+      lhb: {
+        ko: '대형 강습상륙함 · 4만 톤급', en: 'Large assault ship, 40,000 t class', type: 'lhd',
+        ref: { full: 41150, L: 257, B: 31.8, Bfd: 42.7, T: 8.1 },
         look: { island: 0.5, islandL: 0.14, spots: 9, elev: [['p', 0.48], ['s', 0.3]], funnels: 2, deck: 42.7, jets: true },
-        d: { hull: 'mono', L: 250, B: 31.8, D: 23, vmax: 22, vcr: 18, range: 9500, prop: 'steam', paint: 'haze', num: '1', eq: {}, kStruct: 0.86, form: { Cp: 0.66, Cm: 0.94, lcb: -1.5, cwp: 0.82, wT: 0.9, sheer: 0.03, flare: 0.25, rake: 0.6 } },
+        d: { hull: 'mono', L: 250, B: 31.8, D: 23, vmax: 22, vcr: 18, range: 9500, prop: 'steam', paint: 'haze', num: '', eq: {}, kStruct: 0.86, form: { Cp: 0.66, Cm: 0.94, lcb: -1.5, cwp: 0.82, wT: 0.9, sheer: 0.03, flare: 0.25, rake: 0.6 } },
         kit: lhdKit('mix', 2500, 1690),
         extra: (d) => lhdExtra(d, 42.7)
       }
@@ -95,34 +95,34 @@ export const CLASSES = {
   sub: {
     ko: '잠수함', en: 'Submarine', icon: '●', kd: '함교탑, 십자형 꼬리, 수직발사관', ed: 'Sail, cross-shaped tail, vertical launchers',
     variants: {
-      kss3: {
-        ko: '도산안창호급 닮은꼴', en: 'Dosan Ahn Changho-like', type: 'sub',
-        ref: { surf: 3358, sub: 3750, L: 83.5, B: 9.6, T: 7.62, vs: 12, vd: 20, note: { ko: '1차분 기준. 수상 3,358 t, 수중 3,750 t, 수중 20노트', en: 'Batch I. 3,358 t surfaced, 3,750 t submerged, 20 kn submerged' }, src: 'https://en.wikipedia.org/wiki/Dosan_Ahn_Changho-class_submarine' },
+      ss: {
+        ko: '잠수함 · 수직발사관', en: 'Submarine with vertical launchers', type: 'sub',
+        ref: { surf: 3358, sub: 3750, L: 83.5, B: 9.6, T: 7.62, vs: 12, vd: 20 },
         look: { sail: 0.66, vls: 6 },
         kit: { vls: { ko: '수직발사관', en: 'Vertical launchers', def: 'v6', opts: {
           v0: { ko: '없음', en: 'None', n: 0 }, v6: { ko: '6셀', en: '6 cells', n: 6 }, v10: { ko: '10셀', en: '10 cells', n: 10 } } } },
-        d: { hull: 'mono', L: 83.5, B: 9.6, D: 9.6, vmax: 20, vcr: 8, range: 10000, prop: 'iep', paint: 'black', num: '083', eq: {} }
+        d: { hull: 'mono', L: 83.5, B: 9.6, D: 9.6, vmax: 20, vcr: 8, range: 10000, prop: 'iep', paint: 'black', num: '', eq: {} }
       }
     }
   },
   bb: {
     ko: '전함', en: 'Battleship', icon: '▲', kd: '3연장 거포 3기, 함교탑, 두꺼운 장갑', ed: 'Three triple big-gun turrets, tower, heavy armour',
     variants: {
-      iowa: {
-        ko: '아이오와급 닮은꼴', en: 'Iowa-like', type: 'bb',
-        ref: { full: 58460, std: 48590, L: 270.4, Lwl: 262.1, B: 33, T: 11.3, note: { ko: '완공 때 기준 47,825 LT, 만재 57,540 LT(58,460 t)', en: '47,825 long tons standard as built, 57,540 long tons (58,460 t) full load' }, src: 'https://en.wikipedia.org/wiki/Iowa-class_battleship' },
-        look: { style: 'iowa', turrets: [0.71, 0.635, 0.25], funnels: [0.5, 0.42], sec: 10 },
-        d: { hull: 'mono', L: 264, B: 33, D: 18, vmax: 33, vcr: 15, range: 15000, prop: 'steam', paint: 'blue', num: '61', eq: {}, form: { Cp: 0.6, Cm: 0.94, lcb: -1, sheer: 0.3, flare: 0.4, rake: 0.7, fore: 0.18, wT: 0.3, tT: 0 } },
+      bba: {
+        ko: '고속 전함 · 굴뚝 둘', en: 'Fast battleship, two funnels', type: 'bb',
+        ref: { full: 58460, std: 48590, L: 270.4, Lwl: 262.1, B: 33, T: 11.3 },
+        look: { style: 'fast', turrets: [0.71, 0.635, 0.25], funnels: [0.5, 0.42], sec: 10 },
+        d: { hull: 'mono', L: 264, B: 33, D: 18, vmax: 33, vcr: 15, range: 15000, prop: 'steam', paint: 'blue', num: '', eq: {}, form: { Cp: 0.6, Cm: 0.94, lcb: -1, sheer: 0.3, flare: 0.4, rake: 0.7, fore: 0.18, wT: 0.3, tT: 0 } },
         kit: { refit: { ko: '시기', en: 'Period', def: 'y44', opts: {
           y44: { ko: '1944년 모습', en: 'As in 1944', sec: 10, aa: 350, mis: 0 },
           y84: { ko: '1980년대 현대화', en: '1980s modernisation', sec: 6, aa: 120, mis: 1, kd: '부포 넷을 떼고 토마호크 상자 발사대 8기, 하푼 16발, 근접방어무기 4기', ed: 'Four 5-inch mounts off for 8 Tomahawk box launchers, 16 Harpoon and 4 close-in guns' } } } },
         extra: (d) => bbExtra(d, { turret: 1700, nTur: 3, sec: 80, aa: 350,
           arm: { cit: 0.52, hb: 9.6, tb: 0.23, td: 0.2, nb: 3, db: 12.6, hbb: 9, tbb: 0.34, ct: 500 } })
       },
-      yamato: {
-        ko: '야마토급 닮은꼴', en: 'Yamato-like', type: 'bb',
-        ref: { full: 72809, std: 65000, L: 263, Lwl: 256, B: 38.9, T: 10.4, note: { ko: '설계 기준 65,000 t, 만재 72,809 t', en: '65,000 t standard design, 72,809 t full load' }, src: 'https://en.wikipedia.org/wiki/Yamato-class_battleship' },
-        look: { style: 'yamato', turrets: [0.7, 0.625, 0.27], funnels: [0.47], sec: 4 },
+      bbb: {
+        ko: '대형 전함 · 굴뚝 하나', en: 'Heavy battleship, one funnel', type: 'bb',
+        ref: { full: 72809, std: 65000, L: 263, Lwl: 256, B: 38.9, T: 10.4 },
+        look: { style: 'heavy', turrets: [0.7, 0.625, 0.27], funnels: [0.47], sec: 4 },
         d: { hull: 'mono', L: 256, B: 38.9, D: 18.5, vmax: 27, vcr: 16, range: 7200, prop: 'steam', paint: 'dark', num: '', eq: {}, form: { Cp: 0.72, Cm: 0.94, lcb: -0.5, sheer: 0.42, flare: 0.55, rake: 0.8, fore: 0.14, wT: 0.34, tT: 0 } },
         kit: { refit: { ko: '시기', en: 'Period', def: 'y41', opts: {
           y41: { ko: '1941년 완공 때', en: 'As completed, 1941', sec: 4, aa: 450, mis: 0 },
@@ -222,7 +222,7 @@ export function refreshExtra(d) {
 // ---------- submarine ----------
 // Body of revolution: elliptic nose, parallel middle body, tapered tail. Submerged displacement is the enclosed
 // volume × sea water density (free-flooding spaces ignored); surfaced displacement uses a reserve buoyancy of 11.7%,
-// the share the published Batch I figures give (3,750 / 3,358 t). Resistance submerged: flat-plate friction (ITTC 1957)
+// the share the published surfaced and submerged figures give (3,750 / 3,358 t). Resistance submerged: flat-plate friction (ITTC 1957)
 // with a form factor for streamlined bodies (Hoerner), plus 30% for the sail and fins. No surface-ship formulas.
 // Dm here is the pressure-hull diameter: SUB_K of the published beam (the beam also covers the casing and fittings)
 export const SUB_K = 0.865;

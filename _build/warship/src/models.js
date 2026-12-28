@@ -136,7 +136,7 @@ export function buildShip(d, r, M) {
   const zBase = Math.min(zA, zB), zFoot = zBase - 0.3;
   // forward superstructure: one block whose sides and front lean inward about 10 to 15 degrees
   const lean = (wh * 0.1) / (h1 + 0.3), whAt = (y) => wh - lean * (y - zFoot);
-  // Aegis-style ships cut the four corners at 45 degrees for the radar faces
+  // ships with fixed radar faces cut the four corners at 45 degrees for the radar faces
   const spy = d.eq.M === 'spy' && cls > 0;
   const rake = cls === 0 ? 1.2 : h1 * 0.27, cor = spy ? Math.min(wh * 0.42, 3.8) : Math.min(wh * 0.14, 1.2), roof = zBase + h1, roofW = whAt(roof);
   ship.add(mesh(tower([{ y: zFoot, x0: xa, x1: xb, hz: whAt(zFoot), c: cor }, { y: roof, x0: xa + 0.3, x1: xb - rake, hz: roofW, c: cor * 0.9 }]), M.sup));
@@ -188,10 +188,10 @@ export function buildShip(d, r, M) {
     const m = integratedMast(M, anim, { x0: mastX - hl, x1: mastX + hl, hz, mh, L }); m.position.y = roof - 0.05; ship.add(m);
     mastTop = roof + m.userData.top;
   } else if (mItem === 'spy' && cls > 0) {
-    // Aegis-style: four octagonal radar faces on the deckhouse corners (two looking forward, two aft), a raked tripod mast
+    // four octagonal radar faces on the deckhouse corners (two looking forward, two aft), a raked tripod mast
     const yf = zBase + h1 * 0.55, t = (yf - zFoot) / (roof - zFoot), c = cor * (1 - 0.1 * t), hz = whAt(yf), rf = Math.min(c * 0.6, 2.1);
     const xF = xb - rake * t, xA = xa + 0.3 * t, n = new THREE.Vector3();
-    // Burke-like: the after faces sit one deck higher, on a raised block at the back of the deckhouse
+    // twin-hangar destroyer: the after faces sit one deck higher, on a raised block at the back of the deckhouse
     const up = LK.aftUp ? lvlH : 0;
     if (up) { const x0 = xa + 0.3, x1 = xa + Math.min(dhLen * 0.32, 9); ship.add(mesh(tower([{ y: roof - 0.1, x0, x1, hz: roofW * 0.98, c: cor * 0.85 }, { y: roof + up, x0: x0 + 0.3, x1, hz: roofW * 0.94, c: cor * 0.8 }]), M.sup)); }
     for (const [xc, ax] of [[xF - c / 2, 1], [xA + c / 2, -1]]) for (const s of [1, -1]) {
@@ -232,7 +232,7 @@ export function buildShip(d, r, M) {
   // hangar: sloped sides and chamfered corners, roller door with panel lines, raised platform for the roof weapon
   let hangTop = 0;
   if (hangLen > 0 && LK.split) {
-    // two hangars outboard with the aft launcher between them (Arleigh Burke Flight IIA layout)
+    // two hangars outboard with the aft launcher between them
     const zh = deckZ(fdEnd), hh = 6, wa = wAt(fdEnd) * 0.94, hw = wa * 0.3;
     for (const s of [1, -1]) {
       const zc = s * (wa - hw);

@@ -117,12 +117,12 @@ function tiltrotor(M) {
   for (const z of [-4.5, 4.5]) g.add(mesh(cyl(0.6, 0.6, 3, 8).rotateZ(Math.PI / 2), M.heli, 0.8, 3.4, z));
   return g;
 }
-// Aegis-style octagonal radar face, normal along +Z before rotation
+// octagonal fixed radar face, normal along +Z before rotation
 function arrayFace(M, r) { const g = cyl(r, r, 0.3, 8); g.rotateY(Math.PI / 8); g.rotateX(Math.PI / 2); return mesh(g, M.panel); }
 
 // ---------- aircraft carrier ----------
-// Nimitz-like: island about 57% of the length back from the bow on the starboard edge, three elevators to starboard and one to port,
-// angled deck at 9 degrees, two bow catapults and two in the waist. Ford-like: smaller island further aft, three elevators.
+// Lattice-mast carrier: island about 57% of the length back from the bow on the starboard edge, three elevators to starboard and
+// one to port, angled deck at 9 degrees, two bow catapults and two in the waist. Flat-panel carrier: smaller island further aft, three elevators.
 export function carrier(d, r, M, H, look) {
   const ship = new THREE.Group(), anim = [], fx = [];
   const L = d.L, F = look.deck, main = r.parts[0];
@@ -168,7 +168,7 @@ export function carrier(d, r, M, H, look) {
   // elevators are flush with the deck (outlined in the deck markings); the doors in the hull side under them
   elev.forEach((e) => { if (e.s === 'c') return; const s = e.s === 's' ? 1 : -1, z = s * (d.B / 2 + 0.6); const o = mesh(new THREE.PlaneGeometry(e.l * 0.9, 7), M.door, e.x, yd - 7.5, z); o.rotation.y = s > 0 ? 0 : Math.PI; o.castShadow = false; ship.add(o); });
   // island: three tiers, bridge windows, mast and radars
-  const xi = L * (1 - look.island), il = L * look.islandL, iw = look.ford ? 8.5 : 10, zi = zs - iw / 2 - 1.5, ih = look.ford ? 22 : 26;
+  const xi = L * (1 - look.island), il = L * look.islandL, iw = look.flat ? 8.5 : 10, zi = zs - iw / 2 - 1.5, ih = look.flat ? 22 : 26;
   const T1 = tower([{ y: yd, x0: xi - il / 2, x1: xi + il / 2, hz: iw / 2, c: 0.8 }, { y: yd + ih * 0.55, x0: xi - il / 2, x1: xi + il / 2 - 1, hz: iw / 2, c: 0.8 }]);
   const isl = new THREE.Group(); isl.position.z = zi; ship.add(isl);
   isl.add(mesh(T1, M.sup));
@@ -181,10 +181,10 @@ export function carrier(d, r, M, H, look) {
   }
   // island hull number
   if (d.num) for (const s of [1, -1]) { const n = mesh(new THREE.PlaneGeometry(9, 4.5), new THREE.MeshStandardMaterial({ map: H.hullNumberTex(String(d.num).slice(0, 3)), transparent: true, depthWrite: false }), xi - il * 0.15, yd + ih * 0.33, s * (iw / 2 + 0.08)); n.rotation.y = s > 0 ? 0 : Math.PI; n.castShadow = false; isl.add(n); }
-  // flat radar faces (Ford) or a rotating radar on a lattice mast (Nimitz)
+  // flat radar faces or a rotating radar on a lattice mast
   const mx = xi + il * 0.05;
   let mh;
-  if (look.ford) {
+  if (look.flat) {
     // a raised block over the bridge carrying four large hexagonal-looking panels (two forward, two aft), short pole on top
     isl.add(mesh(tower([{ y: yd + ih, x0: xi - il * 0.3, x1: xi + il * 0.34, hz: iw / 2 * 0.95, c: 0.6 }, { y: yd + ih + 6.5, x0: xi - il * 0.26, x1: xi + il * 0.28, hz: iw / 2 * 0.85, c: 0.6 }]), M.sup));
     const yp = yd + ih + 3.4, hx = il * 0.31, hz = iw / 2 * 0.9;
@@ -222,8 +222,8 @@ export function carrier(d, r, M, H, look) {
 }
 
 // ---------- amphibious assault ship ----------
-// Dokdo-like: straight flight deck with five spots, long island amidships with two funnels, two centre-line elevators,
-// a stern gate for the well deck. Wasp-like: bigger, deck-edge elevators port and starboard, jump jets and tilt-rotors.
+// 20,000 t class: straight flight deck with five spots, long island amidships with two funnels, two centre-line elevators,
+// a stern gate for the well deck. 40,000 t class: bigger, deck-edge elevators port and starboard, jump jets and tilt-rotors.
 export function lhd(d, r, M, H, look) {
   const ship = new THREE.Group(), anim = [], fx = [];
   const L = d.L, F = look.deck, main = r.parts[0];
@@ -268,7 +268,7 @@ export function lhd(d, r, M, H, look) {
   // well-deck stern gate
   const g = mesh(new THREE.PlaneGeometry(d.B * 0.62, yd * 0.42), M.door, -0.06, r.h.T + yd * 0.21, 0); g.rotation.y = -Math.PI / 2; g.castShadow = false; ship.add(g);
   ship.add(mesh(new THREE.BoxGeometry(0.3, 0.5, d.B * 0.66), M.metal, -0.1, r.h.T + yd * 0.42 + 0.2, 0));
-  // aircraft: helicopters on the spots, Wasp-like also jump jets and tilt-rotors
+  // aircraft: helicopters on the spots, the bigger ship also jump jets and tilt-rotors
   const n = look.spots;
   for (let i = 0; i < n; i++) {
     const x = L * (0.1 + (0.8 * (i + 0.5)) / n);
@@ -286,9 +286,9 @@ export function lhd(d, r, M, H, look) {
 
 // ---------- battleship ----------
 // triple big-gun turret: armoured house with a sloped face, three long barrels, rangefinder ears on the sides
-// Main guns follow public figures: the distance between gun axes (Iowa 3.10 m, Yamato 3.50 m, NavWeaps) sets the gunhouse width,
-// and about 13 m of an Iowa gun shows outside the gunhouse (Wikipedia, Armament of the Iowa class); Yamato's longer gun
-// (21.13 m against 20.73 m overall) is given the same share. Secondary turrets keep their scale factor.
+// Main guns follow public figures for 40.6 cm/50 and 46 cm/45 guns: the distance between gun axes (3.10 m and 3.50 m) sets the
+// gunhouse width, and about 13 m of the 40.6 cm gun shows outside the gunhouse; the longer 46 cm gun (21.13 m against 20.73 m
+// overall) is given the same share. Secondary turrets keep their scale factor.
 const GUN = { 406: { axis: 3.1, out: 13 }, 460: { axis: 3.5, out: 13.3 } };
 function bigTurret(M, cal, k = 1) {
   const g = new THREE.Group(), G = GUN[cal], W = G ? G.axis / 0.27 : 12.6 * k, Lh = W * 1.2, Hh = W * 0.27, bl = G ? G.out + Lh * 0.08 : (cal / 1000) * 50 * 0.95;
@@ -308,7 +308,7 @@ function bigTurret(M, cal, k = 1) {
   g.userData.fx = { kind: 'gun', pv, muzzle: bl, cal, base: 0, px: Lh * 0.34 };
   return g;
 }
-// 5-inch class twin mount (Iowa secondaries)
+// 5-inch class twin mount (fast battleship secondaries)
 function twinMount(M) {
   const g = new THREE.Group();
   g.add(mesh(tower([{ y: 0, x0: -2.4, x1: 2.2, hz: 1.7, c: 0.5 }, { y: 2.4, x0: -2.3, x1: 1.2, hz: 1.5, c: 0.5 }]), M.sup));
@@ -318,7 +318,7 @@ function twinMount(M) {
 function aaMount(M) { const g = new THREE.Group(); g.scale.setScalar(1.35); g.add(mesh(cyl(1.1, 1.2, 0.9, 10), M.sup, 0, 0.45, 0)); for (const z of [-0.45, -0.15, 0.15, 0.45]) { const b = mesh(cyl(0.05, 0.05, 2.8, 6), M.metal, 1.4, 1.2, z); b.rotation.z = -Math.PI / 2 + 0.4; g.add(b); } return g; }
 export function battleship(d, r, M, H, look) {
   const ship = new THREE.Group(), anim = [], fx = [];
-  const L = d.L, main = r.parts[0], cal = look.style === 'yamato' ? 460 : 406;
+  const L = d.L, main = r.parts[0], cal = look.style === 'heavy' ? 460 : 406;
   const MT = Object.assign({}, M, { deck: M.teak });
   ship.add(H.hullMesh(r.parts, r.h.T, { hull: M.paint.hull }, { hull: M.hull, deck: M.teak }));
   const deckZ = (x) => main.deckH(clamp(x / L, 0, 1));
@@ -338,11 +338,11 @@ export function battleship(d, r, M, H, look) {
   const tB = bigTurret(M, cal, tk); tB.position.set(L * ub, yB, 0); ship.add(tB);
   const tC = bigTurret(M, cal, tk); tC.position.set(L * uc, deckZ(L * uc) + 1.6, 0); tC.rotation.y = Math.PI; tC.userData.fx.base = Math.PI; ship.add(tC);
   // superstructure deck between B turret and C turret
-  const xs0 = L * (uc + 0.07), xs1 = L * (ub - 0.07), ys = deckZ(L * 0.45), wsd = deckW(L * 0.45) * (look.style === 'yamato' ? 0.62 : 0.55);
+  const xs0 = L * (uc + 0.07), xs1 = L * (ub - 0.07), ys = deckZ(L * 0.45), wsd = deckW(L * 0.45) * (look.style === 'heavy' ? 0.62 : 0.55);
   ship.add(mesh(tower([{ y: ys - 0.3, x0: xs0, x1: xs1, hz: wsd, c: 2 }, { y: ys + 3, x0: xs0 + 0.5, x1: xs1 - 0.5, hz: wsd * 0.96, c: 2 }]), M.sup));
   const y1 = ys + 3;
   let topY = y1;
-  if (look.style === 'iowa') {
+  if (look.style === 'fast') {
     // armoured conning tower, stepped tower foremast with the main director, tripod mast with radars
     const xc = L * 0.585;
     ship.add(mesh(tower([{ y: y1, x0: xc - 4, x1: xc + 4, hz: 4.5, c: 2.4 }, { y: y1 + 5, x0: xc - 4, x1: xc + 4, hz: 4.5, c: 2.4 }]), M.sup));
@@ -376,14 +376,14 @@ export function battleship(d, r, M, H, look) {
     // ten twin 5-inch mounts, five per side, on the superstructure deck
     const rk = kitOf(d, 'refit'), nm = rk && rk.mis ? 3 : 5;
     if (rk && rk.mis) {
-      // armoured box launchers for cruise missiles beside the after funnel, Harpoon canisters, four close-in guns
+      // armoured box launchers for cruise missiles beside the after funnel, anti-ship missile canisters, four close-in guns
       for (const s of [1, -1]) for (let i = 0; i < 4; i++) { const b = mesh(new THREE.BoxGeometry(6.2, 2.2, 2.6), M.sup, L * (0.335 + (i % 2) * 0.03), y1 + 1.1 + (i > 1 ? 2.3 : 0), s * (wsd - 3.2)); ship.add(b); }
       for (const s of [1, -1]) { const h = mesh(new THREE.BoxGeometry(5.2, 1.6, 2.4), M.canister, L * 0.47, y1 + 9.5, s * 3.3); h.rotation.z = 0.5; ship.add(h); }
       for (const [u, s, dy] of [[0.6, 1, 10], [0.6, -1, 10], [0.37, 1, 6], [0.37, -1, 6]]) { const c = ciws(M); c.position.set(L * u, y1 + dy, s * 4.2); ship.add(c); }
     }
     for (const s of [1, -1]) for (let i = 0; i < nm; i++) { const x = L * (0.4 + i * 0.045) + (nm < 5 ? L * 0.09 : 0), m = twinMount(M); m.scale.setScalar(1.35); m.position.set(x, i === 2 ? y1 + 3 : y1, s * (wsd - 2.2)); m.rotation.y = s * (i < 2 ? -0.9 : -1.2) * (i < 3 ? 1 : -1) * 0 + (s > 0 ? -Math.PI / 2.4 : Math.PI / 2.4); ship.add(m); }
   } else {
-    // Yamato-like: smooth pagoda tower with the big rangefinder, one large funnel raked aft, triple secondary turrets fore and aft
+    // heavy battleship: smooth pagoda tower with the big rangefinder, one large funnel raked aft, triple secondary turrets fore and aft
     const xt = L * 0.545, lv = [[0, 18, 14], [6, 14, 11.5], [12, 11, 9.5], [18, 9, 8], [24, 7.4, 6.8], [29, 6, 5.6], [33, 4.6, 4.4]];
     lv.forEach(([h, l, w], i) => {
       const n = lv[i + 1]; if (!n) return;

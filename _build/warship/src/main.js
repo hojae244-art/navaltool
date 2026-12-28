@@ -128,12 +128,15 @@ let chal = null; // active challenge id
 const FIELDS = ['hull', 'L', 'B', 'D', 'vmax', 'vcr', 'range', 'prop', 'paint', 'name', 'num'];
 let d = JSON.parse(JSON.stringify(PRESETS.frigate));
 d.name = ko ? '한바다' : 'Sea Guardian'; d.num = '151'; d.hv = 2;
+// ids of the types and designs in links made before they were renamed
+const OLD_IDS = { aegis: ['dd', { sejong: 'dda', burke: 'ddb' }], frigate: ['frigate', { daegu: 'ff' }], carrier: ['carrier', { nimitz: 'cva', ford: 'cvb' }], lhd: ['lhd', { dokdo: 'lha', wasp: 'lhb' }], sub: ['sub', { kss3: 'ss' }], bb: ['bb', { iowa: 'bba', yamato: 'bbb' }] };
+function classAlias(cl, cv) { const o = OLD_IDS[cl]; if (o && o[1][cv]) return [o[0], o[1][cv]]; return [cl, cv]; }
 function readHash() {
   if (location.hash.length < 3) return false;
   const p = new URLSearchParams(location.hash.slice(1));
   if (p.has('p') && PRESETS[p.get('p')]) d = JSON.parse(JSON.stringify(PRESETS[p.get('p')]));
-  // a look-alike of a real class: start from its draft so the class's own weights and hull form come back too
-  const cl = p.get('cls'), cv = p.get('cv');
+  // a ship type: start from its draft so the type's own weights and hull form come back too (older links used other ids)
+  const [cl, cv] = classAlias(p.get('cls'), p.get('cv'));
   if (cl && CLASSES[cl] && CLASSES[cl].variants[cv]) {
     d = designFor(cl, cv);
     const K = CLASSES[cl].variants[cv].kit || {};
@@ -509,24 +512,24 @@ if ($('szGo')) {
 
 // ---------- start from a ship type: look-alikes of well-known real classes ----------
 const CT = ko ? {
-  title: '어떤 배를 만들까요?', pick: '닮은 함정 고르기',
-  warn: '실제 함정을 닮게 만든 초안이에요. 실제 설계 자료가 아니에요. 모습과 크기만 공개 자료를 참고했어요.',
-  pub: '공개 자료', calc: '이 도구 계산', ratio: (x) => `공개 값의 ${f(x * 100)}%`, src: '출처: 위키백과(영문)',
+  title: '어떤 배를 만들까요?', pick: '모양 고르기',
+  warn: '공개 자료를 참고해 만든 가상 초안이에요. 실제 설계 자료가 아니에요.',
+  pub: '비슷한 실제 함정', calc: '이 도구 계산', ratio: (x) => `공개 값의 ${f(x * 100)}%`,
   big: '이 도구의 중량·저항 식은 호위함·구축함 크기에 맞춘 것이라, 이 함종의 값은 참고용이에요. 장갑·주포탑·함재기·항공유처럼 식에 없는 무게를 공개 자료 크기로 더했어요.',
-  aegis: '중량 식은 구축함 크기에서 맞춘 것이라 공개 값보다 10~20% 가볍게 나올 수 있어요.',
+  ddNote: '중량 식은 구축함 크기에서 맞춘 것이라 공개 값보다 10~20% 가볍게 나올 수 있어요.',
   sub: '잠수함은 수상함 저항·복원성 식을 쓰지 않아요. 선체를 회전체로 보고 부피로 배수량을, 잠항 마찰 저항으로 출력을 따로 계산해요.',
-  fixed: '이 함종은 장비가 실제 배처럼 정해져 있어요. 선체 탭에서 길이·폭·깊이를 바꾸면 무게와 흘수가 따라 바뀌어요.',
+  fixed: '이 함종은 장비가 정해져 있어요. 선체 탭에서 길이·폭·깊이를 바꾸면 무게와 흘수가 따라 바뀌어요.',
   surf: '수상 배수량', subm: '수중 배수량', dia: '지름(폭)', len: '길이', vs: '잠항 최고 속력', pw: '잠항에 필요한 출력', ff: '형상 계수 k', cf: '마찰 계수 Cf',
   subNote: '수상 배수량은 예비 부력 11.7%(공개된 수상·수중 배수량의 차이)로 잡았어요. 출력은 선체와 함교탑·꼬리날개 30%를 더한 마찰 저항에서 나와요.',
   kn: '노트', full: '만재', light: '경하', std: '기준', mission: '임무로 직접 크기 찾기'
 } : {
-  title: 'What kind of ship?', pick: 'Pick a look-alike',
-  warn: 'A draft made to look like the real class. It is not real design data: only the look and the size follow public sources.',
-  pub: 'Published', calc: 'This tool', ratio: (x) => `${f(x * 100)}% of the published figure`, src: 'Source: Wikipedia (English)',
+  title: 'What kind of ship?', pick: 'Pick a design',
+  warn: 'A made-up draft based on public sources. It is not real design data.',
+  pub: 'Similar real ships', calc: 'This tool', ratio: (x) => `${f(x * 100)}% of the published figure`,
   big: 'The weight and resistance formulas here are tuned to frigates and destroyers, so for this type the numbers are a rough guide. Weights the formulas do not know (armour, turrets, aircraft, aviation fuel) are added from public sizes.',
-  aegis: 'The weight formulas are tuned to destroyers and can come out 10 to 20% lighter than the published figure.',
+  ddNote: 'The weight formulas are tuned to destroyers and can come out 10 to 20% lighter than the published figure.',
   sub: 'Submarines do not use the surface-ship resistance or stability formulas. The hull is treated as a body of revolution: displacement from its volume, power from submerged friction drag.',
-  fixed: 'This type keeps its equipment like the real ship. Change length, beam and depth on the Hull tab and the weight and draught follow.',
+  fixed: 'This type keeps its equipment. Change length, beam and depth on the Hull tab and the weight and draught follow.',
   surf: 'Surfaced', subm: 'Submerged', dia: 'Diameter (beam)', len: 'Length', vs: 'Top speed submerged', pw: 'Power needed submerged', ff: 'Form factor k', cf: 'Friction coefficient Cf',
   subNote: 'Surfaced displacement uses a reserve buoyancy of 11.7% (the gap between the published surfaced and submerged figures). Power comes from friction drag plus 30% for the sail and fins.',
   kn: 'kn', full: 'full load', light: 'light', std: 'standard', mission: 'Or size a ship for a mission'
@@ -551,8 +554,8 @@ function classInfo(K) {
       row(CT.pub, `${CT.full} ${f(ref.full)} t${ref.light ? ` · ${CT.light} ${f(ref.light)} t` : ''}${ref.std ? ` · ${CT.std} ${f(ref.std)} t` : ''} · ${f(ref.L, 1)} × ${f(ref.B, 1)} m${ref.Bfd ? ` (${ko ? '비행갑판' : 'flight deck'} ${f(ref.Bfd, 1)} m)` : ''} · ${ko ? '흘수' : 'draught'} ${f(ref.T, 1)} m`) +
       `<span class="hint">${CT.ratio(lastR.disp / ref.full)}</span>`;
   }
-  const note = t === 'sub' ? CT.sub : t === 'combatant' ? (K.c === CLASSES.aegis ? CT.aegis : '') : CT.big;
-  return `<div class="wb-qres wb-cres"><p class="wb-cwarn">${CT.warn}</p><div class="wb-cnums">${nums}</div><p class="hint">${L(ref.note)}. <a href="${ref.src}" target="_blank" rel="noopener">${CT.src}</a></p>${note ? `<p class="hint">${note}</p>` : ''}</div>`;
+  const note = t === 'sub' ? CT.sub : t === 'combatant' ? (K.c === CLASSES.dd ? CT.ddNote : '') : CT.big;
+  return `<div class="wb-qres wb-cres"><p class="wb-cwarn">${CT.warn}</p><div class="wb-cnums">${nums}</div>${note ? `<p class="hint">${note}</p>` : ''}</div>`;
 }
 function showTypeNote(K) {
   const fixed = !!(K && K.v.type !== 'combatant'), n = $('typeNote');

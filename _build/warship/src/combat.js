@@ -43,13 +43,13 @@ export function arms(d) {
   } else if (type === 'carrier') {
     const df = kitOf(d, 'def');
     a.ciws = df.c; a.ram = df.m; a.decoy = true; a.aew = true; a.jets = kitOf(d, 'air').n;
-    a.radar = K.v.look && K.v.look.ford ? 'aesa' : 'radar2d';
+    a.radar = K.v.look && K.v.look.flat ? 'aesa' : 'radar2d';
   } else if (type === 'lhd') {
     const ak = kitOf(d, 'air'), n = Math.round(K.v.look.spots * 2.2);
     a.ciws = 2; a.ram = 2; a.decoy = true; a.radar = 'radar2d'; a.jets = Math.round(n * ak.j);
   } else if (type === 'bb') {
     const k = kitOf(d, 'refit');
-    a.aa = k.aa; a.armour = 2.6; a.guns = 9; a.cal = d.cv === 'yamato' ? 460 : 406;
+    a.aa = k.aa; a.armour = 2.6; a.guns = 9; a.cal = K.v.look && K.v.look.style === 'heavy' ? 460 : 406;
     a.radar = 'radar2d';
     if (k.mis) { a.ciws = 4; a.decoy = true; a.ssm = 16; a.lam = 32; }
   } else if (type === 'sub') {
