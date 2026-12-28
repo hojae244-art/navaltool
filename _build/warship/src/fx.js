@@ -192,6 +192,95 @@ export function createFX(scene) {
     } });
   }
 
+  // ---- a missile raid: each incoming missile meets the fate the game worked out (shot down by one layer, fooled, or a hit) ----
+  // the raid is squeezed in space and time so the whole thing fits on screen in about twelve seconds
+  function threatMesh(k) {
+    const g = missileMesh(4.5 * k); g.traverse((m) => { if (m.isMesh) { m.material = m.material.clone(); m.material.color.set(0x3a3f44); } });
+    return g;
+  }
+  function boom(p, big, k = 1) {
+    for (let i = 0; i < (big ? 6 : 3); i++) spawn({ kind: 'flash', p: p.clone().add(w.set((Math.random() - 0.5) * 3 * k, Math.random() * 2 * k, (Math.random() - 0.5) * 3 * k)), s: ((big ? 14 : 7) - i) * k, life: 0.5, grow: 1.4, alpha: 1 });
+    for (let i = 0; i < (big ? 16 : 7); i++) { const a = Math.random() * 6.3, sp = (4 + Math.random() * (big ? 10 : 6)) * k; spawn({ p: p.clone(), v: w.set(Math.cos(a) * sp, (2 + Math.random() * 5) * k, Math.sin(a) * sp), s: (big ? 6 : 3.5) * k, life: big ? 6 : 3, alpha: 0.7, grow: 3, drag: 0.7, rise: 0.8 * k, color: big ? 0x55585b : 0x9ea3a7 }); }
+  }
+  function raid(fates, o) {
+    if (!ship) return;
+    reset();
+    ship.updateWorldMatrix(true, false);
+    const L = dims.L, c = ship.localToWorld(new THREE.Vector3(L / 2, dims.D, 0)), R0 = o.R0, dur = o.sup ? 4 : 7, K = R0 / 220;
+    const vlsBase = () => { const V = find('vls')[0]; if (V) { V.o.updateWorldMatrix(true, false); return V.o.localToWorld(new THREE.Vector3(V.cells[0][0], V.top, V.cells[0][1])); } return c.clone().setY(c.y + 4); };
+    const near = (q, dir) => { const S0 = c.clone(); return S0.addScaledVector(dir, q); };
+    const base0 = 0.5 + Math.random() * 0.6;
+    // where along the run each fate ends, as a fraction of the start distance
+    const at = { lr: () => 0.5 + Math.random() * 0.25, sr: () => 0.22 + Math.random() * 0.1, ciws: () => 0.06 + Math.random() * 0.03, aa: () => 0.12 + Math.random() * 0.05, decoy: () => 0.16, hit: () => 0 };
+    let nCap = 0;
+    fates.forEach((fate, i) => {
+      const th = base0 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.09, dir = new THREE.Vector3(Math.cos(th), 0, Math.sin(th));
+      const start = i * 0.28;
+      if (fate === 'cap') {
+        // fighters meet the launch aircraft far out: a flash high on the horizon, and that missile never comes
+        const p = near(R0 * 1.05, dir).setY((90 + Math.random() * 40) * K), t0 = start + 0.3 + nCap++ * 0.15;
+        let t = 0, done = false;
+        acts.push({ tag: 'cap', step(dt) { t += dt; if (!done && t > t0) { done = true; boom(p, false, K * 1.5); } return done; } });
+        return;
+      }
+      const m = threatMesh(K); m.visible = false; scene.add(m); missiles.push(m);
+      const f = at[fate] ? at[fate]() : 0, side = new THREE.Vector3(-dir.z, 0, dir.x);
+      const end = fate === 'hit' ? c.clone().addScaledVector(dir, dims.B * 0.3).setY(dims.D * 0.6 + 2) : near(R0 * f, dir).setY(6 * K);
+      const p0 = near(R0, dir).setY(7 * K), tEnd = start + dur * (1 - f);
+      let t = 0, shot = false, gone = false, trail = 0;
+      // interceptor for the missile layers, launched so it meets the threat at the end point
+      const tf = fate === 'lr' ? 2.6 : 1.4;
+      const tracers = fate === 'ciws' || fate === 'aa';
+      acts.push({ tag: 'raid', step(dt) {
+        t += dt;
+        if (t < start) return false;
+        const k = Math.min(1, (t - start) / (tEnd - start));
+        if (!gone) {
+          m.visible = true;
+          if (fate === 'decoy' && k > 0.85) { const q = (k - 0.85) / 0.15; m.position.copy(p0).lerp(end, k).addScaledVector(side, q * R0 * 0.06); m.position.y = (6 - q * 7) * K; }
+          else m.position.copy(p0).lerp(end, k);
+          m.quaternion.setFromUnitVectors(v.set(0, 1, 0), w.copy(end).sub(p0).normalize());
+          trail += dt; while (trail > 0.05) { trail -= 0.05; spawn({ p: m.position.clone(), s: 1.4 * K, life: 1.6, alpha: 0.45, grow: 2.4, drag: 0.3, color: 0xe6e8e8 }); }
+        }
+        if ((fate === 'lr' || fate === 'sr') && !shot && t > tEnd - tf) {
+          shot = true; const from = vlsBase(), mi = missileMesh(3.2 * Math.max(1, K * 0.7)); scene.add(mi); missiles.push(mi);
+          let u = 0;
+          for (let j = 0; j < 4; j++) spawn({ kind: 'flash', p: from.clone(), s: 4 - j * 0.6, life: 0.35, grow: 0.8, alpha: 1 });
+          acts.push({ tag: 'int', step(dd) {
+            u += dd; const q = Math.min(1, u / tf), arc = Math.sin(q * Math.PI) * (fate === 'lr' ? R0 * 0.08 : 15);
+            mi.position.copy(from).lerp(end, q); mi.position.y += arc;
+            mi.quaternion.setFromUnitVectors(v.set(0, 1, 0), w.copy(end).sub(from).normalize().setY(Math.cos(q * Math.PI) * 0.6).normalize());
+            spawn({ p: mi.position.clone(), s: 1.2 * Math.max(1, K * 0.8), life: 1.8, alpha: 0.5, grow: 2.4, drag: 0.3, color: 0xf0f0f0 });
+            if (q >= 1) { scene.remove(mi); missiles.splice(missiles.indexOf(mi), 1); return true; }
+            return false;
+          } });
+        }
+        if (tracers && t > tEnd - 1 && !gone) {
+          // a stream of gun fire walking onto the missile
+          const from = c.clone().addScaledVector(dir, dims.B * 0.4).setY(dims.D + 2);
+          for (let j = 0; j < 2; j++) { const q = Math.random(); spawn({ kind: 'flash', p: from.clone().lerp(m.position, q), s: (fate === 'aa' ? 2.2 : 1.2) * Math.max(1, K * 0.6), life: 0.12, grow: 0.2, alpha: 0.9, color: 0xffd27a }); }
+        }
+        if (k >= 1 && !gone) {
+          gone = true; scene.remove(m); missiles.splice(missiles.indexOf(m), 1);
+          if (fate === 'decoy') { for (let j = 0; j < 8; j++) spawn({ p: m.position.clone().setY(0.5), v: w.set((Math.random() - 0.5) * 4 * K, (6 + Math.random() * 6) * K, (Math.random() - 0.5) * 4 * K), s: 3 * K, life: 2.5, alpha: 0.8, grow: 1.5, drag: 0.6, rise: -4, color: 0xffffff }); }
+          else if (fate === 'hit') {
+            boom(m.position, true, Math.max(1, K * 0.5));
+            // a fire that keeps smoking for a while
+            const p = m.position.clone(); let u = 0, sm = 0;
+            acts.push({ tag: 'fire', step(dd) { u += dd; sm += dd; while (sm > 0.12) { sm -= 0.12; spawn({ p: p.clone(), v: w.set((Math.random() - 0.5), 3 + Math.random() * 2, (Math.random() - 0.5)), s: 4, life: 5, alpha: 0.55, grow: 3, drag: 0.2, rise: 0.6, color: 0x3d4043 }); if (Math.random() < 0.3) spawn({ kind: 'flash', p: p.clone(), s: 3, life: 0.3, grow: 0.5, alpha: 0.9 }); } return u > 9; } });
+          } else boom(m.position, false, K);
+        }
+        return gone && t > tEnd + 0.5;
+      } });
+    });
+  }
+  // the ship's own salvo: missiles leave the launchers one after another and fly off toward the enemy
+  function salvo(n) {
+    if (!ship) return;
+    const k = Math.min(n, 12);
+    for (let i = 0; i < k; i++) acts.push({ tag: 'sal', t: 0, step(dt) { this.t += dt; if (this.t > i * 0.45) { launch(); return true; } return false; } });
+  }
+
   function update(dt) {
     for (let i = acts.length - 1; i >= 0; i--) if (acts[i].step(dt)) acts.splice(i, 1);
     // keep the rotor turning while the helicopter is in the air even after its script has finished
@@ -210,5 +299,5 @@ export function createFX(scene) {
     const h = find('heli')[0];
     return { heli: k.has('heli'), drone: !!(h && h.alt < 14), gun: k.has('gun'), vls: k.has('vls') || k.has('ssm'), boat: k.has('boat') };
   }
-  return { setShip, update, play, reset, avail, get air() { return air; }, get boatOut() { return boatOut; }, get busy() { return acts.length > 0; } };
+  return { setShip, update, play, reset, avail, raid, salvo, get air() { return air; }, get boatOut() { return boatOut; }, get busy() { return acts.length > 0; } };
 }

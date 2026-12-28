@@ -209,6 +209,14 @@ export function createScene(host, root) {
     sail(o = {}) { SL.heel = o.heel || 0; SL.turn = o.turn || 0; if (o.reset) { course.rotation.y = 0; SL.cur = 0; } },
     get sailing() { return SL; },
     play: (n) => fx.play(n), fxAvail: () => fx.avail(), get fx() { return fx; },
+    // a raid seen from high and wide so the whole defence fits on screen
+    raid(fates, o = {}) {
+      SL.heel = 0; SL.turn = 0; course.rotation.y = 0; SL.cur = 0;
+      const R0 = Math.max(700, L * 3.2); controls.maxDistance = Math.max(controls.maxDistance, R0 * 2.2);
+      camera.position.set(-R0 * 0.32, R0 * 0.16, -R0 * 0.34); controls.target.set(R0 * 0.3, R0 * 0.02, R0 * 0.3); controls.update();
+      fx.raid(fates, Object.assign({ R0 }, o));
+    },
+    salvo(n) { SL.heel = 0; SL.turn = 0; course.rotation.y = 0; SL.cur = 0; view('hero'); fx.salvo(n); },
     setSun(elev, azim) { S.elev = elev; if (azim != null) S.azim = azim; updateSun(); },
     autoRotate(on) { controls.autoRotate = on; },
     get state() { return S; }

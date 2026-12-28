@@ -9,6 +9,7 @@ import { findSizes } from './size.js';
 import { MISSIONS, draft } from './quick.js';
 import { CLASSES, classOf, designFor, refreshExtra, subCompute, kitOf, subPayload } from './classes.js';
 import { sailing, weightChanges, BEAUFORT } from './sail.js';
+import { defend, strike, plan, arms, THREATS, RAIDS, ENEMY } from './combat.js';
 import { createLinesEditor, encodeLines, decodeLines } from './lines.js';
 import { createFormEditor, encodeForm, decodeForm } from './formed.js';
 import { CHALLENGES, judge, bests, saveBest } from './challenge.js';
@@ -361,7 +362,7 @@ function rebuild() {
   layoutCheck(r, ship);
   lastSail = sailing(d, r, { Pref: base ? base.r.Pinst : r.Pinst, bf: SB.bf, top: ship ? ship.userData.mastTop : d.D + 10, st: P.st });
   if (!base) base = { d: JSON.parse(JSON.stringify(d)), r, s: lastSail, wind: { bf: SB.bf, h: lastSail.heelWind } };
-  renderKit(); renderSail();
+  renderKit(); renderSail(); renderFight();
   showResults(r, P, twin);
   writeHash();
   showHullEditor();
@@ -574,7 +575,7 @@ function rebuildSub(K) {
   $('kpi').innerHTML = '<div class="wb-kpis">' + kp(f(s.sub) + ' t', ko ? '수중' : 'submerged') + kp(f(s.surf) + ' t', ko ? '수상' : 'surfaced') + kp(f(s.P, 1) + ' MW', ko ? '잠항 출력' : 'power') + kp(f(s.LD, 1), 'L/D') + '</div>' + `<div class="wb-fix ok">${CT.warn}</div>`;
   $('badge').innerHTML = `<b>${escapeHtml(d.name || '')}${d.num ? ' · ' + escapeHtml(d.num) : ''}</b><span>${f(s.sub)} t · ${f(d.L)} m · ${f(d.vmax)} kn</span>`;
   if (!base) base = { d: JSON.parse(JSON.stringify(d)), sub: s };
-  renderKit(); renderSail();
+  renderKit(); renderSail(); renderFight();
   writeHash();
   if (S3 && firstView) { S3.view('hero'); firstView = false; }
   renderClasses();
@@ -736,6 +737,172 @@ if ($('sailBox')) $('sailBox').addEventListener('click', (e) => {
   }
 });
 
+// ---------- stage 3: combat (a game with made-up odds) ----------
+const FT = ko ? {
+  title: '미사일을 쏘고 막아 보면', intro: '적 미사일이 날아오면 레이더가 먼저 보고, 멀리서부터 장거리 미사일, 단거리 미사일, 근접 방어 무기, 기만체 순서로 막아요. 장비와 크기를 바꾸면 결과가 달라져요.',
+  game: '확률과 횟수는 이 게임에서 정한 값이에요. 실제 무기나 배의 성능이 아니에요.',
+  threat: '날아오는 미사일', th: { sub: '아음속 해면 밀착', sup: '초음속' }, thS: { sub: '초속 290 m, 수면 5 m 위', sup: '초속 850 m, 맞히기 어려움' },
+  raid: '발수', range: '적과의 거리', rg: { far: '멀리 (약 150 km)', near: '가까이 (약 25 km)' },
+  tIn: '날아온 미사일', tStop: '막은 미사일', tHit: '맞은 미사일', tHitS: '기대값', tState: '피해', tHeel: '맞은 뒤 기울기', tSee: '처음 본 거리', tSeeS: (s) => `부딪히기 ${f(s)}초 전`,
+  states: ['피해 없음', '가벼운 피해', '전투력이 줄어요', '전투 불능'], stateS: (h, arm) => `${f(h, 1)}발이면 전투 불능 (${arm ? '크기와 장갑으로' : '크기로'} 정한 게임 값)`,
+  order: '막은 순서', lay: { cap: '함재기 초계', lr: '장거리 대공 미사일', sr: '단거리 대공 미사일', ciws: '근접 방어 무기', aa: '대공포', decoy: '기만체' },
+  why: {
+    cap: (x) => `전투기 ${x.jets}대가 적기가 쏘기 전에 막아 ${f(x.f * 100)}%를 줄여요.`,
+    lr: (x, th) => `레이더가 수면 위 ${f(x.hR)} m에 있어 ${th === 'sub' ? '해면 가까이 나는' : '낮게 나는'} 미사일을 ${f(x.detKm)} km에서 처음 봐요. 8 km까지 ${f(x.win)}초 동안 약 ${f(x.eng, 1)}번 쏠 수 있어요(한 번에 2발, 실을 수 있는 미사일 ${x.sam}발).`,
+    lrNone: (x) => (x.why === 'radar' ? '수직 발사대는 있지만 미사일을 유도할 레이더가 없어요(항해 레이더만).' : '장거리 대공 미사일을 쏠 수직 발사대가 없어요.'),
+    sr: (x) => `발사대 ${x.mounts}기가 9 km 안에서 ${f(x.win, 1)}초 동안 3초마다 한 발씩 쏴요.`, srNone: '단거리 대공 미사일 발사대가 없어요.',
+    ciws: (x) => `마지막 1.5 km에서 ${x.mounts}기가 쏴요.${x.mounts < 2 ? ' 한 기는 배 한쪽만 지켜요.' : ''}`, ciwsNone: '근접 방어 무기가 없어요.',
+    aa: (x) => `비행기를 막으려고 만든 포라 미사일에는 잘 맞지 않아요(${f(x.p * 100)}%).`,
+    decoy: (x, big) => `채프와 기만체로 남은 미사일의 ${f(x.p * 100)}%를 속여요.${big ? ' 배가 커서 속이기 어려워요.' : ''}`, decoyNone: '기만체 발사대가 없어요.'
+  },
+  heelS: (t) => `한 발에 약 ${f(t)} t이 들어온다고 보고 구한 값. GM이 클수록 덜 기울어요`,
+  fixT: '이렇게 바꾸면', fixHint: '누르면 바로 적용돼요. 옆 숫자는 같은 공격을 다시 받았을 때 맞는 미사일 수예요.',
+  fx: { ciws: (s) => `근접 방어 무기 추가 (${s})`, ram: (s) => `단거리 대공 미사일 추가 (${s})`, radar: (n) => `레이더를 ${n}로`, vls: (n) => `수직 발사대를 ${n}로`, decoy: '기만체 추가', ssm: (s) => `대함 미사일 8발 추가 (${s})`, Bp: '폭 +1 m', Lp: '길이 +5%' },
+  fxPrev: (h, h0, k) => `맞는 수 ${f(h0, 1)} → ${f(h, 1)}${k != null ? ` · 적 전투 불능 ${f(k, 1)}척` : ''}`,
+  strikeT: '쏘아 보면', strikeIntro: `가상의 적 호위함 ${ENEMY.ships}척에게 쏴요. 적도 대공 미사일, 근접 방어 무기, 기만체로 막아요.`,
+  sSalvo: '쏜 수', sHit: '맞힌 수', sKill: '적 전투 불능', ships: '척',
+  sAir: (n) => `함재기 ${n}대가 2발씩`, sNone: '대함 미사일이 없어 쏠 수 없어요. 장비 탭에서 중앙부에 대함 미사일을 달면 쏠 수 있어요.',
+  sOut: (km) => `주포 사거리(약 ${km} km)가 닿지 않아요. 적은 그보다 멀리서 미사일을 쏴요. 거리를 '가까이'로 바꾸면 포를 쏠 수 있어요.`,
+  sGuns: (n) => `주포 9문이 3분 동안 ${n}발을 쏴요. 포탄은 미사일로 막을 수 없어요(명중률 3%, 게임 값).`,
+  eLay: { elr: '적 대공 미사일', eciws: '적 근접 방어 무기', edecoy: '적 기만체', miss: '빗나감' },
+  subT: '잠수함은 숨어서 싸워요', subIntro: '잠항 중에는 적 대함 미사일의 표적이 되지 않아, 막기 대신 들키지 않고 쏘는지를 봐요.',
+  subTorp: (n) => `어뢰 ${n}발은 미사일로 막을 수 없고 기만체와 빗나감만 피할 수 있어요.`, subReveal: (p) => `쏜 뒤 위치가 드러나 대잠 공격을 받을 확률 ${f(p * 100)}% (게임 값).`,
+  subCells: (n) => `수직발사관 ${n}셀은 이 게임에서 대함용으로 쓰지 않아요. 실제로 무엇을 싣는지 공개 자료가 적어서예요.`,
+  bbOld: '이 시기의 전함에는 미사일을 막는 무기가 없어요. 대공포로 조금 막고, 두꺼운 장갑으로 오래 버텨요. 장비 탭에서 1980년대 현대화로 바꾸면 근접 방어 무기와 하푼이 생겨요.',
+  show: '3D에서 보기', showRaid: '날아오는 미사일 막기', showStrike: '우리가 쏘기', back: '다시 고치러 가기', toEq: '장비 바꾸기', toSize: '크기 고치기 (항해 탭)',
+  allStop: '이 공격은 다 막아요. 발수를 늘리거나 초음속으로 바꾸면 어디가 약한지 보여요.', noFix: '장비 하나로는 크게 달라지지 않아요. 장비 탭에서 여러 가지를 바꾸거나 다른 시기를 골라 보세요.',
+  base: '처음', none3d: '이 배는 3D로 보여 줄 발사 장면이 없어요.'
+} : {
+  title: 'Fire and defend', intro: 'When enemy missiles come in, the radar sees them first, then long-range missiles, short-range missiles, close-in guns and decoys take their turn. Change equipment or size and the outcome changes.',
+  game: 'The odds and counts are rules of this game. They are not the performance of any real weapon or ship.',
+  threat: 'Incoming missiles', th: { sub: 'Subsonic sea-skimmer', sup: 'Supersonic' }, thS: { sub: '290 m/s, 5 m above the sea', sup: '850 m/s, harder to hit' },
+  raid: 'How many', range: 'Distance to the enemy', rg: { far: 'Far (about 150 km)', near: 'Close (about 25 km)' },
+  tIn: 'Missiles in', tStop: 'Stopped', tHit: 'Hits', tHitS: 'expected', tState: 'Damage', tHeel: 'Heel after the hits', tSee: 'First seen at', tSeeS: (s) => `${f(s)} s before impact`,
+  states: ['No damage', 'Light damage', 'Less able to fight', 'Out of the fight'], stateS: (h, arm) => `out of the fight after ${f(h, 1)} hits (a game value from ${arm ? 'size and armour' : 'size'})`,
+  order: 'Layer by layer', lay: { cap: 'Combat air patrol', lr: 'Long-range missiles', sr: 'Short-range missiles', ciws: 'Close-in guns', aa: 'Anti-aircraft guns', decoy: 'Decoys' },
+  why: {
+    cap: (x) => `${x.jets} fighters meet the launch aircraft before they fire and remove ${f(x.f * 100)}%.`,
+    lr: (x, th) => `The radar sits ${f(x.hR)} m above the sea, so it first sees a ${th === 'sub' ? 'sea-skimming' : 'low-flying'} missile at ${f(x.detKm)} km. Down to 8 km that leaves ${f(x.win)} s for about ${f(x.eng, 1)} engagements (2 missiles each, ${x.sam} carried).`,
+    lrNone: (x) => (x.why === 'radar' ? 'There are launchers but no radar that can guide missiles (navigation radar only).' : 'No vertical launchers for long-range missiles.'),
+    sr: (x) => `${x.mounts} launcher${x.mounts > 1 ? 's' : ''} fire one missile every 3 s for ${f(x.win, 1)} s inside 9 km.`, srNone: 'No short-range missile launcher.',
+    ciws: (x) => `${x.mounts} mount${x.mounts > 1 ? 's' : ''} fire in the last 1.5 km.${x.mounts < 2 ? ' One mount covers one side of the ship only.' : ''}`, ciwsNone: 'No close-in guns.',
+    aa: (x) => `Guns made to stop aircraft rarely hit a missile (${f(x.p * 100)}%).`,
+    decoy: (x, big) => `Chaff and decoys fool ${f(x.p * 100)}% of what is left.${big ? ' A ship this big is hard to hide.' : ''}`, decoyNone: 'No decoy launchers.'
+  },
+  heelS: (t) => `if each hit lets in about ${f(t)} t. More GM, less heel`,
+  fixT: 'Try a change', fixHint: 'A tap applies it. The figures are the hits from the same attack again.',
+  fx: { ciws: (s) => `Add a close-in gun (${s})`, ram: (s) => `Add a short-range missile launcher (${s})`, radar: (n) => `Radar: ${n}`, vls: (n) => `Launchers: ${n}`, decoy: 'Add decoys', ssm: (s) => `Add 8 anti-ship missiles (${s})`, Bp: 'Beam +1 m', Lp: 'Length +5%' },
+  fxPrev: (h, h0, k) => `hits ${f(h0, 1)} → ${f(h, 1)}${k != null ? ` · enemy out ${f(k, 1)}` : ''}`,
+  strikeT: 'Strike back', strikeIntro: `At ${ENEMY.ships} made-up enemy frigates, which defend with their own missiles, close-in guns and decoys.`,
+  sSalvo: 'Fired', sHit: 'Hits', sKill: 'Enemy out of the fight', ships: '',
+  sAir: (n) => `${n} aircraft, 2 each`, sNone: 'No anti-ship missiles, so nothing to fire. Add anti-ship missiles midships on the Equipment tab.',
+  sOut: (km) => `The main guns reach about ${km} km. The enemy fires its missiles from further away. Set the distance to Close to use the guns.`,
+  sGuns: (n) => `Nine main guns fire ${n} shells in three minutes. Shells cannot be shot down (3% hit, a game value).`,
+  eLay: { elr: 'Enemy missiles', eciws: 'Enemy close-in guns', edecoy: 'Enemy decoys', miss: 'Missed' },
+  subT: 'A submarine fights by hiding', subIntro: 'Submerged it is not a target for anti-ship missiles, so instead of defending it is about firing without being found.',
+  subTorp: (n) => `${n} torpedoes cannot be shot down by missiles; only decoys and a miss stop them.`, subReveal: (p) => `Chance of being found and attacked after firing: ${f(p * 100)}% (a game value).`,
+  subCells: (n) => `The ${n} launcher cells are not used against ships in this game: little is public about what they carry.`,
+  bbOld: 'A battleship of this period has nothing made to stop missiles. Its anti-aircraft guns stop a few and thick armour keeps it going. Switch to the 1980s refit on the Equipment tab for close-in guns and Harpoon.',
+  show: 'See it in 3D', showRaid: 'Defend against the raid', showStrike: 'Fire our missiles', back: 'Go back and change', toEq: 'Change equipment', toSize: 'Change size (Sail tab)',
+  allStop: 'Everything in this attack is stopped. Send more missiles or switch to supersonic to find the weak spot.', noFix: 'No single change makes much difference. Change several things on the Equipment tab, or pick another period.',
+  base: 'Start', none3d: 'This ship has no launch to show in 3D.'
+};
+const FB = { threat: 'sub', n: 16, range: 'far' };
+let lastFight = null;
+// radar height above the sea: 4-face arrays sit on the deckhouse, other radars near the mast top
+function radarH(dd, top, T) { const A = arms(dd); return Math.max(3, (A.radar === 'spy' ? dd.D + 0.5 * (top - dd.D) : top * 0.92) - T); }
+function fightOf(dd, rr, top) { return { def: defend(dd, rr, Object.assign({ hR: radarH(dd, top, rr.h ? rr.h.T : dd._T || 0) }, FB)), str: strike(dd, rr, FB) }; }
+// changes worth trying for this ship, each a function that edits a copy of the design
+function fightFixes(dd) {
+  const K = classOf(dd), type = K ? K.v.type : 'combatant', out = [];
+  if (type === 'combatant') {
+    const eq = dd.eq || {}, free = (id, order) => order.find((k) => { const sl = SLOTS.find((x) => x.id === k); return sl && sl.opts.includes(id) && (!eq[k] || eq[k] === 'none') && !(k === 'M2' && K && K.v.look && K.v.look.split); });
+    const sn = (k) => L(SLOTS.find((x) => x.id === k)).replace(/ \(.+\)$/, '');
+    const c = free('ciws', ['BR', 'H', 'M1', 'B']); if (c) out.push({ k: 'ciws', label: FT.fx.ciws(sn(c)), ap: (x) => { x.eq[c] = 'ciws'; } });
+    const r = free('ram', ['H', 'B', 'M1']); if (r) out.push({ k: 'ram', label: FT.fx.ram(sn(r)), ap: (x) => { x.eq[r] = 'ram'; } });
+    const up = { navrad: 'radar2d', radar2d: 'aesa', aesa: 'spy' }[eq.M || 'navrad']; if (up) out.push({ k: 'radar', label: FT.fx.radar(L(ITEMS[up])), ap: (x) => { x.eq.M = up; } });
+    const bo = SLOTS.find((x) => x.id === 'B').opts.filter((o) => ITEMS[o].kind === 'vls'), cur = ITEMS[eq.B || 'none'], nx = bo.find((o) => ITEMS[o].cells > (cur.cells || 0));
+    if (nx) out.push({ k: 'vls', label: FT.fx.vls(L(ITEMS[nx])), ap: (x) => { x.eq.B = nx; } });
+    if (!(eq.SD || []).includes('decoy')) out.push({ k: 'decoy', label: FT.fx.decoy, ap: (x) => { x.eq.SD = [...(x.eq.SD || []), 'decoy']; } });
+    const s = free('ssm8', ['M1', 'M2', 'B']); if (s && arms(dd).ssm < 8) out.push({ k: 'ssm', label: FT.fx.ssm(sn(s)), ap: (x) => { x.eq[s] = 'ssm8'; } });
+  } else if (K && K.v.kit) {
+    Object.entries(K.v.kit).forEach(([g, G]) => { if (g === 'troops') return; const cur = kitOf(dd, g); Object.entries(G.opts).forEach(([k, o]) => { if (k !== cur.id) out.push({ k: g + k, label: `${L(G)}: ${L(o)}`, ap: (x) => { x.kit = Object.assign({}, x.kit, { [g]: k }); } }); }); });
+  }
+  out.push({ k: 'Bp', label: FT.fx.Bp, ap: (x) => { x.B = +(x.B + 1).toFixed(1); } });
+  return out;
+}
+function renderFight(withPreview) {
+  const el = $('fightBox'); if (!el) return;
+  const pane = el.closest('.wb-pane'), open = pane && pane.classList.contains('on');
+  if (!open && !withPreview) return;
+  const K = classOf(d), type = K ? K.v.type : 'combatant';
+  const chip = (k, v, label, on, sub) => `<button type="button" data-ft="${k}" data-v="${v}" class="${on ? 'on' : ''}">${label}${sub ? ` <small>${sub}</small>` : ''}</button>`;
+  let h = `<h3 class="wb-sub">${type === 'sub' ? FT.subT : FT.title}</h3><p class="hint">${type === 'sub' ? FT.subIntro : FT.intro}</p><p class="wb-game">${FT.game}</p>`;
+  if (type === 'sub') {
+    const s = strike(d, lastSub || {}, FB);
+    h += '<div class="grid kpis wb-sail">' + `<div class="stat"><b>${s.salvo}</b><span>${FT.sSalvo}</span></div><div class="stat"><b>${f(s.hits, 1)}</b><span>${FT.sHit}</span><small>${FT.tHitS}</small></div><div class="stat"><b>${f(s.kills, 1)}${FT.ships}</b><span>${FT.sKill}</span><small>/ ${ENEMY.ships}</small></div>` + '</div>';
+    h += `<ul class="wb-why"><li>${FT.subTorp(s.salvo)}</li>${s.layers.map((l) => `<li>${FT.eLay[l.id]}: ${f(l.in, 1)} → ${f(l.in - l.killed, 1)}</li>`).join('')}<li>${FT.subReveal(s.reveal)}</li>${s.cells ? `<li>${FT.subCells(s.cells)}</li>` : ''}</ul>`;
+    h += `<h3 class="wb-sub">${FT.back}</h3><div class="chips"><button type="button" data-fgo="4">${FT.toEq}</button><button type="button" data-fgo="6">${FT.toSize}</button></div>`;
+    el.innerHTML = h; return;
+  }
+  const r = lastR; if (!r || !base || !lastSail) return;
+  h += `<div class="wb-qrow"><p class="wb-qh">${FT.threat}</p><div class="chips">${['sub', 'sup'].map((k) => chip('threat', k, FT.th[k], FB.threat === k, FT.thS[k])).join('')}</div></div>`;
+  h += `<div class="wb-qrow"><p class="wb-qh">${FT.raid}</p><div class="chips">${RAIDS.map((n) => chip('n', n, f(n), FB.n === n)).join('')}</div></div>`;
+  h += `<div class="wb-qrow"><p class="wb-qh">${FT.range}</p><div class="chips">${['far', 'near'].map((k) => chip('range', k, FT.rg[k], FB.range === k)).join('')}</div></div>`;
+  const F = fightOf(d, r, lastSail.top), F0 = fightOf(base.d, base.r, base.s.top), x = F.def, x0 = F0.def;
+  lastFight = F;
+  h += '<div class="grid kpis wb-sail">' +
+    tile(FT.tHit, FT.tHitS, x.hits, x0.hits, '', 1, -1) + tile(FT.tStop, `/ ${x.raid}`, x.raid - x.hits, x0.raid - x0.hits, '', 1, 1) +
+    `<div class="stat"><b class="${x.state >= 3 ? 'wb-bad' : x.state === 0 ? 'wb-ok' : ''}">${FT.states[x.state]}</b><span>${FT.tState}</span><small>${FT.stateS(x.hOut, x.A.armour > 1)}</small><small>${FT.base} ${FT.states[x0.state]}</small></div>` +
+    tile(FT.tHeel, FT.heelS(x.flood), x.heel, x0.heel, '°', 1, -1) + tile(FT.tSee, FT.tSeeS(x.t), x.detKm, x0.detKm, ' km', 0, 1) + '</div>';
+  // layer by layer, with the reason each one stopped what it did
+  const big = (r.disp || 0) > 20000;
+  h += `<h3 class="wb-sub">${FT.order}</h3><ul class="wb-why wb-layers">`;
+  x.layers.forEach((l) => {
+    const W = FT.why, txt = l.none ? (l.id === 'lr' ? W.lrNone(l) : W[l.id + 'None']) : l.id === 'lr' ? W.lr(l, FB.threat) : l.id === 'decoy' ? W.decoy(l, big) : W[l.id](l);
+    if (!txt) return;
+    h += `<li class="${l.none ? 'wb-off' : ''}"><b>${FT.lay[l.id]}</b> ${l.none ? '' : `<em>${f(l.in, 1)} → ${f(l.in - l.killed, 1)}</em>`}<br>${txt}</li>`;
+  });
+  h += '</ul>';
+  if (type === 'bb' && !x.A.ssm) h += `<p class="hint">${FT.bbOld}</p>`;
+  // changes worth trying, with what to expect
+  const fx = fightFixes(d), pv = [];
+  if (withPreview || open) fx.forEach((q) => {
+    const d2 = JSON.parse(JSON.stringify(d)); d2.eq = d2.eq || {}; q.ap(d2); if (d2.cls) refreshExtra(d2);
+    try { const r2 = compute(Object.assign(d2, { _fast: true })); const F2 = fightOf(d2, r2, lastSail.top + (d2.D - d.D)); pv.push({ q, h: F2.def.hits, k: F2.str.salvo ? F2.str.kills : null, gain: x.hits - F2.def.hits + (F2.str.kills - F.str.kills) * 2 }); } catch (e) { /* preview only */ }
+  });
+  pv.sort((a, b) => b.gain - a.gain);
+  const keep = pv.filter((p) => Math.abs(p.gain) > 0.04).slice(0, 5);
+  h += `<h3 class="wb-sub">${FT.fixT}</h3>` + (keep.length ? `<p class="hint">${FT.fixHint}</p><div class="wb-fixes">${keep.map((p) => `<button type="button" data-ffix="${p.q.k}"><b>${p.q.label}</b><small>${FT.fxPrev(p.h, x.hits, p.k)}</small></button>`).join('')}</div>` : `<p class="hint">${x.hits < 0.05 ? FT.allStop : FT.noFix}</p>`);
+  el._ffix = Object.fromEntries(fx.map((q) => [q.k, q]));
+  // strike back
+  const s = F.str;
+  h += `<h3 class="wb-sub">${FT.strikeT}</h3><p class="hint">${FT.strikeIntro}</p>`;
+  if (s.kind === 'none') h += `<p class="hint">${FT.sNone}</p>`;
+  else if (s.kind === 'outranged') h += `<p class="hint">${FT.sOut(s.gunKm)}</p>`;
+  else {
+    h += '<div class="grid kpis wb-sail">' + `<div class="stat"><b>${f(s.salvo)}</b><span>${FT.sSalvo}</span>${s.air ? `<small>${FT.sAir(s.air)}</small>` : ''}</div>` + tile(FT.sHit, FT.tHitS, s.hits, F0.str.hits, '', 1, 1) + `<div class="stat"><b>${f(s.kills, 1)}${FT.ships}</b><span>${FT.sKill}</span><small>/ ${ENEMY.ships}</small></div>` + '</div>';
+    if (s.kind === 'guns') h += `<p class="hint">${FT.sGuns(s.salvo)}</p>`;
+    else h += `<ul class="wb-why">${s.layers.map((l) => `<li>${FT.eLay[l.id]}: ${f(l.in, 1)} → ${f(l.in - l.killed, 1)}</li>`).join('')}</ul>`;
+  }
+  h += `<h3 class="wb-sub">${FT.show}</h3><div class="chips"><button type="button" data-fshow="raid">${FT.showRaid}</button>${s.salvo && s.kind !== 'guns' && (s.A.ssm || (S3 && S3.fxAvail().vls)) ? `<button type="button" data-fshow="strike">${FT.showStrike}</button>` : ''}${s.kind === 'guns' ? `<button type="button" data-fshow="guns">${FT.showStrike}</button>` : ''}</div>`;
+  h += `<h3 class="wb-sub">${FT.back}</h3><div class="chips"><button type="button" data-fgo="4">${FT.toEq}</button><button type="button" data-fgo="6">${FT.toSize}</button></div>`;
+  el.innerHTML = h;
+}
+if ($('fightBox')) $('fightBox').addEventListener('click', (e) => {
+  const c = e.target.closest('[data-ft]'), fx = e.target.closest('[data-ffix]'), sh = e.target.closest('[data-fshow]'), go = e.target.closest('[data-fgo]');
+  if (c) { const k = c.dataset.ft; FB[k] = k === 'n' ? +c.dataset.v : c.dataset.v; renderFight(true); return; }
+  if (fx) { const q = $('fightBox')._ffix[fx.dataset.ffix]; if (!q) return; d.eq = d.eq || {}; q.ap(d); if (window.ntTrack) window.ntTrack('wb_ffix_' + q.k); toForm(); rebuild(); renderFight(true); return; }
+  if (go) { openTab(go.dataset.fgo); return; }
+  if (sh && S3 && lastFight) {
+    const k = sh.dataset.fshow;
+    if (k === 'raid') S3.raid(plan(lastFight.def), { sup: FB.threat === 'sup' });
+    else if (k === 'strike') S3.salvo(Math.round(lastFight.str.salvo));
+    else if (k === 'guns') { S3.view('hero'); for (let i = 0; i < 3; i++) setTimeout(() => S3.play('gun'), i * 900); }
+    if (window.ntTrack) window.ntTrack('wb_fight_' + k);
+  }
+});
+
 // ---------- start from a mission ----------
 // one tap on a mission makes a full draft: equipment, speed, range, machinery and the smallest hull that passes every check
 const QT = ko ? {
@@ -886,8 +1053,9 @@ function scoreCard(name, sc) {
 function openTab(n) {
   document.querySelectorAll('.wb-tabs [data-tab]').forEach((b) => { const on = b.dataset.tab === String(n); b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
   document.querySelectorAll('.wb-pane').forEach((p) => p.classList.toggle('on', p.dataset.pane === String(n)));
-  $('form').hidden = String(n) === '5' || String(n) === '6';
+  $('form').hidden = String(n) === '5' || String(n) === '6' || String(n) === '7';
   if (String(n) === '6') renderSail(true);
+  if (String(n) === '7') renderFight(true);
   const panel = document.querySelector('.wb-panel');
   if (panel && panel.scrollHeight > panel.clientHeight) panel.scrollTop = 0;
   // Phone: if the tab bar is pinned under the view, bring the start of the new tab right under it.

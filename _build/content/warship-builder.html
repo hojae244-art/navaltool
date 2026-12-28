@@ -22,7 +22,7 @@
 </div>
 <div class="wb-panel">
 <div class="wb-kpi" id="kpi" role="button" tabindex="0"></div>
-<div class="wb-tabs" role="tablist"><button type="button" role="tab" data-tab="1" class="on" aria-selected="true">Start</button><button type="button" role="tab" data-tab="2" aria-selected="false">Hull</button><button type="button" role="tab" data-tab="3" aria-selected="false">Speed</button><button type="button" role="tab" data-tab="4" aria-selected="false">Weapons</button><button type="button" role="tab" data-tab="6" aria-selected="false">Sail</button><button type="button" role="tab" data-tab="5" aria-selected="false">Results</button></div>
+<div class="wb-tabs" role="tablist"><button type="button" role="tab" data-tab="1" class="on" aria-selected="true">Start</button><button type="button" role="tab" data-tab="2" aria-selected="false">Hull</button><button type="button" role="tab" data-tab="3" aria-selected="false">Speed</button><button type="button" role="tab" data-tab="4" aria-selected="false">Weapons</button><button type="button" role="tab" data-tab="6" aria-selected="false">Sail</button><button type="button" role="tab" data-tab="7" aria-selected="false">Combat</button><button type="button" role="tab" data-tab="5" aria-selected="false">Results</button></div>
 <div class="card" id="form">
 <div class="wb-pane on" data-pane="1"><div class="step"><i>1</i><span>Start from a design</span></div>
 <div id="classes" class="wb-quick wb-classes"></div>
@@ -70,6 +70,7 @@
 </div>
 <div class="wb-pane" data-pane="5"><div class="card out-card"><div class="out-title"><h2>Your ship</h2><span class="live">Updates as you build</span></div><div id="out"></div></div></div>
 <div class="wb-pane" data-pane="6"><div class="card"><div id="sailBox" class="wb-quick"></div></div></div>
+<div class="wb-pane" data-pane="7"><div class="card"><div id="fightBox" class="wb-quick"></div></div></div>
 </div>
 </div>
 <div class="ad-slot"></div>
@@ -89,8 +90,8 @@
 <li>Heavy items high up, like a big radar on a tall mast, raise KG and reduce GM. Add beam if GM fails.</li>
 <li>Above about Froude number 0.45 power climbs steeply. For 35+ knots on a large ship, try the trimaran.</li>
 <li>Use Photo mode, drop the sun to 5° for golden hour and save a PNG of your ship.</li>
-<li><b>Sail tab:</b> top speed with the engine of the draft you started from, heel in a hard turn (turning circle 4.5 ship lengths across at 80% speed, heeling lever V²/(gR)·(KG − T/2)), heel in a beam wind (hull side and superstructure area, drag coefficient 1.2) and roll period. Heel is the angle where the righting-arm (GZ) curve meets the heeling lever. After a change of equipment or size it shows which of weight, centre of gravity and righting lever moved, against the draft you started from. Submarines do not use the surface-ship heel formulas.</li>
+<li><b>Combat tab (a game):</b> the radar first sees a low missile at the radar horizon, 4.12·(√h<sub>radar</sub> + √h<sub>missile</sub>) km. Missile speed sets how many seconds each layer gets: long-range missiles from the vertical launchers down to 8 km, short-range launchers inside 9 km, close-in guns in the last 1.5 km, then decoys. The hit chances, launcher counts and the made-up enemy are game values, not the performance of real weapons. The hits a ship can take grow with the square root of its displacement (and 2.6 times with battleship armour); heel after the hits uses the flooded weight and GM.</li><li><b>Sail tab:</b> top speed with the engine of the draft you started from, heel in a hard turn (turning circle 4.5 ship lengths across at 80% speed, heeling lever V²/(gR)·(KG − T/2)), heel in a beam wind (hull side and superstructure area, drag coefficient 1.2) and roll period. Heel is the angle where the righting-arm (GZ) curve meets the heeling lever. After a change of equipment or size it shows which of weight, centre of gravity and righting lever moved, against the draft you started from. Submarines do not use the surface-ship heel formulas.</li>
 <li><b>Look-alikes of real classes:</b> Aegis destroyer (Sejong the Great, Arleigh Burke), frigate (Daegu), aircraft carrier (Nimitz, Ford), amphibious assault ship (Dokdo, Wasp), submarine (Dosan Ahn Changho) and battleship (Iowa, Yamato) are drafts made to look like the real classes from public photos and figures (English Wikipedia) only. They are not real design data. Weights the formulas do not know (battleship armour and turrets, a carrier's air wing, aviation fuel and flight deck overhang, an amphibious ship's troops and vehicles) are added from public sizes so the full load displacement lands near the published figure. The submarine does not use surface-ship formulas: submerged displacement from the volume of the body of revolution (sea water 1.025 t/m³), surfaced from a reserve buoyancy of 11.7%, and submerged power from ITTC 1957 friction with a Hoerner form factor.</li>
 </ul>
 <p class="hint">All designs, equipment and figures in this tool are generic and fictional. They do not describe any real ship, product or navy.</p>
-<script src="{{P}}assets/js/warship.bundle.js?v=sl1" defer></script>
+<script src="{{P}}assets/js/warship.bundle.js?v=cb1" defer></script>
