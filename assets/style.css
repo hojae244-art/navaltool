@@ -1594,3 +1594,11 @@ details.cs-stage>summary{flex-wrap:wrap}
 .cz-tiles .stat b small{font-weight:600;font-size:.78rem;color:var(--muted)}
 #czMore{margin:10px 0 0}
 #czNote{margin:8px 0 0}
+.wb-cm{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:520px){.wb-cm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wb-classes .chips{margin-top:0}
+.wb-cres{margin-top:10px;background:#f4f7fb;border-color:#d9e3ee}
+.wb-cwarn{margin:0 0 6px;font-weight:700;color:#8a5a00;font-size:.84rem}
+.wb-cnums{display:grid;gap:3px;font-size:.84rem;color:var(--navy)}
+.wb-cnums b{font-weight:700;margin-right:2px}
+.wb-cres a{color:var(--sea-2)}

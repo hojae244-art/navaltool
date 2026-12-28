@@ -75,7 +75,8 @@ function computeWith(d, parts) {
   const Beff = d.hull === 'cat' ? 0.72 * d.B : d.hull === 'tri' ? 0.45 * d.B : d.B;
   const LBD = d.L * Beff * d.D;
   const steel = d.L >= 55 && d.hull === 'mono'; // small craft and multihulls: aluminium
-  const Cs = steel ? 0.075 : 0.05;
+  // kStruct: structural density relative to a frigate (classes.js sets it for volume ships such as amphibious ships)
+  const Cs = (steel ? 0.075 : 0.05) * (d.kStruct || 1);
   const machK = 0.4 + 0.6 * Math.min(1, d.L / 80); // small craft use light high-speed engines
   // equipment list
   const eq = [];
@@ -83,7 +84,11 @@ function computeWith(d, parts) {
     const v = d.eq[k];
     (Array.isArray(v) ? v : [v]).forEach((id) => { if (id && id !== 'none' && ITEMS[id]) eq.push({ slot: k, id, ...ITEMS[id] }); });
   }
-  const eqW = eq.reduce((s, e) => s + e.w, 0), eqKW = eq.reduce((s, e) => s + e.kw, 0), eqCrew = eq.reduce((s, e) => s + e.crew, 0);
+  // ship-type extras (armour, turrets, air wing, aviation fuel…), see classes.js: { w, z (m above keel), kw, crew, dw (deadweight) }
+  const ex = d.extra || [];
+  const exL = ex.filter((e) => !e.dw), exD = ex.filter((e) => e.dw);
+  const eqW = eq.reduce((s, e) => s + e.w, 0), exW = exL.reduce((s, e) => s + e.w, 0), eqKW = eq.reduce((s, e) => s + e.kw, 0) + ex.reduce((s, e) => s + (e.kw || 0), 0), eqCrew = eq.reduce((s, e) => s + e.crew, 0) + ex.reduce((s, e) => s + (e.crew || 0), 0);
+  const exDW = exD.reduce((s, e) => s + e.w, 0);
   const tab = d._fast ? hydroTable(parts, d.D * 1.25, 18, 28, 14) : hydroTable(parts, d.D * 1.25);
   let disp = Math.max(5, 0.42 * LBD * 1.025 * 0.5), h = null, r = null;
   for (let it = 0; it < 9; it++) {
@@ -101,15 +106,16 @@ function computeWith(d, parts) {
     const fuel = ((Pcr + 0.6 * (hotel + eqKW * 0.5)) * P.sfc * hours / 1e6) * 1.1;
     const W = {
       struct: Cs * LBD,
-      outfit: (steel ? 0.042 : 0.032) * LBD,
+      outfit: (steel ? 0.042 : 0.032) * LBD * (d.kStruct || 1),
       mach: P.tPerMW * machK * Pinst / 1000 + 1,
       elec: 0.045 * genEach * nGen + 1,
       equip: eqW,
+      special: exW,
       accom: crew * 1.3
     };
-    W.margin = 0.08 * (W.struct + W.outfit + W.mach + W.elec + W.equip + W.accom);
-    const light = W.struct + W.outfit + W.mach + W.elec + W.equip + W.accom + W.margin;
-    const dwt = { fuel, crew: crew * 0.3 + crew * 0.03 * Math.min(45, hours / 24), water: crew * 0.15 * 10, misc: 0.01 * light };
+    W.margin = 0.08 * (W.struct + W.outfit + W.mach + W.elec + W.equip + W.special + W.accom);
+    const light = W.struct + W.outfit + W.mach + W.elec + W.equip + W.special + W.accom + W.margin;
+    const dwt = { fuel, crew: crew * 0.3 + crew * 0.03 * Math.min(45, hours / 24), water: crew * 0.15 * 10, misc: 0.01 * light + exDW };
     const dw = dwt.fuel + dwt.crew + dwt.water + dwt.misc;
     const nd = light + dw;
     r = { W, dwt, light, dw, disp: nd, Pinst, Pcr, rMax, rCr, crew, hotel, elecPeak, genEach, nGen, fuel, hours };
@@ -117,13 +123,14 @@ function computeWith(d, parts) {
     disp = 0.5 * disp + 0.5 * nd;
   }
   h = solveTab(tab, r.disp);
-  r.h = h; r.parts = parts; r.eq = eq;
+  r.h = h; r.parts = parts; r.eq = eq; r.extra = ex;
   // vertical centre of gravity
   const D = d.D, supH = d.L < 50 ? 2.6 : d.L < 100 ? 5.4 : 8;
   const items = [
     [r.W.struct, 0.6 * D + 0.08 * supH], [r.W.outfit, 0.62 * D], [r.W.mach, 0.33 * D], [r.W.elec, 0.45 * D],
     [r.W.accom, 0.8 * D], [r.W.margin, 0.62 * D], [r.dwt.fuel, 0.22 * D], [r.dwt.crew + r.dwt.water + r.dwt.misc, 0.5 * D]
   ];
+  ex.forEach((e) => items.push([e.w, e.z]));
   eq.forEach((e) => {
     let z = D + e.h;
     if (e.slot === 'M') z = D + supH + Math.min(18, 0.07 * d.L) * 0.8 + e.h;

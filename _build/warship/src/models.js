@@ -4,6 +4,8 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { ITEMS } from './data.js';
 import { hullMesh } from './hull.js';
+import { classOf } from './classes.js';
+import { carrier, lhd, battleship, submarine } from './bigships.js';
 
 import { funnel, mesh, cyl, gun, rws, ciws, sam, vls, ssm, searchRadar, eoir, rhib, tubes, decoy, container, helicopter, drone, integratedMast, towerMast, poleMast, dome, whip, tower } from './kit.js';
 
@@ -56,6 +58,15 @@ function flightDeckTex(len, wid) {
 
 // ---------- assembly ----------
 export function buildShip(d, r, M) {
+  // large and special types have their own builders (bigships.js)
+  const K = classOf(d);
+  if (K && K.v.type !== 'combatant') {
+    const H = { hullMesh, hullNumberTex, canvasTex }, look = K.v.look || {};
+    if (K.v.type === 'sub') return submarine(d, r, M, look);
+    if (K.v.type === 'carrier') return carrier(d, r, M, H, look);
+    if (K.v.type === 'lhd') return lhd(d, r, M, H, look);
+    if (K.v.type === 'bb') return battleship(d, r, M, H, look);
+  }
   const ship = new THREE.Group(), anim = [];
   const parts = r.parts, T = r.h.T, L = d.L, D = d.D, mono = d.hull === 'mono', small = L < 50;
   ship.add(hullMesh(parts, T, { hull: M.paint.hull }, { hull: M.hull, deck: M.deck }));
@@ -122,7 +133,9 @@ export function buildShip(d, r, M) {
   const zBase = Math.min(zA, zB), zFoot = zBase - 0.3;
   // forward superstructure: one block whose sides and front lean inward about 10 to 15 degrees
   const lean = (wh * 0.1) / (h1 + 0.3), whAt = (y) => wh - lean * (y - zFoot);
-  const rake = cls === 0 ? 1.2 : h1 * 0.27, cor = Math.min(wh * 0.14, 1.2), roof = zBase + h1, roofW = whAt(roof);
+  // Aegis-style ships cut the four corners at 45 degrees for the radar faces
+  const spy = d.eq.M === 'spy' && cls > 0;
+  const rake = cls === 0 ? 1.2 : h1 * 0.27, cor = spy ? Math.min(wh * 0.42, 3.8) : Math.min(wh * 0.14, 1.2), roof = zBase + h1, roofW = whAt(roof);
   ship.add(mesh(tower([{ y: zFoot, x0: xa, x1: xb, hz: whAt(zFoot), c: cor }, { y: roof, x0: xa + 0.3, x1: xb - rake, hz: roofW, c: cor * 0.9 }]), M.sup));
   // bridge: a full-width wing block at the front under a visor, a narrower house behind it; small craft steer from the block itself
   const brH = lvlH * 1.05, brFront = cls === 0 ? xb : xb - rake - 0.5;
@@ -171,6 +184,27 @@ export function buildShip(d, r, M) {
     mastX = brX0 + 0.4 - hl; mastAft = mastX - hl; mastHz = hz;
     const m = integratedMast(M, anim, { x0: mastX - hl, x1: mastX + hl, hz, mh, L }); m.position.y = roof - 0.05; ship.add(m);
     mastTop = roof + m.userData.top;
+  } else if (mItem === 'spy' && cls > 0) {
+    // Aegis-style: four octagonal radar faces on the deckhouse corners (two looking forward, two aft), a raked tripod mast
+    const yf = zBase + h1 * 0.55, t = (yf - zFoot) / (roof - zFoot), c = cor * (1 - 0.1 * t), hz = whAt(yf), rf = Math.min(c * 0.6, 2.1);
+    const xF = xb - rake * t, xA = xa + 0.3 * t, n = new THREE.Vector3();
+    for (const [xc, ax] of [[xF - c / 2, 1], [xA + c / 2, -1]]) for (const s of [1, -1]) {
+      const p = new THREE.Vector3(xc, yf, s * (hz - c / 2));
+      n.set(ax, ax > 0 ? (rake / (roof - zFoot)) * 0.7 + 0.05 : 0.05, s).normalize();
+      const f = mesh((() => { const g = cyl(rf, rf, 0.3, 8); g.rotateY(Math.PI / 8); g.rotateX(Math.PI / 2); return g; })(), M.panel);
+      f.position.copy(p).addScaledVector(n, 0.12); f.lookAt(p.clone().addScaledVector(n, 10)); ship.add(f);
+      const rim = mesh((() => { const g = cyl(rf * 1.08, rf * 1.08, 0.18, 8); g.rotateY(Math.PI / 8); g.rotateX(Math.PI / 2); return g; })(), M.sup);
+      rim.position.copy(p).addScaledVector(n, 0.02); rim.lookAt(p.clone().addScaledVector(n, 10)); ship.add(rim);
+    }
+    const mh = THREE.MathUtils.clamp(L * 0.105, 10, 18), mx = brX0 - 0.5, top = new THREE.Vector3(mx - mh * 0.22, roof + mh, 0);
+    const leg = (a, b, r) => { const v = b.clone().sub(a), m = mesh(cyl(r * 0.7, r, v.length(), 8), M.sup); m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.normalize()); ship.add(m); };
+    leg(new THREE.Vector3(mx + 1.2, roof, 0), top, 0.45);
+    for (const s of [1, -1]) leg(new THREE.Vector3(mx - 3.4, roof, s * Math.min(roofW * 0.6, 2.6)), top, 0.4);
+    for (const k of [0.55, 0.82]) { const x = mx + 1.2 - (mx + 1.2 - top.x) * k; ship.add(mesh(new THREE.BoxGeometry(0.3, 0.25, k > 0.6 ? 6 : 8), M.sup, x, roof + mh * k, 0)); ship.add(whip(M, 3.5, x, roof + mh * k, k > 0.6 ? 2.8 : 3.8), whip(M, 3.5, x, roof + mh * k, k > 0.6 ? -2.8 : -3.8)); }
+    const nr = searchRadar(M, anim, 1.8); nr.position.set(mx + 1.2 - (mx + 1.2 - top.x) * 0.55 + 1, roof + mh * 0.55 + 0.15, 0); ship.add(nr);
+    ship.add(mesh(cyl(0.14, 0.2, 4.5, 6), M.sup, top.x, top.y + 2.2, 0));
+    const dm = dome(M, 0.55); dm.position.set(top.x, top.y + 0.1, 0); ship.add(dm);
+    mastX = mx; mastAft = mx - 3.6; mastHz = 0; mastTop = top.y + 4.5;
   } else if (mItem === 'radar2d' && !small) {
     const hl = Math.min(dhLen * 0.12, 3.2), hz = Math.min(roofW * 0.55, 3), mh = THREE.MathUtils.clamp(L * 0.075, 4, 10) + brH;
     mastX = brX0 + 0.4 - hl; mastAft = mastX - hl; mastHz = hz;
@@ -396,6 +430,13 @@ export function makeMaterials(paintKey, PAINTS, envMap) {
     containerDark: std({ color: '#566152', roughness: 0.75 }),
     boat: std({ color: '#7d858b', roughness: 0.6 }),
     heli: std({ color: '#6f777e', roughness: 0.55 }),
-    cells: new THREE.MeshStandardMaterial({ map: cells, roughness: 0.7 })
+    cells: new THREE.MeshStandardMaterial({ map: cells, roughness: 0.7 }),
+    // large and special types
+    jet: std({ color: '#8b939a', roughness: 0.5 }),
+    teak: std({ color: '#6e6149', roughness: 0.88, metalness: 0.0, side: THREE.DoubleSide }),
+    subBody: std({ vertexColors: true, color: '#ffffff', roughness: 0.75, metalness: 0.05 }),
+    subHull: std({ color: '#1c1f22', roughness: 0.75, metalness: 0.05 }),
+    subFin: std({ color: '#1c1f22', roughness: 0.75, metalness: 0.05, side: THREE.DoubleSide }),
+    bronze: std({ color: '#9c7a45', roughness: 0.35, metalness: 0.8 })
   };
 }

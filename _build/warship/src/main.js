@@ -7,6 +7,7 @@ import { createScene } from './scene.js';
 import { performance as perfOf, speedCurve, speedAtPower, standardTwin } from './perf.js';
 import { findSizes } from './size.js';
 import { MISSIONS, draft } from './quick.js';
+import { CLASSES, classOf, designFor, refreshExtra, subCompute } from './classes.js';
 import { createLinesEditor, encodeLines, decodeLines } from './lines.js';
 import { createFormEditor, encodeForm, decodeForm } from './formed.js';
 import { CHALLENGES, judge, bests, saveBest } from './challenge.js';
@@ -20,7 +21,7 @@ const f = (x, d = 0) => (isFinite(x) ? x.toLocaleString(loc, { minimumFractionDi
 const T = ko ? {
   disp: '만재 배수량', light: '경하 중량', draught: '흘수', power: '설치 출력', crew: '승조원', gm: '메타센터 높이 GM', fuel: '연료', endur: '항속 일수',
   fn: '프루드 수', cb: '방형계수', lwl: '수선 길이', cruise: '순항 출력', elec: '발전기', unmanned: '무인',
-  checks: '점검 7개', wb: '중량 구성', groups: { struct: '선체 구조', outfit: '의장·보기', mach: '추진 기관', elec: '전기', equip: '무장·센서', accom: '거주', margin: '여유', fuel: '연료', other: '기타 재화' },
+  checks: '점검 7개', wb: '중량 구성', groups: { struct: '선체 구조', outfit: '의장·보기', mach: '추진 기관', elec: '전기', equip: '무장·센서', special: '함종 특수 중량', accom: '거주', margin: '여유', fuel: '연료', other: '기타 재화' },
   ck: {
     sink: [(r) => `흘수 ${f(r.h.T, 2)} m, 갑판까지 여유가 충분합니다.`, (r) => `과적: 흘수 ${f(r.h.T, 2)} m가 갑판에 너무 가깝습니다. 선체를 키우거나 장비를 줄이세요.`],
     freeboard: [(r, c) => `건현 ${f(r.freeboard, 2)} m (최소 ${f(c.val, 2)} m)`, (r, c) => `건현 ${f(r.freeboard, 2)} m가 최소 ${f(c.val, 2)} m보다 낮습니다. 깊이(D)를 늘리세요.`],
@@ -70,7 +71,7 @@ const T = ko ? {
 } : {
   disp: 'Full-load displacement', light: 'Lightship', draught: 'Draught', power: 'Installed power', crew: 'Crew', gm: 'Metacentric height GM', fuel: 'Fuel', endur: 'Endurance',
   fn: 'Froude number', cb: 'Block coefficient', lwl: 'Waterline length', cruise: 'Cruise power', elec: 'Generators', unmanned: 'Unmanned',
-  checks: '7 checks', wb: 'Weight breakdown', groups: { struct: 'Hull structure', outfit: 'Outfit & systems', mach: 'Propulsion', elec: 'Electrical', equip: 'Weapons & sensors', accom: 'Accommodation', margin: 'Margin', fuel: 'Fuel', other: 'Other deadweight' },
+  checks: '7 checks', wb: 'Weight breakdown', groups: { struct: 'Hull structure', outfit: 'Outfit & systems', mach: 'Propulsion', elec: 'Electrical', equip: 'Weapons & sensors', special: 'Type-specific weight', accom: 'Accommodation', margin: 'Margin', fuel: 'Fuel', other: 'Other deadweight' },
   ck: {
     sink: [(r) => `Draught ${f(r.h.T, 2)} m leaves a safe margin to the deck.`, (r) => `Overloaded: draught ${f(r.h.T, 2)} m is too close to the deck. Make the hull bigger or remove equipment.`],
     freeboard: [(r, c) => `Freeboard ${f(r.freeboard, 2)} m (min. ${f(c.val, 2)} m)`, (r, c) => `Freeboard ${f(r.freeboard, 2)} m is below ${f(c.val, 2)} m. Increase the depth D.`],
@@ -129,6 +130,9 @@ function readHash() {
   if (location.hash.length < 3) return false;
   const p = new URLSearchParams(location.hash.slice(1));
   if (p.has('p') && PRESETS[p.get('p')]) d = JSON.parse(JSON.stringify(PRESETS[p.get('p')]));
+  // a look-alike of a real class: start from its draft so the class's own weights and hull form come back too
+  const cl = p.get('cls'), cv = p.get('cv');
+  if (cl && CLASSES[cl] && CLASSES[cl].variants[cv]) d = designFor(cl, cv);
   // slot B is stored as sB (older links used B for both the beam and the slot: a number is the beam)
   FIELDS.forEach((k) => { if (!p.has(k)) return; const v = ['hull', 'prop', 'paint', 'name', 'num'].includes(k) ? p.get(k) : +p.get(k); if (typeof v === 'string' || isFinite(v)) d[k] = v; });
   d.crewless = p.get('u') === '1';
@@ -140,7 +144,7 @@ function readHash() {
   const ln = decodeLines(p.get('ln')); if (ln) d.lines = ln; else delete d.lines;
   // hv=2: generated hull form (hf = its parameters). Links saved before it existed have no hv and keep the older hull.
   d.hv = p.get('hv') === '2' ? 2 : 1;
-  const hf = decodeForm(p.get('hf')); if (hf && d.hv === 2) d.form = hf; else delete d.form;
+  const hf = decodeForm(p.get('hf')); if (hf && d.hv === 2) d.form = hf; else if (!d.cls) delete d.form;
   if (d.hv === 2) delete d.lines;
   d.off = {};
   (p.get('o') || '').split('_').forEach((t) => { const m = t.match(/^([A-Z0-9]+)(-?\d+(?:\.\d+)?)$/); if (m && MOVABLE.includes(m[1])) d.off[m[1]] = +m[2]; });
@@ -156,6 +160,7 @@ function writeHash() {
   const o = Object.entries(d.off || {}).filter(([, v]) => Math.abs(v) > 0.05).map(([k, v]) => k + (Math.round(v * 10) / 10)).join('_');
   if (o) p.set('o', o);
   if (chal) p.set('ch', chal);
+  if (d.cls) { p.set('cls', d.cls); p.set('cv', d.cv); }
   history.replaceState(null, '', '#' + p.toString());
 }
 
@@ -167,7 +172,7 @@ $('slots').innerHTML = SLOTS.map((s) => s.multi
   ? `<div class="wb-slot"><label>${L(s)} <span class="hint">· ${T.sideHint}</span></label><div class="wb-checks">${s.opts.filter((o) => o !== 'none').map((o) => `<label class="ck"><input type="checkbox" data-slot="${s.id}" value="${o}"> ${L(ITEMS[o])}</label>`).join('')}</div></div>`
   : `<div class="wb-slot"><label for="s_${s.id}">${L(s)}</label><select id="s_${s.id}" data-slot="${s.id}">${s.opts.map((o) => `<option value="${o}">${L(ITEMS[o])}</option>`).join('')}</select></div>`).join('');
 
-const RANGES = { L: [12, 220, 1], B: [3, 40, 0.1], D: [1.5, 20, 0.1], vmax: [10, 50, 1], vcr: [6, 30, 1], range: [200, 10000, 100] };
+const RANGES = { L: [12, 340, 1], B: [3, 45, 0.1], D: [1.5, 32, 0.1], vmax: [10, 50, 1], vcr: [6, 30, 1], range: [200, 10000, 100] };
 function toForm() {
   FIELDS.forEach((k) => { const el = $(k); if (el) el.value = d[k] ?? ''; const o = $(k + 'Out'); if (o) o.textContent = f(+d[k], RANGES[k] && RANGES[k][2] < 1 ? 1 : 0); });
   $('crewless').checked = !!d.crewless;
@@ -190,7 +195,7 @@ function fromForm() {
 }
 
 // ---------- results ----------
-const COLS = { struct: '#1d4e89', outfit: '#5b8fc7', mach: '#0e9aa7', elec: '#7cc6cc', equip: '#c2410c', accom: '#f4b942', margin: '#94a3b8', fuel: '#334155', other: '#cbd5e1' };
+const COLS = { struct: '#1d4e89', outfit: '#5b8fc7', mach: '#0e9aa7', elec: '#7cc6cc', equip: '#c2410c', special: '#7c3aed', accom: '#f4b942', margin: '#94a3b8', fuel: '#334155', other: '#cbd5e1' };
 const slotName = (id) => { const sl = SLOTS.find((q) => q.id === id); return sl ? L(sl) : id; };
 const ckText = (c, r) => (T.ck[c.id] || T.X[c.id])[c.ok ? 0 : 1](r, c);
 const ckShort = (c) => T.short[c.id] || T.shortX[c.id];
@@ -248,7 +253,8 @@ function showResults(r, P, twin) {
   r.checks.forEach((c) => { h += `<li class="${c.ok ? (c.warn ? 'warn' : 'ok') : 'bad'}">${ckText(c, r)}</li>`; });
   h += '</ul>';
   if (P) h += perfBlock(r, P, twin) + gzBlock(r, P);
-  const G = { struct: r.W.struct, outfit: r.W.outfit, mach: r.W.mach, elec: r.W.elec, equip: r.W.equip, accom: r.W.accom, margin: r.W.margin, fuel: r.dwt.fuel, other: r.dw - r.dwt.fuel };
+  const G = { struct: r.W.struct, outfit: r.W.outfit, mach: r.W.mach, elec: r.W.elec, equip: r.W.equip, special: r.W.special || 0, accom: r.W.accom, margin: r.W.margin, fuel: r.dwt.fuel, other: r.dw - r.dwt.fuel };
+  if (!G.special) delete G.special;
   const tot = Object.values(G).reduce((a, b) => a + b, 0);
   h += `<h3>${T.wb}</h3><div class="wb-bar">` + Object.entries(G).map(([k, v]) => `<span style="width:${(v / tot) * 100}%;background:${COLS[k]}" title="${T.groups[k]}: ${f(v)} t"></span>`).join('') + '</div>';
   h += '<div class="wb-legend">' + Object.entries(G).map(([k, v]) => `<span><i style="background:${COLS[k]}"></i>${T.groups[k]} <b>${f(v)} t</b></span>`).join('') + '</div>';
@@ -330,6 +336,10 @@ function layoutCheck(r, ship) {
 
 let firstView = true;
 function rebuild() {
+  const K = classOf(d);
+  if (K) refreshExtra(d);
+  showTypeNote(K);
+  if (K && K.v.type === 'sub') { rebuildSub(K); return; }
   const r = compute(d);
   lastR = r;
   d._T = r.h.T;
@@ -350,6 +360,7 @@ function rebuild() {
   if (d.hv === 2) { if (formEd) { formEd.draw(); formEd.setResult(r, P.coefs); } }
   else if (linesEd) { linesEd.draw(); linesEd.setCoefs(coefLine(P, twin)); }
   if (S3 && firstView) { S3.view('hero'); firstView = false; }
+  renderClasses();
 }
 function coefLine(P, twin) {
   const c = P.coefs;
@@ -361,16 +372,17 @@ function coefLine(P, twin) {
 let tm;
 const schedule = () => { clearTimeout(tm); tm = setTimeout(rebuild, 120); };
 
-$('form').addEventListener('input', (e) => { if (e.target.closest('#quick, #sizer, #chal, #lines, #hullform')) return; fromForm(); schedule(); });
+$('form').addEventListener('input', (e) => { if (e.target.closest('#classes, #quick, #sizer, #chal, #lines, #hullform')) return; fromForm(); schedule(); });
 $('form').addEventListener('change', (e) => {
-  if (e.target.closest('#quick, #sizer, #chal, #lines, #hullform')) return;
-  if (e.target.id === 'hull') { delete d.lines; delete d.form; }
+  if (e.target.closest('#classes, #quick, #sizer, #chal, #lines, #hullform')) return;
+  // another hull type is no longer the look-alike
+  if (e.target.id === 'hull') { delete d.lines; delete d.form; if (d.cls) { delete d.cls; delete d.cv; delete d.extra; delete d.kStruct; } }
   fromForm(); schedule();
 });
 $('presets').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-p]'); if (!b) return;
   const keep = { name: d.name, num: d.num };
-  d = JSON.parse(JSON.stringify(PRESETS[b.dataset.p])); Object.assign(d, keep); d.off = {}; d.hv = 2;
+  d = JSON.parse(JSON.stringify(PRESETS[b.dataset.p])); Object.assign(d, keep); d.off = {}; d.hv = 2; if (!keep.num) d.num = '151';
   document.querySelectorAll('#presets button').forEach((x) => x.classList.toggle('on', x === b));
   toForm(); firstView = true; rebuild();
 });
@@ -486,6 +498,89 @@ if ($('szGo')) {
   });
 }
 
+// ---------- start from a ship type: look-alikes of well-known real classes ----------
+const CT = ko ? {
+  title: '어떤 배를 만들까요?', pick: '닮은 함정 고르기',
+  warn: '실제 함정을 닮게 만든 초안이에요. 실제 설계 자료가 아니에요. 모습과 크기만 공개 자료를 참고했어요.',
+  pub: '공개 자료', calc: '이 도구 계산', ratio: (x) => `공개 값의 ${f(x * 100)}%`, src: '출처: 위키백과(영문)',
+  big: '이 도구의 중량·저항 식은 호위함·구축함 크기에 맞춘 것이라, 이 함종의 값은 참고용이에요. 장갑·주포탑·함재기·항공유처럼 식에 없는 무게를 공개 자료 크기로 더했어요.',
+  aegis: '중량 식은 구축함 크기에서 맞춘 것이라 공개 값보다 10~20% 가볍게 나올 수 있어요.',
+  sub: '잠수함은 수상함 저항·복원성 식을 쓰지 않아요. 선체를 회전체로 보고 부피로 배수량을, 잠항 마찰 저항으로 출력을 따로 계산해요.',
+  fixed: '이 함종은 장비가 실제 배처럼 정해져 있어요. 선체 탭에서 길이·폭·깊이를 바꾸면 무게와 흘수가 따라 바뀌어요.',
+  surf: '수상 배수량', subm: '수중 배수량', dia: '지름(폭)', len: '길이', vs: '잠항 최고 속력', pw: '잠항에 필요한 출력', ff: '형상 계수 k', cf: '마찰 계수 Cf',
+  subNote: '수상 배수량은 예비 부력 11.7%(공개된 수상·수중 배수량의 차이)로 잡았어요. 출력은 선체와 함교탑·꼬리날개 30%를 더한 마찰 저항에서 나와요.',
+  kn: '노트', full: '만재', light: '경하', std: '기준', mission: '임무로 직접 크기 찾기'
+} : {
+  title: 'What kind of ship?', pick: 'Pick a look-alike',
+  warn: 'A draft made to look like the real class. It is not real design data: only the look and the size follow public sources.',
+  pub: 'Published', calc: 'This tool', ratio: (x) => `${f(x * 100)}% of the published figure`, src: 'Source: Wikipedia (English)',
+  big: 'The weight and resistance formulas here are tuned to frigates and destroyers, so for this type the numbers are a rough guide. Weights the formulas do not know (armour, turrets, aircraft, aviation fuel) are added from public sizes.',
+  aegis: 'The weight formulas are tuned to destroyers and can come out 10 to 20% lighter than the published figure.',
+  sub: 'Submarines do not use the surface-ship resistance or stability formulas. The hull is treated as a body of revolution: displacement from its volume, power from submerged friction drag.',
+  fixed: 'This type keeps its equipment like the real ship. Change length, beam and depth on the Hull tab and the weight and draught follow.',
+  surf: 'Surfaced', subm: 'Submerged', dia: 'Diameter (beam)', len: 'Length', vs: 'Top speed submerged', pw: 'Power needed submerged', ff: 'Form factor k', cf: 'Friction coefficient Cf',
+  subNote: 'Surfaced displacement uses a reserve buoyancy of 11.7% (the gap between the published surfaced and submerged figures). Power comes from friction drag plus 30% for the sail and fins.',
+  kn: 'kn', full: 'full load', light: 'light', std: 'standard', mission: 'Or size a ship for a mission'
+};
+let clsOpen = null, lastSub = null;
+function renderClasses() {
+  const el = $('classes'); if (!el) return;
+  const K = classOf(d), open = (K && d.cls) || clsOpen;
+  let h = `<p class="wb-qh">${CT.title}</p><div class="wb-qm wb-cm">` + Object.entries(CLASSES).map(([k, c]) => `<button type="button" data-cls="${k}" class="${open === k ? 'on' : ''}"><i>${c.icon}</i><b>${L(c)}</b><span>${ko ? c.kd : c.ed}</span></button>`).join('') + '</div>';
+  if (open) h += `<p class="wb-qh">${CT.pick}</p><div class="chips">` + Object.entries(CLASSES[open].variants).map(([k, v]) => `<button type="button" data-cv="${open}/${k}" class="${K && d.cv === k ? 'on' : ''}">${L(v)}</button>`).join('') + '</div>';
+  if (K) h += classInfo(K);
+  el.innerHTML = h;
+}
+function classInfo(K) {
+  const ref = K.v.ref, t = K.v.type, row = (a, b) => `<span><b>${a}</b> ${b}</span>`;
+  let nums = '';
+  if (t === 'sub') {
+    const s = lastSub;
+    nums = s ? row(CT.surf, `${f(s.surf)} t · ${CT.pub} ${f(ref.surf)} t`) + row(CT.subm, `${f(s.sub)} t · ${CT.pub} ${f(ref.sub)} t (${CT.ratio(s.sub / ref.sub)})`) : '';
+  } else if (lastR) {
+    nums = row(CT.calc, `${ko ? '만재 약 ' : 'about '}${f(lastR.disp)} t${ko ? '' : ' full load'} · ${f(d.L)} × ${f(d.B, 1)} m · ${ko ? '흘수' : 'draught'} ${f(lastR.h.T, 1)} m`) +
+      row(CT.pub, `${CT.full} ${f(ref.full)} t${ref.light ? ` · ${CT.light} ${f(ref.light)} t` : ''}${ref.std ? ` · ${CT.std} ${f(ref.std)} t` : ''} · ${f(ref.L, 1)} × ${f(ref.B, 1)} m${ref.Bfd ? ` (${ko ? '비행갑판' : 'flight deck'} ${f(ref.Bfd, 1)} m)` : ''} · ${ko ? '흘수' : 'draught'} ${f(ref.T, 1)} m`) +
+      `<span class="hint">${CT.ratio(lastR.disp / ref.full)}</span>`;
+  }
+  const note = t === 'sub' ? CT.sub : t === 'combatant' ? (K.c === CLASSES.aegis ? CT.aegis : '') : CT.big;
+  return `<div class="wb-qres wb-cres"><p class="wb-cwarn">${CT.warn}</p><div class="wb-cnums">${nums}</div><p class="hint">${L(ref.note)}. <a href="${ref.src}" target="_blank" rel="noopener">${CT.src}</a></p>${note ? `<p class="hint">${note}</p>` : ''}</div>`;
+}
+function showTypeNote(K) {
+  const fixed = !!(K && K.v.type !== 'combatant'), n = $('typeNote');
+  if (n) { n.hidden = !fixed; n.textContent = CT.fixed; }
+  if ($('slots')) $('slots').hidden = fixed;
+  if ($('autoArr')) $('autoArr').hidden = fixed;
+  const sub = !!(K && K.v.type === 'sub');
+  ['hullform', 'formHint', 'linesReset'].forEach((id) => { const e = $(id); if (e && sub) e.hidden = true; });
+}
+function rebuildSub(K) {
+  const s = subCompute(d, K.v.ref); lastSub = s; lastR = null;
+  placeShip(Object.assign({}, s, { h: { T: s.T } }));
+  const st = (v, l, hl) => `<div class="stat${hl ? ' hl' : ''}"><b>${v}</b><span>${l}</span></div>`;
+  let h = '<div class="grid kpis">' + st(f(s.sub) + ' t', CT.subm, true) + st(f(s.surf) + ' t', CT.surf) + st(f(d.L, 1) + ' m', CT.len) + st(f(d.B, 1) + ' m', CT.dia) + st(f(d.vmax) + ' ' + CT.kn, CT.vs) + st(f(s.P, 1) + ' MW', CT.pw) + '</div>';
+  h += `<p class="hint" style="margin-top:8px">L/D ${f(s.LD, 1)} · ${CT.ff} ${f(s.k, 3)} · ${CT.cf} ${f(s.Cf * 1000, 2)}×10⁻³ · ${ko ? '젖은 면적' : 'wetted area'} ${f(s.S)} m²</p>`;
+  h += `<p class="hint">${CT.subNote}</p><p class="hint">${CT.sub}</p>`;
+  $('out').innerHTML = h;
+  const kp = (v, l) => `<span><b>${v}</b>${l}</span>`;
+  $('kpi').innerHTML = '<div class="wb-kpis">' + kp(f(s.sub) + ' t', ko ? '수중' : 'submerged') + kp(f(s.surf) + ' t', ko ? '수상' : 'surfaced') + kp(f(s.P, 1) + ' MW', ko ? '잠항 출력' : 'power') + kp(f(s.LD, 1), 'L/D') + '</div>' + `<div class="wb-fix ok">${CT.warn}</div>`;
+  $('badge').innerHTML = `<b>${escapeHtml(d.name || '')}${d.num ? ' · ' + escapeHtml(d.num) : ''}</b><span>${f(s.sub)} t · ${f(d.L)} m · ${f(d.vmax)} kn</span>`;
+  writeHash();
+  if (S3 && firstView) { S3.view('hero'); firstView = false; }
+  renderClasses();
+}
+if ($('classes')) $('classes').addEventListener('click', (e) => {
+  const a = e.target.closest('button[data-cls]'), b = e.target.closest('button[data-cv]');
+  if (a) { const k = a.dataset.cls; clsOpen = k; const first = Object.keys(CLASSES[k].variants)[0]; pickClass(k, first); return; }
+  if (b) { const [c, v] = b.dataset.cv.split('/'); pickClass(c, v); }
+});
+function pickClass(c, v) {
+  const keep = { name: d.name };
+  d = designFor(c, v, keep); chal = null;
+  document.querySelectorAll('#presets button').forEach((x) => x.classList.remove('on'));
+  if (window.ntTrack) window.ntTrack('wb_class_' + v);
+  toForm(); firstView = true; rebuild();
+}
+
 // ---------- start from a mission ----------
 // one tap on a mission makes a full draft: equipment, speed, range, machinery and the smallest hull that passes every check
 const QT = ko ? {
@@ -493,22 +588,22 @@ const QT = ko ? {
   sp: ['보통', '빠르게', '아주 빠르게'], rg: ['가깝게', '보통', '멀리'], kn: '노트', nm: '해리',
   air: { none: '없음', uav: '무인기', helideck: '헬기 갑판', heli: '헬기 + 격납고' },
   run: '알맞은 크기를 찾는 중…', ready: '초안이 나왔어요', other: '다른 비율로 보기',
-  pass: '이 크기에서 복원성·건현·마력·갑판 공간·항공기 점검을 모두 통과해요.', floor: (m) => `대양에서 파도를 견디며 작전하도록 ${m} m부터 찾았어요.`,
+  pass: '이 크기에서 복원성·건현·마력·갑판 공간·항공기 점검을 모두 통과해요.', floor: (t) => `실제 같은 임무 함정의 크기에 맞춰 ${f(t)} t 이상으로 찾았어요.`, ref: '같은 임무의 실제 함정',
   hullNote: { tri: '단동선으로는 220 m 안에서 맞출 수 없어 삼동선으로 만들었어요.', cat: '단동선과 삼동선으로는 맞출 수 없어 쌍동선으로 만들었어요.' },
   none: '220 m 안에서 이 조건을 모두 맞추는 배를 찾지 못했어요. 속력이나 항속 거리를 한 단계 낮춰 보세요.', slower: '속력 한 단계 낮추기', shorter: '항속 한 단계 줄이기',
   next: '3D 화면에 바로 나와요. 아래 탭에서 하나씩 고칠 수 있어요.', toHull: '선체 다듬기', toEq: '무장 바꾸기', toRes: '결과 보기',
-  facts: (h, r) => `길이 ${f(h.d.L)} m · 폭 ${f(h.d.B, 1)} m · 배수량 ${f(r.disp)} t · 출력 ${f(r.Pinst / 1000, 1)} MW · ${h.d.crewless ? '무인' : '승조원 ' + f(r.crew) + '명'}`,
+  facts: (h, r) => `길이 ${f(h.d.L)} m · 폭 ${f(h.d.B, 1)} m · 흘수 ${f(r.h.T, 1)} m · 만재 배수량 약 ${f(r.disp)} t · 출력 ${f(r.Pinst / 1000, 1)} MW · ${h.d.crewless ? '무인' : '승조원 ' + f(r.crew) + '명'}`,
   presets: '완성된 기본 설계로 시작하기'
 } : {
   q1: 'What is the ship for?', q2: 'Top speed', q3: 'Range', q4: 'Aircraft on the aft deck',
   sp: ['Normal', 'Fast', 'Very fast'], rg: ['Short', 'Normal', 'Long'], kn: 'kn', nm: 'nm',
   air: { none: 'None', uav: 'Drone', helideck: 'Helicopter deck', heli: 'Helicopter + hangar' },
   run: 'Finding the right size…', ready: 'Your draft is ready', other: 'Other proportions',
-  pass: 'At this size it passes every check: stability, freeboard, power, deck space and aviation.', floor: (m) => `For open-ocean work in waves the search starts at ${m} m.`,
+  pass: 'At this size it passes every check: stability, freeboard, power, deck space and aviation.', floor: (t) => `To match real ships with this mission it looks for ${f(t)} t or more.`, ref: 'Real ships with this mission',
   hullNote: { tri: 'No monohull up to 220 m meets this, so it is a trimaran.', cat: 'No monohull or trimaran meets this, so it is a catamaran.' },
   none: 'No ship up to 220 m meets all of this. Try one step less speed or range.', slower: 'One step slower', shorter: 'One step less range',
   next: 'It is on the 3D view now. Fine-tune it in the tabs below.', toHull: 'Refine the hull', toEq: 'Change weapons', toRes: 'See results',
-  facts: (h, r) => `${f(h.d.L)} m long · ${f(h.d.B, 1)} m beam · ${f(r.disp)} t · ${f(r.Pinst / 1000, 1)} MW · ${h.d.crewless ? 'no crew' : f(r.crew) + ' crew'}`,
+  facts: (h, r) => `${f(h.d.L)} m long · ${f(h.d.B, 1)} m beam · ${f(r.h.T, 1)} m draught · about ${f(r.disp)} t full load · ${f(r.Pinst / 1000, 1)} MW · ${h.d.crewless ? 'no crew' : f(r.crew) + ' crew'}`,
   presets: 'Or start from a finished design'
 };
 const Q = { mission: null, speed: 1, range: 1, air: 'none' };
@@ -541,7 +636,7 @@ function showDraft(out) {
     return;
   }
   const i = out.pick, h = out.res[i];
-  el.innerHTML = `<div class="wb-qres"><b class="wb-qok">✓ ${QT.ready}</b><p class="wb-qfacts">${QT.facts(h, h.r)}</p><p class="hint">${out.hull !== 'mono' ? QT.hullNote[out.hull] + ' ' : ''}${QT.pass}${out.minL ? ' ' + QT.floor(out.minL) : ''}</p>` +
+  el.innerHTML = `<div class="wb-qres"><b class="wb-qok">✓ ${QT.ready}</b><p class="wb-qfacts">${QT.facts(h, h.r)}</p><p class="hint">${out.hull !== 'mono' ? QT.hullNote[out.hull] + ' ' : ''}${QT.pass}${out.minT ? ' ' + QT.floor(out.minT) : ''}</p>${out.ref ? `<p class="hint">${QT.ref}: ${L(out.ref)}</p>` : ''}` +
     (out.res.length > 1 ? `<p class="wb-qh">${QT.other}</p><div class="chips">${out.res.map((x, j) => `<button type="button" data-qpick="${j}" class="${j === i ? 'on' : ''}">${T.sz[x.shape]} <small>${f(x.d.L)} m · ${f(x.r.disp)} t</small></button>`).join('')}</div>` : '') +
     `<p class="hint">${QT.next}</p><div class="chips"><button type="button" data-qtab="2">${QT.toHull}</button><button type="button" data-qtab="4">${QT.toEq}</button><button type="button" data-qtab="5">${QT.toRes}</button></div></div>`;
 }
