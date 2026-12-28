@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { mesh, cyl, tower, sweep, searchRadar, ciws, sam, helicopter, dome, whip, director, box, place, merged } from './kit.js';
-import { subProfile } from './classes.js';
+import { subProfile, SUB_K } from './classes.js';
 
 const clamp = THREE.MathUtils.clamp;
 
@@ -25,6 +25,14 @@ function deckPlate(pts, y, t, matTop, matSide) {
   ex.rotateX(-Math.PI / 2); ex.translate(0, y - t - 0.02, 0);
   g.add(mesh(ex, matSide));
   return { g, box: { x0, x1, z0, z1 } };
+}
+// highest point of the hull's own deck (sheer rises at the bow): the flight deck sits on top of it
+function topDeck(main) { let m = 0; for (let i = 0; i <= 40; i++) m = Math.max(m, main.deckH(i / 40)); return m; }
+// sloped skirt from a deck outline down to the hull side: the sponsons and galleries under an overhanging deck
+function skirt(pts, y0, y1, half, x0, x1, mat) {
+  const top = pts.map(([x, z]) => new THREE.Vector3(x, y0, z));
+  const bot = pts.map(([x, z]) => new THREE.Vector3(clamp(x, x0, x1), y1, clamp(z, -half, half)));
+  return mesh(sweep([top, bot], false), mat);
 }
 // canvas texture drawn in deck coordinates: P(x, z) gives the pixel
 function deckTex(box, px, draw, H) {
@@ -97,7 +105,7 @@ export function carrier(d, r, M, H, look) {
   const ship = new THREE.Group(), anim = [], fx = [];
   const L = d.L, F = look.deck, main = r.parts[0];
   ship.add(H.hullMesh(r.parts, r.h.T, { hull: M.paint.hull }, { hull: M.hull, deck: M.deck }));
-  const yd = main.deckH(0.5) + 0.4;
+  const yd = topDeck(main) + 0.4;
   const zs = Math.max(d.B / 2 + 2, F * 0.33), zp = -(F - zs); // starboard edge and the port edge of the angled deck
   const ang = (9 * Math.PI) / 180, xa0 = L * 0.02, xa1 = L * 0.62; // angled landing area from the round-down to its forward end
   const pts = [
@@ -132,17 +140,11 @@ export function carrier(d, r, M, H, look) {
   plate.g.children[0].material = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.88, metalness: 0.04 });
   ship.add(plate.g);
   // gallery and hangar sides: a slab under the flight deck that tapers into the hull (sponsons)
-  const under = []; const hd = 6;
-  for (const [x, z] of pts) under.push([x, clamp(z * 0.86, -d.B / 2 - 3, d.B / 2 + 3)]);
-  const ug = deckPlate(pts.map(([x, z]) => [clamp(x, L * 0.02, L * 1.0), z * 0.92]), yd - 3.2, hd, M.sup, M.sup); ship.add(ug.g);
+  ship.add(skirt(pts, yd - 3.2, yd - 11, d.B / 2 - 0.5, L * 0.03, main.stemX(yd - 11) - 2, M.sup));
   // hangar openings on the sides
-  for (const s of [1, -1]) { const o = mesh(new THREE.PlaneGeometry(22, 7), M.door, L * (s > 0 ? 0.24 : 0.56), yd - 6.5, s * (d.B / 2 + 2.6)); o.rotation.y = s > 0 ? 0 : Math.PI; o.castShadow = false; ship.add(o); }
   // elevator platforms (lowered one shows the hangar)
-  elev.forEach((e, i) => {
-    if (e.s === 'c') return;
-    const z = e.s === 's' ? zs + e.w / 2 - 1 : zp - e.w / 2 + 2, low = i === 1;
-    ship.add(mesh(new THREE.BoxGeometry(e.l, 0.8, e.w), M.deckDark, e.x, low ? yd - 9 : yd - 0.4, z));
-  });
+  // elevators are flush with the deck (outlined in the deck markings); the doors in the hull side under them
+  elev.forEach((e) => { if (e.s === 'c') return; const s = e.s === 's' ? 1 : -1, z = s * (d.B / 2 + 0.6); const o = mesh(new THREE.PlaneGeometry(e.l * 0.9, 7), M.door, e.x, yd - 7.5, z); o.rotation.y = s > 0 ? 0 : Math.PI; o.castShadow = false; ship.add(o); });
   // island: three tiers, bridge windows, mast and radars
   const xi = L * (1 - look.island), il = L * look.islandL, iw = look.ford ? 8.5 : 10, zi = zs - iw / 2 - 1.5, ih = look.ford ? 22 : 26;
   const T1 = tower([{ y: yd, x0: xi - il / 2, x1: xi + il / 2, hz: iw / 2, c: 0.8 }, { y: yd + ih * 0.55, x0: xi - il / 2, x1: xi + il / 2 - 1, hz: iw / 2, c: 0.8 }]);
@@ -158,14 +160,24 @@ export function carrier(d, r, M, H, look) {
   // island hull number
   if (d.num) for (const s of [1, -1]) { const n = mesh(new THREE.PlaneGeometry(9, 4.5), new THREE.MeshStandardMaterial({ map: H.hullNumberTex(String(d.num).slice(0, 3)), transparent: true, depthWrite: false }), xi - il * 0.15, yd + ih * 0.33, s * (iw / 2 + 0.08)); n.rotation.y = s > 0 ? 0 : Math.PI; n.castShadow = false; isl.add(n); }
   // flat radar faces (Ford) or a rotating radar on a lattice mast (Nimitz)
+  const mx = xi + il * 0.05;
+  let mh;
   if (look.ford) {
-    for (const [dx, s, ry] of [[il * 0.38, 1, 0.5], [il * 0.38, -1, -0.5], [-il * 0.14, 1, Math.PI - 0.5], [-il * 0.14, -1, -Math.PI + 0.5]]) { const fc = arrayFace(M, 2.4); fc.position.set(xi + dx, yd + ih * 0.78, s * (iw / 2) * 0.7); fc.rotation.y = ry + Math.PI / 2 * 0; fc.lookAt(new THREE.Vector3(xi + dx + Math.cos(ry) * 10, yd + ih * 0.78, s * (iw / 2) * 0.7 + Math.sin(ry) * 10 * s)); isl.add(fc); }
+    // a raised block over the bridge carrying four large hexagonal-looking panels (two forward, two aft), short pole on top
+    isl.add(mesh(tower([{ y: yd + ih, x0: xi - il * 0.3, x1: xi + il * 0.34, hz: iw / 2 * 0.95, c: 0.6 }, { y: yd + ih + 6.5, x0: xi - il * 0.26, x1: xi + il * 0.28, hz: iw / 2 * 0.85, c: 0.6 }]), M.sup));
+    const yp = yd + ih + 3.4, hx = il * 0.31, hz = iw / 2 * 0.9;
+    for (const [ax, s] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { const fc = arrayFace(M, 2.6), p = new THREE.Vector3(xi + ax * hx - (ax < 0 ? il * 0.02 : 0), yp, s * hz * 0.55), n = new THREE.Vector3(ax, 0.2, s).normalize(); fc.position.copy(p).addScaledVector(n, 0.3); fc.lookAt(p.clone().addScaledVector(n, 10)); isl.add(fc); }
+    mh = 6.5 + 7;
+    isl.add(mesh(cyl(0.3, 0.45, 7, 8), M.metal, mx, yd + ih + 6.5 + 3.5, 0));
+    isl.add(mesh(new THREE.BoxGeometry(0.3, 0.25, 6), M.metal, mx, yd + ih + 6.5 + 4.5, 0));
+  } else {
+    mh = 17;
+    isl.add(mesh(tower([{ y: yd + ih, x0: mx - 1.6, x1: mx + 1.6, hz: 1.4, c: 0.4 }, { y: yd + ih + mh, x0: mx - 0.35, x1: mx + 0.35, hz: 0.3, c: 0.1 }]), M.metal));
+    for (const k of [0.45, 0.75]) isl.add(mesh(new THREE.BoxGeometry(0.3, 0.25, 9 - k * 4), M.metal, mx, yd + ih + mh * k, 0));
+    const sr = searchRadar(M, anim, 5.6); sr.position.set(mx, yd + ih + mh, 0); isl.add(sr);
+    const sr2 = searchRadar(M, anim, 4.4); sr2.position.set(xi - il * 0.38, yd + ih * 0.85, 0); isl.add(sr2);
+    for (const [dx, dy, r] of [[0.3, 0.86, 1.2], [-0.1, 0.92, 0.9], [0.15, 1.0, 0.8]]) { const dm = dome(M, r); dm.position.set(xi + il * dx, yd + ih * dy, -iw * 0.3); isl.add(dm); }
   }
-  const mx = xi + il * 0.05, mh = look.ford ? 14 : 17;
-  isl.add(mesh(tower([{ y: yd + ih, x0: mx - 1.6, x1: mx + 1.6, hz: 1.4, c: 0.4 }, { y: yd + ih + mh, x0: mx - 0.35, x1: mx + 0.35, hz: 0.3, c: 0.1 }]), M.metal));
-  for (const k of [0.45, 0.75]) isl.add(mesh(new THREE.BoxGeometry(0.3, 0.25, 9 - k * 4), M.metal, mx, yd + ih + mh * k, 0));
-  const sr = searchRadar(M, anim, look.ford ? 3.6 : 5.6); sr.position.set(mx, yd + ih + mh, 0); isl.add(sr);
-  if (!look.ford) { const sr2 = searchRadar(M, anim, 4.4); sr2.position.set(xi - il * 0.38, yd + ih * 0.85, 0); isl.add(sr2); }
   const dm = dome(M, 1.1); dm.position.set(xi - il * 0.3, yd + ih * 0.85, iw * 0.25); isl.add(dm);
   isl.add(whip(M, 6, mx, yd + ih + mh * 0.75, 3.5), whip(M, 6, mx, yd + ih + mh * 0.75, -3.5));
   // air wing: jets parked bow-starboard and aft of the island, two on the bow catapults, an AEW aircraft and helicopters
@@ -196,7 +208,7 @@ export function lhd(d, r, M, H, look) {
   const ship = new THREE.Group(), anim = [], fx = [];
   const L = d.L, F = look.deck, main = r.parts[0];
   ship.add(H.hullMesh(r.parts, r.h.T, { hull: M.paint.hull }, { hull: M.hull, deck: M.deck }));
-  const yd = main.deckH(0.5) + 0.3, zs = Math.max(d.B / 2, F * 0.52), zp = -(F - zs);
+  const yd = topDeck(main) + 0.3, zs = Math.max(d.B / 2, F * 0.52), zp = -(F - zs);
   const pts = [[-L * 0.005, zs * 0.96], [-L * 0.005, zp * 0.96], [L * 0.8, zp], [L * 0.94, zp * 0.82], [L * 1.01, zp * 0.5], [L * 1.012, zs * 0.5], [L * 0.94, zs * 0.82], [L * 0.8, zs]];
   const plate = deckPlate(pts, yd, 2.4, null, M.sup), b = plate.box;
   const elev = look.elev.map(([s, u]) => ({ s, x: L * u, l: s === 'c' ? 20 : 15, w: s === 'c' ? 14 : 13 }));
@@ -213,11 +225,11 @@ export function lhd(d, r, M, H, look) {
       c.font = `700 ${Math.round(5 * k)}px Arial`; c.fillStyle = '#f2f2ee'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.save(); c.translate(a, bb); c.rotate(Math.PI / 2); c.fillText(String(i + 1), 0, 0); c.restore();
     }
     elev.forEach((e) => { const z0 = e.s === 'c' ? -e.w / 2 + zc * 0.2 : e.s === 's' ? zs - e.w : zp; const [a, bb] = P(e.x - e.l / 2, z0); c.strokeStyle = '#d7d9db'; c.lineWidth = 0.3 * k; c.strokeRect(a, bb, e.l * k, e.w * k); });
-    if (d.num) { c.save(); const [a, bb] = P(L * 0.9, zp * 0.42); c.translate(a, bb); c.rotate(Math.PI / 2); c.font = `900 ${Math.round(8 * k)}px Arial`; c.fillStyle = '#f2f2ee'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(d.num).slice(0, 4), 0, 0); c.restore(); }
+    if (d.num) { c.save(); const [a, bb] = P(L * 0.9, zs * 0.12); c.translate(a, bb); c.font = `900 ${Math.round(Math.min(7.5, F * 0.22) * k)}px Arial`; c.fillStyle = '#f2f2ee'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(d.num).slice(0, 4), 0, 0); c.restore(); }
   });
   plate.g.children[0].material = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.88, metalness: 0.04 });
   ship.add(plate.g);
-  if (F > d.B + 2) { const ug = deckPlate(pts.map(([x, z]) => [clamp(x, L * 0.01, L * 0.98), clamp(z, -d.B / 2 - (F - d.B) * 0.4, d.B / 2 + (F - d.B) * 0.4)]), yd - 2.4, 4, M.sup, M.sup); ship.add(ug.g); }
+  if (F > d.B + 2) ship.add(skirt(pts, yd - 2.4, yd - 8, d.B / 2 - 0.4, L * 0.02, main.stemX(yd - 8) - 1, M.sup));
   // island with funnels
   const xi = L * look.island, il = L * look.islandL, iw = 8.5, zi = zs - iw / 2 - 1, ih = L > 220 ? 19 : 16;
   const isl = new THREE.Group(); isl.position.z = zi; ship.add(isl);
@@ -233,7 +245,6 @@ export function lhd(d, r, M, H, look) {
   const dm = dome(M, 0.9); dm.position.set(xi - il * 0.42, yd + ih * 0.5, 1.5); isl.add(dm);
   if (d.num) for (const s of [1, -1]) { const n = mesh(new THREE.PlaneGeometry(8, 4), new THREE.MeshStandardMaterial({ map: H.hullNumberTex(String(d.num).slice(0, 4)), transparent: true, depthWrite: false }), xi + il * 0.25, yd + ih * 0.3, s * (iw / 2 + 0.08)); n.rotation.y = s > 0 ? 0 : Math.PI; n.castShadow = false; isl.add(n); }
   // elevators on the deck edge
-  elev.forEach((e) => { if (e.s === 'c') return; ship.add(mesh(new THREE.BoxGeometry(e.l, 0.7, e.w), M.deckDark, e.x, yd - 0.35, e.s === 's' ? zs + e.w / 2 - 1 : zp - e.w / 2 + 1)); });
   // well-deck stern gate
   const g = mesh(new THREE.PlaneGeometry(d.B * 0.62, yd * 0.42), M.door, -0.06, r.h.T + yd * 0.21, 0); g.rotation.y = -Math.PI / 2; g.castShadow = false; ship.add(g);
   ship.add(mesh(new THREE.BoxGeometry(0.3, 0.5, d.B * 0.66), M.metal, -0.1, r.h.T + yd * 0.42 + 0.2, 0));
@@ -283,7 +294,7 @@ function twinMount(M) {
   for (const z of [-0.6, 0.6]) { const b = mesh(cyl(0.09, 0.13, 6.2, 8), M.metal, 4.2, 1.2, z); b.rotation.z = -Math.PI / 2; g.add(b); }
   return g;
 }
-function aaMount(M) { const g = new THREE.Group(); g.add(mesh(cyl(1.1, 1.2, 0.9, 10), M.sup, 0, 0.45, 0)); for (const z of [-0.45, -0.15, 0.15, 0.45]) { const b = mesh(cyl(0.05, 0.05, 2.8, 6), M.metal, 1.4, 1.2, z); b.rotation.z = -Math.PI / 2 + 0.4; g.add(b); } return g; }
+function aaMount(M) { const g = new THREE.Group(); g.scale.setScalar(1.35); g.add(mesh(cyl(1.1, 1.2, 0.9, 10), M.sup, 0, 0.45, 0)); for (const z of [-0.45, -0.15, 0.15, 0.45]) { const b = mesh(cyl(0.05, 0.05, 2.8, 6), M.metal, 1.4, 1.2, z); b.rotation.z = -Math.PI / 2 + 0.4; g.add(b); } return g; }
 export function battleship(d, r, M, H, look) {
   const ship = new THREE.Group(), anim = [], fx = [];
   const L = d.L, main = r.parts[0], cal = look.style === 'yamato' ? 460 : 406;
@@ -342,7 +353,7 @@ export function battleship(d, r, M, H, look) {
     ship.add(mesh(cyl(0.35, 0.5, 20, 8), M.sup, xa + 3, y1 + 6 + 10, 0));
     ship.add(mesh(new THREE.BoxGeometry(0.3, 0.3, 8), M.sup, xa + 3, y1 + 22, 0));
     // ten twin 5-inch mounts, five per side, on the superstructure deck
-    for (const s of [1, -1]) for (let i = 0; i < 5; i++) { const x = L * (0.4 + i * 0.045), m = twinMount(M); m.position.set(x, i === 2 ? y1 + 3 : y1, s * (wsd - 2.6)); m.rotation.y = s * (i < 2 ? -0.9 : -1.2) * (i < 3 ? 1 : -1) * 0 + (s > 0 ? -Math.PI / 2.4 : Math.PI / 2.4); ship.add(m); }
+    for (const s of [1, -1]) for (let i = 0; i < 5; i++) { const x = L * (0.4 + i * 0.045), m = twinMount(M); m.scale.setScalar(1.35); m.position.set(x, i === 2 ? y1 + 3 : y1, s * (wsd - 2.2)); m.rotation.y = s * (i < 2 ? -0.9 : -1.2) * (i < 3 ? 1 : -1) * 0 + (s > 0 ? -Math.PI / 2.4 : Math.PI / 2.4); ship.add(m); }
   } else {
     // Yamato-like: smooth pagoda tower with the big rangefinder, one large funnel raked aft, triple secondary turrets fore and aft
     const xt = L * 0.545, lv = [[0, 18, 14], [6, 14, 11.5], [12, 11, 9.5], [18, 9, 8], [24, 7.4, 6.8], [29, 6, 5.6], [33, 4.6, 4.4]];
@@ -369,10 +380,15 @@ export function battleship(d, r, M, H, look) {
     ship.add(mesh(cyl(0.4, 0.6, 22, 8), M.sup, xa - 6, y1 + 11, 0));
     ship.add(mesh(new THREE.BoxGeometry(0.3, 0.3, 10), M.sup, xa - 6, y1 + 18, 0));
     // triple secondary turrets: one ahead of the tower, one aft above the main turret
-    const s1 = bigTurret(M, 155, 0.48); s1.position.set(L * 0.6, y1 + 1.2, 0); ship.add(s1); s1.userData.fx = null;
-    const s2 = bigTurret(M, 155, 0.48); s2.position.set(L * 0.335, y1 + 1.2, 0); s2.rotation.y = Math.PI; ship.add(s2); s2.userData.fx = null;
+    const s1 = bigTurret(M, 155, 0.56); s1.position.set(L * 0.6, y1 + 1.2, 0); ship.add(s1); s1.userData.fx = null;
+    const s2 = bigTurret(M, 155, 0.56); s2.position.set(L * 0.335, y1 + 1.2, 0); s2.rotation.y = Math.PI; ship.add(s2); s2.userData.fx = null;
     // twin 12.7 cm AA mounts and the clusters of light AA along the sides
-    for (const s of [1, -1]) for (let i = 0; i < 3; i++) { const m = twinMount(M); m.scale.setScalar(0.85); m.position.set(L * (0.44 + i * 0.04), y1, s * (wsd - 2.4)); m.rotation.y = s > 0 ? -Math.PI / 2.3 : Math.PI / 2.3; ship.add(m); }
+    // aircraft deck at the stern: two catapults, a crane and floatplanes
+    for (const s of [1, -1]) { const cx = L * 0.06, ca = mesh(new THREE.BoxGeometry(19, 0.8, 1.1), M.metal, cx, deckZ(cx) + 1, s * deckW(cx) * 0.55); ca.rotation.y = s * 0.35; ship.add(ca); }
+    ship.add(mesh(cyl(0.5, 0.7, 6, 8), M.sup, 1.5, deckZ(1.5) + 3, 0));
+    { const jib = mesh(new THREE.BoxGeometry(14, 0.5, 0.5), M.sup, 1.5 + 6, deckZ(1.5) + 6.5, 0); jib.rotation.z = 0.35; ship.add(jib); }
+    for (const [x, z] of [[L * 0.1, 3.5], [L * 0.1, -3.5]]) { const p = new THREE.Group(); p.add(mesh(cyl(0.6, 0.6, 9, 8).rotateZ(Math.PI / 2), M.heli, 0, 2.2, 0), mesh(new THREE.BoxGeometry(2, 0.15, 11), M.heli, 0.6, 3, 0), mesh(new THREE.BoxGeometry(6, 0.5, 0.5), M.heli, 0, 0.6, 1.6), mesh(new THREE.BoxGeometry(6, 0.5, 0.5), M.heli, 0, 0.6, -1.6)); p.position.set(x, deckZ(x), z); p.rotation.y = 0.2; ship.add(p); }
+    for (const s of [1, -1]) for (let i = 0; i < 3; i++) { const m = twinMount(M); m.scale.setScalar(1.15); m.position.set(L * (0.44 + i * 0.04), y1, s * (wsd - 2.4)); m.rotation.y = s > 0 ? -Math.PI / 2.3 : Math.PI / 2.3; ship.add(m); }
   }
   // light anti-aircraft guns along the superstructure edges
   for (const s of [1, -1]) for (let i = 0; i < 8; i++) { const a = aaMount(M); a.position.set(L * (0.36 + i * 0.03), ys + 3.05, s * (wsd - 0.9)); a.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2; ship.add(a); }
@@ -387,9 +403,9 @@ export function battleship(d, r, M, H, look) {
 // body of revolution, sail with hydroplanes, cross-shaped tail, seven-blade propeller, six launch hatches behind the sail
 export function submarine(d, s, M, look) {
   const ship = new THREE.Group(), anim = [], fx = [];
-  const L = d.L, Dm = 0.9 * d.B, R = subProfile(L, Dm), n = 90, pts = [];
+  const L = d.L, Dm = SUB_K * d.B, R = subProfile(L, Dm), n = 90, pts = [];
   for (let i = 0; i <= n; i++) { const x = (i / n) * L; pts.push(new THREE.Vector2(Math.max(0.001, R(x)), x)); }
-  const body = new THREE.LatheGeometry(pts, 40); body.rotateZ(-Math.PI / 2); body.translate(0, Dm / 2, 0);
+  const body = new THREE.LatheGeometry(pts, 56); body.rotateZ(-Math.PI / 2); body.translate(0, Dm / 2, 0);
   // colour: black above, a faint waterline band where it floats
   const pos = body.attributes.position, col = [], T = s.T, cB = new THREE.Color('#1c1f22'), cW = new THREE.Color('#2a2e31');
   for (let i = 0; i < pos.count; i++) { const c = pos.getY(i) < T - 0.1 ? cW : cB; col.push(c.r, c.g, c.b); }
@@ -397,17 +413,17 @@ export function submarine(d, s, M, look) {
   ship.add(mesh(body, M.subBody));
   // flat casing on top
   const ca0 = L * 0.22, ca1 = L * 0.86;
-  ship.add(mesh(tower([{ y: Dm - 0.5, x0: ca0, x1: ca1, hz: Dm * 0.2, c: 0.4 }, { y: Dm + 0.35, x0: ca0 + 4, x1: ca1 - 3, hz: Dm * 0.17, c: 0.35 }]), M.subHull));
+  ship.add(mesh(tower([{ y: Dm - 0.35, x0: ca0, x1: ca1, hz: Dm * 0.16, c: 0.5 }, { y: Dm + 0.12, x0: ca0 + 5, x1: ca1 - 4, hz: Dm * 0.13, c: 0.45 }]), M.subHull));
   // sail: tall streamlined fin with a rounded front, hydroplanes on its sides, masts on top
-  const xs = L * look.sail, sl = L * 0.13, sh = 6.2, sw = 1.25;
+  const xs = L * look.sail, sl = L * 0.105, sh = 5.2, sw = 1.05;
   const sail = new THREE.Group(); ship.add(sail);
   const sec = (y, k) => ({ y, x0: xs - sl / 2 * k, x1: xs + sl / 2 * k, hz: sw * (0.92 + 0.08 * k), c: sw * 0.95 });
   sail.add(mesh(tower([sec(Dm - 0.3, 1.04), sec(Dm + sh * 0.5, 1), sec(Dm + sh, 0.94)]), M.subHull));
   sail.add(mesh(tower([sec(Dm + sh, 0.94), { ...sec(Dm + sh + 0.25, 0.9), hz: sw * 0.7 }]), M.subHull));
-  for (const z of [1, -1]) { const g = new THREE.BufferGeometry(), c0 = 2.6, sp = 3.0, v = [c0 / 2, 0, 0, -c0 / 2, 0, 0, -c0 / 2 + 0.5, 0, z * sp, c0 / 2, 0, 0, -c0 / 2 + 0.5, 0, z * sp, c0 / 2 - 0.9, 0, z * sp]; g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.computeVertexNormals(); const f = new THREE.Mesh(g, M.subFin); f.castShadow = true; f.position.set(xs + sl * 0.18, Dm + sh * 0.58, z * sw); ship.add(f); const th = mesh(new THREE.BoxGeometry(c0, 0.2, 0.3), M.subHull, xs + sl * 0.18, Dm + sh * 0.58, z * (sw + sp * 0.5)); th.scale.z = sp / 0.3; ship.add(th); }
+  for (const z of [1, -1]) { const c0 = 2.4, sp = 2.8; const th = mesh(new THREE.BoxGeometry(c0, 0.22, sp), M.subHull, xs + sl * 0.18, Dm + sh * 0.6, z * (sw + sp * 0.5)); ship.add(th); }
   for (const [dx, h, r] of [[0.28, 3.2, 0.22], [0.12, 2.4, 0.3], [-0.05, 2, 0.18], [-0.2, 1.5, 0.26]]) ship.add(mesh(cyl(r * 0.8, r, h, 8), M.subHull, xs + sl * dx, Dm + sh + h / 2, 0));
   // launch hatches abaft the sail (2 rows of 3)
-  for (let i = 0; i < 3; i++) for (const z of [-0.95, 0.95]) { const h = mesh(cyl(0.85, 0.85, 0.08, 18), M.hatch, xs - sl * 0.62 - i * 2.3, Dm + 0.4, z); h.castShadow = false; ship.add(h); }
+  for (let i = 0; i < 3; i++) for (const z of [-0.95, 0.95]) { const h = mesh(cyl(0.85, 0.85, 0.08, 18), M.hatch, xs - sl * 0.62 - i * 2.3, Dm + 0.16, z); h.castShadow = false; ship.add(h); }
   // cross-shaped tail: upper, lower and two side fins with control surfaces
   const xt = L * 0.05, fl = L * 0.08, rt = R(xt + fl * 0.3);
   for (const [ry, sp] of [[0, 3.1], [Math.PI / 2, 3.6], [Math.PI, 3.6], [-Math.PI / 2, 3.6]]) {

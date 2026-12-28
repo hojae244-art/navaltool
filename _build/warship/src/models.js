@@ -67,6 +67,7 @@ export function buildShip(d, r, M) {
     if (K.v.type === 'lhd') return lhd(d, r, M, H, look);
     if (K.v.type === 'bb') return battleship(d, r, M, H, look);
   }
+  const LK = (K && K.v.look) || {};
   const ship = new THREE.Group(), anim = [];
   const parts = r.parts, T = r.h.T, L = d.L, D = d.D, mono = d.hull === 'mono', small = L < 50;
   ship.add(hullMesh(parts, T, { hull: M.paint.hull }, { hull: M.hull, deck: M.deck }));
@@ -116,17 +117,19 @@ export function buildShip(d, r, M) {
   const hangLen = af === 'heli' ? Math.min(15, L * 0.11) : af === 'uav' ? Math.min(8, L * 0.08) : 0;
   const x0 = L * 0.01, fdEnd = x0 + aftLen, hangEnd = fdEnd + hangLen;
   const xb = small ? L * 0.6 : L * 0.64;
-  const midItems = ['M1', 'M2'].map((k) => ITEMS[d.eq[k] || 'none']);
+  const midKeys = LK.split ? ['M1'] : ['M1', 'M2'];
+  const midItems = ['M1', 'M2'].map((k) => ITEMS[midKeys.includes(k) ? d.eq[k] || 'none' : 'none']);
   let midLen = Math.max(midItems[0].len + midItems[1].len + 4, L * 0.1);
   let xa = hangEnd + midLen;
   if (xb - xa < L * 0.16) { xa = xb - L * 0.16; midLen = Math.max(2, xa - hangEnd); }
   if (small) xa = Math.min(xa, L * 0.38);
+  if (LK.house) xa = Math.min(xa, xb - L * LK.house);
   const dhLen = xb - xa;
   const wAt = (x) => Math.max(0.6, deckW(x) - (small ? 0.35 : 0.6));
   const zA = deckZ(xa), zB = deckZ(xb);
   // size class sets the number of decks and their height: 0 small craft cabin, 1 patrol boat, 2 corvette, 3 frigate, 4 destroyer
   const cls = L < 30 ? 0 : L < 50 ? 1 : L < 100 ? 2 : L < 145 ? 3 : 4;
-  const levels = [1, 1, 2, 2, 3][cls];
+  const levels = LK.levels || [1, 1, 2, 2, 3][cls];
   const lvlH = cls <= 1 ? 2.2 : cls === 2 ? 2.5 : 2.7;
   const h1 = levels * lvlH;
   const wh = Math.min(wAt(xa), wAt(xb)) * (mono ? 1 : 0.55);
@@ -188,8 +191,11 @@ export function buildShip(d, r, M) {
     // Aegis-style: four octagonal radar faces on the deckhouse corners (two looking forward, two aft), a raked tripod mast
     const yf = zBase + h1 * 0.55, t = (yf - zFoot) / (roof - zFoot), c = cor * (1 - 0.1 * t), hz = whAt(yf), rf = Math.min(c * 0.6, 2.1);
     const xF = xb - rake * t, xA = xa + 0.3 * t, n = new THREE.Vector3();
+    // Burke-like: the after faces sit one deck higher, on a raised block at the back of the deckhouse
+    const up = LK.aftUp ? lvlH : 0;
+    if (up) { const x0 = xa + 0.3, x1 = xa + Math.min(dhLen * 0.32, 9); ship.add(mesh(tower([{ y: roof - 0.1, x0, x1, hz: roofW * 0.98, c: cor * 0.85 }, { y: roof + up, x0: x0 + 0.3, x1, hz: roofW * 0.94, c: cor * 0.8 }]), M.sup)); }
     for (const [xc, ax] of [[xF - c / 2, 1], [xA + c / 2, -1]]) for (const s of [1, -1]) {
-      const p = new THREE.Vector3(xc, yf, s * (hz - c / 2));
+      const p = new THREE.Vector3(xc, yf + (ax < 0 ? up : 0), s * (hz - c / 2 - (ax < 0 && up ? lean * up : 0)));
       n.set(ax, ax > 0 ? (rake / (roof - zFoot)) * 0.7 + 0.05 : 0.05, s).normalize();
       const f = mesh((() => { const g = cyl(rf, rf, 0.3, 8); g.rotateY(Math.PI / 8); g.rotateX(Math.PI / 2); return g; })(), M.panel);
       f.position.copy(p).addScaledVector(n, 0.12); f.lookAt(p.clone().addScaledVector(n, 10)); ship.add(f);
@@ -223,17 +229,20 @@ export function buildShip(d, r, M) {
       ship.add(whip(M, THREE.MathUtils.clamp(L * 0.05, 3, 7), brX0 + 0.4, brTop, s * roofW * 0.55));
     }
   }
-  // funnel(s) behind the mast: one large gas-turbine casing, two in tandem on destroyers
-  if (!small) {
-    const fx1 = mastAft - 0.8, n = cls >= 4 ? 2 : 1, fw = roofW * (cls >= 4 ? 0.4 : 0.46), fh = THREE.MathUtils.clamp(L * 0.04, 2.5, 7);
-    let fl = THREE.MathUtils.clamp(dhLen * (n === 2 ? 0.16 : 0.24), 3, 10);
-    const room = fx1 - (xa + 1);
-    if (n * fl + (n - 1) * 1.2 > room) fl = Math.max(2.4, (room - (n - 1) * 1.2) / n);
-    for (let i = 0; i < n; i++) { const fc = fx1 - fl / 2 - i * (fl + 1.2), f = funnel(M, fl, fw, fh * (i ? 0.9 : 1)); f.position.set(fc, roof - 0.05, 0); ship.add(f); }
-  }
   // hangar: sloped sides and chamfered corners, roller door with panel lines, raised platform for the roof weapon
   let hangTop = 0;
-  if (hangLen > 0) {
+  if (hangLen > 0 && LK.split) {
+    // two hangars outboard with the aft launcher between them (Arleigh Burke Flight IIA layout)
+    const zh = deckZ(fdEnd), hh = 6, wa = wAt(fdEnd) * 0.94, hw = wa * 0.3;
+    for (const s of [1, -1]) {
+      const zc = s * (wa - hw);
+      const g = tower([{ y: zh - 0.25, x0: fdEnd, x1: hangEnd + 0.5, hz: hw, c: 0.4 }, { y: zh + hh, x0: fdEnd + 0.25, x1: hangEnd + 0.2, hz: hw * 0.9, c: 0.35 }]); g.translate(0, 0, zc); ship.add(mesh(g, M.sup));
+      const door = mesh(new THREE.PlaneGeometry(hw * 1.5, hh * 0.8), M.door, fdEnd + 0.06, zh + hh * 0.4 - 0.05, zc); door.rotation.y = -Math.PI / 2; door.castShadow = false; ship.add(door);
+    }
+    hangTop = zh + hh;
+    if (d.eq.M2 && d.eq.M2 !== 'none') { const xv = fdEnd + hangLen * 0.5, o = equip(d.eq.M2, M, anim, wa - 2 * hw); if (o) { o.position.set(xv, zh, 0); ship.add(o); } }
+    if (d.eq.H && d.eq.H !== 'none') { const o = equip(d.eq.H, M, anim, 3); if (o) { o.position.set(fdEnd + hangLen * 0.6, hangTop, (wa - hw)); ship.add(o); } }
+  } else if (hangLen > 0) {
     const heliH = af === 'heli', zh = deckZ(fdEnd), hh = heliH ? 6 : 3.8;
     const hw = Math.min(wAt(fdEnd) * (mono ? 0.94 : 0.62), heliH ? 7.4 : 4.6), hc = Math.min(hw * 0.14, 1.1);
     ship.add(mesh(tower([{ y: zh - 0.25, x0: fdEnd, x1: hangEnd + 0.5, hz: hw, c: hc }, { y: zh + hh, x0: fdEnd + 0.25, x1: hangEnd + 0.2, hz: hw * 0.9, c: hc * 0.8 }]), M.sup));
@@ -252,13 +261,28 @@ export function buildShip(d, r, M) {
   // midships deckhouse joining the hangar to the forward superstructure (one deck high); midship weapons sit on its roof
   const bayMid = ['M1', 'M2'].some((k) => d.eq[k] === 'bay');
   const midHouse = hangLen > 0 && !bayMid && xa - hangEnd > 3;
-  const midTop = midHouse ? Math.max(deckZ(hangEnd), deckZ(xa)) + lvlH : 0, wMid = midHouse ? Math.min(wh, wAt(hangEnd) * (mono ? 0.94 : 0.62)) : 0;
+  const midTop = midHouse ? Math.max(deckZ(hangEnd), deckZ(xa)) + lvlH * (LK.house ? 2 : 1) : 0, wMid = midHouse ? Math.min(wh, wAt(hangEnd) * (mono ? 0.94 : 0.62)) : 0;
   if (midHouse) {
     const yb = Math.min(deckZ(hangEnd), deckZ(xa)) - 0.3, lm = (wMid * 0.1) / (h1 + 0.3);
     ship.add(mesh(tower([{ y: yb, x0: hangEnd + 0.3, x1: xa + 0.3, hz: wMid, c: 0.3 }, { y: midTop, x0: hangEnd + 0.3, x1: xa + 0.3, hz: wMid - lm * (midTop - yb), c: 0.3 }]), M.sup));
     ship.add(mesh(new THREE.BoxGeometry(xa - hangEnd, 0.04, (wMid - lm * (midTop - yb)) * 1.9).translate((xa + hangEnd) / 2 + 0.3, midTop + 0.01, 0), M.deckDark));
   }
   const midDz = (x) => (midHouse && x > hangEnd - 1 && x < xa + 1 ? midTop - deckZ(x) : 0);
+  // funnel(s) behind the mast: one large gas-turbine casing, two on destroyers (side by side, or spaced apart with the
+  // after one on the midships house when the class look says so)
+  if (!small) {
+    const fx1 = mastAft - 0.8, n = cls >= 4 ? 2 : 1, fw = roofW * (cls >= 4 ? 0.4 : 0.46), fh = THREE.MathUtils.clamp(L * 0.04, 2.5, 7);
+    let fl = THREE.MathUtils.clamp(dhLen * (n === 2 ? 0.16 : 0.24), 3, 10);
+    const gap = LK.funnelGap ? LK.funnelGap * L : 1.2;
+    const room = fx1 - (xa + 1);
+    if (!LK.funnelGap && n * fl + (n - 1) * 1.2 > room) fl = Math.max(2.4, (room - (n - 1) * 1.2) / n);
+    if (LK.funnelGap) fl = Math.min(fl, 7);
+    for (let i = 0; i < n; i++) {
+      const fc = fx1 - fl / 2 - i * (fl + gap), onHouse = fc - fl / 2 > xa - 0.5, y0 = onHouse ? roof - 0.05 : midHouse && fc > hangEnd ? midTop - 0.05 : deckZ(fc);
+      const f = funnel(M, fl, onHouse ? fw : Math.min(fw, wMid * 0.75 || fw), fh * (i ? 0.92 : 1) + (onHouse ? 0 : roof - y0) * 0.55); f.position.set(fc, y0, 0); ship.add(f);
+    }
+  }
+
   // flight deck / aft deck item
   if (af === 'heli' || af === 'helideck' || af === 'uav') {
     const fw = wAt(x0 + aftLen / 2) * 2 * 0.98;
@@ -290,7 +314,7 @@ export function buildShip(d, r, M) {
   if (d.eq.BR && d.eq.BR !== 'none') { const o = equip(d.eq.BR, M, anim, wh); if (o) { o.position.set(brFront - (cls === 0 ? 1.2 : 1.9), brTop, 0); ship.add(o); } }
   // midships
   let mx = xa - 1;
-  ['M1', 'M2'].forEach((k) => {
+  midKeys.forEach((k) => {
     const id = d.eq[k]; if (!id || id === 'none') return;
     const it = ITEMS[id], len = Math.max(it.len, 3);
     const xs = mx - len / 2, xc = xs + (off[k] || 0); mx -= len + 1.5;

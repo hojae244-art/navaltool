@@ -555,7 +555,8 @@ function showTypeNote(K) {
 }
 function rebuildSub(K) {
   const s = subCompute(d, K.v.ref); lastSub = s; lastR = null;
-  placeShip(Object.assign({}, s, { h: { T: s.T } }));
+  // shown on the surface a little higher than the published draught, so that the casing and the tail read clearly
+  placeShip(Object.assign({}, s, { h: { T: Math.min(s.T, 0.6 * d.B) } }));
   const st = (v, l, hl) => `<div class="stat${hl ? ' hl' : ''}"><b>${v}</b><span>${l}</span></div>`;
   let h = '<div class="grid kpis">' + st(f(s.sub) + ' t', CT.subm, true) + st(f(s.surf) + ' t', CT.surf) + st(f(d.L, 1) + ' m', CT.len) + st(f(d.B, 1) + ' m', CT.dia) + st(f(d.vmax) + ' ' + CT.kn, CT.vs) + st(f(s.P, 1) + ' MW', CT.pw) + '</div>';
   h += `<p class="hint" style="margin-top:8px">L/D ${f(s.LD, 1)} · ${CT.ff} ${f(s.k, 3)} · ${CT.cf} ${f(s.Cf * 1000, 2)}×10⁻³ · ${ko ? '젖은 면적' : 'wetted area'} ${f(s.S)} m²</p>`;

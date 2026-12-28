@@ -24,13 +24,17 @@ export const CLASSES = {
       sejong: {
         ko: '세종대왕급 닮은꼴', en: 'Sejong the Great-like', type: 'combatant',
         ref: { full: 10000, std: 7650, L: 166, B: 21.4, T: 6.25, note: { ko: '1차분 기준. 기준 배수량 7,650 t, 만재 10,000 t', en: 'Batch I. 7,650 t standard, 10,000 t full load' }, src: 'https://en.wikipedia.org/wiki/Sejong_the_Great-class_destroyer' },
-        d: { hull: 'mono', L: 162, B: 21.4, D: 14, vmax: 30, vcr: 18, range: 5500, prop: 'cogag', paint: 'blue', num: '991',
+        // long continuous superstructure from the bridge back to the hangar, funnels spaced apart, one wide hangar
+        look: { house: 0.3, funnelGap: 0.035, levels: 4 },
+        d: { hull: 'mono', L: 162, B: 21.4, D: 14, vmax: 30, vcr: 18, range: 5500, prop: 'cogag', paint: 'blue', num: '991', form: { flare: 0.3, sheer: 0.2, rake: 1.3 },
           eq: { A: 'gun127', B: 'vls48', BR: 'ciws', M: 'spy', M1: 'ssm8', M2: 'vls80', SD: ['rhib', 'tt3', 'decoy'], H: 'ram', AF: 'heli', SN: 'sonarHT' } }
       },
       burke: {
         ko: '알레이버크급 닮은꼴', en: 'Arleigh Burke-like', type: 'combatant',
         ref: { full: 9700, L: 155.3, B: 20, T: 9.4, note: { ko: 'Flight IIA 기준, 만재 9,700 t. 흘수는 소나 돔까지', en: 'Flight IIA, 9,700 t full load. Draught to the sonar dome' }, src: 'https://en.wikipedia.org/wiki/Arleigh_Burke-class_destroyer' },
-        d: { hull: 'mono', L: 152, B: 20, D: 13.2, vmax: 31, vcr: 20, range: 4400, prop: 'cogag', paint: 'haze', num: '79',
+        // wide flaring bow, aft launcher between two outboard hangars, funnels well apart
+        look: { split: true, house: 0.17, funnelGap: 0.13, aftUp: true },
+        d: { hull: 'mono', L: 152, B: 20, D: 13.2, vmax: 31, vcr: 20, range: 4400, prop: 'cogag', paint: 'haze', num: '79', form: { flare: 0.5, sheer: 0.4, rake: 1.8 },
           eq: { A: 'gun127', B: 'vls32', BR: 'none', M: 'spy', M2: 'vls64', SD: ['rhib', 'tt3', 'decoy'], H: 'ciws', AF: 'heli', SN: 'sonarHT' } }
       }
     }
@@ -41,7 +45,7 @@ export const CLASSES = {
       daegu: {
         ko: '대구급 닮은꼴', en: 'Daegu-like', type: 'combatant',
         ref: { full: 3600, light: 3100, L: 122, B: 14, T: 4, note: { ko: '경하 3,100 t, 만재 3,600 t', en: '3,100 t light, 3,600 t full load' }, src: 'https://en.wikipedia.org/wiki/Daegu-class_frigate' },
-        d: { hull: 'mono', L: 120, B: 14.2, D: 9.6, vmax: 30, vcr: 16, range: 4500, prop: 'iep', paint: 'haze', num: '818',
+        d: { hull: 'mono', L: 120, B: 14.2, D: 9.6, vmax: 30, vcr: 16, range: 4500, prop: 'iep', paint: 'haze', num: '818', form: { flare: 0.16, sheer: 0.12, rake: 0.9 },
           eq: { A: 'gun127', B: 'vls16', BR: 'eoir', M: 'radar2d', M1: 'ssm8', SD: ['rhib', 'tt3', 'decoy'], H: 'ram', AF: 'heli', SN: 'sonarHT' } }
       }
     }
@@ -102,7 +106,7 @@ export const CLASSES = {
         ko: '아이오와급 닮은꼴', en: 'Iowa-like', type: 'bb',
         ref: { full: 58460, std: 48590, L: 270.4, Lwl: 262.1, B: 33, T: 11.3, note: { ko: '완공 때 기준 47,825 LT, 만재 57,540 LT(58,460 t)', en: '47,825 long tons standard as built, 57,540 long tons (58,460 t) full load' }, src: 'https://en.wikipedia.org/wiki/Iowa-class_battleship' },
         look: { style: 'iowa', turrets: [0.71, 0.635, 0.25], funnels: [0.5, 0.42], sec: 10 },
-        d: { hull: 'mono', L: 264, B: 33, D: 18, vmax: 33, vcr: 15, range: 15000, prop: 'steam', paint: 'blue', num: '61', eq: {}, form: { Cp: 0.6, Cm: 0.94, lcb: -1, sheer: 0.32, flare: 0.45, rake: 1.6, fore: 0.16 } },
+        d: { hull: 'mono', L: 264, B: 33, D: 18, vmax: 33, vcr: 15, range: 15000, prop: 'steam', paint: 'blue', num: '61', eq: {}, form: { Cp: 0.6, Cm: 0.94, lcb: -1, sheer: 0.3, flare: 0.4, rake: 1.6, fore: 0.18, wT: 0.3, tT: 0 } },
         extra: (d) => bbExtra(d, { turret: 1700, nTur: 3, sec: 10 * 80, aa: 350,
           arm: { cit: 0.52, hb: 9.6, tb: 0.23, td: 0.2, nb: 3, db: 12.6, hbb: 9, tbb: 0.34, ct: 500 } })
       },
@@ -110,7 +114,7 @@ export const CLASSES = {
         ko: '야마토급 닮은꼴', en: 'Yamato-like', type: 'bb',
         ref: { full: 72809, std: 65000, L: 263, Lwl: 256, B: 38.9, T: 10.4, note: { ko: '설계 기준 65,000 t, 만재 72,809 t', en: '65,000 t standard design, 72,809 t full load' }, src: 'https://en.wikipedia.org/wiki/Yamato-class_battleship' },
         look: { style: 'yamato', turrets: [0.7, 0.625, 0.27], funnels: [0.47], sec: 4 },
-        d: { hull: 'mono', L: 256, B: 38.9, D: 18.5, vmax: 27, vcr: 16, range: 7200, prop: 'steam', paint: 'dark', num: '', eq: {}, form: { Cp: 0.6, Cm: 0.94, lcb: -1, sheer: 0.36, flare: 0.5, rake: 1.8, fore: 0.18 } },
+        d: { hull: 'mono', L: 256, B: 38.9, D: 18.5, vmax: 27, vcr: 16, range: 7200, prop: 'steam', paint: 'dark', num: '', eq: {}, form: { Cp: 0.62, Cm: 0.94, lcb: -0.5, sheer: 0.42, flare: 0.55, rake: 2.0, fore: 0.14, wT: 0.34, tT: 0 } },
         extra: (d) => bbExtra(d, { turret: 2510, nTur: 3, sec: 4 * 180, aa: 450,
           arm: { cit: 0.54, hb: 11, tb: 0.3, td: 0.215, nb: 3, db: 14.7, hbb: 10, tbb: 0.56, ct: 900 } })
       }
@@ -173,17 +177,18 @@ export function refreshExtra(d) {
 // volume × sea water density (free-flooding spaces ignored); surfaced displacement uses a reserve buoyancy of 11.7%,
 // the share the published Batch I figures give (3,750 / 3,358 t). Resistance submerged: flat-plate friction (ITTC 1957)
 // with a form factor for streamlined bodies (Hoerner), plus 30% for the sail and fins. No surface-ship formulas.
-// Dm here is the pressure-hull diameter: about 0.9 of the published beam, which also covers the casing and fittings
+// Dm here is the pressure-hull diameter: SUB_K of the published beam (the beam also covers the casing and fittings)
+export const SUB_K = 0.865;
 export function subProfile(L, Dm) {
-  const xn = 0.13 * L, xt = 0.34 * L; // nose length, tail length
+  const xn = 0.13 * L, xt = 0.27 * L; // nose length, tail length
   return (x) => {
     if (x > L - xn) { const u = (x - (L - xn)) / xn; return (Dm / 2) * Math.sqrt(Math.max(0, 1 - u * u)); }
-    if (x < xt) { const u = 1 - x / xt; return (Dm / 2) * Math.max(0.04, 1 - Math.pow(u, 1.6)); }
+    if (x < xt) { const u = 1 - x / xt; return (Dm / 2) * Math.max(0.05, 1 - Math.pow(u, 1.45)); }
     return Dm / 2;
   };
 }
 export function subCompute(d, ref) {
-  const L = d.L, Dm = 0.9 * d.B, R = subProfile(L, Dm), n = 240;
+  const L = d.L, Dm = SUB_K * d.B, R = subProfile(L, Dm), n = 240;
   let V = 0, S = 0;
   for (let i = 0; i < n; i++) {
     const x0 = (i / n) * L, x1 = ((i + 1) / n) * L, r0 = R(x0), r1 = R(x1);
