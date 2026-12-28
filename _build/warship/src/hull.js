@@ -167,32 +167,35 @@ export function solveDraught(parts, disp, Dmax) {
 // ---------- mesh ----------
 function colorAt(z, T, paint) {
   if (z < T - 0.02) return paint.anti;
-  if (z < T + 0.35) return paint.boot;
+  if (z < T + paint.bt) return paint.boot;
   return paint.hull;
 }
 export function hullMesh(parts, T, paint, mats) {
   const g = new THREE.Group();
-  const cHull = new THREE.Color(paint.hull), cBoot = new THREE.Color('#1d2024'), cAnti = new THREE.Color('#6e2a22');
-  const pc = { hull: cHull, boot: cBoot, anti: cAnti };
+  const cHull = new THREE.Color(paint.hull), cBoot = new THREE.Color('#1d2024'), cAnti = new THREE.Color('#7a2b23');
+  // boot topping: a black band above the waterline that grows with ship size
+  const pc = { hull: cHull, boot: cBoot, anti: cAnti, bt: THREE.MathUtils.clamp(0.25 + parts[0].L * 0.004, 0.35, 0.95) };
   for (const p of parts) {
-    const nx = 96, nr = 30;
+    const nu = 30, nr = nu + 4;
     const pos = [], col = [], idx = [];
+    // uniform rows from keel to deck plus a doubled row at each colour edge, so the boot topping and the red bottom have crisp edges
     const ring = (i) => {
       const u = i / nx, x = u * p.L, k = p.keel(u), dh = p.deckH(u);
-      const pts = [];
-      for (let j = 0; j <= nr; j++) {
-        const tt = j / nr, z = k + (dh - k) * tt;
-        pts.push([x, p.hb(x, Math.min(dh, z)), z]);
-      }
-      return pts;
+      const rows = [];
+      for (let j = 0; j <= nu; j++) { const z = k + (dh - k) * (j / nu); rows.push({ z, c: colorAt(p.z0 + z, T, pc), o: 1 }); }
+      const cl = (z) => Math.min(dh, Math.max(k, z - p.z0));
+      rows.push({ z: cl(T - 0.02), c: pc.anti, o: 0 }, { z: cl(T - 0.02), c: pc.boot, o: 2 }, { z: cl(T + pc.bt), c: pc.boot, o: 0 }, { z: cl(T + pc.bt), c: pc.hull, o: 2 });
+      rows.sort((a, b) => a.z - b.z || a.o - b.o);
+      return rows.map(({ z, c }) => [x, p.hb(x, Math.min(dh, z)), z, c]);
     };
+    const nx = 96;
     const rings = []; for (let i = 0; i <= nx; i++) rings.push(ring(i));
     // vertices: starboard ring (j=0..nr), then port ring mirrored
     const stride = (nr + 1) * 2;
     rings.forEach((pts) => {
-      for (const side of [1, -1]) for (const [x, y, z] of pts) {
+      for (const side of [1, -1]) for (const [x, y, z, c] of pts) {
         pos.push(p.x0 + x, p.z0 + z, p.y0 + side * y);
-        const c = colorAt(p.z0 + z, T, pc); col.push(c.r, c.g, c.b);
+        col.push(c.r, c.g, c.b);
       }
     });
     for (let i = 0; i < nx; i++) for (let s = 0; s < 2; s++) for (let j = 0; j < nr; j++) {
@@ -206,7 +209,7 @@ export function hullMesh(parts, T, paint, mats) {
     const m = new THREE.Mesh(geo, mats.hull); m.castShadow = true; m.receiveShadow = true; g.add(m);
     // transom
     const tp = rings[0], tpos = [], tcol = [], tidx = [];
-    tp.forEach(([x, y, z]) => { for (const side of [1, -1]) { tpos.push(p.x0, p.z0 + z, p.y0 + side * y); const c = colorAt(p.z0 + z, T, pc); tcol.push(c.r, c.g, c.b); } });
+    tp.forEach(([x, y, z, c]) => { for (const side of [1, -1]) { tpos.push(p.x0, p.z0 + z, p.y0 + side * y); tcol.push(c.r, c.g, c.b); } });
     for (let j = 0; j < nr; j++) { const a = j * 2, b = a + 1, c = a + 2, d = a + 3; tidx.push(a, c, b, b, c, d); }
     const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.Float32BufferAttribute(tpos, 3)); tg.setAttribute('color', new THREE.Float32BufferAttribute(tcol, 3)); tg.setIndex(tidx); tg.computeVertexNormals();
     const tm = new THREE.Mesh(tg, mats.hull); tm.castShadow = true; g.add(tm);

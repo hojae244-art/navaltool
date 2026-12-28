@@ -293,8 +293,31 @@ function placeShip(r) {
   shipObj = buildShip(d, r, mats);
   S3.setShip(shipObj, { L: d.L, B: d.B, D: d.D, T: r.h.T });
   if (selSlot) markSel();
+  renderFx();
   return shipObj;
 }
+// short scenes on the ship: helicopter or drone take-off and landing, gun firing, missile launch, boat launch
+const FXT = ko
+  ? { title: '체험', heliUp: '헬기 이함', heliDown: '헬기 착함', droneUp: '드론 이륙', droneDown: '드론 착륙', gun: '함포 사격', vls: '미사일 발사', boat: '단정 진수', reset: '처음으로' }
+  : { title: 'Try it', heliUp: 'Helicopter take-off', heliDown: 'Land helicopter', droneUp: 'Drone take-off', droneDown: 'Land drone', gun: 'Fire gun', vls: 'Launch missile', boat: 'Launch boat', reset: 'Reset' };
+const fxBar = $('fxBar');
+function renderFx() {
+  if (!fxBar || !S3) return;
+  const a = S3.fxAvail(), f = S3.fx, b = [];
+  if (a.heli) b.push(['heli', a.drone ? (f.air ? FXT.droneDown : FXT.droneUp) : f.air ? FXT.heliDown : FXT.heliUp]);
+  if (a.gun) b.push(['gun', FXT.gun]);
+  if (a.vls) b.push(['vls', FXT.vls]);
+  if (a.boat) b.push(['boat', FXT.boat, f.boatOut]);
+  if (!b.length) { fxBar.hidden = true; fxBar.innerHTML = ''; return; }
+  b.push(['reset', FXT.reset]);
+  fxBar.hidden = false;
+  fxBar.innerHTML = `<span>${FXT.title}</span>` + b.map(([k, t, off]) => `<button type="button" data-fx="${k}"${off ? ' disabled' : ''}>${t}</button>`).join('');
+}
+if (fxBar) fxBar.addEventListener('click', (e) => {
+  const bt = e.target.closest('[data-fx]'); if (!bt || !S3) return;
+  S3.play(bt.dataset.fx); renderFx();
+  if (window.ntTrack) window.ntTrack('wb_fx_' + bt.dataset.fx);
+});
 function layoutCheck(r, ship) {
   r.checks = r.checks.filter((c) => c.id !== 'layout');
   if (!ship) return;

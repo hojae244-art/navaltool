@@ -74,6 +74,25 @@ export function buildShip(d, r, M) {
     geo.rotateX(Math.PI / 2); geo.translate(0, D, 0);
     ship.add(mesh(geo, M.sup));
   }
+  // guard rails along both deck edges: top and middle rail with a stanchion every 1.5 m (thin lines read well at any zoom)
+  if (L >= 14 && !d.crewless) {
+    const rp = [], rh = small ? 0.75 : 1.0, xEnd = mono ? main.stemX(D * 0.98) - 0.6 : L * (d.hull === 'cat' ? 0.95 : 0.84), xBeg = 0.25;
+    const n = Math.max(12, Math.round((xEnd - xBeg) / 1.5));
+    for (const s of [1, -1]) {
+      let prev = null;
+      for (let i = 0; i <= n; i++) {
+        const x = xBeg + ((xEnd - xBeg) * i) / n, y0 = deckZ(x), z = s * Math.max(0.2, deckW(x) - 0.12);
+        const cur = [x, y0, z];
+        rp.push(x, y0, z, x, y0 + rh, z);
+        if (prev) for (const k of [rh, rh * 0.5]) rp.push(prev[0], prev[1] + k, prev[2], x, y0 + k, z);
+        prev = cur;
+      }
+      // across the transom
+      if (s === 1) { const y0 = deckZ(xBeg), z = Math.max(0.2, deckW(xBeg) - 0.12); for (const k of [rh, rh * 0.5]) rp.push(xBeg, y0 + k, z, xBeg, y0 + k, -z); }
+    }
+    const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(rp, 3));
+    const rails = new THREE.LineSegments(rg, M.rail); ship.add(rails);
+  }
   const at = (obj, x, y = 0, dz = 0) => { obj.position.set(x, deckZ(x) + dz, y); ship.add(obj); return obj; };
   // movable deck items: the user can drag them along the deck; off[slot] is the shift in metres from the standard spot
   const off = d.off || {}, placed = [];
@@ -255,6 +274,7 @@ export function buildShip(d, r, M) {
     for (const s of [-1, 1]) {
       const wz = wallAt(yb + oh / 2);
       const b = rhib(M, Lb); b.position.set(xr, yb + Lb * 0.12, s * (wz + bb * 0.45)); ship.add(b);
+      b.userData.fx = { kind: 'boat', side: s, len: Lb, out: bb * 2.4 };
       const op = mesh(new THREE.PlaneGeometry(Lb * 1.18, oh), M.door, xr, yb + oh / 2 - 0.2, s * (wz + 0.03)); op.castShadow = false;
       op.rotation.y = s > 0 ? 0 : Math.PI; op.rotateX(-Math.atan(lean)); ship.add(op);
       const ya = yb + oh - 0.1;
@@ -322,7 +342,10 @@ export function buildShip(d, r, M) {
     const m = new THREE.Mesh(new THREE.BoxGeometry(sz.x + 0.4, sz.y + 0.4, sz.z + 0.4), new THREE.MeshBasicMaterial({ color: 0xff3b30, transparent: true, opacity: 0.32, depthWrite: false }));
     m.position.copy(c); m.userData.slot = it.slot; m.userData.warn = true; ship.add(m);
   });
-  ship.userData = { anim, mastTop, xa, xb, length: L, items: items.map(({ objs, ...rest }) => rest), conflicts: conflicts.map((it) => ({ slot: it.slot, bad: it.bad })), deckZ };
+  // things the viewer can animate: helicopter or drone, guns, launchers, boats
+  const fx = [];
+  ship.traverse((o) => { if (o.userData && o.userData.fx) fx.push(Object.assign({ o, home: o.position.clone(), rot: o.rotation.y }, o.userData.fx)); });
+  ship.userData = { fx, anim, mastTop, xa, xb, length: L, items: items.map(({ objs, ...rest }) => rest), conflicts: conflicts.map((it) => ({ slot: it.slot, bad: it.bad })), deckZ };
   return ship;
 }
 
@@ -355,7 +378,7 @@ export function makeMaterials(paintKey, PAINTS, envMap) {
   return {
     paint,
     hull: std({ vertexColors: true, color: '#ffffff' }),
-    deck: std({ color: paint.deck, roughness: 0.85, metalness: 0.05, side: THREE.DoubleSide }),
+    deck: std({ color: new THREE.Color(paint.deck).multiplyScalar(0.78), roughness: 0.9, metalness: 0.02, side: THREE.DoubleSide }),
     deckDark: std({ color: '#3a3f44', roughness: 0.8 }),
     hatch: std({ color: '#5d656c', roughness: 0.7 }),
     sup: std({ color: new THREE.Color(paint.hull).offsetHSL(0, -0.02, 0.03) }),
@@ -365,6 +388,7 @@ export function makeMaterials(paintKey, PAINTS, envMap) {
     win: new THREE.MeshStandardMaterial({ color: '#22313f', roughness: 0.12, metalness: 0.55, envMapIntensity: 1.5 }),
     panel: std({ color: '#2b3036', roughness: 0.5, metalness: 0.3, side: THREE.DoubleSide }),
     white: std({ color: '#e9ebe8', roughness: 0.5, metalness: 0.05 }),
+    rail: new THREE.LineBasicMaterial({ color: '#c3c9ce', transparent: true, opacity: 0.85 }),
     black: std({ color: '#1a1c1e', roughness: 0.7, metalness: 0.1 }),
     door: std({ color: '#4c5359', roughness: 0.7 }),
     canister: std({ color: '#7b8389', roughness: 0.55 }),

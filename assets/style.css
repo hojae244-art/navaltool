@@ -1156,6 +1156,15 @@ main span.f{overflow-wrap:anywhere}
 .wb-sel{position:absolute;right:12px;top:52px;z-index:3;background:rgba(11,37,69,.82);color:#fff;border-radius:12px;padding:7px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;backdrop-filter:blur(6px);max-width:94%}
 .wb-sel b{font-size:.84rem;text-align:center}.wb-sel span{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
 .wb-sel[hidden],.wb-chalbar[hidden]{display:none}
+.wb-fx{position:absolute;left:12px;bottom:78px;z-index:2;display:flex;align-items:center;gap:6px;max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none;padding:5px;background:rgba(11,37,69,.42);backdrop-filter:blur(6px);border-radius:12px}
+.wb-fx::-webkit-scrollbar{display:none}
+.wb-fx span{color:#cfe0ee;font-size:.74rem;font-weight:700;padding:0 4px 0 6px;white-space:nowrap}
+.wb-view .wb-fx button{white-space:nowrap;background:rgba(255,255,255,.92);color:#0b2545;border-color:rgba(255,255,255,.6);font-weight:700}
+.wb-view .wb-fx button:hover{background:#fff}
+.wb-view .wb-fx button:disabled{opacity:.45;cursor:default}
+.wb-view .wb-fx button[data-fx=reset]{background:rgba(11,37,69,.62);color:#fff;border-color:rgba(255,255,255,.25)}
+.wb-fx[hidden],.wb-view.photo .wb-fx{display:none}
+@media (max-width:900px){.wb-fx{left:8px;bottom:62px;max-width:calc(100% - 16px);padding:4px}.wb-fx span{display:none}}
 .wb-dragtip{margin:0 0 8px}
 @media (max-width:900px){.wb-chalbar{top:44px;left:8px}.wb-sel{top:auto;bottom:8px;right:8px;left:8px}}
 .nt-hist{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
