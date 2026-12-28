@@ -86,7 +86,7 @@ export const CLASSES = {
         ko: '와스프급 닮은꼴', en: 'Wasp-like', type: 'lhd',
         ref: { full: 41150, L: 257, B: 31.8, Bfd: 42.7, T: 8.1, note: { ko: '만재 40,500 LT(41,150 t), 비행갑판 폭 약 42.7 m', en: '40,500 long tons (41,150 t) full load, flight deck about 42.7 m wide' }, src: 'https://en.wikipedia.org/wiki/Wasp-class_amphibious_assault_ship' },
         look: { island: 0.5, islandL: 0.14, spots: 9, elev: [['p', 0.48], ['s', 0.3]], funnels: 2, deck: 42.7, jets: true },
-        d: { hull: 'mono', L: 250, B: 31.8, D: 23, vmax: 22, vcr: 18, range: 9500, prop: 'steam', paint: 'haze', num: '1', eq: {}, kStruct: 0.72, form: { Cp: 0.66, Cm: 0.94, lcb: -1.5, cwp: 0.82, wT: 0.9, sheer: 0.03, flare: 0.25, rake: 0.6 } },
+        d: { hull: 'mono', L: 250, B: 31.8, D: 23, vmax: 22, vcr: 18, range: 9500, prop: 'steam', paint: 'haze', num: '1', eq: {}, kStruct: 0.86, form: { Cp: 0.66, Cm: 0.94, lcb: -1.5, cwp: 0.82, wT: 0.9, sheer: 0.03, flare: 0.25, rake: 0.6 } },
         kit: lhdKit('mix', 2500, 1690),
         extra: (d) => lhdExtra(d, 42.7)
       }
@@ -184,7 +184,9 @@ function lhdExtra(d, Bfd) {
     { id: 'well', ko: '웰 독·차량 갑판 구조', en: 'Well deck and vehicle deck structure', w: Math.round(0.012 * d.L * d.B * d.D), z: 0.3 * d.D },
     { id: 'air', ko: `항공기 약 ${nAir}대`, en: `About ${nAir} aircraft`, w: airW, z: d.D + 1 },
     { id: 'cargo', ko: '상륙군 차량·장비·보급', en: 'Landing force vehicles, kit and stores', w: cargo, z: 0.35 * d.D, dw: true },
-    { id: 'troops', ko: `상륙군 약 ${troops}명`, en: `About ${troops} embarked troops`, w: Math.round(troops * 0.25), z: 0.55 * d.D, crew: troops, dw: true }
+    // berths for the full landing force are built in whether or not the troops are aboard; the troops, their kit and stores are deadweight
+    { id: 'berths', ko: `상륙군 거주 구역 (${K.troops}명분)`, en: `Troop berths (${K.troops})`, w: Math.round(K.troops * 1.3), z: 0.55 * d.D },
+    { id: 'troops', ko: `상륙군 약 ${troops}명`, en: `About ${troops} embarked troops`, w: Math.round(troops * 0.35), z: 0.55 * d.D, dw: true }
   ];
 }
 function bbExtra(d, o) {
