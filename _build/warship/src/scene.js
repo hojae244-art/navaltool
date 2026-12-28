@@ -53,7 +53,9 @@ export function createScene(host, root) {
   // soft fill from the side away from the sun so shaded faces keep their grey instead of going black
   const fill = new THREE.DirectionalLight(0xd6e4f2, 0.9); scene.add(fill, fill.target);
 
-  const holder = new THREE.Group(); scene.add(holder);
+  // course: turns the ship and its wake together; holder: rolls, pitches and heels the ship
+  const course = new THREE.Group(); scene.add(course);
+  const holder = new THREE.Group(); course.add(holder);
   const fx = createFX(scene);
   let ship = null, L = 100, T = 4, D = 10;
 
@@ -79,9 +81,9 @@ export function createScene(host, root) {
   }
   const wakeMat = new THREE.MeshBasicMaterial({ map: foamTex('wake'), transparent: true, depthWrite: false, opacity: 0, blending: THREE.AdditiveBlending, toneMapped: false });
   const bowMat = new THREE.MeshBasicMaterial({ map: foamTex('bow'), transparent: true, depthWrite: false, opacity: 0, blending: THREE.AdditiveBlending, toneMapped: false });
-  const wake = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), wakeMat); wake.rotation.x = -Math.PI / 2; wake.position.y = 0.06; scene.add(wake);
+  const wake = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), wakeMat); wake.rotation.x = -Math.PI / 2; wake.position.y = 0.06; course.add(wake);
   const bowL = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), bowMat), bowR = bowL.clone();
-  [bowL, bowR].forEach((m) => { m.rotation.x = -Math.PI / 2; m.position.y = 0.07; scene.add(m); });
+  [bowL, bowR].forEach((m) => { m.rotation.x = -Math.PI / 2; m.position.y = 0.07; course.add(m); });
 
   const S = { elev: 38, azim: 42, sea: 2, speed: 0.5, quality: 'high', running: true };
   const sunV = new THREE.Vector3();
@@ -161,6 +163,8 @@ export function createScene(host, root) {
     resize();
   }
 
+  // sailing: steady heel (rad, + to starboard) and turn rate (rad/s, + to port)
+  const SL = { heel: 0, turn: 0, cur: 0 };
   // motion
   const timer = new THREE.Timer(); let t = 0, visible = true;
   new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(host);
@@ -176,7 +180,9 @@ export function createScene(host, root) {
     t += dt;
     water.material.uniforms.time.value += dt * (0.35 + S.sea * 0.12);
     const k = S.sea / 5, sizeF = Math.min(1, 40 / Math.max(10, L));
-    holder.rotation.x = Math.sin(t * 0.55) * 0.05 * k * (0.4 + sizeF) + Math.sin(t * 0.21) * 0.01 * k;
+    SL.cur += (SL.heel - SL.cur) * Math.min(1, dt * 0.9);
+    course.rotation.y += SL.turn * dt;
+    holder.rotation.x = Math.sin(t * 0.55) * 0.05 * k * (0.4 + sizeF) + Math.sin(t * 0.21) * 0.01 * k + SL.cur;
     holder.rotation.z = Math.sin(t * 0.43 + 1) * 0.02 * k * (0.3 + sizeF);
     holder.position.y = Math.sin(t * 0.5) * 0.25 * k * (0.5 + sizeF);
     const sp = S.speed;
@@ -200,6 +206,8 @@ export function createScene(host, root) {
   updateSun(); setSea(S.sea); resize(); frame();
   return {
     renderer, scene, camera, controls, setShip, view, snapshot, setQuality, setSea, setSpeed, tick: step,
+    sail(o = {}) { SL.heel = o.heel || 0; SL.turn = o.turn || 0; if (o.reset) { course.rotation.y = 0; SL.cur = 0; } },
+    get sailing() { return SL; },
     play: (n) => fx.play(n), fxAvail: () => fx.avail(), get fx() { return fx; },
     setSun(elev, azim) { S.elev = elev; if (azim != null) S.azim = azim; updateSun(); },
     autoRotate(on) { controls.autoRotate = on; },

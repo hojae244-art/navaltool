@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { mesh, cyl, tower, sweep, searchRadar, ciws, sam, helicopter, dome, whip, director, box, place, merged } from './kit.js';
-import { subProfile, SUB_K } from './classes.js';
+import { subProfile, SUB_K, kitOf, subPayload } from './classes.js';
 
 const clamp = THREE.MathUtils.clamp;
 
@@ -135,7 +135,7 @@ export function carrier(d, r, M, H, look) {
     // elevator outlines
     elev.forEach((e) => { const z0 = e.s === 's' ? zs - e.w : e.s === 'p' ? zp * 0.92 : -e.w / 2; const [a, bb] = P(e.x - e.l / 2, z0); c.strokeStyle = '#d7d9db'; c.lineWidth = 0.3 * k; c.strokeRect(a, bb, e.l * k, e.w * k); });
     // hull number at the bow
-    if (d.num) { c.save(); const [a, bb] = P(L * 0.93, zs * 0.12); c.translate(a, bb); c.rotate(Math.PI / 2); c.font = `900 ${Math.round(17 * k)}px Arial, sans-serif`; c.fillStyle = '#f2f2ee'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(d.num).slice(0, 3), 0, 0); c.restore(); }
+    if (d.num) { c.save(); const [a, bb] = P(L * 0.965, zs * 0.05); c.translate(a, bb); c.rotate(Math.PI / 2); c.font = `900 ${Math.round(11 * k)}px Arial, sans-serif`; c.fillStyle = '#f2f2ee'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(d.num).slice(0, 3), 0, 0); c.restore(); }
   });
   plate.g.children[0].material = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.88, metalness: 0.04 });
   ship.add(plate.g);
@@ -181,17 +181,19 @@ export function carrier(d, r, M, H, look) {
   const dm = dome(M, 1.1); dm.position.set(xi - il * 0.3, yd + ih * 0.85, iw * 0.25); isl.add(dm);
   isl.add(whip(M, 6, mx, yd + ih + mh * 0.75, 3.5), whip(M, 6, mx, yd + ih + mh * 0.75, -3.5));
   // air wing: jets parked bow-starboard and aft of the island, two on the bow catapults, an AEW aircraft and helicopters
-  const park = [];
-  for (let i = 0; i < 7; i++) park.push([L * (0.97 - i * 0.055), zs - 9, -2.3]);
-  for (let i = 0; i < 6; i++) park.push([L * (0.45 - i * 0.05), zs - 9, -2.3]);
-  for (let i = 0; i < 4; i++) park.push([L * (0.98 - i * 0.05), -zs * 0.5, 2.4]);
-  park.forEach(([x, z, ry]) => { if (Math.abs(x - xi) < il * 0.7 && z > 0) return; const j = jet(M); j.position.set(x, yd, z); j.rotation.y = ry; ship.add(j); });
+  // parked jets: about one on deck for every four of the air wing (the rest are below in the hangar)
+  const park = [], nDeck = Math.round(kitOf(d, 'air').n / 3.8);
+  for (let i = 0; i < 9; i++) park.push([L * (0.93 - i * 0.05), zs - 9, -2.3]);
+  for (let i = 0; i < 8; i++) park.push([L * (0.45 - i * 0.045), zs - 9, -2.3]);
+  for (let i = 0; i < 6; i++) park.push([L * (0.9 - i * 0.05), -zs * 0.5, 2.4]);
+  park.slice(0, nDeck).forEach(([x, z, ry]) => { if (Math.abs(x - xi) < il * 0.7 && z > 0) return; const j = jet(M); j.position.set(x, yd, z); j.rotation.y = ry; ship.add(j); });
   for (const z of [zs * 0.36, -zs * 0.24]) { const j = jet(M, true); j.position.set(L * 0.8, yd, z); ship.add(j); }
   const aw = awacs(M); aw.position.set(L * 0.66, yd, zs - 10); aw.rotation.y = -2.2; ship.add(aw);
   const he = helicopter(M); he.position.set(L * 0.18, yd, zs - 9); he.rotation.y = -1.6; ship.add(he);
   const he2 = helicopter(M); he2.position.set(L * 0.12, yd, zs - 9); he2.rotation.y = -1.6; he2.userData.fx = null; ship.add(he2);
   // self-defence: close-in guns and short-range missiles on sponsons at the corners
-  for (const [u, s, kind] of [[0.98, 1, 'c'], [0.95, -1, 's'], [0.03, 1, 's'], [0.05, -1, 'c']]) {
+  const dfn = kitOf(d, 'def').c > 2 ? [[0.6, 1, 'c'], [0.62, -1, 's'], [0.25, 1, 's'], [0.3, -1, 'c']] : [];
+  for (const [u, s, kind] of [[0.98, 1, 'c'], [0.95, -1, 's'], [0.03, 1, 's'], [0.05, -1, 'c'], ...dfn]) {
     const x = L * u, z = s * (Math.abs(s > 0 ? zs : zp) * (u > 0.5 ? 0.55 : 0.85) + 2);
     ship.add(mesh(new THREE.BoxGeometry(7, 1, 7), M.sup, x, yd - 4.5, z));
     const w = kind === 'c' ? ciws(M) : sam(M); w.position.set(x, yd - 4, z); ship.add(w);
@@ -253,7 +255,8 @@ export function lhd(d, r, M, H, look) {
   for (let i = 0; i < n; i++) {
     const x = L * (0.1 + (0.8 * (i + 0.5)) / n);
     let a;
-    if (look.jets && i % 3 === 1) a = vstol(M); else if (look.jets && i % 3 === 2) a = tiltrotor(M); else a = helicopter(M);
+    const ak = kitOf(d, 'air'), f = (i + 0.5) / n;
+    if (f < ak.j) a = vstol(M); else if (f < ak.j + ak.t) a = tiltrotor(M); else a = helicopter(M);
     if (i > 0 && a.userData.fx) a.userData.fx = null;
     a.position.set(x, yd, zc); a.rotation.y = Math.PI / 2 + 0.6; ship.add(a);
   }
@@ -353,7 +356,14 @@ export function battleship(d, r, M, H, look) {
     ship.add(mesh(cyl(0.35, 0.5, 20, 8), M.sup, xa + 3, y1 + 6 + 10, 0));
     ship.add(mesh(new THREE.BoxGeometry(0.3, 0.3, 8), M.sup, xa + 3, y1 + 22, 0));
     // ten twin 5-inch mounts, five per side, on the superstructure deck
-    for (const s of [1, -1]) for (let i = 0; i < 5; i++) { const x = L * (0.4 + i * 0.045), m = twinMount(M); m.scale.setScalar(1.35); m.position.set(x, i === 2 ? y1 + 3 : y1, s * (wsd - 2.2)); m.rotation.y = s * (i < 2 ? -0.9 : -1.2) * (i < 3 ? 1 : -1) * 0 + (s > 0 ? -Math.PI / 2.4 : Math.PI / 2.4); ship.add(m); }
+    const rk = kitOf(d, 'refit'), nm = rk && rk.mis ? 3 : 5;
+    if (rk && rk.mis) {
+      // armoured box launchers for cruise missiles beside the after funnel, Harpoon canisters, four close-in guns
+      for (const s of [1, -1]) for (let i = 0; i < 4; i++) { const b = mesh(new THREE.BoxGeometry(6.2, 2.2, 2.6), M.sup, L * (0.335 + (i % 2) * 0.03), y1 + 1.1 + (i > 1 ? 2.3 : 0), s * (wsd - 3.2)); ship.add(b); }
+      for (const s of [1, -1]) { const h = mesh(new THREE.BoxGeometry(5.2, 1.6, 2.4), M.canister, L * 0.47, y1 + 9.5, s * 3.3); h.rotation.z = 0.5; ship.add(h); }
+      for (const [u, s, dy] of [[0.6, 1, 10], [0.6, -1, 10], [0.37, 1, 6], [0.37, -1, 6]]) { const c = ciws(M); c.position.set(L * u, y1 + dy, s * 4.2); ship.add(c); }
+    }
+    for (const s of [1, -1]) for (let i = 0; i < nm; i++) { const x = L * (0.4 + i * 0.045) + (nm < 5 ? L * 0.09 : 0), m = twinMount(M); m.scale.setScalar(1.35); m.position.set(x, i === 2 ? y1 + 3 : y1, s * (wsd - 2.2)); m.rotation.y = s * (i < 2 ? -0.9 : -1.2) * (i < 3 ? 1 : -1) * 0 + (s > 0 ? -Math.PI / 2.4 : Math.PI / 2.4); ship.add(m); }
   } else {
     // Yamato-like: smooth pagoda tower with the big rangefinder, one large funnel raked aft, triple secondary turrets fore and aft
     const xt = L * 0.545, lv = [[0, 18, 14], [6, 14, 11.5], [12, 11, 9.5], [18, 9, 8], [24, 7.4, 6.8], [29, 6, 5.6], [33, 4.6, 4.4]];
@@ -382,6 +392,8 @@ export function battleship(d, r, M, H, look) {
     // triple secondary turrets: one ahead of the tower, one aft above the main turret
     const s1 = bigTurret(M, 155, 0.56); s1.position.set(L * 0.6, y1 + 1.2, 0); ship.add(s1); s1.userData.fx = null;
     const s2 = bigTurret(M, 155, 0.56); s2.position.set(L * 0.335, y1 + 1.2, 0); s2.rotation.y = Math.PI; ship.add(s2); s2.userData.fx = null;
+    const yk = kitOf(d, 'refit');
+    if (yk && yk.sec >= 4) for (const s of [1, -1]) { const w = bigTurret(M, 155, 0.5); w.position.set(L * 0.47, y1 + 0.6, s * (wsd - 4.5)); w.rotation.y = s > 0 ? -Math.PI / 2.2 : Math.PI / 2.2; w.userData.fx = null; ship.add(w); }
     // twin 12.7 cm AA mounts and the clusters of light AA along the sides
     // aircraft deck at the stern: two catapults, a crane and floatplanes
     for (const s of [1, -1]) { const cx = L * 0.06, ca = mesh(new THREE.BoxGeometry(19, 0.8, 1.1), M.metal, cx, deckZ(cx) + 1, s * deckW(cx) * 0.55); ca.rotation.y = s * 0.35; ship.add(ca); }
@@ -391,7 +403,9 @@ export function battleship(d, r, M, H, look) {
     for (const s of [1, -1]) for (let i = 0; i < 3; i++) { const m = twinMount(M); m.scale.setScalar(1.15); m.position.set(L * (0.44 + i * 0.04), y1, s * (wsd - 2.4)); m.rotation.y = s > 0 ? -Math.PI / 2.3 : Math.PI / 2.3; ship.add(m); }
   }
   // light anti-aircraft guns along the superstructure edges
-  for (const s of [1, -1]) for (let i = 0; i < 8; i++) { const a = aaMount(M); a.position.set(L * (0.36 + i * 0.03), ys + 3.05, s * (wsd - 0.9)); a.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2; ship.add(a); }
+  const rk2 = kitOf(d, 'refit'), nAA = rk2 && rk2.aa > 600 ? 16 : rk2 && rk2.mis ? 4 : 8;
+  for (const s of [1, -1]) for (let i = 0; i < nAA; i++) { const a = aaMount(M), row = i >= 8; a.position.set(L * (0.36 + (i % 8) * 0.03 + (row ? 0.015 : 0)), ys + 3.05 + (row ? 0 : 0), s * (wsd - 0.9 - (row ? 2.4 : 0))); a.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2; ship.add(a); }
+  if (rk2 && rk2.aa > 600) for (const s of [1, -1]) for (let i = 0; i < 10; i++) { const a = aaMount(M); a.position.set(L * (0.7 + i * 0.022), deckZ(L * (0.7 + i * 0.022)) + 0.1, s * (deckW(L * (0.7 + i * 0.022)) - 1.6)); ship.add(a); }
   // jack staff and stern flag staff
   ship.add(mesh(cyl(0.08, 0.1, 6, 6), M.metal, L * 0.995, deckZ(L * 0.99) + 3, 0), mesh(cyl(0.08, 0.1, 6, 6), M.metal, 1, deckZ(1) + 3, 0));
   ship.traverse((o) => { if (o.userData && o.userData.fx) fx.push(Object.assign({ o, home: o.position.clone(), rot: o.rotation.y }, o.userData.fx)); });
@@ -423,7 +437,8 @@ export function submarine(d, s, M, look) {
   for (const z of [1, -1]) { const c0 = 2.4, sp = 2.8; const th = mesh(new THREE.BoxGeometry(c0, 0.22, sp), M.subHull, xs + sl * 0.18, Dm + sh * 0.6, z * (sw + sp * 0.5)); ship.add(th); }
   for (const [dx, h, r] of [[0.28, 3.2, 0.22], [0.12, 2.4, 0.3], [-0.05, 2, 0.18], [-0.2, 1.5, 0.26]]) ship.add(mesh(cyl(r * 0.8, r, h, 8), M.subHull, xs + sl * dx, Dm + sh + h / 2, 0));
   // launch hatches abaft the sail (2 rows of 3)
-  for (let i = 0; i < 3; i++) for (const z of [-0.95, 0.95]) { const h = mesh(cyl(0.85, 0.85, 0.08, 18), M.hatch, xs - sl * 0.62 - i * 2.3, Dm + 0.16, z); h.castShadow = false; ship.add(h); }
+  const nv = subPayload(d).n;
+  for (let i = 0; i < Math.ceil(nv / 2); i++) for (const z of [-0.95, 0.95]) { const h = mesh(cyl(0.85, 0.85, 0.08, 18), M.hatch, xs - sl * 0.62 - i * 2.3, Dm + 0.16, z); h.castShadow = false; ship.add(h); }
   // cross-shaped tail: upper, lower and two side fins with control surfaces
   const xt = L * 0.05, fl = L * 0.08, rt = R(xt + fl * 0.3);
   for (const [ry, sp] of [[0, 3.1], [Math.PI / 2, 3.6], [Math.PI, 3.6], [-Math.PI / 2, 3.6]]) {
@@ -436,7 +451,7 @@ export function submarine(d, s, M, look) {
   const hold = new THREE.Group(); hold.position.set(-0.3, Dm / 2, 0); hold.rotation.z = Math.PI / 2; ship.add(hold);
   const spin = new THREE.Group(); hold.add(spin);
   spin.add(mesh(cyl(0.55, 0.05, 2.2, 14), M.bronze, 0, 1.0, 0));
-  for (let i = 0; i < 7; i++) { const b = mesh(new THREE.BoxGeometry(1.9, 0.1, 0.7).translate(1.15, 0, 0), M.bronze, 0, 0.3, 0); b.rotation.set(0.5, (i / 7) * Math.PI * 2, 0, 'YXZ'); spin.add(b); }
+  for (let i = 0; i < 7; i++) { const b = mesh(new THREE.BoxGeometry(1.3, 0.1, 0.6).translate(0.85, 0, 0), M.bronze, 0, 0.3, 0); b.rotation.set(0.5, (i / 7) * Math.PI * 2, 0, 'YXZ'); spin.add(b); }
   anim.push({ o: spin, s: 1.4 });
   // hull number on the sail
   ship.traverse((o) => { if (o.userData && o.userData.fx) fx.push(Object.assign({ o, home: o.position.clone(), rot: o.rotation.y }, o.userData.fx)); });
