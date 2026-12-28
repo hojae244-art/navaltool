@@ -17,11 +17,14 @@ export const ITEMS = {
   vls16: { en: 'Vertical launcher, 16 cells', ko: '수직 발사대 16셀', w: 45, kw: 40, crew: 2, len: 6, h: -1.5, kind: 'vls', cells: 16 },
   vls32: { en: 'Vertical launcher, 32 cells', ko: '수직 발사대 32셀', w: 90, kw: 70, crew: 3, len: 10, h: -1.5, kind: 'vls', cells: 32 },
   vls64: { en: 'Vertical launcher, 64 cells', ko: '수직 발사대 64셀', w: 180, kw: 120, crew: 4, len: 18, h: -1.5, kind: 'vls', cells: 64 },
+  vls48: { en: 'Vertical launcher, 48 cells', ko: '수직 발사대 48셀', w: 135, kw: 95, crew: 3, len: 14, h: -1.5, kind: 'vls', cells: 48 },
+  vls80: { en: 'Vertical launcher, 80 cells', ko: '수직 발사대 80셀', w: 225, kw: 150, crew: 5, len: 22, h: -1.5, kind: 'vls', cells: 80 },
   ssm4: { en: 'Anti-ship missiles, 4 canisters', ko: '대함 미사일 4발', w: 7, kw: 8, crew: 0, len: 6, h: 1.2, kind: 'ssm', n: 4 },
   ssm8: { en: 'Anti-ship missiles, 8 canisters', ko: '대함 미사일 8발', w: 14, kw: 12, crew: 1, len: 7, h: 1.2, kind: 'ssm', n: 8 },
   // sensors
   radar2d: { en: 'Rotating search radar', ko: '회전식 탐색 레이더', w: 4, kw: 60, crew: 2, len: 0, h: 1.2, kind: 'radar' },
   aesa: { en: 'Fixed 4-face AESA radar', ko: '고정식 4면 AESA 레이더', w: 28, kw: 650, crew: 6, len: 0, h: 2.5, kind: 'aesa' },
+  spy: { en: '4 radar faces on the deckhouse + tripod mast', ko: '상부구조 4면 레이더 + 삼각 마스트', w: 60, kw: 900, crew: 12, len: 0, h: 1.5, kind: 'spy' },
   navrad: { en: 'Navigation radar only', ko: '항해 레이더만', w: 0.4, kw: 4, crew: 0, len: 0, h: 0.6, kind: 'nav', small: true },
   eoir: { en: 'Electro-optical director', ko: '전자광학 추적 장비', w: 0.6, kw: 3, crew: 1, len: 1.5, h: 0.6, kind: 'eoir', small: true },
   sonarH: { en: 'Hull-mounted sonar', ko: '선체 고정 소나', w: 22, kw: 110, crew: 3, len: 0, h: 0, kind: 'sonar' },
@@ -40,11 +43,11 @@ export const ITEMS = {
 // slots: where each item may go. 'x' is the fraction of length, filled in per design by the layout.
 export const SLOTS = [
   { id: 'A', en: 'Fore deck (A)', ko: '앞갑판 (A)', opts: ['none', 'gun127', 'gun76', 'gun57', 'gun40', 'rws30', 'rws12', 'ram', 'vls16', 'vls32'] },
-  { id: 'B', en: 'Raised deck before bridge (B)', ko: '함교 앞 상갑판 (B)', opts: ['none', 'vls16', 'vls32', 'vls64', 'ciws', 'ram', 'gun40', 'rws30', 'ssm4', 'ssm8'] },
+  { id: 'B', en: 'Raised deck before bridge (B)', ko: '함교 앞 상갑판 (B)', opts: ['none', 'vls16', 'vls32', 'vls48', 'vls64', 'ciws', 'ram', 'gun40', 'rws30', 'ssm4', 'ssm8'] },
   { id: 'BR', en: 'Bridge roof', ko: '함교 지붕', opts: ['none', 'eoir', 'ciws', 'rws30', 'rws12'] },
-  { id: 'M', en: 'Mast', ko: '마스트', opts: ['navrad', 'radar2d', 'aesa'] },
+  { id: 'M', en: 'Mast', ko: '마스트', opts: ['navrad', 'radar2d', 'aesa', 'spy'] },
   { id: 'M1', en: 'Midships, forward', ko: '중앙부 앞', opts: ['none', 'ssm4', 'ssm8', 'vls16', 'vls32', 'ciws', 'ram', 'bay'] },
-  { id: 'M2', en: 'Midships, aft', ko: '중앙부 뒤', opts: ['none', 'ssm4', 'ssm8', 'vls16', 'vls32', 'ram', 'bay'] },
+  { id: 'M2', en: 'Midships, aft', ko: '중앙부 뒤', opts: ['none', 'ssm4', 'ssm8', 'vls16', 'vls32', 'vls64', 'vls80', 'ram', 'bay'] },
   { id: 'SD', en: 'Ship sides', ko: '선측', opts: ['none', 'rhib', 'tt3', 'decoy'], multi: true },
   { id: 'H', en: 'Hangar roof', ko: '격납고 지붕', opts: ['none', 'ciws', 'ram', 'gun40', 'rws30'] },
   { id: 'AF', en: 'Aft deck', ko: '뒷갑판', opts: ['none', 'heli', 'helideck', 'uav', 'bay', 'gun76', 'gun57', 'rws30', 'vls16'] },
@@ -57,7 +60,10 @@ export const PROP = {
   codag: { en: 'Diesel + gas turbine (CODAG)', ko: '디젤 + 가스터빈 (CODAG)', tPerMW: 9, sfc: 215, eta: 0.62 },
   cogag: { en: 'Gas turbines (COGAG)', ko: '가스터빈 (COGAG)', tPerMW: 7, sfc: 260, eta: 0.62 },
   iep: { en: 'Integrated electric', ko: '통합 전기 추진', tPerMW: 13, sfc: 210, eta: 0.6 },
-  jet: { en: 'Diesel + waterjets', ko: '디젤 + 워터제트', tPerMW: 10, sfc: 210, eta: 0.62 }
+  jet: { en: 'Diesel + waterjets', ko: '디젤 + 워터제트', tPerMW: 10, sfc: 210, eta: 0.62 },
+  // older and larger plants for the big classes: oil-fired steam turbines and naval nuclear (no fuel oil)
+  steam: { en: 'Steam turbines (oil-fired)', ko: '증기 터빈 (중유)', tPerMW: 22, sfc: 330, eta: 0.62 },
+  nuclear: { en: 'Nuclear steam turbines', ko: '원자력 증기 터빈', tPerMW: 55, sfc: 0, eta: 0.62 }
 };
 
 // hull form families: section shape and plan parameters (see hull.js)

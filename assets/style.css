@@ -1098,6 +1098,24 @@ main span.f{overflow-wrap:anywhere}
 @media (max-width:560px){.xls{padding:14px}.xls .xact{width:100%}.xls .xbtn{width:100%;text-align:center;box-sizing:border-box}}
 /* warship builder: hull lines, charts, sizing, challenges, drag */
 .wb-sub{font-size:.95rem;margin:16px 0 6px;color:var(--navy)}
+.wb-quick{margin:0 0 6px}
+.wb-qh{font-size:.86rem;font-weight:700;color:var(--navy);margin:12px 0 6px}
+.wb-quick>.wb-qh:first-child{margin-top:2px}
+.wb-qm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.wb-qm button{margin:0;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;text-align:left;padding:10px;background:#f4f7fb;color:var(--navy);border:1.5px solid #d9e3ee;border-radius:12px;min-height:64px;font-weight:600}
+.wb-qm button i{grid-row:1/3;font-style:normal;font-size:1.25rem;line-height:1;color:var(--sea-2);align-self:center}
+.wb-qm button b{font-size:.92rem}
+.wb-qm button span{font-size:.74rem;font-weight:500;color:var(--muted);line-height:1.3}
+.wb-qm button:hover{border-color:var(--sea)}
+.wb-qm button.on{background:var(--navy-3);border-color:var(--navy-3);color:#fff}
+.wb-qm button.on i,.wb-qm button.on span{color:#cfe0ee}
+.wb-qrow .chips{margin-top:0}
+.wb-quick .chips button small{font-weight:500;opacity:.8;margin-left:2px}
+.wb-qout{margin-top:12px}
+.wb-qres{background:#eef7f4;border:1px solid #cfe9e0;border-radius:12px;padding:10px 12px}
+.wb-qok{color:var(--ok);font-size:.95rem}
+.wb-qfacts{margin:4px 0 2px;font-weight:700;color:var(--navy);font-size:.9rem}
+.wb-qres .hint{margin:6px 0}
 .wb-lnhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
 .wb-lnhead .wb-sub{margin:0}.wb-lnhead button{margin:0;padding:5px 10px;font-size:.8rem}
 .wb-lines{display:flex;flex-direction:column;gap:8px}
@@ -1156,6 +1174,15 @@ main span.f{overflow-wrap:anywhere}
 .wb-sel{position:absolute;right:12px;top:52px;z-index:3;background:rgba(11,37,69,.82);color:#fff;border-radius:12px;padding:7px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;backdrop-filter:blur(6px);max-width:94%}
 .wb-sel b{font-size:.84rem;text-align:center}.wb-sel span{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
 .wb-sel[hidden],.wb-chalbar[hidden]{display:none}
+.wb-fx{position:absolute;left:12px;bottom:78px;z-index:2;display:flex;align-items:center;gap:6px;max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none;padding:5px;background:rgba(11,37,69,.42);backdrop-filter:blur(6px);border-radius:12px}
+.wb-fx::-webkit-scrollbar{display:none}
+.wb-fx span{color:#cfe0ee;font-size:.74rem;font-weight:700;padding:0 4px 0 6px;white-space:nowrap}
+.wb-view .wb-fx button{white-space:nowrap;background:rgba(255,255,255,.92);color:#0b2545;border-color:rgba(255,255,255,.6);font-weight:700}
+.wb-view .wb-fx button:hover{background:#fff}
+.wb-view .wb-fx button:disabled{opacity:.45;cursor:default}
+.wb-view .wb-fx button[data-fx=reset]{background:rgba(11,37,69,.62);color:#fff;border-color:rgba(255,255,255,.25)}
+.wb-fx[hidden],.wb-view.photo .wb-fx{display:none}
+@media (max-width:900px){.wb-fx{left:8px;bottom:62px;max-width:calc(100% - 16px);padding:4px}.wb-fx span{display:none}}
 .wb-dragtip{margin:0 0 8px}
 @media (max-width:900px){.wb-chalbar{top:44px;left:8px}.wb-sel{top:auto;bottom:8px;right:8px;left:8px}}
 .nt-hist{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
@@ -1567,3 +1594,21 @@ details.cs-stage>summary{flex-wrap:wrap}
 .cz-tiles .stat b small{font-weight:600;font-size:.78rem;color:var(--muted)}
 #czMore{margin:10px 0 0}
 #czNote{margin:8px 0 0}
+.wb-cm{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:520px){.wb-cm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wb-classes .chips{margin-top:0}
+.wb-cres{margin-top:10px;background:#f4f7fb;border-color:#d9e3ee}
+.wb-cwarn{margin:0 0 6px;font-weight:700;color:#8a5a00;font-size:.84rem}
+.wb-cnums{display:grid;gap:3px;font-size:.84rem;color:var(--navy)}
+.wb-cnums b{font-weight:700;margin-right:2px}
+.wb-cres a{color:var(--sea-2)}
+.wb-sail .stat small{display:block;font-size:.72rem;color:var(--muted);line-height:1.3;margin-top:2px}
+.wb-sail .stat small em{font-style:normal;font-weight:700}
+.wb-why{margin:4px 0 8px;padding-left:18px;font-size:.86rem;color:var(--navy)}
+.wb-why li{margin:3px 0}
+.wb-fixes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:6px 0 4px}
+.wb-fixes button{margin:0;text-align:left;padding:8px 10px;background:#f4f7fb;color:var(--navy);border:1.5px solid #d9e3ee;border-radius:12px;font-weight:600;display:grid;gap:2px}
+.wb-fixes button small{font-weight:500;font-size:.74rem;color:var(--muted)}
+.wb-fixes button:hover{border-color:var(--sea)}
+.wb-game{font-size:13px;color:var(--warn,#9a5b00);background:color-mix(in srgb,currentColor 8%,transparent);border-radius:6px;padding:6px 10px;margin:6px 0 10px}
+.wb-layers li{margin:6px 0}.wb-layers em{font-style:normal;font-variant-numeric:tabular-nums;margin-left:6px}.wb-layers .wb-off{opacity:.6}

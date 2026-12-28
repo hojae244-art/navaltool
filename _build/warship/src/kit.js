@@ -243,6 +243,7 @@ export function gun(M, cal, aft) {
   else if (cal < 70) pv.add(tube(br * 1.9, br * 1.9, bl * 0.55, bl * 0.12, M.metal));
   else pv.add(tube(br * 1.6, br * 1.6, bl * 0.07, bl * 0.2, M.metal));
   if (aft) g.rotation.y = Math.PI;
+  g.userData.fx = { kind: 'gun', pv, muzzle: bl, cal, base: g.rotation.y, px: rootX };
   return g;
 }
 export function rws(M, big, aft) {
@@ -291,21 +292,22 @@ export function vls(M, cells, room = 5) {
   const ml = 4 * c + 0.3, mw = 2 * c + up;
   const Lt = along * ml + (along - 1) * gap + 0.6, Wt = across * mw + (across - 1) * gap + 0.6;
   g.add(mesh(tower([{ y: -0.05, x0: -Lt / 2, x1: Lt / 2, hz: Wt / 2, c: 0.3 }, { y: 0.16, x0: -Lt / 2 + 0.12, x1: Lt / 2 - 0.12, hz: Wt / 2 - 0.12, c: 0.25 }]), M.deckDark));
-  const hat = [], upt = [];
+  const hat = [], upt = [], cellsAt = [];
   for (let a = 0; a < along; a++) for (let b = 0; b < across; b++) {
     if (a * across + b >= nMod) continue;
     const cx = -Lt / 2 + 0.3 + ml / 2 + a * (ml + gap), cz = -Wt / 2 + 0.3 + mw / 2 + b * (mw + gap);
-    for (let i = 0; i < 4; i++) for (const s of [-1, 1]) hat.push(place(box(c * 0.88, 0.07, c * 0.88), cx - 1.5 * c + i * c, 0.19, cz + s * (up / 2 + c / 2)));
+    for (let i = 0; i < 4; i++) for (const s of [-1, 1]) { hat.push(place(box(c * 0.88, 0.07, c * 0.88), cx - 1.5 * c + i * c, 0.19, cz + s * (up / 2 + c / 2))); cellsAt.push([cx - 1.5 * c + i * c, cz + s * (up / 2 + c / 2)]); }
     upt.push(place(box(4 * c - 0.1, 0.09, up * 0.6), cx, 0.2, cz));
   }
   const h = merged(hat, M.hatch); h.castShadow = false; g.add(h);
   const u = merged(upt, M.dark); u.castShadow = false; g.add(u);
+  g.userData.fx = { kind: 'vls', cells: cellsAt, top: 0.24 };
   return g;
 }
 // anti-ship missiles: two box launchers back to back, raised ~35°, one firing to each side
 export function ssm(M, n) {
   const g = new THREE.Group(), per = Math.max(1, n / 2), cols = Math.min(2, per), rows = Math.ceil(per / cols);
-  const cs = 0.74, cl = 4.6;
+  const cs = 0.74, cl = 4.6, racks = [];
   for (const side of [1, -1]) {
     const la = new THREE.Group();
     const rack = new THREE.Group(), can = [], caps = [];
@@ -318,6 +320,7 @@ export function ssm(M, n) {
     rack.add(mesh(box(cols * (cs + 0.06) + 0.2, 0.12, cl * 0.9), M.metal, 0, -0.06, 0));
     rack.rotation.x = -0.6; rack.position.set(0, 0.7 + rows * 0.2, 0);
     la.add(rack);
+    racks.push({ rack, x: (cols - 1) / 2 * (cs + 0.06), y: cs / 2, z: cl / 2 });
     // A-frame supports
     la.add(mesh(box(cols * (cs + 0.06) + 0.25, 0.7, 0.2), M.sup, 0, 0.35, -cl * 0.32), mesh(box(cols * (cs + 0.06) + 0.25, 1.8 + rows * 0.5, 0.2), M.sup, 0, (1.8 + rows * 0.5) / 2, cl * 0.05));
     la.add(mesh(box(cols * (cs + 0.06) + 0.4, 0.15, cl * 0.75), M.sup, 0, 0.07, -cl * 0.1));
@@ -325,6 +328,7 @@ export function ssm(M, n) {
     if (side < 0) la.rotation.y = Math.PI;
     g.add(la);
   }
+  g.userData.fx = { kind: 'ssm', racks };
   return g;
 }
 // triple torpedo tubes on a training stand
@@ -385,11 +389,14 @@ export function helicopter(M) {
   const cp = mesh(box(1.1, 0.42, 1.5), M.glass, 4.2, 1.92, 0); cp.rotation.z = -0.6; g.add(cp);
   g.add(mesh(tower([{ y: 2.3, x0: -9.1, x1: -7.9, hz: 0.1 }, { y: 4.1, x0: -9.7, x1: -9.0, hz: 0.08 }]), M.heli));
   g.add(mesh(box(0.7, 0.08, 2.8), M.heli, -7.6, 2.4, 0));
-  const tr = []; for (let i = 0; i < 2; i++) tr.push(place(box(2.7, 0.18, 0.04), -9.3, 3.4, -0.2, 0, 0, i * Math.PI / 2 + 0.5)); g.add(merged(tr, M.black));
+  const tail = new THREE.Group(); tail.position.set(-9.3, 3.4, -0.2); g.add(tail);
+  const tr = []; for (let i = 0; i < 2; i++) tr.push(place(box(2.7, 0.18, 0.04), 0, 0, 0, 0, 0, i * Math.PI / 2 + 0.5)); tail.add(merged(tr, M.black));
   g.add(mesh(cyl(0.15, 0.15, 0.5, 8), M.metal, 0, 3.55, 0));
-  const bl = []; for (let i = 0; i < 4; i++) bl.push(place(box(7.6, 0.05, 0.5).translate(3.8, 0, 0), 0, 3.82, 0, 0, i * Math.PI / 2 + 0.45, 0));
-  g.add(merged(bl, M.black));
-  g.add(mesh(cyl(0.3, 0.3, 0.2, 10), M.metal, 0, 3.82, 0));
+  const rotor = new THREE.Group(); rotor.position.set(0, 3.82, 0); g.add(rotor);
+  const bl = []; for (let i = 0; i < 4; i++) bl.push(place(box(7.6, 0.05, 0.5).translate(3.8, 0, 0), 0, 0, 0, 0, i * Math.PI / 2 + 0.45, 0));
+  rotor.add(merged(bl, M.black));
+  rotor.add(mesh(cyl(0.3, 0.3, 0.2, 10), M.metal, 0, 0, 0));
+  g.userData.fx = { kind: 'heli', rotor, tail, alt: 17 };
   for (const z of [-1.25, 1.25]) { g.add(mesh(box(1.2, 0.35, 0.6), M.heli, -0.6, 0.9, z * 0.85)); g.add(mesh(cyl(0.32, 0.32, 0.22, 12).rotateX(Math.PI / 2), M.black, -0.6, 0.32, z)); }
   g.add(mesh(cyl(0.18, 0.18, 0.14, 10).rotateX(Math.PI / 2), M.black, -6.2, 0.18, 0));
   g.add(mesh(box(0.12, 1.6, 0.1), M.heli, -6.2, 1.1, 0));
@@ -401,8 +408,10 @@ export function drone(M) {
   [[1.6, 0.85, 0.05, 0.08], [1.2, 0.9, 0.3, 0.35], [-0.6, 0.95, 0.35, 0.4], [-1.2, 1.0, 0.12, 0.12], [-3.2, 1.05, 0.06, 0.08]].forEach(([x, cy, hw, hh]) => R.push(octV(x, cy, hw, hh, Math.min(hw, hh) * 0.4)));
   g.add(mesh(sweep(R), M.heli));
   g.add(mesh(cyl(0.06, 0.06, 0.45, 8), M.metal, 0, 1.55, 0));
-  const bl = []; for (let i = 0; i < 4; i++) bl.push(place(box(2.8, 0.04, 0.14).translate(1.4, 0, 0), 0, 1.78, 0, 0, i * Math.PI / 2 + 0.3, 0));
-  g.add(merged(bl, M.black));
+  const rotor = new THREE.Group(); rotor.position.set(0, 1.78, 0); g.add(rotor);
+  const bl = []; for (let i = 0; i < 4; i++) bl.push(place(box(2.8, 0.04, 0.14).translate(1.4, 0, 0), 0, 0, 0, 0, i * Math.PI / 2 + 0.3, 0));
+  rotor.add(merged(bl, M.black));
+  g.userData.fx = { kind: 'heli', rotor, tail: null, alt: 11 };
   g.add(mesh(box(0.06, 0.6, 0.04), M.heli, -3.1, 1.3, 0));
   for (const z of [-0.45, 0.45]) { g.add(mesh(box(1.8, 0.05, 0.05), M.metal, -0.1, 0.05, z)); g.add(mesh(box(0.05, 0.6, 0.05), M.metal, 0.4, 0.35, z * 0.8), mesh(box(0.05, 0.6, 0.05), M.metal, -0.6, 0.35, z * 0.8)); }
   return g;

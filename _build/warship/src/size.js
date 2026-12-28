@@ -25,6 +25,8 @@ const passes = (r) => r.checks.every((c) => c.ok);
 // Runs in small slices so the page stays responsive. onProgress(0..1); resolves to up to three designs.
 export function findSizes(base, onProgress) {
   const shapes = SHAPES[base.hull] || SHAPES.mono;
+  // _minT: an optional floor on displacement (t), e.g. the tonnage of real ships with the same mission
+  const minT = base._minT || 0, ok = (r) => passes(r) && r.disp >= minT;
   const jobs = shapes.map((s) => ({ s, L: Math.max(minLen(base), base.hull === 'mono' ? 12 : 14), done: false, hit: null }));
   const Lmax = 220;
   return new Promise((resolve) => {
@@ -35,11 +37,11 @@ export function findSizes(base, onProgress) {
         if (!j) break;
         const d = trial(base, j.s, j.L); d._fast = true;
         const r = compute(d);
-        if (passes(r)) {
+        if (ok(r)) {
           // confirm with the full model and the large-angle stability check
           delete d._fast;
           const rf = compute(d), imo = imoCheck(gzCurve(rf.parts, rf.h.T, rf.KG + 0.1, 5, 60), rf.GM, d.hull !== 'mono');
-          if (passes(rf) && imo.pass) { j.hit = { d, r: rf, shape: j.s.id }; j.done = true; continue; }
+          if (ok(rf) && imo.pass) { j.hit = { d, r: rf, shape: j.s.id }; j.done = true; continue; }
         }
         j.L = j.L < 40 ? j.L + 1 : j.L * 1.03;
         if (j.L > Lmax) j.done = true;

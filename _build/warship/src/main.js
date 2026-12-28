@@ -6,6 +6,10 @@ import { buildShip, makeMaterials } from './models.js';
 import { createScene } from './scene.js';
 import { performance as perfOf, speedCurve, speedAtPower, standardTwin } from './perf.js';
 import { findSizes } from './size.js';
+import { MISSIONS, draft } from './quick.js';
+import { CLASSES, classOf, designFor, refreshExtra, subCompute, kitOf, subPayload } from './classes.js';
+import { sailing, weightChanges, BEAUFORT } from './sail.js';
+import { defend, strike, plan, arms, THREATS, RAIDS, ENEMY } from './combat.js';
 import { createLinesEditor, encodeLines, decodeLines } from './lines.js';
 import { createFormEditor, encodeForm, decodeForm } from './formed.js';
 import { CHALLENGES, judge, bests, saveBest } from './challenge.js';
@@ -19,7 +23,7 @@ const f = (x, d = 0) => (isFinite(x) ? x.toLocaleString(loc, { minimumFractionDi
 const T = ko ? {
   disp: '만재 배수량', light: '경하 중량', draught: '흘수', power: '설치 출력', crew: '승조원', gm: '메타센터 높이 GM', fuel: '연료', endur: '항속 일수',
   fn: '프루드 수', cb: '방형계수', lwl: '수선 길이', cruise: '순항 출력', elec: '발전기', unmanned: '무인',
-  checks: '점검 7개', wb: '중량 구성', groups: { struct: '선체 구조', outfit: '의장·보기', mach: '추진 기관', elec: '전기', equip: '무장·센서', accom: '거주', margin: '여유', fuel: '연료', other: '기타 재화' },
+  checks: '점검 7개', wb: '중량 구성', groups: { struct: '선체 구조', outfit: '의장·보기', mach: '추진 기관', elec: '전기', equip: '무장·센서', special: '함종 특수 중량', accom: '거주', margin: '여유', fuel: '연료', other: '기타 재화' },
   ck: {
     sink: [(r) => `흘수 ${f(r.h.T, 2)} m, 갑판까지 여유가 충분합니다.`, (r) => `과적: 흘수 ${f(r.h.T, 2)} m가 갑판에 너무 가깝습니다. 선체를 키우거나 장비를 줄이세요.`],
     freeboard: [(r, c) => `건현 ${f(r.freeboard, 2)} m (최소 ${f(c.val, 2)} m)`, (r, c) => `건현 ${f(r.freeboard, 2)} m가 최소 ${f(c.val, 2)} m보다 낮습니다. 깊이(D)를 늘리세요.`],
@@ -69,7 +73,7 @@ const T = ko ? {
 } : {
   disp: 'Full-load displacement', light: 'Lightship', draught: 'Draught', power: 'Installed power', crew: 'Crew', gm: 'Metacentric height GM', fuel: 'Fuel', endur: 'Endurance',
   fn: 'Froude number', cb: 'Block coefficient', lwl: 'Waterline length', cruise: 'Cruise power', elec: 'Generators', unmanned: 'Unmanned',
-  checks: '7 checks', wb: 'Weight breakdown', groups: { struct: 'Hull structure', outfit: 'Outfit & systems', mach: 'Propulsion', elec: 'Electrical', equip: 'Weapons & sensors', accom: 'Accommodation', margin: 'Margin', fuel: 'Fuel', other: 'Other deadweight' },
+  checks: '7 checks', wb: 'Weight breakdown', groups: { struct: 'Hull structure', outfit: 'Outfit & systems', mach: 'Propulsion', elec: 'Electrical', equip: 'Weapons & sensors', special: 'Type-specific weight', accom: 'Accommodation', margin: 'Margin', fuel: 'Fuel', other: 'Other deadweight' },
   ck: {
     sink: [(r) => `Draught ${f(r.h.T, 2)} m leaves a safe margin to the deck.`, (r) => `Overloaded: draught ${f(r.h.T, 2)} m is too close to the deck. Make the hull bigger or remove equipment.`],
     freeboard: [(r, c) => `Freeboard ${f(r.freeboard, 2)} m (min. ${f(c.val, 2)} m)`, (r, c) => `Freeboard ${f(r.freeboard, 2)} m is below ${f(c.val, 2)} m. Increase the depth D.`],
@@ -124,10 +128,20 @@ let chal = null; // active challenge id
 const FIELDS = ['hull', 'L', 'B', 'D', 'vmax', 'vcr', 'range', 'prop', 'paint', 'name', 'num'];
 let d = JSON.parse(JSON.stringify(PRESETS.frigate));
 d.name = ko ? '한바다' : 'Sea Guardian'; d.num = '151'; d.hv = 2;
+// ids of the types and designs in links made before they were renamed
+const OLD_IDS = { aegis: ['dd', { sejong: 'dda', burke: 'ddb' }], frigate: ['frigate', { daegu: 'ff' }], carrier: ['carrier', { nimitz: 'cva', ford: 'cvb' }], lhd: ['lhd', { dokdo: 'lha', wasp: 'lhb' }], sub: ['sub', { kss3: 'ss' }], bb: ['bb', { iowa: 'bba', yamato: 'bbb' }] };
+function classAlias(cl, cv) { const o = OLD_IDS[cl]; if (o && o[1][cv]) return [o[0], o[1][cv]]; return [cl, cv]; }
 function readHash() {
   if (location.hash.length < 3) return false;
   const p = new URLSearchParams(location.hash.slice(1));
   if (p.has('p') && PRESETS[p.get('p')]) d = JSON.parse(JSON.stringify(PRESETS[p.get('p')]));
+  // a ship type: start from its draft so the type's own weights and hull form come back too (older links used other ids)
+  const [cl, cv] = classAlias(p.get('cls'), p.get('cv'));
+  if (cl && CLASSES[cl] && CLASSES[cl].variants[cv]) {
+    d = designFor(cl, cv);
+    const K = CLASSES[cl].variants[cv].kit || {};
+    (p.get('kt') || '').split('.').forEach((t) => { const [g, v] = t.split('-'); if (K[g] && K[g].opts[v]) d.kit[g] = v; });
+  }
   // slot B is stored as sB (older links used B for both the beam and the slot: a number is the beam)
   FIELDS.forEach((k) => { if (!p.has(k)) return; const v = ['hull', 'prop', 'paint', 'name', 'num'].includes(k) ? p.get(k) : +p.get(k); if (typeof v === 'string' || isFinite(v)) d[k] = v; });
   d.crewless = p.get('u') === '1';
@@ -139,7 +153,7 @@ function readHash() {
   const ln = decodeLines(p.get('ln')); if (ln) d.lines = ln; else delete d.lines;
   // hv=2: generated hull form (hf = its parameters). Links saved before it existed have no hv and keep the older hull.
   d.hv = p.get('hv') === '2' ? 2 : 1;
-  const hf = decodeForm(p.get('hf')); if (hf && d.hv === 2) d.form = hf; else delete d.form;
+  const hf = decodeForm(p.get('hf')); if (hf && d.hv === 2) d.form = hf; else if (!d.cls) delete d.form;
   if (d.hv === 2) delete d.lines;
   d.off = {};
   (p.get('o') || '').split('_').forEach((t) => { const m = t.match(/^([A-Z0-9]+)(-?\d+(?:\.\d+)?)$/); if (m && MOVABLE.includes(m[1])) d.off[m[1]] = +m[2]; });
@@ -155,6 +169,7 @@ function writeHash() {
   const o = Object.entries(d.off || {}).filter(([, v]) => Math.abs(v) > 0.05).map(([k, v]) => k + (Math.round(v * 10) / 10)).join('_');
   if (o) p.set('o', o);
   if (chal) p.set('ch', chal);
+  if (d.cls) { p.set('cls', d.cls); p.set('cv', d.cv); const kt = Object.entries(d.kit || {}).map(([g, v]) => g + '-' + v).join('.'); if (kt) p.set('kt', kt); }
   history.replaceState(null, '', '#' + p.toString());
 }
 
@@ -166,7 +181,7 @@ $('slots').innerHTML = SLOTS.map((s) => s.multi
   ? `<div class="wb-slot"><label>${L(s)} <span class="hint">· ${T.sideHint}</span></label><div class="wb-checks">${s.opts.filter((o) => o !== 'none').map((o) => `<label class="ck"><input type="checkbox" data-slot="${s.id}" value="${o}"> ${L(ITEMS[o])}</label>`).join('')}</div></div>`
   : `<div class="wb-slot"><label for="s_${s.id}">${L(s)}</label><select id="s_${s.id}" data-slot="${s.id}">${s.opts.map((o) => `<option value="${o}">${L(ITEMS[o])}</option>`).join('')}</select></div>`).join('');
 
-const RANGES = { L: [12, 220, 1], B: [3, 40, 0.1], D: [1.5, 20, 0.1], vmax: [10, 50, 1], vcr: [6, 30, 1], range: [200, 10000, 100] };
+const RANGES = { L: [12, 340, 1], B: [3, 45, 0.1], D: [1.5, 32, 0.1], vmax: [10, 50, 1], vcr: [6, 30, 1], range: [200, 10000, 100] };
 function toForm() {
   FIELDS.forEach((k) => { const el = $(k); if (el) el.value = d[k] ?? ''; const o = $(k + 'Out'); if (o) o.textContent = f(+d[k], RANGES[k] && RANGES[k][2] < 1 ? 1 : 0); });
   $('crewless').checked = !!d.crewless;
@@ -189,7 +204,7 @@ function fromForm() {
 }
 
 // ---------- results ----------
-const COLS = { struct: '#1d4e89', outfit: '#5b8fc7', mach: '#0e9aa7', elec: '#7cc6cc', equip: '#c2410c', accom: '#f4b942', margin: '#94a3b8', fuel: '#334155', other: '#cbd5e1' };
+const COLS = { struct: '#1d4e89', outfit: '#5b8fc7', mach: '#0e9aa7', elec: '#7cc6cc', equip: '#c2410c', special: '#7c3aed', accom: '#f4b942', margin: '#94a3b8', fuel: '#334155', other: '#cbd5e1' };
 const slotName = (id) => { const sl = SLOTS.find((q) => q.id === id); return sl ? L(sl) : id; };
 const ckText = (c, r) => (T.ck[c.id] || T.X[c.id])[c.ok ? 0 : 1](r, c);
 const ckShort = (c) => T.short[c.id] || T.shortX[c.id];
@@ -247,7 +262,8 @@ function showResults(r, P, twin) {
   r.checks.forEach((c) => { h += `<li class="${c.ok ? (c.warn ? 'warn' : 'ok') : 'bad'}">${ckText(c, r)}</li>`; });
   h += '</ul>';
   if (P) h += perfBlock(r, P, twin) + gzBlock(r, P);
-  const G = { struct: r.W.struct, outfit: r.W.outfit, mach: r.W.mach, elec: r.W.elec, equip: r.W.equip, accom: r.W.accom, margin: r.W.margin, fuel: r.dwt.fuel, other: r.dw - r.dwt.fuel };
+  const G = { struct: r.W.struct, outfit: r.W.outfit, mach: r.W.mach, elec: r.W.elec, equip: r.W.equip, special: r.W.special || 0, accom: r.W.accom, margin: r.W.margin, fuel: r.dwt.fuel, other: r.dw - r.dwt.fuel };
+  if (!G.special) delete G.special;
   const tot = Object.values(G).reduce((a, b) => a + b, 0);
   h += `<h3>${T.wb}</h3><div class="wb-bar">` + Object.entries(G).map(([k, v]) => `<span style="width:${(v / tot) * 100}%;background:${COLS[k]}" title="${T.groups[k]}: ${f(v)} t"></span>`).join('') + '</div>';
   h += '<div class="wb-legend">' + Object.entries(G).map(([k, v]) => `<span><i style="background:${COLS[k]}"></i>${T.groups[k]} <b>${f(v)} t</b></span>`).join('') + '</div>';
@@ -293,8 +309,31 @@ function placeShip(r) {
   shipObj = buildShip(d, r, mats);
   S3.setShip(shipObj, { L: d.L, B: d.B, D: d.D, T: r.h.T });
   if (selSlot) markSel();
+  renderFx();
   return shipObj;
 }
+// short scenes on the ship: helicopter or drone take-off and landing, gun firing, missile launch, boat launch
+const FXT = ko
+  ? { title: '체험', heliUp: '헬기 이함', heliDown: '헬기 착함', droneUp: '드론 이륙', droneDown: '드론 착륙', gun: '함포 사격', vls: '미사일 발사', boat: '단정 진수', reset: '처음으로' }
+  : { title: 'Try it', heliUp: 'Helicopter take-off', heliDown: 'Land helicopter', droneUp: 'Drone take-off', droneDown: 'Land drone', gun: 'Fire gun', vls: 'Launch missile', boat: 'Launch boat', reset: 'Reset' };
+const fxBar = $('fxBar');
+function renderFx() {
+  if (!fxBar || !S3) return;
+  const a = S3.fxAvail(), f = S3.fx, b = [];
+  if (a.heli) b.push(['heli', a.drone ? (f.air ? FXT.droneDown : FXT.droneUp) : f.air ? FXT.heliDown : FXT.heliUp]);
+  if (a.gun) b.push(['gun', FXT.gun]);
+  if (a.vls) b.push(['vls', FXT.vls]);
+  if (a.boat) b.push(['boat', FXT.boat, f.boatOut]);
+  if (!b.length) { fxBar.hidden = true; fxBar.innerHTML = ''; return; }
+  b.push(['reset', FXT.reset]);
+  fxBar.hidden = false;
+  fxBar.innerHTML = `<span>${FXT.title}</span>` + b.map(([k, t, off]) => `<button type="button" data-fx="${k}"${off ? ' disabled' : ''}>${t}</button>`).join('');
+}
+if (fxBar) fxBar.addEventListener('click', (e) => {
+  const bt = e.target.closest('[data-fx]'); if (!bt || !S3) return;
+  S3.play(bt.dataset.fx); renderFx();
+  if (window.ntTrack) window.ntTrack('wb_fx_' + bt.dataset.fx);
+});
 function layoutCheck(r, ship) {
   r.checks = r.checks.filter((c) => c.id !== 'layout');
   if (!ship) return;
@@ -306,6 +345,10 @@ function layoutCheck(r, ship) {
 
 let firstView = true;
 function rebuild() {
+  const K = classOf(d);
+  if (K) refreshExtra(d);
+  showTypeNote(K);
+  if (K && K.v.type === 'sub') { rebuildSub(K); return; }
   const r = compute(d);
   lastR = r;
   d._T = r.h.T;
@@ -320,12 +363,16 @@ function rebuild() {
   lastPerf = P; lastTwin = twin;
   const ship = placeShip(r);
   layoutCheck(r, ship);
+  lastSail = sailing(d, r, { Pref: base ? base.r.Pinst : r.Pinst, bf: SB.bf, top: ship ? ship.userData.mastTop : d.D + 10, st: P.st });
+  if (!base) base = { d: JSON.parse(JSON.stringify(d)), r, s: lastSail, wind: { bf: SB.bf, h: lastSail.heelWind } };
+  renderKit(); renderSail(); renderFight();
   showResults(r, P, twin);
   writeHash();
   showHullEditor();
   if (d.hv === 2) { if (formEd) { formEd.draw(); formEd.setResult(r, P.coefs); } }
   else if (linesEd) { linesEd.draw(); linesEd.setCoefs(coefLine(P, twin)); }
   if (S3 && firstView) { S3.view('hero'); firstView = false; }
+  renderClasses();
 }
 function coefLine(P, twin) {
   const c = P.coefs;
@@ -337,18 +384,19 @@ function coefLine(P, twin) {
 let tm;
 const schedule = () => { clearTimeout(tm); tm = setTimeout(rebuild, 120); };
 
-$('form').addEventListener('input', (e) => { if (e.target.closest('#sizer, #chal, #lines, #hullform')) return; fromForm(); schedule(); });
+$('form').addEventListener('input', (e) => { if (e.target.closest('#classes, #quick, #sizer, #chal, #lines, #hullform')) return; fromForm(); schedule(); });
 $('form').addEventListener('change', (e) => {
-  if (e.target.closest('#sizer, #chal, #lines, #hullform')) return;
-  if (e.target.id === 'hull') { delete d.lines; delete d.form; }
+  if (e.target.closest('#classes, #quick, #sizer, #chal, #lines, #hullform')) return;
+  // another hull type is no longer the look-alike
+  if (e.target.id === 'hull') { delete d.lines; delete d.form; if (d.cls) { delete d.cls; delete d.cv; delete d.extra; delete d.kStruct; } }
   fromForm(); schedule();
 });
 $('presets').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-p]'); if (!b) return;
   const keep = { name: d.name, num: d.num };
-  d = JSON.parse(JSON.stringify(PRESETS[b.dataset.p])); Object.assign(d, keep); d.off = {}; d.hv = 2;
+  d = JSON.parse(JSON.stringify(PRESETS[b.dataset.p])); Object.assign(d, keep); d.off = {}; d.hv = 2; if (!keep.num) d.num = '151';
   document.querySelectorAll('#presets button').forEach((x) => x.classList.toggle('on', x === b));
-  toForm(); firstView = true; rebuild();
+  base = null; toForm(); firstView = true; rebuild();
 });
 
 // ---------- hull lines ----------
@@ -462,6 +510,527 @@ if ($('szGo')) {
   });
 }
 
+// ---------- start from a ship type: look-alikes of well-known real classes ----------
+const CT = ko ? {
+  title: '어떤 배를 만들까요?', pick: '모양 고르기',
+  warn: '공개 자료를 참고해 만든 가상 초안이에요. 실제 설계 자료가 아니에요.',
+  pub: '비슷한 실제 함정', calc: '이 도구 계산', ratio: (x) => `공개 값의 ${f(x * 100)}%`,
+  big: '이 도구의 중량·저항 식은 호위함·구축함 크기에 맞춘 것이라, 이 함종의 값은 참고용이에요. 장갑·주포탑·함재기·항공유처럼 식에 없는 무게를 공개 자료 크기로 더했어요.',
+  ddNote: '중량 식은 구축함 크기에서 맞춘 것이라 공개 값보다 10~20% 가볍게 나올 수 있어요.',
+  sub: '잠수함은 수상함 저항·복원성 식을 쓰지 않아요. 선체를 회전체로 보고 부피로 배수량을, 잠항 마찰 저항으로 출력을 따로 계산해요.',
+  fixed: '이 함종은 장비가 정해져 있어요. 선체 탭에서 길이·폭·깊이를 바꾸면 무게와 흘수가 따라 바뀌어요.',
+  surf: '수상 배수량', subm: '수중 배수량', dia: '지름(폭)', len: '길이', vs: '잠항 최고 속력', pw: '잠항에 필요한 출력', ff: '형상 계수 k', cf: '마찰 계수 Cf',
+  subNote: '수상 배수량은 예비 부력 11.7%(공개된 수상·수중 배수량의 차이)로 잡았어요. 출력은 선체와 함교탑·꼬리날개 30%를 더한 마찰 저항에서 나와요.',
+  kn: '노트', full: '만재', light: '경하', std: '기준', mission: '임무로 직접 크기 찾기'
+} : {
+  title: 'What kind of ship?', pick: 'Pick a design',
+  warn: 'A made-up draft based on public sources. It is not real design data.',
+  pub: 'Similar real ships', calc: 'This tool', ratio: (x) => `${f(x * 100)}% of the published figure`,
+  big: 'The weight and resistance formulas here are tuned to frigates and destroyers, so for this type the numbers are a rough guide. Weights the formulas do not know (armour, turrets, aircraft, aviation fuel) are added from public sizes.',
+  ddNote: 'The weight formulas are tuned to destroyers and can come out 10 to 20% lighter than the published figure.',
+  sub: 'Submarines do not use the surface-ship resistance or stability formulas. The hull is treated as a body of revolution: displacement from its volume, power from submerged friction drag.',
+  fixed: 'This type keeps its equipment. Change length, beam and depth on the Hull tab and the weight and draught follow.',
+  surf: 'Surfaced', subm: 'Submerged', dia: 'Diameter (beam)', len: 'Length', vs: 'Top speed submerged', pw: 'Power needed submerged', ff: 'Form factor k', cf: 'Friction coefficient Cf',
+  subNote: 'Surfaced displacement uses a reserve buoyancy of 11.7% (the gap between the published surfaced and submerged figures). Power comes from friction drag plus 30% for the sail and fins.',
+  kn: 'kn', full: 'full load', light: 'light', std: 'standard', mission: 'Or size a ship for a mission'
+};
+let clsOpen = null, lastSub = null;
+function renderClasses() {
+  const el = $('classes'); if (!el) return;
+  const K = classOf(d), open = (K && d.cls) || clsOpen;
+  let h = `<p class="wb-qh">${CT.title}</p><div class="wb-qm wb-cm">` + Object.entries(CLASSES).map(([k, c]) => `<button type="button" data-cls="${k}" class="${open === k ? 'on' : ''}"><i>${c.icon}</i><b>${L(c)}</b><span>${ko ? c.kd : c.ed}</span></button>`).join('') + '</div>';
+  if (open) h += `<p class="wb-qh">${CT.pick}</p><div class="chips">` + Object.entries(CLASSES[open].variants).map(([k, v]) => `<button type="button" data-cv="${open}/${k}" class="${K && d.cv === k ? 'on' : ''}">${L(v)}</button>`).join('') + '</div>';
+  if (K) h += classInfo(K);
+  el.innerHTML = h;
+}
+function classInfo(K) {
+  const ref = K.v.ref, t = K.v.type, row = (a, b) => `<span><b>${a}</b> ${b}</span>`;
+  let nums = '';
+  if (t === 'sub') {
+    const s = lastSub;
+    nums = s ? row(CT.surf, `${f(s.surf)} t · ${CT.pub} ${f(ref.surf)} t`) + row(CT.subm, `${f(s.sub)} t · ${CT.pub} ${f(ref.sub)} t (${CT.ratio(s.sub / ref.sub)})`) : '';
+  } else if (lastR) {
+    nums = row(CT.calc, `${ko ? '만재 약 ' : 'about '}${f(lastR.disp)} t${ko ? '' : ' full load'} · ${f(d.L)} × ${f(d.B, 1)} m · ${ko ? '흘수' : 'draught'} ${f(lastR.h.T, 1)} m`) +
+      row(CT.pub, `${CT.full} ${f(ref.full)} t${ref.light ? ` · ${CT.light} ${f(ref.light)} t` : ''}${ref.std ? ` · ${CT.std} ${f(ref.std)} t` : ''} · ${f(ref.L, 1)} × ${f(ref.B, 1)} m${ref.Bfd ? ` (${ko ? '비행갑판' : 'flight deck'} ${f(ref.Bfd, 1)} m)` : ''} · ${ko ? '흘수' : 'draught'} ${f(ref.T, 1)} m`) +
+      `<span class="hint">${CT.ratio(lastR.disp / ref.full)}</span>`;
+  }
+  const note = t === 'sub' ? CT.sub : t === 'combatant' ? (K.c === CLASSES.dd ? CT.ddNote : '') : CT.big;
+  return `<div class="wb-qres wb-cres"><p class="wb-cwarn">${CT.warn}</p><div class="wb-cnums">${nums}</div>${note ? `<p class="hint">${note}</p>` : ''}</div>`;
+}
+function showTypeNote(K) {
+  const fixed = !!(K && K.v.type !== 'combatant'), n = $('typeNote');
+  if (n) { n.hidden = !fixed; n.textContent = CT.fixed; }
+  if ($('slots')) $('slots').hidden = fixed;
+  if ($('autoArr')) $('autoArr').hidden = fixed;
+  const sub = !!(K && K.v.type === 'sub');
+  ['hullform', 'formHint', 'linesReset'].forEach((id) => { const e = $(id); if (e && sub) e.hidden = true; });
+}
+function rebuildSub(K) {
+  const s = subCompute(d, K.v.ref); lastSub = s; lastR = null;
+  // shown on the surface a little higher than the published draught, so that the casing and the tail read clearly
+  placeShip(Object.assign({}, s, { h: { T: Math.min(s.T, 0.6 * d.B) } }));
+  const st = (v, l, hl) => `<div class="stat${hl ? ' hl' : ''}"><b>${v}</b><span>${l}</span></div>`;
+  let h = '<div class="grid kpis">' + st(f(s.sub) + ' t', CT.subm, true) + st(f(s.surf) + ' t', CT.surf) + st(f(d.L, 1) + ' m', CT.len) + st(f(d.B, 1) + ' m', CT.dia) + st(f(d.vmax) + ' ' + CT.kn, CT.vs) + st(f(s.P, 1) + ' MW', CT.pw) + '</div>';
+  h += `<p class="hint" style="margin-top:8px">L/D ${f(s.LD, 1)} · ${CT.ff} ${f(s.k, 3)} · ${CT.cf} ${f(s.Cf * 1000, 2)}×10⁻³ · ${ko ? '젖은 면적' : 'wetted area'} ${f(s.S)} m²</p>`;
+  h += `<p class="hint">${CT.subNote}</p><p class="hint">${CT.sub}</p>`;
+  $('out').innerHTML = h;
+  const kp = (v, l) => `<span><b>${v}</b>${l}</span>`;
+  $('kpi').innerHTML = '<div class="wb-kpis">' + kp(f(s.sub) + ' t', ko ? '수중' : 'submerged') + kp(f(s.surf) + ' t', ko ? '수상' : 'surfaced') + kp(f(s.P, 1) + ' MW', ko ? '잠항 출력' : 'power') + kp(f(s.LD, 1), 'L/D') + '</div>' + `<div class="wb-fix ok">${CT.warn}</div>`;
+  $('badge').innerHTML = `<b>${escapeHtml(d.name || '')}${d.num ? ' · ' + escapeHtml(d.num) : ''}</b><span>${f(s.sub)} t · ${f(d.L)} m · ${f(d.vmax)} kn</span>`;
+  if (!base) base = { d: JSON.parse(JSON.stringify(d)), sub: s };
+  renderKit(); renderSail(); renderFight();
+  writeHash();
+  if (S3 && firstView) { S3.view('hero'); firstView = false; }
+  renderClasses();
+}
+if ($('classes')) $('classes').addEventListener('click', (e) => {
+  const a = e.target.closest('button[data-cls]'), b = e.target.closest('button[data-cv]');
+  if (a) { const k = a.dataset.cls; clsOpen = k; const first = Object.keys(CLASSES[k].variants)[0]; pickClass(k, first); return; }
+  if (b) { const [c, v] = b.dataset.cv.split('/'); pickClass(c, v); }
+});
+function pickClass(c, v) {
+  const keep = { name: d.name };
+  d = designFor(c, v, keep); chal = null;
+  document.querySelectorAll('#presets button').forEach((x) => x.classList.remove('on'));
+  if (window.ntTrack) window.ntTrack('wb_class_' + v);
+  base = null; toForm(); firstView = true; rebuild();
+}
+
+// ---------- equipment of the big types, and the sailing check ----------
+const ST = ko ? {
+  kitT: '이 함종의 장비', kitHint: '고르면 무게와 무게중심이 바뀌고, 3D와 항해 결과에 바로 반영돼요.',
+  title: '바다에 나가 보면', intro: '처음 고른 초안과 지금 배를 같은 바다에서 비교해요. 장비나 크기를 바꾸면 무엇이 왜 달라졌는지 아래에 나와요.',
+  wind: '옆바람', bfN: (n) => `보퍼트 ${n}`, vTop: '최고 속력', vTopS: '처음 기관 그대로', turn: '전타 선회 때 기울기', turnS: (v, td) => `${f(v, 0)}노트로 지름 약 ${f(td)} m 선회`,
+  windH: '옆바람에 기울기', windS: (bf, v) => `보퍼트 ${bf}, 초속 ${f(v, 1)} m`, roll: '횡동요 주기', rollS: '한 번 좌우로 흔들리는 시간', gm: '메타센터 높이 GM', disp: '만재 배수량', draught: '흘수',
+  cap: '뒤집혀요', base: '처음', now: '지금', why: '왜 달라졌나요', same: '처음 초안과 같아요. 장비 탭에서 장비를, 선체 탭에서 길이·폭을 바꿔 보세요.',
+  wgt: (g, dw) => `${g} ${dw > 0 ? '+' : ''}${f(dw)} t`, kg: (dz) => `무게중심(KG)이 ${f(Math.abs(dz), 2)} m ${dz > 0 ? '높아졌어요. 높은 곳의 무게가 늘면 배가 더 잘 기울어요' : '낮아졌어요. 배가 덜 기울어요'}.`,
+  bm: (db) => `폭과 선형이 바뀌어 복원 지레(KB+BM)가 ${f(Math.abs(db), 2)} m ${db > 0 ? '커졌어요. 폭이 넓을수록 BM은 폭의 제곱에 비례해 커져요' : '작아졌어요'}.`,
+  eng: (dv, P) => `기관은 처음 그대로(${f(P / 1000, 1)} MW)라서 무거워지거나 저항이 늘면 그만큼 느려져요. 최고 속력 ${dv > 0 ? '+' : ''}${f(dv, 1)}노트.`,
+  dims: (a, b) => `크기: ${a} → ${b}`,
+  fixT: '크기 고쳐 보기', fixHint: '누르면 바로 적용돼요. 옆 숫자는 적용했을 때의 예상이에요.', fixes: { Bp: '폭 +1 m', Bm: '폭 −1 m', Lp: '길이 +5%', Lm: '길이 −5%', Dp: '깊이 +0.5 m' },
+  prev: (gm, v, h) => `GM ${f(gm, 2)} m · ${f(v, 1)}노트 · 선회 ${h == null ? '뒤집힘' : f(h, 1) + '°'}`,
+  show: '3D에서 보기', showTurn: '선회해 보기', showWind: '옆바람 맞기', showStop: '똑바로',
+  scope: '선회 지름은 보통 군함처럼 길이의 4.5배, 선회 중 속력은 80%로 잡은 첫 추정이에요. 바람 기울기는 선체 옆면과 상부구조 넓이로 구해요. 단동 배수량형 수상함에 맞는 식이에요.',
+  multi: '다동선은 이 식이 잘 맞지 않아 참고용이에요.', big: '항공모함·강습상륙함·전함은 식을 맞춘 크기보다 커서 참고용이에요.',
+  subT: '잠항해 보면', subIntro: '잠수함은 수상함 기울기 식이 맞지 않아, 잠항 속력과 탑재 무게만 비교해요.',
+  subV: '잠항 최고 속력', subP: '잠항에 필요한 출력', subPay: '탑재 무게 변화', subTrim: (m) => `보조 탱크로 맞출 수 있는 범위(약 ${f(m)} t) 안이에요.`,
+  subOver: (dw, dl) => `탑재 무게가 ${f(dw)} t 늘어 보조 탱크로 맞추기 어려워요. 같은 지름이면 길이를 약 ${f(dl, 1)} m 늘려야 그만큼 부력이 생겨요.`,
+  subFix: (dl) => `길이 +${f(dl, 1)} m`, subNote: '발사관 한 셀의 무게(구조 포함 약 25 t)는 공개 자료가 없어 추정한 값이에요. 배터리 용량이 공개되지 않아 잠항 시간은 계산하지 않아요.'
+} : {
+  kitT: 'Equipment of this type', kitHint: 'Each choice changes the weight and the centre of gravity, and shows at once in 3D and in the sailing results.',
+  title: 'Out at sea', intro: 'Your ship against the draft you started from, in the same sea. Change equipment or size and the reasons show below.',
+  wind: 'Beam wind', bfN: (n) => `Beaufort ${n}`, vTop: 'Top speed', vTopS: 'with the original engine', turn: 'Heel in a hard turn', turnS: (v, td) => `at ${f(v, 0)} kn, about ${f(td)} m across`,
+  windH: 'Heel in a beam wind', windS: (bf, v) => `Beaufort ${bf}, ${f(v, 1)} m/s`, roll: 'Roll period', rollS: 'one roll, side to side', gm: 'Metacentric height GM', disp: 'Full load displacement', draught: 'Draught',
+  cap: 'capsizes', base: 'Start', now: 'Now', why: 'Why it changed', same: 'Same as the draft you started from. Change equipment on the Equipment tab, or length and beam on the Hull tab.',
+  wgt: (g, dw) => `${g} ${dw > 0 ? '+' : ''}${f(dw)} t`, kg: (dz) => `The centre of gravity (KG) is ${f(Math.abs(dz), 2)} m ${dz > 0 ? 'higher. More weight up high makes the ship heel more' : 'lower. The ship heels less'}.`,
+  bm: (db) => `Beam and hull form changed the righting lever (KB+BM) by ${db > 0 ? '+' : '−'}${f(Math.abs(db), 2)} m${db > 0 ? ': BM grows with the square of the beam' : ''}.`,
+  eng: (dv, P) => `The engine stays as it was (${f(P / 1000, 1)} MW), so more weight or drag costs speed: ${dv > 0 ? '+' : ''}${f(dv, 1)} kn at the top.`,
+  dims: (a, b) => `Size: ${a} → ${b}`,
+  fixT: 'Try a size change', fixHint: 'A tap applies it. The figures beside it are what to expect.', fixes: { Bp: 'Beam +1 m', Bm: 'Beam −1 m', Lp: 'Length +5%', Lm: 'Length −5%', Dp: 'Depth +0.5 m' },
+  prev: (gm, v, h) => `GM ${f(gm, 2)} m · ${f(v, 1)} kn · turn ${h == null ? 'capsizes' : f(h, 1) + '°'}`,
+  show: 'See it in 3D', showTurn: 'Hard turn', showWind: 'Beam wind', showStop: 'Straight',
+  scope: 'A first estimate: the turning circle is 4.5 ship lengths across, as for a usual warship, at 80% speed. Wind heel comes from the area of the hull side and superstructure. The formulas suit displacement monohulls.',
+  multi: 'For multihulls the formulas fit poorly, so take these as a rough guide.', big: 'Carriers, assault ships and battleships are bigger than the formulas were tuned for, so take these as a rough guide.',
+  subT: 'Submerged', subIntro: 'The surface-ship heel formulas do not suit a submarine, so this compares submerged speed and payload weight only.',
+  subV: 'Top speed submerged', subP: 'Power needed submerged', subPay: 'Payload weight change', subTrim: (m) => `Within what the trim tanks can absorb (about ${f(m)} t).`,
+  subOver: (dw, dl) => `The payload is ${f(dw)} t heavier, more than the trim tanks can absorb. At the same diameter about ${f(dl, 1)} m more length gives that much buoyancy.`,
+  subFix: (dl) => `Length +${f(dl, 1)} m`, subNote: 'The weight of one launcher cell (about 25 t with its structure) is an estimate: there is no public figure. Battery capacity is not public, so submerged endurance is not worked out.'
+};
+const SB = { bf: 8 };
+let base = null, lastSail = null;
+function renderKit() {
+  const el = $('kitBox'); if (!el) return;
+  const K = classOf(d), kit = K && K.v.kit;
+  if (!kit) { el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  el.innerHTML = `<h3 class="wb-sub">${ST.kitT}</h3><p class="hint">${ST.kitHint}</p>` + Object.entries(kit).map(([g, G]) => {
+    const cur = kitOf(d, g);
+    return `<div class="wb-qrow"><p class="wb-qh">${L(G)}</p><div class="chips">${Object.entries(G.opts).map(([k, o]) => `<button type="button" data-kit="${g}" data-v="${k}" class="${cur.id === k ? 'on' : ''}">${L(o)}</button>`).join('')}</div>${cur.kd ? `<p class="hint">${ko ? cur.kd : cur.ed}</p>` : ''}</div>`;
+  }).join('');
+}
+if ($('kitBox')) $('kitBox').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-kit]'); if (!b) return;
+  d.kit = Object.assign({}, d.kit, { [b.dataset.kit]: b.dataset.v });
+  if (window.ntTrack) window.ntTrack('wb_kit_' + b.dataset.v);
+  rebuild();
+});
+const deg = (h) => (h == null ? ST.cap : f(h, 1) + '°');
+function tile(label, sub, now, was, unit, dec, better) {
+  const dv = now != null && was != null ? now - was : null, show = dv != null && Math.abs(dv) >= Math.pow(10, -dec) / 2;
+  const cls = !show ? '' : (dv > 0) === (better > 0) ? 'wb-ok' : 'wb-bad';
+  const fmt = (v) => (v == null ? ST.cap : f(v, dec) + unit);
+  return `<div class="stat"><b>${fmt(now)}</b><span>${label}</span><small>${sub}</small><small>${ST.base} ${fmt(was)}${show ? ` · <em class="${cls}">${dv > 0 ? '+' : ''}${f(dv, dec)}${unit}</em>` : ''}</small></div>`;
+}
+function renderSail(withPreview) {
+  const el = $('sailBox'); if (!el) return;
+  const pane = el.closest('.wb-pane'), open = pane && pane.classList.contains('on');
+  if (!open && !withPreview) { el.dataset.stale = '1'; return; }
+  const K = classOf(d);
+  if (K && K.v.type === 'sub') { el.innerHTML = subSail(K); return; }
+  const s = lastSail, r = lastR; if (!s || !r || !base) return;
+  const b = base.s, br = base.r;
+  let h = `<h3 class="wb-sub">${ST.title}</h3><p class="hint">${ST.intro}</p>`;
+  h += `<div class="wb-qrow"><p class="wb-qh">${ST.wind}</p><div class="chips">${[5, 8, 10, 12].map((n) => `<button type="button" data-bf="${n}" class="${SB.bf === n ? 'on' : ''}">${ST.bfN(n)}</button>`).join('')}</div></div>`;
+  h += '<div class="grid kpis wb-sail">' +
+    tile(ST.vTop, ST.vTopS, s.vTop, b.vTop, ko ? '노트' : ' kn', 1, 1) +
+    tile(ST.turn, ST.turnS(s.vTurnKn, s.TD), s.heelTurn, b.heelTurn, '°', 1, -1) +
+    tile(ST.windH, ST.windS(SB.bf, s.Vw), s.heelWind, base.wind && base.wind.bf === SB.bf ? base.wind.h : b.heelWind, '°', 1, -1) +
+    tile(ST.roll, ST.rollS, s.roll, b.roll, ko ? '초' : ' s', 1, 1) +
+    tile(ST.gm, '', r.GM, br.GM, ' m', 2, 1) + tile(ST.disp, '', r.disp, br.disp, ' t', 0, -1) + '</div>';
+  // why it changed
+  const why = [], bd = base.d;
+  const dimS = (x) => `${f(x.L)} × ${f(x.B, 1)} × ${f(x.D, 1)} m`;
+  if (bd.L !== d.L || bd.B !== d.B || bd.D !== d.D) why.push(ST.dims(dimS(bd), dimS(d)));
+  // what was changed: equipment choices of the type, slot equipment, then the weight groups that moved
+  if (K && K.v.kit) Object.entries(K.v.kit).forEach(([g, G]) => { const a = kitOf(bd, g), c = kitOf(d, g); if (a && c && a.id !== c.id) why.push(`${L(G)}: ${L(a)} → ${L(c)}`); });
+  const nm = (v) => (Array.isArray(v) ? v : [v]).filter((x) => x && x !== 'none').map((x) => L(ITEMS[x])).join(', ') || (ko ? '없음' : 'none');
+  if (!K || K.v.type === 'combatant') SLOTS.forEach((sl) => { const a = (bd.eq || {})[sl.id], c = (d.eq || {})[sl.id]; if (JSON.stringify(a || (sl.multi ? [] : 'none')) !== JSON.stringify(c || (sl.multi ? [] : 'none'))) why.push(`${L(sl)}: ${nm(a)} → ${nm(c)}`); });
+  weightChanges(br, r).forEach((w) => why.push(ST.wgt(T.groups[w.k], w.dw)));
+  if (Math.abs(r.KG - br.KG) >= 0.02) why.push(ST.kg(r.KG - br.KG));
+  const lev = (x) => x.h.KB + x.h.BM; if (Math.abs(lev(r) - lev(br)) >= 0.02) why.push(ST.bm(lev(r) - lev(br)));
+  if (Math.abs(s.vTop - b.vTop) >= 0.05) why.push(ST.eng(s.vTop - b.vTop, s.Pref));
+  h += `<h3 class="wb-sub">${ST.why}</h3>` + (why.length ? `<ul class="wb-why">${why.map((x) => `<li>${x}</li>`).join('')}</ul>` : `<p class="hint">${ST.same}</p>`);
+  // size changes to try, with what to expect
+  h += `<h3 class="wb-sub">${ST.fixT}</h3><p class="hint">${ST.fixHint}</p><div class="wb-fixes">`;
+  const fixes = { Bp: { B: d.B + 1 }, Bm: { B: d.B - 1 }, Lp: { L: Math.round(d.L * 1.05) }, Lm: { L: Math.round(d.L * 0.95) }, Dp: { D: +(d.D + 0.5).toFixed(1) } };
+  Object.entries(fixes).forEach(([k, ch]) => {
+    let pv = '';
+    if (withPreview || open) {
+      const d2 = Object.assign(JSON.parse(JSON.stringify(d)), ch); if (d2.cls) refreshExtra(d2);
+      const r2 = compute(Object.assign(d2, { _fast: true }));
+      const s2 = { gm: r2.GM, v: 0, h: null };
+      try { const x = sailing(d2, r2, { Pref: s.Pref, bf: SB.bf, top: s.top }); s2.v = x.vTop; s2.h = x.heelTurn; } catch (e) { /* preview only */ }
+      pv = ST.prev(s2.gm, s2.v, s2.h);
+    }
+    h += `<button type="button" data-fix="${k}"><b>${ST.fixes[k]}</b><small>${pv}</small></button>`;
+  });
+  h += '</div>';
+  h += `<h3 class="wb-sub">${ST.show}</h3><div class="chips"><button type="button" data-show="turn">${ST.showTurn}</button><button type="button" data-show="wind">${ST.showWind}</button><button type="button" data-show="stop">${ST.showStop}</button></div>`;
+  h += `<p class="hint">${ST.scope}${d.hull !== 'mono' ? ' ' + ST.multi : ''}${K && K.v.type !== 'combatant' ? ' ' + ST.big : ''}</p>`;
+  el.innerHTML = h; el.dataset.stale = '';
+  el._fixes = fixes;
+}
+function subSail(K) {
+  const s = lastSub, b = base && base.sub; if (!s || !b) return '';
+  // same engine: power grows about with the cube of speed, so the speed it reaches with the original power
+  const P0 = b.P, vSame = d.vmax * Math.pow(P0 / s.P, 1 / 3);
+  // extra payload against the buoyancy the hull gained (a longer or fatter hull gives more)
+  const pay = subPayload(d), margin = 0.015 * s.sub, need = pay.dw - (s.sub - b.sub), over = need > margin;
+  const r = (SUB_R() / 2), dl = over ? need / (Math.PI * r * r * 1.025) : 0;
+  let h = `<h3 class="wb-sub">${ST.subT}</h3><p class="hint">${ST.subIntro}</p><div class="grid kpis wb-sail">` +
+    tile(ST.subV, ST.vTopS, vSame, base.d.vmax, ko ? '노트' : ' kn', 1, 1) + tile(ST.subP, `${f(d.vmax)}${ko ? '노트' : ' kn'}`, s.P, b.P, ' MW', 1, -1) +
+    tile(CT.subm, '', s.sub, b.sub, ' t', 0, 1) + tile(ST.subPay, '', pay.dw, 0, ' t', 0, -1) + '</div>';
+  h += `<p class="hint">${over ? ST.subOver(need, dl) : ST.subTrim(margin)}</p>`;
+  if (over) h += `<div class="wb-fixes"><button type="button" data-subfix="${dl.toFixed(1)}"><b>${ST.subFix(dl)}</b></button></div>`;
+  h += `<p class="hint">${ST.subNote} ${CT.sub}</p>`;
+  return h;
+}
+const SUB_R = () => 0.865 * d.B;
+if ($('sailBox')) $('sailBox').addEventListener('click', (e) => {
+  const bf = e.target.closest('[data-bf]'), fx = e.target.closest('[data-fix]'), sh = e.target.closest('[data-show]'), sf = e.target.closest('[data-subfix]');
+  if (bf) { SB.bf = +bf.dataset.bf; if (lastR) { lastSail = sailing(d, lastR, { Pref: base.r.Pinst, bf: SB.bf, top: lastSail.top, st: lastPerf && lastPerf.st }); if (!base.wind || base.wind.bf !== SB.bf) { const w = sailing(base.d, base.r, { Pref: base.r.Pinst, bf: SB.bf, top: lastSail.top }); base.wind = { bf: SB.bf, h: w.heelWind }; } } renderSail(true); return; }
+  if (fx) { Object.assign(d, $('sailBox')._fixes[fx.dataset.fix]); if (window.ntTrack) window.ntTrack('wb_fix_' + fx.dataset.fix); toForm(); rebuild(); renderSail(true); return; }
+  if (sf) { d.L = Math.round((d.L + +sf.dataset.subfix) * 10) / 10; toForm(); rebuild(); renderSail(true); return; }
+  if (sh && S3 && lastSail) {
+    const k = sh.dataset.show, rad = Math.PI / 180;
+    if (k === 'turn') S3.sail({ heel: (lastSail.heelTurn ?? 30) * rad, turn: (2 * lastSail.vTurnKn * 0.5144) / lastSail.TD });
+    else if (k === 'wind') S3.sail({ heel: (lastSail.heelWind ?? 30) * rad, turn: 0 });
+    else S3.sail({ reset: true });
+    if (S3.setSpeed) S3.setSpeed(k === 'stop' ? 0.5 : 0.8);
+  }
+});
+
+// ---------- stage 3: combat (a game with made-up odds) ----------
+const FT = ko ? {
+  title: '미사일을 쏘고 막아 보면', intro: '적 미사일이 날아오면 레이더가 먼저 보고, 멀리서부터 장거리 미사일, 단거리 미사일, 근접 방어 무기, 기만체 순서로 막아요. 장비와 크기를 바꾸면 결과가 달라져요.',
+  game: '확률과 횟수는 이 게임에서 정한 값이에요. 실제 무기나 배의 성능이 아니에요.',
+  threat: '날아오는 미사일', th: { sub: '아음속 해면 밀착', sup: '초음속' }, thS: { sub: '초속 290 m, 수면 5 m 위', sup: '초속 850 m, 맞히기 어려움' },
+  raid: '발수', range: '적과의 거리', rg: { far: '멀리 (약 150 km)', near: '가까이 (약 25 km)' },
+  tIn: '날아온 미사일', tStop: '막은 미사일', tHit: '맞은 미사일', tHitS: '기대값', tState: '피해', tHeel: '맞은 뒤 기울기', tSee: '처음 본 거리', tSeeS: (s) => `부딪히기 ${f(s)}초 전`,
+  states: ['피해 없음', '가벼운 피해', '전투력이 줄어요', '전투 불능'], stateS: (h, arm) => `${f(h, 1)}발이면 전투 불능 (${arm ? '크기와 장갑으로' : '크기로'} 정한 게임 값)`,
+  order: '막은 순서', lay: { cap: '함재기 초계', lr: '장거리 대공 미사일', sr: '단거리 대공 미사일', ciws: '근접 방어 무기', aa: '대공포', decoy: '기만체' },
+  why: {
+    cap: (x) => `전투기 ${x.jets}대가 적기가 쏘기 전에 막아 ${f(x.f * 100)}%를 줄여요.`,
+    lr: (x, th) => `레이더가 수면 위 ${f(x.hR)} m에 있어 ${th === 'sub' ? '해면 가까이 나는' : '낮게 나는'} 미사일을 ${f(x.detKm)} km에서 처음 봐요. 8 km까지 ${f(x.win)}초 동안 약 ${f(x.eng, 1)}번 쏠 수 있어요(한 번에 2발, 실을 수 있는 미사일 ${x.sam}발).`,
+    lrNone: (x) => (x.why === 'radar' ? '수직 발사대는 있지만 미사일을 유도할 레이더가 없어요(항해 레이더만).' : '장거리 대공 미사일을 쏠 수직 발사대가 없어요.'),
+    sr: (x) => `발사대 ${x.mounts}기가 9 km 안에서 ${f(x.win, 1)}초 동안 3초마다 한 발씩 쏴요.`, srNone: '단거리 대공 미사일 발사대가 없어요.',
+    ciws: (x) => `마지막 1.5 km에서 ${x.mounts}기가 쏴요.${x.mounts < 2 ? ' 한 기는 배 한쪽만 지켜요.' : ''}`, ciwsNone: '근접 방어 무기가 없어요.',
+    aa: (x) => `비행기를 막으려고 만든 포라 미사일에는 잘 맞지 않아요(${f(x.p * 100)}%).`,
+    decoy: (x, big) => `채프와 기만체로 남은 미사일의 ${f(x.p * 100)}%를 속여요.${big ? ' 배가 커서 속이기 어려워요.' : ''}`, decoyNone: '기만체 발사대가 없어요.'
+  },
+  heelS: (t) => `한 발에 약 ${f(t)} t이 들어온다고 보고 구한 값. GM이 클수록 덜 기울어요`,
+  fixT: '이렇게 바꾸면', fixHint: '누르면 바로 적용돼요. 옆 숫자는 같은 공격을 다시 받았을 때 맞는 미사일 수예요.',
+  fx: { ciws: (s) => `근접 방어 무기 추가 (${s})`, ram: (s) => `단거리 대공 미사일 추가 (${s})`, radar: (n) => `레이더를 ${n}로`, vls: (n) => `수직 발사대를 ${n}로`, decoy: '기만체 추가', ssm: (s) => `대함 미사일 8발 추가 (${s})`, Bp: '폭 +1 m', Lp: '길이 +5%' },
+  fxPrev: (h, h0, k) => `맞는 수 ${f(h0, 1)} → ${f(h, 1)}${k != null ? ` · 적 전투 불능 ${f(k, 1)}척` : ''}`,
+  strikeT: '쏘아 보면', strikeIntro: `가상의 적 호위함 ${ENEMY.ships}척에게 쏴요. 적도 대공 미사일, 근접 방어 무기, 기만체로 막아요.`,
+  sSalvo: '쏜 수', sHit: '맞힌 수', sKill: '적 전투 불능', ships: '척',
+  sAir: (n) => `함재기 ${n}대가 2발씩`, sNone: '대함 미사일이 없어 쏠 수 없어요. 장비 탭에서 중앙부에 대함 미사일을 달면 쏠 수 있어요.',
+  sOut: (km) => `주포 사거리(약 ${km} km)가 닿지 않아요. 적은 그보다 멀리서 미사일을 쏴요. 거리를 '가까이'로 바꾸면 포를 쏠 수 있어요.`,
+  sGuns: (n) => `주포 9문이 3분 동안 ${n}발을 쏴요. 포탄은 미사일로 막을 수 없어요(명중률 3%, 게임 값).`,
+  eLay: { elr: '적 대공 미사일', eciws: '적 근접 방어 무기', edecoy: '적 기만체', miss: '빗나감' },
+  subT: '잠수함은 숨어서 싸워요', subIntro: '잠항 중에는 적 대함 미사일의 표적이 되지 않아, 막기 대신 들키지 않고 쏘는지를 봐요.',
+  subTorp: (n) => `어뢰 ${f(n, 1)}발은 미사일로 막을 수 없고 기만체와 빗나감만 피할 수 있어요.`,
+  subSpeed: '다가가는 속력', subKn: (k) => `${k}노트`, subKnS: { 5: '조용함', 8: '보통', 12: '시끄러움' }, subCellsQ: '수직발사관 미사일', subUse: '쏘기', subHold: '아끼기',
+  sTorp: '쏜 어뢰', sMis: '쏜 미사일', sFound: '들켜서 반격받을 확률', sFoundS: '공격을 마칠 때까지',
+  sWhyT: '왜 이렇게 나왔나요',
+  stow: (n, t) => `잠항 배수량 ${f(t)} t에 어뢰 약 ${n}발을 실어요(300 t에 1발로 정한 게임 값). 발사관 6문으로 한 번에 6발씩 쏴요.`,
+  salvoL: (i, n, a, p) => `${i}번째 일제 사격 ${f(n)}발${a < 0.999 ? `, 그때까지 숨어 있을 확률 ${f(a * 100)}%` : ''}. 쏜 뒤 들킬 확률 ${f(p * 100)}%.`,
+  noise: (kn, k) => `${kn}노트로 다가가면 소음 때문에 들키기 쉬워져요. 배가 클수록 소나에 잘 잡혀요(지금 크기는 처음 기준 ${f(k * 100)}%).`,
+  cellsUse: (n) => `수직발사관 ${n}셀을 첫 사격 때 함께 쏴요. 이 게임에서는 대함 미사일로 쳐요(실제로 무엇을 싣는지 공개 자료가 적어요). 미사일이 물 밖으로 나오면 들킬 확률이 20%p 올라가요.`,
+  cellsHold: (n) => `수직발사관 ${n}셀을 아껴요. 그만큼 덜 들켜요.`, cellsNone: '수직발사관이 없어 어뢰로만 싸워요.',
+  mLay: '미사일이 적 방어를 지나는 동안', subFixHint: '누르면 바로 적용돼요. 옆 숫자는 같은 조건에서 적 전투 불능과 들킬 확률이에요.',
+  subFxPrev: (k, k0, p, p0) => `적 전투 불능 ${f(k0, 1)} → ${f(k, 1)}척 · 들킬 확률 ${f(p0 * 100)} → ${f(p * 100)}%`,
+  subLen: (s) => `길이 ${s}`, subBeam: '지름 +1 m', subNo3d: '잠수함은 물속에서 쏘기 때문에 3D 장면은 없어요.',
+  bbOld: '이 시기의 전함에는 미사일을 막는 무기가 없어요. 대공포로 조금 막고, 두꺼운 장갑으로 오래 버텨요. 장비 탭에서 1980년대 현대화로 바꾸면 근접 방어 무기와 하푼이 생겨요.',
+  show: '3D에서 보기', showRaid: '날아오는 미사일 막기', showStrike: '우리가 쏘기', back: '다시 고치러 가기', toEq: '장비 바꾸기', toSize: '크기 고치기 (항해 탭)',
+  allStop: '이 공격은 다 막아요. 발수를 늘리거나 초음속으로 바꾸면 어디가 약한지 보여요.', noFix: '장비 하나로는 크게 달라지지 않아요. 장비 탭에서 여러 가지를 바꾸거나 다른 시기를 골라 보세요.',
+  base: '처음', none3d: '이 배는 3D로 보여 줄 발사 장면이 없어요.'
+} : {
+  title: 'Fire and defend', intro: 'When enemy missiles come in, the radar sees them first, then long-range missiles, short-range missiles, close-in guns and decoys take their turn. Change equipment or size and the outcome changes.',
+  game: 'The odds and counts are rules of this game. They are not the performance of any real weapon or ship.',
+  threat: 'Incoming missiles', th: { sub: 'Subsonic sea-skimmer', sup: 'Supersonic' }, thS: { sub: '290 m/s, 5 m above the sea', sup: '850 m/s, harder to hit' },
+  raid: 'How many', range: 'Distance to the enemy', rg: { far: 'Far (about 150 km)', near: 'Close (about 25 km)' },
+  tIn: 'Missiles in', tStop: 'Stopped', tHit: 'Hits', tHitS: 'expected', tState: 'Damage', tHeel: 'Heel after the hits', tSee: 'First seen at', tSeeS: (s) => `${f(s)} s before impact`,
+  states: ['No damage', 'Light damage', 'Less able to fight', 'Out of the fight'], stateS: (h, arm) => `out of the fight after ${f(h, 1)} hits (a game value from ${arm ? 'size and armour' : 'size'})`,
+  order: 'Layer by layer', lay: { cap: 'Combat air patrol', lr: 'Long-range missiles', sr: 'Short-range missiles', ciws: 'Close-in guns', aa: 'Anti-aircraft guns', decoy: 'Decoys' },
+  why: {
+    cap: (x) => `${x.jets} fighters meet the launch aircraft before they fire and remove ${f(x.f * 100)}%.`,
+    lr: (x, th) => `The radar sits ${f(x.hR)} m above the sea, so it first sees a ${th === 'sub' ? 'sea-skimming' : 'low-flying'} missile at ${f(x.detKm)} km. Down to 8 km that leaves ${f(x.win)} s for about ${f(x.eng, 1)} engagements (2 missiles each, ${x.sam} carried).`,
+    lrNone: (x) => (x.why === 'radar' ? 'There are launchers but no radar that can guide missiles (navigation radar only).' : 'No vertical launchers for long-range missiles.'),
+    sr: (x) => `${x.mounts} launcher${x.mounts > 1 ? 's' : ''} fire one missile every 3 s for ${f(x.win, 1)} s inside 9 km.`, srNone: 'No short-range missile launcher.',
+    ciws: (x) => `${x.mounts} mount${x.mounts > 1 ? 's' : ''} fire in the last 1.5 km.${x.mounts < 2 ? ' One mount covers one side of the ship only.' : ''}`, ciwsNone: 'No close-in guns.',
+    aa: (x) => `Guns made to stop aircraft rarely hit a missile (${f(x.p * 100)}%).`,
+    decoy: (x, big) => `Chaff and decoys fool ${f(x.p * 100)}% of what is left.${big ? ' A ship this big is hard to hide.' : ''}`, decoyNone: 'No decoy launchers.'
+  },
+  heelS: (t) => `if each hit lets in about ${f(t)} t. More GM, less heel`,
+  fixT: 'Try a change', fixHint: 'A tap applies it. The figures are the hits from the same attack again.',
+  fx: { ciws: (s) => `Add a close-in gun (${s})`, ram: (s) => `Add a short-range missile launcher (${s})`, radar: (n) => `Radar: ${n}`, vls: (n) => `Launchers: ${n}`, decoy: 'Add decoys', ssm: (s) => `Add 8 anti-ship missiles (${s})`, Bp: 'Beam +1 m', Lp: 'Length +5%' },
+  fxPrev: (h, h0, k) => `hits ${f(h0, 1)} → ${f(h, 1)}${k != null ? ` · enemy out ${f(k, 1)}` : ''}`,
+  strikeT: 'Strike back', strikeIntro: `At ${ENEMY.ships} made-up enemy frigates, which defend with their own missiles, close-in guns and decoys.`,
+  sSalvo: 'Fired', sHit: 'Hits', sKill: 'Enemy out of the fight', ships: '',
+  sAir: (n) => `${n} aircraft, 2 each`, sNone: 'No anti-ship missiles, so nothing to fire. Add anti-ship missiles midships on the Equipment tab.',
+  sOut: (km) => `The main guns reach about ${km} km. The enemy fires its missiles from further away. Set the distance to Close to use the guns.`,
+  sGuns: (n) => `Nine main guns fire ${n} shells in three minutes. Shells cannot be shot down (3% hit, a game value).`,
+  eLay: { elr: 'Enemy missiles', eciws: 'Enemy close-in guns', edecoy: 'Enemy decoys', miss: 'Missed' },
+  subT: 'A submarine fights by hiding', subIntro: 'Submerged it is not a target for anti-ship missiles, so instead of defending it is about firing without being found.',
+  subTorp: (n) => `${f(n, 1)} torpedoes cannot be shot down by missiles; only decoys and a miss stop them.`,
+  subSpeed: 'Approach speed', subKn: (k) => `${k} kn`, subKnS: { 5: 'quiet', 8: 'usual', 12: 'noisy' }, subCellsQ: 'Launcher-cell missiles', subUse: 'Fire', subHold: 'Hold',
+  sTorp: 'Torpedoes fired', sMis: 'Missiles fired', sFound: 'Chance of being found', sFoundS: 'by the end of the attack',
+  sWhyT: 'Why it came out like this',
+  stow: (n, t) => `${f(t)} t submerged carries about ${n} torpedoes (one per 300 t, a game value). Six tubes fire six at a time.`,
+  salvoL: (i, n, a, p) => `Salvo ${i}: ${f(n)} torpedoes${a < 0.999 ? `, ${f(a * 100)}% chance it is still hidden by then` : ''}. ${f(p * 100)}% chance of being found after it.`,
+  noise: (kn, k) => `Approaching at ${kn} kn makes noise that gives the boat away. A bigger boat is easier for sonar to find (now ${f(k * 100)}% of the starting size).`,
+  cellsUse: (n) => `The ${n} launcher cells fire with the first salvo. This game counts them as anti-ship missiles (little is public about what they carry). A missile breaking the surface adds 20 points to the chance of being found.`,
+  cellsHold: (n) => `The ${n} launcher cells are held back, so the boat is harder to find.`, cellsNone: 'No launcher cells, so torpedoes only.',
+  mLay: 'Missiles through the enemy defence', subFixHint: 'A tap applies it. The figures are enemy ships out of the fight and the chance of being found, same conditions.',
+  subFxPrev: (k, k0, p, p0) => `enemy out ${f(k0, 1)} → ${f(k, 1)} · found ${f(p0 * 100)} → ${f(p * 100)}%`,
+  subLen: (s) => `Length ${s}`, subBeam: 'Diameter +1 m', subNo3d: 'A submarine fires from under water, so there is no 3D scene.',
+  bbOld: 'A battleship of this period has nothing made to stop missiles. Its anti-aircraft guns stop a few and thick armour keeps it going. Switch to the 1980s refit on the Equipment tab for close-in guns and Harpoon.',
+  show: 'See it in 3D', showRaid: 'Defend against the raid', showStrike: 'Fire our missiles', back: 'Go back and change', toEq: 'Change equipment', toSize: 'Change size (Sail tab)',
+  allStop: 'Everything in this attack is stopped. Send more missiles or switch to supersonic to find the weak spot.', noFix: 'No single change makes much difference. Change several things on the Equipment tab, or pick another period.',
+  base: 'Start', none3d: 'This ship has no launch to show in 3D.'
+};
+const FB = { threat: 'sub', n: 16, range: 'far', subV: 8, useCells: true };
+let lastFight = null;
+// radar height above the sea: 4-face arrays sit on the deckhouse, other radars near the mast top
+function radarH(dd, top, T) { const A = arms(dd); return Math.max(3, (A.radar === 'spy' ? dd.D + 0.5 * (top - dd.D) : top * 0.92) - T); }
+function fightOf(dd, rr, top) { return { def: defend(dd, rr, Object.assign({ hR: radarH(dd, top, rr.h ? rr.h.T : dd._T || 0) }, FB)), str: strike(dd, rr, FB) }; }
+// changes worth trying for this ship, each a function that edits a copy of the design
+function fightFixes(dd) {
+  const K = classOf(dd), type = K ? K.v.type : 'combatant', out = [];
+  if (type === 'combatant') {
+    const eq = dd.eq || {}, free = (id, order) => order.find((k) => { const sl = SLOTS.find((x) => x.id === k); return sl && sl.opts.includes(id) && (!eq[k] || eq[k] === 'none') && !(k === 'M2' && K && K.v.look && K.v.look.split); });
+    const sn = (k) => L(SLOTS.find((x) => x.id === k)).replace(/ \(.+\)$/, '');
+    const c = free('ciws', ['BR', 'H', 'M1', 'B']); if (c) out.push({ k: 'ciws', label: FT.fx.ciws(sn(c)), ap: (x) => { x.eq[c] = 'ciws'; } });
+    const r = free('ram', ['H', 'B', 'M1']); if (r) out.push({ k: 'ram', label: FT.fx.ram(sn(r)), ap: (x) => { x.eq[r] = 'ram'; } });
+    const up = { navrad: 'radar2d', radar2d: 'aesa', aesa: 'spy' }[eq.M || 'navrad']; if (up) out.push({ k: 'radar', label: FT.fx.radar(L(ITEMS[up])), ap: (x) => { x.eq.M = up; } });
+    const bo = SLOTS.find((x) => x.id === 'B').opts.filter((o) => ITEMS[o].kind === 'vls'), cur = ITEMS[eq.B || 'none'], nx = bo.find((o) => ITEMS[o].cells > (cur.cells || 0));
+    if (nx) out.push({ k: 'vls', label: FT.fx.vls(L(ITEMS[nx])), ap: (x) => { x.eq.B = nx; } });
+    if (!(eq.SD || []).includes('decoy')) out.push({ k: 'decoy', label: FT.fx.decoy, ap: (x) => { x.eq.SD = [...(x.eq.SD || []), 'decoy']; } });
+    const s = free('ssm8', ['M1', 'M2', 'B']); if (s && arms(dd).ssm < 8) out.push({ k: 'ssm', label: FT.fx.ssm(sn(s)), ap: (x) => { x.eq[s] = 'ssm8'; } });
+  } else if (K && K.v.kit) {
+    Object.entries(K.v.kit).forEach(([g, G]) => { if (g === 'troops') return; const cur = kitOf(dd, g); Object.entries(G.opts).forEach(([k, o]) => { if (k !== cur.id) out.push({ k: g + k, label: `${L(G)}: ${L(o)}`, ap: (x) => { x.kit = Object.assign({}, x.kit, { [g]: k }); } }); }); });
+  }
+  out.push({ k: 'Bp', label: FT.fx.Bp, ap: (x) => { x.B = +(x.B + 1).toFixed(1); } });
+  return out;
+}
+// submarine: fire from hiding; the result moves with launcher cells, approach speed and the size of the hull
+function subFight(K, chip) {
+  const s = lastSub, b = base && base.sub; if (!s || !b) return '';
+  const x = strike(d, s, FB), x0 = strike(base.d, b, FB), A = x.A;
+  let h = `<div class="wb-qrow"><p class="wb-qh">${FT.subSpeed}</p><div class="chips">${[5, 8, 12].map((k) => chip('subV', k, FT.subKn(k), FB.subV === k, FT.subKnS[k])).join('')}</div></div>`;
+  if (A.cells > 0) h += `<div class="wb-qrow"><p class="wb-qh">${FT.subCellsQ}</p><div class="chips">${chip('useCells', '1', FT.subUse, FB.useCells !== false)}${chip('useCells', '0', FT.subHold, FB.useCells === false)}</div></div>`;
+  h += '<div class="grid kpis wb-sail">' + tile(FT.sKill, `/ ${ENEMY.ships}${FT.ships}`, x.kills, x0.kills, '', 1, 1) + tile(FT.sFound, FT.sFoundS, x.found * 100, x0.found * 100, '%', 0, -1) +
+    tile(FT.sTorp, '', x.torp, x0.torp, '', 1, 1) + tile(FT.sMis, '', x.cells, x0.cells, '', 0, 1) + tile(FT.sHit, FT.tHitS, x.hits, x0.hits, '', 1, 1) + '</div>';
+  const why = [FT.stow(x.stow, x.subm), FT.noise(FB.subV, x.pSize)];
+  why.push(A.cells > 0 ? (FB.useCells === false ? FT.cellsHold(A.cells) : FT.cellsUse(A.cells)) : FT.cellsNone);
+  x.salvos.forEach((q, i) => why.push(FT.salvoL(i + 1, q.n, q.alive, q.p)));
+  why.push(FT.subTorp(x.torp) + ' ' + x.layers.map((l) => `${FT.eLay[l.id]} ${f(l.in, 1)} → ${f(l.in - l.killed, 1)}`).join(', '));
+  if (x.mLayers) why.push(FT.mLay + ': ' + x.mLayers.map((l) => `${FT.eLay[l.id]} ${f(l.in, 1)} → ${f(l.in - l.killed, 1)}`).join(', '));
+  h += `<h3 class="wb-sub">${FT.sWhyT}</h3><ul class="wb-why">${why.map((t) => `<li>${t}</li>`).join('')}</ul>`;
+  // changes to try: launcher cells, length, diameter
+  const fx = [];
+  Object.entries(K.v.kit.vls.opts).forEach(([k, o]) => { if (k !== kitOf(d, 'vls').id) fx.push({ k: 'vls' + k, label: `${L(K.v.kit.vls)}: ${L(o)}`, ap: (q) => { q.kit = Object.assign({}, q.kit, { vls: k }); } }); });
+  fx.push({ k: 'Lp', label: FT.subLen('+5%'), ap: (q) => { q.L = Math.round(q.L * 1.05 * 10) / 10; } }, { k: 'Lm', label: FT.subLen('−5%'), ap: (q) => { q.L = Math.round(q.L * 0.95 * 10) / 10; } }, { k: 'Bp', label: FT.subBeam, ap: (q) => { q.B = +(q.B + 1).toFixed(1); } });
+  const pv = fx.map((q) => { const d2 = JSON.parse(JSON.stringify(d)); q.ap(d2); refreshExtra(d2); const s2 = subCompute(d2, K.v.ref), y = strike(d2, s2, FB); return { q, y }; });
+  h += `<h3 class="wb-sub">${FT.fixT}</h3><p class="hint">${FT.subFixHint}</p><div class="wb-fixes">${pv.map((p) => `<button type="button" data-ffix="${p.q.k}"><b>${p.q.label}</b><small>${FT.subFxPrev(p.y.kills, x.kills, p.y.found, x.found)}</small></button>`).join('')}</div>`;
+  $('fightBox')._ffix = Object.fromEntries(fx.map((q) => [q.k, q]));
+  h += `<p class="hint">${FT.subNo3d}</p>`;
+  h += `<h3 class="wb-sub">${FT.back}</h3><div class="chips"><button type="button" data-fgo="4">${FT.toEq}</button><button type="button" data-fgo="6">${FT.toSize}</button></div>`;
+  return h;
+}
+function renderFight(withPreview) {
+  const el = $('fightBox'); if (!el) return;
+  const pane = el.closest('.wb-pane'), open = pane && pane.classList.contains('on');
+  if (!open && !withPreview) return;
+  const K = classOf(d), type = K ? K.v.type : 'combatant';
+  const chip = (k, v, label, on, sub) => `<button type="button" data-ft="${k}" data-v="${v}" class="${on ? 'on' : ''}">${label}${sub ? ` <small>${sub}</small>` : ''}</button>`;
+  let h = `<h3 class="wb-sub">${type === 'sub' ? FT.subT : FT.title}</h3><p class="hint">${type === 'sub' ? FT.subIntro : FT.intro}</p><p class="wb-game">${FT.game}</p>`;
+  if (type === 'sub') { el.innerHTML = h + subFight(K, chip); return; }
+  const r = lastR; if (!r || !base || !lastSail) return;
+  h += `<div class="wb-qrow"><p class="wb-qh">${FT.threat}</p><div class="chips">${['sub', 'sup'].map((k) => chip('threat', k, FT.th[k], FB.threat === k, FT.thS[k])).join('')}</div></div>`;
+  h += `<div class="wb-qrow"><p class="wb-qh">${FT.raid}</p><div class="chips">${RAIDS.map((n) => chip('n', n, f(n), FB.n === n)).join('')}</div></div>`;
+  h += `<div class="wb-qrow"><p class="wb-qh">${FT.range}</p><div class="chips">${['far', 'near'].map((k) => chip('range', k, FT.rg[k], FB.range === k)).join('')}</div></div>`;
+  const F = fightOf(d, r, lastSail.top), F0 = fightOf(base.d, base.r, base.s.top), x = F.def, x0 = F0.def;
+  lastFight = F;
+  h += '<div class="grid kpis wb-sail">' +
+    tile(FT.tHit, FT.tHitS, x.hits, x0.hits, '', 1, -1) + tile(FT.tStop, `/ ${x.raid}`, x.raid - x.hits, x0.raid - x0.hits, '', 1, 1) +
+    `<div class="stat"><b class="${x.state >= 3 ? 'wb-bad' : x.state === 0 ? 'wb-ok' : ''}">${FT.states[x.state]}</b><span>${FT.tState}</span><small>${FT.stateS(x.hOut, x.A.armour > 1)}</small><small>${FT.base} ${FT.states[x0.state]}</small></div>` +
+    tile(FT.tHeel, FT.heelS(x.flood), x.heel, x0.heel, '°', 1, -1) + tile(FT.tSee, FT.tSeeS(x.t), x.detKm, x0.detKm, ' km', 0, 1) + '</div>';
+  // layer by layer, with the reason each one stopped what it did
+  const big = (r.disp || 0) > 20000;
+  h += `<h3 class="wb-sub">${FT.order}</h3><ul class="wb-why wb-layers">`;
+  x.layers.forEach((l) => {
+    const W = FT.why, txt = l.none ? (l.id === 'lr' ? W.lrNone(l) : W[l.id + 'None']) : l.id === 'lr' ? W.lr(l, FB.threat) : l.id === 'decoy' ? W.decoy(l, big) : W[l.id](l);
+    if (!txt) return;
+    h += `<li class="${l.none ? 'wb-off' : ''}"><b>${FT.lay[l.id]}</b> ${l.none ? '' : `<em>${f(l.in, 1)} → ${f(l.in - l.killed, 1)}</em>`}<br>${txt}</li>`;
+  });
+  h += '</ul>';
+  if (type === 'bb' && !x.A.ssm) h += `<p class="hint">${FT.bbOld}</p>`;
+  // changes worth trying, with what to expect
+  const fx = fightFixes(d), pv = [];
+  if (withPreview || open) fx.forEach((q) => {
+    const d2 = JSON.parse(JSON.stringify(d)); d2.eq = d2.eq || {}; q.ap(d2); if (d2.cls) refreshExtra(d2);
+    try { const r2 = compute(Object.assign(d2, { _fast: true })); const F2 = fightOf(d2, r2, lastSail.top + (d2.D - d.D)); pv.push({ q, h: F2.def.hits, k: F2.str.salvo ? F2.str.kills : null, gain: x.hits - F2.def.hits + (F2.str.kills - F.str.kills) * 2 }); } catch (e) { /* preview only */ }
+  });
+  pv.sort((a, b) => b.gain - a.gain);
+  const keep = pv.filter((p) => Math.abs(p.gain) > 0.04).slice(0, 5);
+  h += `<h3 class="wb-sub">${FT.fixT}</h3>` + (keep.length ? `<p class="hint">${FT.fixHint}</p><div class="wb-fixes">${keep.map((p) => `<button type="button" data-ffix="${p.q.k}"><b>${p.q.label}</b><small>${FT.fxPrev(p.h, x.hits, p.k)}</small></button>`).join('')}</div>` : `<p class="hint">${x.hits < 0.05 ? FT.allStop : FT.noFix}</p>`);
+  el._ffix = Object.fromEntries(fx.map((q) => [q.k, q]));
+  // strike back
+  const s = F.str;
+  h += `<h3 class="wb-sub">${FT.strikeT}</h3><p class="hint">${FT.strikeIntro}</p>`;
+  if (s.kind === 'none') h += `<p class="hint">${FT.sNone}</p>`;
+  else if (s.kind === 'outranged') h += `<p class="hint">${FT.sOut(s.gunKm)}</p>`;
+  else {
+    h += '<div class="grid kpis wb-sail">' + `<div class="stat"><b>${f(s.salvo)}</b><span>${FT.sSalvo}</span>${s.air ? `<small>${FT.sAir(s.air)}</small>` : ''}</div>` + tile(FT.sHit, FT.tHitS, s.hits, F0.str.hits, '', 1, 1) + `<div class="stat"><b>${f(s.kills, 1)}${FT.ships}</b><span>${FT.sKill}</span><small>/ ${ENEMY.ships}</small></div>` + '</div>';
+    if (s.kind === 'guns') h += `<p class="hint">${FT.sGuns(s.salvo)}</p>`;
+    else h += `<ul class="wb-why">${s.layers.map((l) => `<li>${FT.eLay[l.id]}: ${f(l.in, 1)} → ${f(l.in - l.killed, 1)}</li>`).join('')}</ul>`;
+  }
+  h += `<h3 class="wb-sub">${FT.show}</h3><div class="chips"><button type="button" data-fshow="raid">${FT.showRaid}</button>${s.salvo && s.kind !== 'guns' && (s.A.ssm || (S3 && S3.fxAvail().vls)) ? `<button type="button" data-fshow="strike">${FT.showStrike}</button>` : ''}${s.kind === 'guns' ? `<button type="button" data-fshow="guns">${FT.showStrike}</button>` : ''}</div>`;
+  h += `<h3 class="wb-sub">${FT.back}</h3><div class="chips"><button type="button" data-fgo="4">${FT.toEq}</button><button type="button" data-fgo="6">${FT.toSize}</button></div>`;
+  el.innerHTML = h;
+}
+if ($('fightBox')) $('fightBox').addEventListener('click', (e) => {
+  const c = e.target.closest('[data-ft]'), fx = e.target.closest('[data-ffix]'), sh = e.target.closest('[data-fshow]'), go = e.target.closest('[data-fgo]');
+  if (c) { const k = c.dataset.ft; FB[k] = k === 'n' || k === 'subV' ? +c.dataset.v : k === 'useCells' ? c.dataset.v === '1' : c.dataset.v; renderFight(true); return; }
+  if (fx) { const q = $('fightBox')._ffix[fx.dataset.ffix]; if (!q) return; d.eq = d.eq || {}; q.ap(d); if (window.ntTrack) window.ntTrack('wb_ffix_' + q.k); toForm(); rebuild(); renderFight(true); return; }
+  if (go) { openTab(go.dataset.fgo); return; }
+  if (sh && S3 && lastFight) {
+    const k = sh.dataset.fshow;
+    if (k === 'raid') S3.raid(plan(lastFight.def), { sup: FB.threat === 'sup' });
+    else if (k === 'strike') S3.salvo(Math.round(lastFight.str.salvo));
+    else if (k === 'guns') { S3.view('hero'); for (let i = 0; i < 3; i++) setTimeout(() => S3.play('gun'), i * 900); }
+    if (window.ntTrack) window.ntTrack('wb_fight_' + k);
+  }
+});
+
+// ---------- start from a mission ----------
+// one tap on a mission makes a full draft: equipment, speed, range, machinery and the smallest hull that passes every check
+const QT = ko ? {
+  q1: '어떤 일을 하는 배인가요?', q2: '최고 속력', q3: '항속 거리', q4: '뒷갑판 항공기',
+  sp: ['보통', '빠르게', '아주 빠르게'], rg: ['가깝게', '보통', '멀리'], kn: '노트', nm: '해리',
+  air: { none: '없음', uav: '무인기', helideck: '헬기 갑판', heli: '헬기 + 격납고' },
+  run: '알맞은 크기를 찾는 중…', ready: '초안이 나왔어요', other: '다른 비율로 보기',
+  pass: '이 크기에서 복원성·건현·마력·갑판 공간·항공기 점검을 모두 통과해요.', floor: (t) => `실제 같은 임무 함정의 크기에 맞춰 ${f(t)} t 이상으로 찾았어요.`, ref: '같은 임무의 실제 함정',
+  hullNote: { tri: '단동선으로는 220 m 안에서 맞출 수 없어 삼동선으로 만들었어요.', cat: '단동선과 삼동선으로는 맞출 수 없어 쌍동선으로 만들었어요.' },
+  none: '220 m 안에서 이 조건을 모두 맞추는 배를 찾지 못했어요. 속력이나 항속 거리를 한 단계 낮춰 보세요.', slower: '속력 한 단계 낮추기', shorter: '항속 한 단계 줄이기',
+  next: '3D 화면에 바로 나와요. 아래 탭에서 하나씩 고칠 수 있어요.', toHull: '선체 다듬기', toEq: '무장 바꾸기', toRes: '결과 보기',
+  facts: (h, r) => `길이 ${f(h.d.L)} m · 폭 ${f(h.d.B, 1)} m · 흘수 ${f(r.h.T, 1)} m · 만재 배수량 약 ${f(r.disp)} t · 출력 ${f(r.Pinst / 1000, 1)} MW · ${h.d.crewless ? '무인' : '승조원 ' + f(r.crew) + '명'}`,
+  presets: '완성된 기본 설계로 시작하기'
+} : {
+  q1: 'What is the ship for?', q2: 'Top speed', q3: 'Range', q4: 'Aircraft on the aft deck',
+  sp: ['Normal', 'Fast', 'Very fast'], rg: ['Short', 'Normal', 'Long'], kn: 'kn', nm: 'nm',
+  air: { none: 'None', uav: 'Drone', helideck: 'Helicopter deck', heli: 'Helicopter + hangar' },
+  run: 'Finding the right size…', ready: 'Your draft is ready', other: 'Other proportions',
+  pass: 'At this size it passes every check: stability, freeboard, power, deck space and aviation.', floor: (t) => `To match real ships with this mission it looks for ${f(t)} t or more.`, ref: 'Real ships with this mission',
+  hullNote: { tri: 'No monohull up to 220 m meets this, so it is a trimaran.', cat: 'No monohull or trimaran meets this, so it is a catamaran.' },
+  none: 'No ship up to 220 m meets all of this. Try one step less speed or range.', slower: 'One step slower', shorter: 'One step less range',
+  next: 'It is on the 3D view now. Fine-tune it in the tabs below.', toHull: 'Refine the hull', toEq: 'Change weapons', toRes: 'See results',
+  facts: (h, r) => `${f(h.d.L)} m long · ${f(h.d.B, 1)} m beam · ${f(r.h.T, 1)} m draught · about ${f(r.disp)} t full load · ${f(r.Pinst / 1000, 1)} MW · ${h.d.crewless ? 'no crew' : f(r.crew) + ' crew'}`,
+  presets: 'Or start from a finished design'
+};
+const Q = { mission: null, speed: 1, range: 1, air: 'none' };
+let qToken = 0, qLast = null;
+function renderQuick() {
+  const box = $('quick'); if (!box) return;
+  const m = Q.mission && MISSIONS[Q.mission];
+  const chip = (k, v, label, on) => `<button type="button" data-q="${k}" data-v="${v}" class="${on ? 'on' : ''}">${label}</button>`;
+  let h = `<p class="wb-qh">${QT.q1}</p><div class="wb-qm">` + Object.entries(MISSIONS).map(([k, x]) => `<button type="button" data-q="mission" data-v="${k}" class="${Q.mission === k ? 'on' : ''}"><i>${x.icon}</i><b>${L(x)}</b><span>${ko ? x.kd : x.ed}</span></button>`).join('') + '</div>';
+  if (m) {
+    h += `<div class="wb-qrow"><p class="wb-qh">${QT.q2}</p><div class="chips">${m.speeds.map((v, i) => chip('speed', i, `${QT.sp[i]} <small>${v}${ko ? '' : ' '}${QT.kn}</small>`, Q.speed === i)).join('')}</div></div>`;
+    h += `<div class="wb-qrow"><p class="wb-qh">${QT.q3}</p><div class="chips">${m.ranges.map((v, i) => chip('range', i, `${QT.rg[i]} <small>${f(v)}${ko ? '' : ' '}${QT.nm}</small>`, Q.range === i)).join('')}</div></div>`;
+    if (m.airs.length > 1) h += `<div class="wb-qrow"><p class="wb-qh">${QT.q4}</p><div class="chips">${m.airs.map((a) => chip('air', a, QT.air[a], Q.air === a)).join('')}</div></div>`;
+    h += '<div id="qOut" class="wb-qout"></div>';
+  }
+  box.innerHTML = h;
+  if (m && qLast) showDraft(qLast);
+}
+function useDraft(hit) {
+  const keep = { name: d.name, num: d.num, paint: d.paint };
+  d = JSON.parse(JSON.stringify(hit.d)); Object.assign(d, keep); delete d._fast; delete d.form; delete d.lines; d.off = {}; d.hv = 2;
+  document.querySelectorAll('#presets button').forEach((x) => x.classList.remove('on'));
+  base = null; toForm(); firstView = true; rebuild();
+}
+function showDraft(out) {
+  const el = $('qOut'); if (!el) return;
+  if (!out.res.length) {
+    const m = MISSIONS[Q.mission];
+    el.innerHTML = `<p class="wb-bad">${QT.none}</p><div class="chips">${Q.speed > 0 ? `<button type="button" data-qfix="speed">${QT.slower} (${m.speeds[Q.speed - 1]}${ko ? '' : ' '}${QT.kn})</button>` : ''}${Q.range > 0 ? `<button type="button" data-qfix="range">${QT.shorter} (${f(m.ranges[Q.range - 1])}${ko ? '' : ' '}${QT.nm})</button>` : ''}</div>`;
+    return;
+  }
+  const i = out.pick, h = out.res[i];
+  el.innerHTML = `<div class="wb-qres"><b class="wb-qok">✓ ${QT.ready}</b><p class="wb-qfacts">${QT.facts(h, h.r)}</p><p class="hint">${out.hull !== 'mono' ? QT.hullNote[out.hull] + ' ' : ''}${QT.pass}${out.minT ? ' ' + QT.floor(out.minT) : ''}</p>${out.ref ? `<p class="hint">${QT.ref}: ${L(out.ref)}</p>` : ''}` +
+    (out.res.length > 1 ? `<p class="wb-qh">${QT.other}</p><div class="chips">${out.res.map((x, j) => `<button type="button" data-qpick="${j}" class="${j === i ? 'on' : ''}">${T.sz[x.shape]} <small>${f(x.d.L)} m · ${f(x.r.disp)} t</small></button>`).join('')}</div>` : '') +
+    `<p class="hint">${QT.next}</p><div class="chips"><button type="button" data-qtab="2">${QT.toHull}</button><button type="button" data-qtab="4">${QT.toEq}</button><button type="button" data-qtab="5">${QT.toRes}</button></div></div>`;
+}
+async function runQuick() {
+  const el = $('qOut'); if (!el || !Q.mission) return;
+  const tok = ++qToken; qLast = null;
+  el.innerHTML = `<p class="hint">${QT.run}</p><div class="wb-prog"><i id="qBar"></i></div>`;
+  const out = await draft({ mission: Q.mission, speed: Q.speed, range: Q.range, air: Q.air }, { name: d.name, num: d.num, paint: d.paint }, (p) => { const b = $('qBar'); if (b && tok === qToken) b.style.width = Math.round(p * 100) + '%'; });
+  if (tok !== qToken) return;
+  out.pick = Math.max(0, out.res.findIndex((x) => x.shape === 'balanced'));
+  qLast = out; showDraft(out);
+  if (out.res.length) useDraft(out.res[out.pick]);
+  if (window.ntTrack) window.ntTrack(out.res.length ? 'wb_quick_draft' : 'wb_quick_none');
+}
+if ($('quick')) {
+  $('quick').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.q) {
+      const k = b.dataset.q, v = b.dataset.v;
+      if (k === 'mission') { Q.mission = v; Q.speed = 1; Q.range = 1; Q.air = MISSIONS[v].air; }
+      else Q[k] = k === 'air' ? v : +v;
+      qLast = null; renderQuick(); runQuick(); return;
+    }
+    if (b.dataset.qfix) { Q[b.dataset.qfix] = Math.max(0, Q[b.dataset.qfix] - 1); qLast = null; renderQuick(); runQuick(); return; }
+    if (b.dataset.qpick && qLast) { qLast.pick = +b.dataset.qpick; showDraft(qLast); useDraft(qLast.res[qLast.pick]); return; }
+    if (b.dataset.qtab) openTab(+b.dataset.qtab);
+  });
+  renderQuick();
+}
+
 // ---------- challenges ----------
 function showChallenge(r) {
   sizerInfo();
@@ -526,7 +1095,9 @@ function scoreCard(name, sc) {
 function openTab(n) {
   document.querySelectorAll('.wb-tabs [data-tab]').forEach((b) => { const on = b.dataset.tab === String(n); b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
   document.querySelectorAll('.wb-pane').forEach((p) => p.classList.toggle('on', p.dataset.pane === String(n)));
-  $('form').hidden = String(n) === '5';
+  $('form').hidden = String(n) === '5' || String(n) === '6' || String(n) === '7';
+  if (String(n) === '6') renderSail(true);
+  if (String(n) === '7') renderFight(true);
   const panel = document.querySelector('.wb-panel');
   if (panel && panel.scrollHeight > panel.clientHeight) panel.scrollTop = 0;
   // Phone: if the tab bar is pinned under the view, bring the start of the new tab right under it.
