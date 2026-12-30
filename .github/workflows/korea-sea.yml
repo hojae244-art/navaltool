@@ -22,7 +22,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50   # the script itself stops after 40
     env:
       ATTEMPT: "1"
       MODE: ${{ github.event.schedule == '10 22,0,2,4,6,8,10,12 * * *' && 'auto' || 'all' }}
@@ -51,7 +51,7 @@ jobs:
     needs: refresh
     if: needs.refresh.outputs.retry == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50   # the script itself stops after 40
     env:
       ATTEMPT: "2"
       MODE: auto
@@ -63,7 +63,7 @@ jobs:
     needs: second-machine
     if: needs.second-machine.outputs.retry == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50   # the script itself stops after 40
     env:
       ATTEMPT: "3"
       MODE: auto

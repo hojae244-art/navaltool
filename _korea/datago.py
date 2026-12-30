@@ -15,7 +15,7 @@ import urllib.request
 
 DOWN = False
 MAX_FAILED_CALLS = 3        # calls in a row to one service that failed on every try
-MAX_SECONDS = 15 * 60       # whole run; a normal full run takes about 4 minutes
+MAX_SECONDS = 40 * 60       # whole run; a normal full run of the sea data takes about 15 minutes
 CONNECT_SECONDS = 10
 _failed = {}                # service address -> failed calls in a row
 _checked = set()
