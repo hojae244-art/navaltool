@@ -1,120 +1,97 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-22",
  "items": [
   {
-   "term": "배당",
-   "traffic": "5000+",
-   "news": [
-    {
-     "title": "대주주 12만원 받을 때 일반주주는 91만원… 소액주주 우대하는 차등배당 기업들",
-     "url": "https://www.hankyung.com/article/202612101920i",
-     "source": "한국경제"
-    },
-    {
-     "title": "“매년 배당금 2배 올려준다…코스피 폭락 질렸다면 이게 딱”",
-     "url": "https://www.joongang.co.kr/article/25485485",
-     "source": "중앙일보"
-    },
-    {
-     "title": "상장사 배당 방식 다변화…감액배당·차등배당·현물배당 확대",
-     "url": "https://isplus.com/article/view/isp202612110117",
-     "source": "일간스포츠"
-    }
-   ],
-   "why": "Listed companies in Korea are diversifying and expanding dividends, including special payouts favoring minority retail investors.",
-   "title_en": "Stock Dividends"
-  },
-  {
-   "term": "황희찬",
+   "term": "손흥민",
    "traffic": "1000+",
    "news": [
     {
-     "title": "[분데스·리뷰] ‘쾅!’ 황희찬 ‘무려 281일’ 걸렸다···득점포 가동→쐐기골 작렬 샬케 04, 함부르크에 3...",
-     "url": "https://sports.khan.co.kr/article/202612120648003",
+     "title": "레반도프스키 바이에른 복귀설, \"언제든 환영\" 뒤집혔다…구단 \"영입 생각 없다\"",
+     "url": "https://www.jemin.com/news/articleView.html?idxno=853872",
+     "source": "제민일보"
+    },
+    {
+     "title": "레반도프스키, 깜짝 바이에른 뮌헨 복귀?···드레센 CEO “이 비즈니스에서 절대 안 된다는 법 없어”",
+     "url": "https://sports.khan.co.kr/article/202612191141003",
      "source": "스포츠경향"
     },
     {
-     "title": "‘데뷔골’ 터트리고도 세리머니 자제하는 품격 보였다… 韓 국가대표 황희찬, 친정팀 함부르크 상대 분데스리가 첫 골 작렬→ 팀은 3-1 승리",
-     "url": "https://www.besteleven.com/news/articleView.html?idxno=314832",
-     "source": "www.besteleven.com"
-    },
-    {
-     "title": "샬케 04·프로시노네, 원정서 나란히 승리…경기 결과 종합",
-     "url": "https://news.jkn.co.kr/post/1159796",
-     "source": "재경일보"
+     "title": "손흥민과 달라도 너무 다른 행보...MLS 입성 반년 만에 이적설, '월드클래스' 레반돕 멕시코행도 불발되나",
+     "url": "https://www.fourfourtwo.co.kr/news/articleView.html?idxno=102485",
+     "source": "포포투"
     }
    ],
-   "why": "South Korean footballer Hwang Hee-chan scored his first Bundesliga goal for Schalke 04 against his former team Hamburg.",
-   "title_en": "Hwang Hee-chan"
+   "why": "Son Heung-min is mentioned in news comparing his career moves with Robert Lewandowski's recent transfer rumors.",
+   "title_en": "Son Heung-min"
   },
   {
-   "term": "휘발유",
-   "traffic": "200+",
+   "term": "한화오션",
+   "traffic": "100+",
    "news": [
     {
-     "title": "석유 최고가격 리터당 60원 인하…휘발유 1724원·경유 1713원",
-     "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977826",
-     "source": "대한민국 정책브리핑"
+     "title": "다쏘시스템·한화오션, 조선 특화 AI 기술 공동 개발",
+     "url": "https://biz.chosun.com/it-science/ict/2026/12/21/ME4TS4JXURBQVANZ24YN7FPNKA/",
+     "source": "Chosunbiz"
     },
     {
-     "title": "주유소 기름값 30주째 하락…서울 4주 연속 평균 1천800원대",
-     "url": "https://www.yna.co.kr/view/AKR20261211105800003",
-     "source": "연합뉴스"
+     "title": "범용 AI 한계 넘는다… 부산 거점 ‘조선 AI’ 공동 개발",
+     "url": "https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0200&key=20261221.99099006730",
+     "source": "국제신문"
     },
     {
-     "title": "국제유가 하락에 최고가격제 출구전략 고심…\"단계적 완화 검토\"",
-     "url": "https://www.mt.co.kr/economy/2026/12/11/2026121116350459506",
-     "source": "머니투데이"
+     "title": "다쏘시스템·한화오션, 조선 산업 특화 AI 기술 공동 R&D 추진",
+     "url": "https://www.etnews.com/20261221000027",
+     "source": "전자신문"
     }
    ],
-   "why": "Gasoline prices in Korea are trending downward as authorities cut price caps amid falling global crude oil costs.",
-   "title_en": "Gasoline Prices"
+   "why": "Hanwha Ocean is partnering with Dassault Systèmes to co-develop specialized artificial intelligence technologies for the shipbuilding industry.",
+   "title_en": "Hanwha Ocean"
   },
   {
-   "term": "겨울",
+   "term": "서장훈",
    "traffic": "500+",
    "news": [
     {
-     "title": "쑥떡에 흑임자까지…이색 붕어빵 인기",
-     "url": "https://ichannela.com/news/detail/000000564158.do",
-     "source": "채널A"
-    },
-    {
-     "title": "[쇼츠뉴스] 붕어빵 한 마리가 4200원이라고요?",
-     "url": "https://www.bigtanews.co.kr/article/view/big202612100020",
-     "source": "빅터뉴스"
-    },
-    {
-     "title": "팥붕·슈붕 다음은 ‘피자붕’?…따라가기 힘든 요즘 붕어빵의 세계 [유희태 기자의 ‘있었다’]",
-     "url": "https://www.segye.com/newsView/20261209514149",
-     "source": "세계일보"
-    }
-   ],
-   "why": "Koreans are buzzing about creative winter bungeoppang fillings ranging from mugwort and black sesame to pizza.",
-   "title_en": "Winter Street Food"
-  },
-  {
-   "term": "lpba 당구",
-   "traffic": "200+",
-   "news": [
-    {
-     "title": "“이게 얼마만인가?” 김진아, 이미래 물리치고 LPBA 데뷔 4년6개월 만에 첫 결승行…박정현과 우승 격돌[하림LPBA]",
-     "url": "https://mkbn.mk.co.kr/news/sports/12232157",
-     "source": "mkbn.mk.co.kr"
-    },
-    {
-     "title": "‘캄보디아 특급’ 스롱, ‘여제’ 김가영 꺾고 LPBA 7차투어 4강행",
-     "url": "https://www.donga.com/news/Sports/article/all/20261211/135183718/1",
+     "title": "서장훈, 양재 이어 홍대 빌딩도 매각 추진…2채 매도 희망가 650억",
+     "url": "https://www.donga.com/news/Economy/article/all/20261221/135242610/1",
      "source": "동아일보"
     },
     {
-     "title": "프로당구 스롱, 김가영에 설욕…‘신흥 강호’ 박정현과 결승행 대결",
-     "url": "https://www.hani.co.kr/arti/sports/sports_general/1291558.html",
-     "source": "한겨레"
+     "title": "서장훈, 450억 양재역 빌딩 이어 홍대 건물도 200억에 내놨다",
+     "url": "https://www.mk.co.kr/news/realestate/12239483",
+     "source": "매일경제"
+    },
+    {
+     "title": "'농구 레전드' 서장훈 재테크 미쳤다!…IMF 직후 28억에 산 빌딩→26년 만에 '450억 매물'로 등장",
+     "url": "https://www.xportsnews.com/article/2230618",
+     "source": "엑스포츠뉴스"
     }
    ],
-   "why": "Interest is high in the women's professional billiards tournament as players Kim Jin-a and Sroung Pheavy advance.",
-   "title_en": "LPBA Tour Billiards"
+   "why": "Former basketball star and TV personality Seo Jang-hoon is drawing attention for putting his commercial buildings in Yangjae and Hongdae up for sale.",
+   "title_en": "Seo Jang-hoon"
+  },
+  {
+   "term": "유재석",
+   "traffic": "1000+",
+   "news": [
+    {
+     "title": "폐업 위기 반찬가게서 매주 50만원어치 산 유재석, 그 많은 반찬은 어디로?",
+     "url": "https://weekly.chosun.com/news/articleView.html?idxno=60952",
+     "source": "주간조선"
+    },
+    {
+     "title": "유재석, 반찬가게 '큰손'?...\"매주 50만원 주문\" 미담 퍼졌다",
+     "url": "https://www.mt.co.kr/entertainment/2026/12/21/2026122117085257059",
+     "source": "머니투데이"
+    },
+    {
+     "title": "폐업 직전 반찬가게 살린 유느님…\"매주 50만원어치 사 가\"",
+     "url": "https://mobile.newsis.com/view.html?ar_id=NISX20261221_0003918071",
+     "source": "뉴시스"
+    }
+   ],
+   "why": "Beloved TV host Yoo Jae-suk is touching hearts after news revealed he helped save a struggling side-dish shop by spending 500,000 won weekly.",
+   "title_en": "Yoo Jae-suk"
   }
  ]
 }
