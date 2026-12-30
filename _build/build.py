@@ -107,6 +107,11 @@ TOOLS = [
    "Warship Builder & Designer - Design Your Own Battleship in 3D (Free)", "Free 3D warship designer and battleship builder: shape a hull, fit guns, missiles, radars and a helicopter deck on a realistic ocean, and see displacement, draught, power, GM stability and range."),
   ("나만의 함정 만들기", "선체, 함포, 미사일, 레이더, 헬기 갑판을 골라 3D로 함정을 만들고 배수량·마력·복원성을 확인.",
    "나만의 함정 만들기 - 3D 군함·전함 설계 도구 (무료)", "무료 3D 함정 설계 도구: 선체를 만들고 함포, 미사일, 레이더, 헬기 갑판을 달아 실감 나는 바다 위에서 배수량, 흘수, 마력, GM, 항속 거리를 확인합니다.")),
+ ("ship-keycap/", "ship-keycap.html", "design", "ship3d", "s", True,
+  ("Clicky Pirate Ship", "Decorate a cute pirate ship whose mast is a keycap you can press, and download free 3D print files.",
+   "Pirate Ship Keycap Clicker - Free 3D Printable STL & 3MF Maker", "Design a cute 3D printable pirate ship that clicks: pick the sail, octopus or cannon, flag, colours and a letter, press the mast, and download free STL and 3MF files. Fits MX switches."),
+  ("딸깍 해적선 만들기", "돛대를 누르면 딸깍하는 귀여운 해적선을 꾸미고 3D 프린터 파일을 무료로 받으세요.",
+   "딸깍 해적선 만들기 - 3D 프린터 키캡 장난감 STL·3MF 무료", "돛, 문어, 대포, 깃발, 색, 글자를 골라 귀여운 해적선을 꾸미고 STL·3MF 파일을 무료로 내려받으세요. 돛대가 MX 스위치에 꽂히는 진짜 키캡이라 누르면 딸깍해요.")),
  ("sea-distance/", "sea-distance.html", "reg", "distance", "", True,
   ("Sea Distance", "Distance between ports in nautical miles, sailing days at any speed and ETA. Compare Suez, Panama and the Cape.",
    "Sea Distance Calculator - Port to Port Distances & Sea Routes (Free)", "Free sea distance calculator for ships: nautical miles between ports, the sea route via Suez, Panama or the Cape, sailing time at any speed and ETA, plus a sea distance table for 145 major port pairs."),
@@ -258,6 +263,7 @@ NAV = {lang: [(h, NAVNAME[h][lang != "en"] if h in NAVNAME else TOOL_BY[h][6 if 
 KEYS = {
  "container-tracking/": "container tracking track trace bl bill of lading booking number msc maersk cma cosco hmm one evergreen check digit iso 6346 컨테이너 추적 조회 번호 선사 비엘 선하증권 부킹",
  "warship-builder/": "navy frigate destroyer corvette 3d game design military 군함 함정 구축함 호위함 게임 설계",
+ "ship-keycap/": "keycap key cap clicker fidget toy 3d print printer printable stl 3mf mx cherry switch pirate ship boat cute kids artisan 키캡 딸깍 클리커 장난감 3d 프린터 프린트 출력 해적선 배 귀여운 아이 스위치 키보드 키링 도안 모델링",
  "ukc-squat-calculator/": "ukc under keel clearance squat barrass pianc tide draft depth channel shallow water pilot port entry 여유수심 스쿼트 조고 흘수 수심 수로 천수 도선 입항 물때",
  "sea-distance/": "port route voyage nm nautical miles eta days suez panama cape 항구 거리 항로 항해 도착 수에즈 파나마",
  "hts-code-lookup/": "hts code lookup hs code harmonized tariff schedule search us import duty calculator tariff rate customs duty mpf merchandise processing fee hmf harbor maintenance fee korus fta usmca schedule classification 관세 코드 hs코드 hts코드 미국 관세율 관세율표 수입 관세 계산 품목 분류 세번 한미 fta 통관 수수료",
@@ -351,7 +357,7 @@ AUD = {
     "boat": (("⛵", "Boat owners", "Fuel, propeller, capacity"), ("⛵", "보트", "연료, 프로펠러, 정원"),
              ["boat-fuel/", "boat-propeller-calculator/", "boat-capacity/", "beaufort-scale/", "seasickness/", "island-ferry/", "marine-unit-converter/"]),
     "fun": (("🎮", "Just for fun", "Game, 3D globe, quiz"), ("🎮", "재미로", "게임, 3D 지구본, 테스트"),
-            ["game/", "ship-globe/", "ship-personality/", "warship-builder/", "naval-ship-types/", "ship-on-map/", "ship-size-comparison/", "largest-cruise-ships/"]),
+            ["game/", "ship-globe/", "ship-keycap/", "ship-personality/", "warship-builder/", "naval-ship-types/", "ship-on-map/", "ship-size-comparison/", "largest-cruise-ships/"]),
 }
 
 AUD["work"][2].insert(2, "ukc-squat-calculator/")  # UKC & squat sits next to sea distance in "Shipping work"
@@ -376,7 +382,7 @@ LANES = [
      [("island-ferry/", "26 Korean islands", "섬 26곳"), ("seasickness/", "calmest cabin", "덜 흔들리는 객실"),
       ("ship-on-map/", "real size, any street", "실제 크기"), ("ship-globe/", "watch your ship sail", "내 배 항해"),
       ("game/", "free boat game", "무료 보트 게임")],
-     ["ship-size-comparison/", "largest-cruise-ships/", "naval-ship-types/", "ship-personality/", "boat-fuel/"]),
+     ["ship-keycap/", "ship-size-comparison/", "largest-cruise-ships/", "naval-ship-types/", "ship-personality/", "boat-fuel/"]),
 ]
 LANES[2][5].append("beaufort-scale/")  # Beaufort wind scale sits in "Travel, boats & fun"
 LANE_OF = {p: ln[0] for ln in LANES for p in [x[0] for x in ln[4]] + ln[5]}
@@ -387,10 +393,10 @@ THUMB = {p: f"assets/thumbs/{p.strip('/')}.svg" for p in LANE_OF}
 THUMB.update({"game/": "assets/img/island-voyage-{lang}.jpg", "ship-globe/": "assets/thumbs/ship-globe-{lang}.jpg",
               "sea-distance/": "assets/thumbs/sea-distance-{lang}.jpg", "container-load/": "assets/thumbs/container-load-{lang}.jpg",
               "seasickness/": "assets/thumbs/seasickness-{lang}.jpg", "warship-builder/": "assets/thumbs/warship-builder-{lang}.jpg",
-              "ship-size-comparison/": "assets/thumbs/ship-size-comparison-{lang}.jpg"})
+              "ship-keycap/": "assets/thumbs/ship-keycap-{lang}.jpg", "ship-size-comparison/": "assets/thumbs/ship-size-comparison-{lang}.jpg"})
 assert all((ROOT / THUMB[p].format(lang=l)).exists() for p in THUMB for l in ("en", "ko")), [p for p in THUMB if not (ROOT / THUMB[p].format(lang="en")).exists()]
 # The "New" badge: only the latest additions. Edit this list when a tool is added (keep it to a few).
-NEW_TOOLS = {"ports/", "port-week/", "voyage-carbon/", "glossary/"}
+NEW_TOOLS = {"ship-keycap/", "ports/", "port-week/", "voyage-carbon/", "glossary/"}
 def lane_name(path, lang):
     ln = next(l for l in LANES if l[0] == LANE_OF[path])
     return (ln[1] if lang == "en" else ln[2])[0]

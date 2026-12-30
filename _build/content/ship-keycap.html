@@ -1,0 +1,55 @@
+<h1>Clicky Pirate Ship: a 3D printable ship with a mast you can press</h1>
+<p class="lead">It looks like a plain toy ship, but the mast is a real keycap that clicks when you press it. Pick the sail, the extras and the colours, then download the 3D print files for free.</p>
+<div class="kc-wrap" id="kcRoot">
+<div class="kc-stage">
+<div class="kc-top"><span><button type="button" data-kcview="front">Front</button><button type="button" data-kcview="side">Side</button><button type="button" data-kcview="stern">Back</button></span><span><button type="button" id="kcMute" aria-label="Sound on or off" aria-pressed="false">🔊</button></span></div>
+<div id="kcView" role="img" aria-label="3D pirate ship preview"></div>
+<div id="kcBusy">Building your ship…</div>
+<div class="kc-bar"><button type="button" id="kcPress"><span id="kcCount">Press the mast</span></button><button type="button" id="kcRandom">🎲 Surprise me</button></div>
+</div>
+<div class="kc-side">
+<div class="card">
+<div class="kc-tabs" role="tablist"><button type="button" role="tab" data-kctab="sail" aria-selected="true" class="on">Sail</button><button type="button" role="tab" data-kctab="bow" aria-selected="false">Front</button><button type="button" role="tab" data-kctab="stern" aria-selected="false">Back</button><button type="button" role="tab" data-kctab="letter" aria-selected="false">Letter</button><button type="button" role="tab" data-kctab="color" aria-selected="false">Colour</button></div>
+<div class="kc-pane" data-kcpane="sail"><div class="kc-opts" id="kc_sail"></div></div>
+<div class="kc-pane" data-kcpane="bow" hidden><div class="kc-opts" id="kc_bow"></div></div>
+<div class="kc-pane" data-kcpane="stern" hidden><div class="kc-opts" id="kc_stern"></div></div>
+<div class="kc-pane" data-kcpane="letter" hidden><p class="hint">One letter goes on the sail, in place of the sail picture.</p><div id="kc_letter"></div></div>
+<div class="kc-pane" data-kcpane="color" hidden><div class="kc-row" id="kcPals"></div><div class="kc-row" id="kcSlots"></div><div class="kc-row" id="kcSwatch"></div><p class="hint"><b id="kcNcol"></b> · Printing in several colours needs a multicolour printer. With a single-colour printer, use the STL.</p></div>
+</div>
+<div class="card">
+<div class="kc-h"><h2>Ships I like</h2><span><button type="button" class="ghost" id="kcLink">Copy link</button> <button type="button" class="ghost" id="kcKeep">Keep this one</button></span></div>
+<div id="kcTray"></div>
+</div>
+<div class="card">
+<div class="kc-h"><h2>Get the files</h2></div>
+<label>Mast hole (goes on the switch)</label><div class="kc-seg" id="kc_post" role="group"><button type="button" data-v="1">1 Tight</button><button type="button" data-v="2">2 Normal</button><button type="button" data-v="3">3 Loose</button></div>
+<label>Switch socket in the ship</label><div class="kc-seg" id="kc_socket" role="group"><button type="button" data-v="1">1 Tight</button><button type="button" data-v="2">2 Normal</button><button type="button" data-v="3">3 Loose</button></div>
+<p class="hint">Every printer makes holes a little differently. Print the test pieces first and pick the number (1, 2 or 3 dots) that fits best.</p>
+<div class="kc-warn"><b>⚠ Not for children under 3.</b> The mast and the switch are small parts that can come off and be swallowed. An adult should check the print for sharp edges and loose bits before a child plays with it.</div>
+<div class="kc-dl">
+<button type="button" data-dl="test.stl" class="ghost">① Test pieces<small>STL</small></button>
+<button type="button" data-dl="mast.stl" class="ghost">Mast keycap only<small>STL, for a keyboard</small></button>
+<button type="button" data-dl="all.3mf">② Whole ship, in colour<small>3MF, multicolour printer</small></button>
+<button type="button" data-dl="all.stl">② Whole ship, one colour<small>STL, any printer</small></button>
+</div>
+<div class="kc-check" id="kcCheck" aria-live="polite" hidden></div>
+</div>
+</div>
+</div>
+<div id="kcToast" role="status" hidden></div>
+<h2>Print it and put it together</h2>
+<ol>
+<li><b>You need</b> one MX-style mechanical keyboard switch (the kind with a cross-shaped stem). They are sold singly or in small packs. Low-profile switches do not fit.</li>
+<li>Print the <b>test pieces</b>, try your switch in them and pick the numbers that fit.</li>
+<li>Print the <b>ship and the mast</b> the way they stand in the file. A 0.4 mm nozzle and 0.12 to 0.16 mm layers are a good start. Start with supports off, and turn them on only where you see drooping.</li>
+<li><b>Push the switch</b> into the square hole in the middle of the ship and press the mast onto it. If the switch is loose, add a little glue around it.</li>
+</ol>
+<h2>How the files are checked</h2>
+<ul>
+<li>Every ship (4 fronts × 4 backs) and every mast (4 sails × each letter) was built and tested for open surfaces and for walls thinner than 0.8 mm. Only the wall around the switch stem is thinner, at least 0.5 mm, because the switch leaves no more room.</li>
+<li>All 64 combinations were pressed down the full 4 mm on the computer to make sure the mast touches neither the ship nor the switch.</li>
+<li>Each download is tested once more for open surfaces, and stops if something is wrong.</li>
+<li>These are computer checks, not test prints. The fit and finish depend on your printer and material.</li>
+</ul>
+<p class="hint">The files are free. They are made in your browser and nothing is sent to a server. The ship is an original design, not based on any existing work or real vessel.</p>
+<script src="{{P}}assets/js/keycap.bundle.js?v=3" defer></script>
