@@ -1,0 +1,32 @@
+name: Korean port arrivals and departures
+
+on:
+  push:
+    paths: ["_korea/fetch_portcalls.py"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: korea-portcalls
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Fetch
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
+        run: python -u _korea/fetch_portcalls.py probe
+      - name: Save if changed
+        run: .github/scripts/save-data.sh "Korean port calls refresh" korea/data/portcalls
