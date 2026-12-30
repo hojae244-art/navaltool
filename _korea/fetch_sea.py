@@ -85,7 +85,8 @@ ISL = load(SITE / "islands.json", {"islands": []})["islands"]
 
 
 def tides():
-    # Tide tables are predictions: days fetched earlier stay correct, so a failed call never removes them
+    # Tide tables are predictions: days fetched earlier stay correct. They are not asked for again (175 calls took
+    # over 15 minutes, now it is one new day per station), and a failed call never removes them
     old = load(SITE / "tides.json", {}).get("stations", {})
     today = NOW.strftime("%Y%m%d")
     out, fresh, full = {}, 0, True
@@ -94,6 +95,8 @@ def tides():
         days = {}
         for k in range(7):
             day = (NOW + dt.timedelta(days=k)).strftime("%Y%m%d")
+            if old.get(c, {}).get("days", {}).get(day):
+                continue
             try:
                 it, _ = items_of(get("https://apis.data.go.kr/1192136/tideFcstHghLw/GetTideFcstHghLwApiService",
                                      {"type": "json", "numOfRows": 10, "pageNo": 1, "obsCode": c, "reqDate": day}))
@@ -101,17 +104,17 @@ def tides():
                 note(f"tide {c} {day}", e)
                 full = False
                 break
-            if k == 0 and c == codes[0]:
+            fresh += 1
+            if "tide" not in DEBUG["samples"]:
                 DEBUG["samples"]["tide"] = it[:3]
             days[day] = [[x.get("predcDt", "")[-5:], float(x.get("predcTdlvVl") or 0), int(x.get("extrSe") or 0)] for x in it]
             if it and c not in out:
                 out[c] = {"name": it[0].get("obsvtrNm"), "lat": it[0].get("lat"), "lon": it[0].get("lot"), "days": {}}
-        fresh += c in out
         if c not in out and c in old:
             out[c] = {**old[c]}
         if c in out:
             out[c]["days"] = {d: v for d, v in sorted({**old.get(c, {}).get("days", {}), **{d: v for d, v in days.items() if v}}.items()) if d >= today}
-    if fresh:
+    if fresh or full:
         save(SITE / "tides.json", {"updated": DEBUG["updated"], "complete": full, "stations": out})
 
 
