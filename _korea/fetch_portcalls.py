@@ -29,32 +29,33 @@ def raw(code, a, b, page=1, rows=50, gb="I"):
 
 
 def probe():
-    d = {"updated": NOW.strftime("%Y-%m-%d %H:%M KST"), "codes": {}, "sample": None}
+    from concurrent.futures import ThreadPoolExecutor
+    import time
+    d = {"updated": NOW.strftime("%Y-%m-%d %H:%M KST"), "codes": {}, "samples": {}}
     day = (NOW - dt.timedelta(days=1)).strftime("%Y%m%d")
-    codes = ["020"] + [f"{i:03d}" for i in range(30, 1000, 10)] + ["021", "022", "031", "032", "035", "621", "622"]
-    for c in codes:
+
+    def one(c, gb="I", rows=3):
+        t0 = time.monotonic()
         try:
-            t = raw(c, day, day, rows=3)
+            t = clean(raw(c, day, day, rows=rows, gb=gb))
         except Exception as e:
-            d["codes"][c] = "ERR " + clean(e)[:200]
-            if c == "020":
-                break
-            continue
-        if d["sample"] is None:
-            d["sample"] = clean(t)[:6000]
+            return c, "ERR " + clean(e)[:200], "", round(time.monotonic() - t0, 1)
         try:
             r = ET.fromstring(t)
+            return c, f"{r.findtext('.//prtAgNm')} {r.findtext('.//totalCount')}", t, round(time.monotonic() - t0, 1)
         except ET.ParseError:
-            d["codes"][c] = "not XML: " + clean(t)[:200]
-            if c == "020":
-                break
-            continue
-        n, name = r.findtext(".//totalCount"), r.findtext(".//prtAgNm")
-        if c == "020" and n is None:
-            d["codes"][c] = "no totalCount"
-            break
-        if n not in (None, "0"):
-            d["codes"][c] = f"{name} {n}"
+            return c, "not XML " + t[:200], t, round(time.monotonic() - t0, 1)
+
+    c, n, t, s = one("020")
+    d["codes"][c] = f"{n} ({s}s)"
+    d["samples"]["020 I"] = t[:5000]
+    if not n.startswith(("ERR", "not XML")):
+        d["samples"]["020 O"] = one("020", "O")[2][:5000]
+        codes = [f"{i:03d}" for i in range(30, 1000, 10)] + ["021", "022", "031", "032", "035", "621", "622"]
+        with ThreadPoolExecutor(6) as ex:
+            for c, n, t, s in ex.map(one, codes):
+                if n != "None 0":
+                    d["codes"][c] = f"{n} ({s}s)"
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "debug.json").write_text(json.dumps(d, ensure_ascii=False, indent=1))
 
