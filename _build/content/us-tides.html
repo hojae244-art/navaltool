@@ -1,0 +1,44 @@
+<h1>US Port Tide Window: When Can Your Ship Pass?</h1>
+<p class="lead">Enter your draft and the channel depth to see every time in the next days when the tide is high enough at 50 US port stations. It uses NOAA tide predictions and compares them with the water level right now.</p>
+<div class="tool split">
+<div class="card" id="form">
+<div class="step"><i>1</i><span>Port and dates</span></div>
+<div class="ph-find pr-find"><label for="portQ">US port</label><input id="portQ" type="search" autocomplete="off" data-nostate placeholder="Savannah, Houston, California…"></div>
+<input type="hidden" id="port"><div class="chips" id="pop"></div>
+<div class="grid" style="margin-top:12px">
+<div><label for="from">From</label><input id="from" type="date"></div>
+<div><label for="days">Show</label><select id="days"><option value="1">1 day</option><option value="3" selected>3 days</option><option value="7">7 days</option></select></div>
+<div><label for="unit">Units</label><select id="unit"><option value="m" selected>Metres</option><option value="ft">Feet</option></select></div>
+</div>
+<div class="step"><i>2</i><span>How much water do you need?</span></div>
+<label for="mode">Work it out from</label><select id="mode"><option value="calc" selected>Depth and draft</option><option value="need">I already know the tide I need</option></select>
+<div class="grid" id="calcBox" style="margin-top:12px">
+<div><label for="depth">Shallowest depth at MLLW (<span class="u">m</span>)<span class="tip" tabindex="0" data-tip="The controlling depth from the chart or the latest channel survey, measured from mean lower low water (MLLW), the US chart datum. The value here is an example.">?</span></label><input id="depth" type="number" step="0.05" value="14.3"></div>
+<div><label for="draft">Deepest draft (<span class="u">m</span>)</label><input id="draft" type="number" step="0.05" value="14.2"></div>
+<div><label for="ukc">Required UKC (<span class="u">m</span>)<span class="tip" tabindex="0" data-tip="Under keel clearance asked for by the port, the pilots or your company.">?</span></label><input id="ukc" type="number" step="0.05" value="1.0"></div>
+<div><label for="oth">Squat, waves and heel (<span class="u">m</span>)<span class="tip" tabindex="0" data-tip="Leave 0 if the required UKC already covers them.">?</span></label><input id="oth" type="number" step="0.05" value="0"></div>
+</div>
+<div class="grid" id="needBox" hidden style="margin-top:12px"><div><label for="need">Tide needed above MLLW (<span class="u">m</span>)</label><input id="need" type="number" step="0.05" value="1.0"></div></div>
+<details class="adv" id="more" open><summary>Passage and adjustments</summary><div class="body"><div class="grid">
+<div><label for="pass">Time in the channel (hours)<span class="tip" tabindex="0" data-tip="Windows shorter than this are left out, and the table shows the latest time you can start.">?</span></label><input id="pass" type="number" min="0" step="0.5" value="1"></div>
+<div><label for="adj">Weather correction (<span class="u">m</span>)<span class="tip" tabindex="0" data-tip="Added to the predicted tide. Strong offshore wind or high pressure can hold the water below the prediction; use a minus value then.">?</span></label><input id="adj" type="number" step="0.05" value="0"></div>
+</div><label class="ck"><input type="checkbox" id="light"> Daylight only (sunrise to sunset)</label></div></details>
+<div class="actions"><button type="button" class="ghost" id="share">Copy link</button></div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>Result</h2><span class="live">NOAA live</span></div><div id="out"></div></div>
+</div>
+<div class="callout"><b>For planning only.</b> The window applies at the tide station. High water along a long channel or river comes earlier or later than that. Weather can move the water level well away from the prediction. Confirm the depth, tide and under keel clearance with the pilots and the port.</div>
+<div class="ad-slot"></div>
+<h2>How the window is worked out</h2>
+<p>Tide needed = deepest draft + required UKC + squat, waves and heel − depth at MLLW. The tool finds every stretch of time when the predicted tide, plus your correction, is at or above that height. It then removes windows shorter than your passage.</p>
+<ul>
+<li><b>Example.</b> Draft 14.2 m, required UKC 1.0 m and a depth of 14.3 m give a tide needed of 0.9 m above MLLW. With a tide of 2 m the ship can pass for several hours around each high water.</li>
+<li><b>Squat matters.</b> A moving ship sinks deeper in shallow water. Work out the amount in the <a href="{{P}}ukc-squat-calculator/">UKC and squat calculator</a>, or send the tide there with one click.</li>
+<li><b>Look at the current level.</b> The result shows how far the water is above or below the prediction now. If it is low, apply the difference to see what is left of your window.</li>
+</ul>
+<h2>Where the data comes from</h2>
+<p>Tide predictions and observed water levels come straight from the <a href="https://tidesandcurrents.noaa.gov/" rel="noopener" target="_blank">NOAA Tides and Currents</a> service. Observed values are preliminary. The Gulf coast has small tides, often one high water a day, and wind changes the level there more than the tide does. NOAA does not endorse this site.</p>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/ntchart.js"></script>
+<script src="{{P}}assets/js/port-pick.js"></script>
+<script src="{{P}}assets/js/us-tides.js"></script>

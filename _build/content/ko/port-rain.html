@@ -1,0 +1,41 @@
+<h1>항구 날씨 기록: 레이타임용 시간별 비와 바람</h1>
+<p class="lead">항구와 날짜를 고르면 시간별로 비가 얼마나 왔고 바람이 얼마나 불었는지 보여 줘요. 작업 기록(SOF)의 비 시간과 맞는지 확인하고, 멈춘 시간을 레이타임 계산기로 바로 보낼 수 있어요.</p>
+<div class="tool split">
+<div class="card" id="form">
+<div class="step"><i>1</i><span>항구와 날짜</span></div>
+<div class="ph-find pr-find"><label for="portQ">항구</label><input id="portQ" type="search" autocomplete="off" data-nostate placeholder="산투스, 싱가포르, 브라질…"></div>
+<input type="hidden" id="port"><div class="chips" id="pop"></div>
+<div class="grid" style="margin-top:12px">
+<div><label for="from">시작일</label><input id="from" type="date"></div>
+<div><label for="to">종료일</label><input id="to" type="date"></div>
+</div>
+<p class="hint">한 번에 31일까지 볼 수 있어요. 2001년부터 2~3일 전까지의 기록이 있어요.</p>
+<div class="step"><i>2</i><span>어떤 날씨에 작업을 멈추나요?</span></div>
+<div class="grid">
+<div><label for="rl">비<span class="tip" tabindex="0" data-tip="곡물, 시멘트, 철강은 보통 조금만 비가 와도 멈춰요. 석탄이나 광석은 약한 비에는 계속하는 경우가 많아요.">?</span></label><select id="rl"><option value="0.1">0.1 mm/h 이상: 조금이라도</option><option value="0.5" selected>0.5 mm/h 이상: 약한 비</option><option value="1">1 mm/h 이상: 꾸준한 비</option><option value="2.5">2.5 mm/h 이상: 보통 비</option></select></div>
+<div><label for="wl">바람<span class="tip" tabindex="0" data-tip="10 m 높이의 한 시간 평균 바람이에요. 순간 돌풍은 더 세요. 크레인이나 터미널 기준을 고르세요.">?</span></label><select id="wl"><option value="0">바람은 보지 않기</option><option value="22">22 kn (풍력 6)</option><option value="28" selected>28 kn (풍력 7)</option><option value="34">34 kn (풍력 8)</option></select></div>
+<div><label for="gap">짧은 간격 이어 붙이기<span class="tip" tabindex="0" data-tip="비가 그쳐도 바로 해치를 열지는 않아요. 이 간격보다 가까운 비는 하나로 봐요.">?</span></label><select id="gap"><option value="0">이어 붙이지 않기</option><option value="1" selected>1시간 이하</option><option value="2">2시간 이하</option></select></div>
+</div>
+<details class="adv" id="sofBox"><summary>작업 기록(SOF)과 비교하기 <span class="hint">선택</span></summary><div class="body">
+<p class="hint">SOF에 적힌 비 중단 시간을 항구 현지 시각으로 넣으세요. 그 시간에 비 기록이 있는지 보여 줘요.</p>
+<div id="claims"></div><button type="button" class="ghost small-btn" id="addClaim">+ 중단 시간 추가</button></div></details>
+<div class="actions"><button type="button" class="ghost" id="share">링크 복사</button><button type="button" class="ghost" id="csv">CSV 받기</button></div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>결과</h2></div><div id="out"></div></div>
+</div>
+<div class="callout"><b>참고 자료예요. 증거가 아니에요.</b> NASA의 기상 모델과 위성 자료로 계산한 값이고, 약 50 km 넓이의 평균이에요. 짧은 소나기는 빠질 수 있고, 약한 비는 부두에서보다 오래 온 것처럼 보일 수 있어요. 클레임에는 서명된 SOF, 터미널 일지, 현지 관측소 기록을 쓰세요.</div>
+<div class="ad-slot"></div>
+<h2>레이타임 계산서의 비 시간 확인하는 법</h2>
+<ul>
+<li><b>계약 조항부터 보세요.</b> &quot;weather working days&quot; 조건에서는 작업 시간 중 날씨 때문에 못 쓴 시간이 정박 기간에서 빠져요. 문구에 따라 달라지니 용선계약서를 확인하세요.</li>
+<li><b>날짜만 보지 말고 시각을 맞춰 보세요.</b> SOF의 비 중단 시간을 하나씩 넣으세요. 그 시간의 60% 이상에서 기준 이상 비가 기록돼 있으면 &quot;기록과 맞음&quot;으로 나와요.</li>
+<li><b>앞뒤로 한두 시간은 차이가 날 수 있어요.</b> 기록은 한 시간 단위이고, 비구름이 부두에 닿는 때와 모델 구역에 닿는 때가 조금 달라요. 비가 그친 뒤에도 해치는 한동안 닫혀 있어요.</li>
+<li><b>그다음 금액을 계산하세요.</b> 멈춘 시간을 <a href="{{P}}ko/laytime-calculator/">레이타임 계산기</a>로 보내면 체선료나 조출료가 어떻게 바뀌는지 나와요.</li>
+</ul>
+<h2>자료 출처</h2>
+<p>비는 &quot;보정 강수량&quot;, 바람은 10 m 높이 한 시간 평균으로 <a href="https://power.larc.nasa.gov/" rel="noopener" target="_blank">NASA POWER</a> 자료예요. 오래된 날짜는 MERRA-2 재분석, 최근 몇 주는 GEOS-IT 자료라서 최근 값은 나중에 조금 바뀔 수 있어요. 브라우저가 NASA에 직접 물어보며, 고른 날짜와 항구 위치는 NASA로만 보내요.</p>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/eca-route-data.js"></script>
+<script src="{{P}}assets/js/port-meta.js"></script>
+<script src="{{P}}assets/js/port-pick.js"></script>
+<script src="{{P}}assets/js/port-rain.js"></script>
