@@ -1,120 +1,120 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-30",
  "items": [
   {
-   "term": "배당",
-   "traffic": "5000+",
-   "news": [
-    {
-     "title": "대주주 12만원 받을 때 일반주주는 91만원… 소액주주 우대하는 차등배당 기업들",
-     "url": "https://www.hankyung.com/article/202612101920i",
-     "source": "한국경제"
-    },
-    {
-     "title": "“매년 배당금 2배 올려준다…코스피 폭락 질렸다면 이게 딱”",
-     "url": "https://www.joongang.co.kr/article/25485485",
-     "source": "중앙일보"
-    },
-    {
-     "title": "상장사 배당 방식 다변화…감액배당·차등배당·현물배당 확대",
-     "url": "https://isplus.com/article/view/isp202612110117",
-     "source": "일간스포츠"
-    }
-   ],
-   "why": "Listed companies in Korea are diversifying and expanding dividends, including special payouts favoring minority retail investors.",
-   "title_en": "Stock Dividends"
-  },
-  {
-   "term": "황희찬",
-   "traffic": "1000+",
-   "news": [
-    {
-     "title": "[분데스·리뷰] ‘쾅!’ 황희찬 ‘무려 281일’ 걸렸다···득점포 가동→쐐기골 작렬 샬케 04, 함부르크에 3...",
-     "url": "https://sports.khan.co.kr/article/202612120648003",
-     "source": "스포츠경향"
-    },
-    {
-     "title": "‘데뷔골’ 터트리고도 세리머니 자제하는 품격 보였다… 韓 국가대표 황희찬, 친정팀 함부르크 상대 분데스리가 첫 골 작렬→ 팀은 3-1 승리",
-     "url": "https://www.besteleven.com/news/articleView.html?idxno=314832",
-     "source": "www.besteleven.com"
-    },
-    {
-     "title": "샬케 04·프로시노네, 원정서 나란히 승리…경기 결과 종합",
-     "url": "https://news.jkn.co.kr/post/1159796",
-     "source": "재경일보"
-    }
-   ],
-   "why": "South Korean footballer Hwang Hee-chan scored his first Bundesliga goal for Schalke 04 against his former team Hamburg.",
-   "title_en": "Hwang Hee-chan"
-  },
-  {
-   "term": "휘발유",
+   "term": "오윤아",
    "traffic": "200+",
    "news": [
     {
-     "title": "석유 최고가격 리터당 60원 인하…휘발유 1724원·경유 1713원",
-     "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977826",
-     "source": "대한민국 정책브리핑"
+     "title": "오윤아, 버스 사고 후 뒤바뀐 인생…재벌가 며느리 됐다 (금지된 여자)",
+     "url": "https://sports.donga.com/ent/article/all/20261229/135287392/1",
+     "source": "스포츠동아"
     },
     {
-     "title": "주유소 기름값 30주째 하락…서울 4주 연속 평균 1천800원대",
-     "url": "https://www.yna.co.kr/view/AKR20261211105800003",
+     "title": "오윤아·안솔빈, 칼 겨누는 모녀로…'금지된 여자' 첫 티저",
+     "url": "https://www.etnews.com/20261229000255",
+     "source": "전자신문"
+    },
+    {
+     "title": "오윤아vs정선경, 재벌가 노리는 두 야심가…딸까지 이용(‘금지된 여자’)",
+     "url": "https://www.chosun.com/entertainments/broadcast/2026/12/30/GY3WGZLGGY2TSZLGMFQTSOJWGM/",
+     "source": "조선일보"
+    }
+   ],
+   "why": "Actress Oh Yoon-ah is gaining attention as teasers are released for her upcoming drama series 'Forbidden Woman'.",
+   "title_en": "Oh Yoon-ah"
+  },
+  {
+   "term": "경유",
+   "traffic": "200+",
+   "news": [
+    {
+     "title": "\"정부는 공만 챙기고 기업 배려는 없어 … 시장 기능 왜곡한 석유 최고가격제는 실패한 정책\"",
+     "url": "https://biz.newdaily.co.kr/site/data/html/2026/12/30/2026123050069.html",
+     "source": "뉴데일리 경제"
+    },
+    {
+     "title": "3.6조까지 벌어진 석유 최고가 손실보전 격차…내년 행정소송 비화 우려도",
+     "url": "https://www.kukinews.com/article/view/kuk202612290160",
+     "source": "쿠키뉴스"
+    },
+    {
+     "title": "[단독]휘발유 최고가격제 10개월 만에 해제 추진…경유는 상한 인상 유력",
+     "url": "https://www.news1.kr/economy/trend/6401344",
+     "source": "뉴스1"
+    }
+   ],
+   "why": "The Korean government is considering lifting price caps on gasoline while potentially raising the price ceiling on diesel.",
+   "title_en": "Diesel Fuel"
+  },
+  {
+   "term": "대동기어",
+   "traffic": "100+",
+   "news": [
+    {
+     "title": "대동, 외국계 자본에 매각되나…지역 경제계 “기술 유출·사모펀드 표적 우려”",
+     "url": "https://www.yeongnam.com/web/view.php?key=20261229020079710",
+     "source": "영남일보"
+    },
+    {
+     "title": "[특징주] 대동 회생 신청에 계열사 어음 부도까지…대동기어·대동금속 약세",
+     "url": "https://biz.chosun.com/stock/stock_general/2026/12/29/I4IMQSM7NZE6FPDTK6X2DM6VLE/",
+     "source": "Chosunbiz"
+    },
+    {
+     "title": "대동 회생 신청에 농식품부 TF 가동…농기계 생산·수리 자금 3890억 조기 집행",
+     "url": "https://www.etnews.com/20261229000162",
+     "source": "전자신문"
+    }
+   ],
+   "why": "Daedong Gear saw its stock drop following its parent company Daedong's filing for corporate rehabilitation and affiliate bill defaults.",
+   "title_en": "Daedong Gear"
+  },
+  {
+   "term": "이란",
+   "traffic": "200+",
+   "news": [
+    {
+     "title": "국회 문턱넘은 청해부대 확대안…軍, 현지협조단 파견 등 준비",
+     "url": "https://www.yna.co.kr/view/AKR20261229178100504",
      "source": "연합뉴스"
     },
     {
-     "title": "국제유가 하락에 최고가격제 출구전략 고심…\"단계적 완화 검토\"",
-     "url": "https://www.mt.co.kr/economy/2026/12/11/2026121116350459506",
-     "source": "머니투데이"
-    }
-   ],
-   "why": "Gasoline prices in Korea are trending downward as authorities cut price caps amid falling global crude oil costs.",
-   "title_en": "Gasoline Prices"
-  },
-  {
-   "term": "겨울",
-   "traffic": "500+",
-   "news": [
-    {
-     "title": "쑥떡에 흑임자까지…이색 붕어빵 인기",
-     "url": "https://ichannela.com/news/detail/000000564158.do",
-     "source": "채널A"
+     "title": "이란, 한국 콕 집어 “근시안적 결정, 책임지게 될 것”···청해부대 작전구역 확대에 반발",
+     "url": "https://www.khan.co.kr/article/202612300821001",
+     "source": "경향신문"
     },
     {
-     "title": "[쇼츠뉴스] 붕어빵 한 마리가 4200원이라고요?",
-     "url": "https://www.bigtanews.co.kr/article/view/big202612100020",
-     "source": "빅터뉴스"
-    },
-    {
-     "title": "팥붕·슈붕 다음은 ‘피자붕’?…따라가기 힘든 요즘 붕어빵의 세계 [유희태 기자의 ‘있었다’]",
-     "url": "https://www.segye.com/newsView/20261209514149",
-     "source": "세계일보"
+     "title": "이란, 韓파병연장안 가결 강력 비판…\"근시안적 결정 책임져야\"",
+     "url": "https://www.yonhapnewstv.co.kr/news/AKR20261230080137yXT",
+     "source": "연합뉴스TV"
     }
    ],
-   "why": "Koreans are buzzing about creative winter bungeoppang fillings ranging from mugwort and black sesame to pizza.",
-   "title_en": "Winter Street Food"
+   "why": "Iran strongly condemned South Korea's decision to expand the operational area of its Cheonghae military unit.",
+   "title_en": "Iran"
   },
   {
-   "term": "lpba 당구",
+   "term": "대장-홍대선",
    "traffic": "200+",
    "news": [
     {
-     "title": "“이게 얼마만인가?” 김진아, 이미래 물리치고 LPBA 데뷔 4년6개월 만에 첫 결승行…박정현과 우승 격돌[하림LPBA]",
-     "url": "https://mkbn.mk.co.kr/news/sports/12232157",
-     "source": "mkbn.mk.co.kr"
+     "title": "인천계양에서 서울 홍대까지 29분…대장홍대선 연장 방안 추진",
+     "url": "https://news.kbs.co.kr/news/view.do?ncd=8750700",
+     "source": "KBS 뉴스"
     },
     {
-     "title": "‘캄보디아 특급’ 스롱, ‘여제’ 김가영 꺾고 LPBA 7차투어 4강행",
-     "url": "https://www.donga.com/news/Sports/article/all/20261211/135183718/1",
+     "title": "3기 신도시 첫 입주 코앞인데… 교통대책 31개 중 착공 4개뿐",
+     "url": "https://www.donga.com/news/Economy/article/all/20261228/135279150/2",
      "source": "동아일보"
     },
     {
-     "title": "프로당구 스롱, 김가영에 설욕…‘신흥 강호’ 박정현과 결승행 대결",
-     "url": "https://www.hani.co.kr/arti/sports/sports_general/1291558.html",
-     "source": "한겨레"
+     "title": "철도 없는 3기 신도시 계양 첫 입주…홍지선 “버스 늘리겠다”",
+     "url": "https://marketin.edaily.co.kr/News/ReadE?newsId=02712566645683440",
+     "source": "마켓인"
     }
    ],
-   "why": "Interest is high in the women's professional billiards tournament as players Kim Jin-a and Sroung Pheavy advance.",
-   "title_en": "LPBA Tour Billiards"
+   "why": "Plans are being pursued to extend the Daejang-Hongdae subway line to Incheon Gyeyang, cutting travel time to Seoul to 29 minutes.",
+   "title_en": "Daejang-Hongdae Line"
   }
  ]
 }
