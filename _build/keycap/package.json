@@ -1,0 +1,15 @@
+{
+  "name": "navaltool-ship-keycap",
+  "private": true,
+  "type": "module",
+  "description": "Source for /ship-keycap/. Run `npm install`, then `npm run build` (bundles into assets/js/) and `npm run check` (prints every combination through the mesh and wall-thickness checks).",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2020 --loader:.wasm=binary --define:process.versions.node=undefined --external:node:* --external:module --legal-comments=eof --outfile=../../assets/js/keycap.bundle.js",
+    "check": "node check.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2",
+    "manifold-3d": "4.0.0",
+    "three": "0.187.0"
+  }
+}
