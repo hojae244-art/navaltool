@@ -549,6 +549,13 @@ def related(path, lang):
     gh = "".join(f'<div class="callout"><b>{"Read the guide" if lang == "en" else "해설 글 읽기"}:</b> <a href="{{{{P}}}}{pre}guides/{g[0]}/">{(g[2] if lang == "en" else g[3])[0]}</a></div>' for g in gl)
     return gl_used(path, lang) + gh + f'<section class="related"><h2>{"Related tools" if lang == "en" else "관련 도구"}</h2>' + tool_cards(lang, pick) + '</section>' + xls_card(path, lang, "tool") + feedback_card(lang) + support_card(lang)
 
+# Who runs the site, in the owner's own words (2026-12-30). Shown at the end of every guide and on the About page
+# ({{AUTHOR}}). Change it here only. No name, employer or project.
+AUTHOR = {"en": "NavalTool is run by a ship designer in Korea who studied naval architecture and has worked at major shipyards for more than 15 years.",
+          "ko": "NavalTool은 한국의 메이저 조선소에서 15년 넘게 일하고 있는 조선공학 전공 설계자가 운영합니다."}
+def author_line(lang):
+    return f'<p class="hint">{AUTHOR[lang]} <a href="{{{{P}}}}{"" if lang == "en" else "ko/"}about.html">{"About the site" if lang == "en" else "사이트 소개"}</a></p>'
+
 FOOT = {"en": ("About", "Privacy Policy", "Contact",
                "All calculations run in your browser; nothing you enter is sent to a server. Results are estimates for preliminary design and planning only. Always verify against approved stability booklets, sea trial data and class rules."),
         "ko": ("소개", "개인정보처리방침", "문의",
@@ -803,7 +810,7 @@ def page(path, title, desc, body, lang="en"):
         body = body.replace('{{ROUTESJSON}}', _json.dumps({f'{r["a"]}-{r["b"]}': r["s"] for r in ROUTES}, separators=(',', ':')))
     if '{{HOLOPTS}}' in body:
         body = body.replace('{{HOLOPTS}}', hol_opts(lang))
-    body = body.replace('{{HOLLIB}}', HOL_CHECKED)
+    body = body.replace('{{HOLLIB}}', HOL_CHECKED).replace('{{AUTHOR}}', AUTHOR[lang])
     body = body.replace('{{P}}', p).replace('{{ASOF}}', AS_OF).replace('{{NTOOLS}}', str(len(LISTED)))
     if body.lstrip().startswith("<!--full-->"):
         main = body
@@ -1464,7 +1471,7 @@ for lang in ("en", "ko"):
         txt = load(src)
         if slug in POST_DATE:
             txt = txt.replace("{{PUBDATE}}", pub_date(slug, lang))
-        page(f"guides/{slug}/index.html", f"{ti} | NavalTool", de, txt + xls_card(tool, lang, "guide"), lang)
+        page(f"guides/{slug}/index.html", f"{ti} | NavalTool", de, txt.rstrip() + "\n" + author_line(lang) + xls_card(tool, lang, "guide"), lang)
 
 
 KO = [
