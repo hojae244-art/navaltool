@@ -23,7 +23,7 @@ KEY = os.environ.get("DATA_GO_KR_KEY") or os.environ.get("TOUR_API_KEY") or ""
 URL = "https://apis.data.go.kr/1192000/VsslEtrynd5/Info5"
 # port office code -> key used on the page (the three Gwangyang Bay offices are shown as one port)
 CODES = {"020": "busan", "030": "incheon", "031": "pyeongtaek", "300": "daesan", "500": "gunsan", "610": "mokpo",
-         "620": "yeosu", "621": "yeosu", "622": "yeosu", "820": "ulsan", "810": "masan", "700": "pohang",
+         "620": "yeosu", "621": "yeosu", "622": "yeosu", "820": "ulsan", "810": "masan",
          "200": "donghae", "900": "jeju"}
 BACK, AHEAD = 2, 5   # days before and after today
 

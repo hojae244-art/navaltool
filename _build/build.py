@@ -277,7 +277,7 @@ KEYS = {
  "container-tracking/": "container tracking track trace bl bill of lading booking number msc maersk cma cosco hmm one evergreen check digit iso 6346 컨테이너 추적 조회 번호 선사 비엘 선하증권 부킹",
  "warship-builder/": "navy frigate destroyer corvette 3d game design military 군함 함정 구축함 호위함 게임 설계",
  "ukc-squat-calculator/": "ukc under keel clearance squat barrass pianc tide draft depth channel shallow water pilot port entry 여유수심 스쿼트 조고 흘수 수심 수로 천수 도선 입항 물때",
- "korea-port-schedule/": "korea korean busan pusan incheon ulsan gwangyang yeosu pyeongtaek pohang port vessel ship schedule arrival arrivals departure departures berth agent eta etd port-mis line up lineup 한국 부산항 부산신항 인천항 울산항 광양항 여수 평택 입항 출항 입출항 선박 스케줄 선석 대리점",
+ "korea-port-schedule/": "korea korean busan pusan incheon ulsan gwangyang yeosu pyeongtaek port vessel ship schedule arrival arrivals departure departures berth agent eta etd port-mis line up lineup 한국 부산항 부산신항 인천항 울산항 광양항 여수 평택 입항 출항 입출항 선박 스케줄 선석 대리점",
  "port-weather-history/": "port weather history historical weather past rain rainfall hourly record statement of facts sof weather working day wwd laytime delay demurrage wind log nasa 항구 날씨 과거 날씨 비 강수량 바람 기록 하역 중단 레이타임 체선료 우천",
  "us-port-tides/": "tide tides tide table noaa us usa port tidal window high water low water draft depth ukc mllw channel transit pilot new york savannah houston los angeles seattle 물때 조석 조고 고조 저조 미국 항구 흘수 입항 통과 시간",
  "sea-distance/": "port route voyage nm nautical miles eta days suez panama cape 항구 거리 항로 항해 도착 수에즈 파나마",
