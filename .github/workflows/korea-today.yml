@@ -2,47 +2,78 @@ name: Korea this week - today strip and pharmacies
 
 on:
   schedule:
-    - cron: "0 21,3,9 * * *"   # 06:00, 12:00, 18:00 KST: weather and fine dust
-    - cron: "30 19 * * 1"      # Tuesday 04:30 KST: pharmacy hours (weekly)
+    - cron: "0 21,3,9 * * *"   # 06:00, 12:00, 18:00 KST: weather and fine dust, and pharmacy hours once a week old
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["_korea/fetch_today.py"]
+    paths: ["_korea/fetch_today.py", "_korea/fetch_pharmacies.py"]
 
 permissions:
   contents: write
 
+# Its own line: a shared one keeps only the newest waiting run and drops the others
 concurrency:
-  group: korea-map-data
+  group: korea-today
   cancel-in-progress: false
 
+# Some GitHub machines cannot reach data.go.kr at all. Waiting there does not help, but another machine usually
+# works, so "refresh" gives up quickly and the same steps run again on a new machine (at most twice).
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+    timeout-minutes: 20
+    env:
+      ATTEMPT: "1"
+    outputs:
+      retry: ${{ steps.weather.outputs.retry == 'true' || steps.pharmacies.outputs.retry == 'true' }}
+    steps: &steps
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}   # the newest version, also when this run waited in line
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Weather and fine dust
+        id: weather
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
-        run: python _korea/fetch_today.py
-      - name: Pharmacy hours (weekly run, manual run, or first time)
-        if: github.event.schedule == '30 19 * * 1' || github.event_name == 'workflow_dispatch' || hashFiles('korea/data/pharmacies.json') == ''
+        run: python -u _korea/fetch_today.py
+      - name: Are the pharmacy hours a week old?
+        id: week
+        run: python _korea/fetch_pharmacies.py --due
+      - name: Pharmacy hours (once a week, manual run, or code change)
+        id: pharmacies
+        if: steps.week.outputs.due == 'true' || github.event_name != 'schedule'
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
         run: |
           pip install holidays
-          python _korea/fetch_pharmacies.py
-      - name: Commit if changed
+          python -u _korea/fetch_pharmacies.py
+      - name: Save if changed
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          for f in korea/data/today.json korea/data/pharmacies.json; do if [ -f "$f" ]; then git add "$f"; fi; done
-          git diff --cached --quiet && echo "no change" && exit 0
-          git commit -m "Korea this week: today strip refresh"
-          git pull --rebase origin main
-          git push
+          .github/scripts/save-data.sh "Korea this week: today strip refresh" korea/data/today.json korea/data/pharmacies.json
+      - name: Alert only when the data on the site is getting old
+        if: (steps.weather.outputs.retry != 'true' && steps.pharmacies.outputs.retry != 'true') || env.ATTEMPT == '3'
+        run: python .github/scripts/check-age.py korea/data/today.json:1.5 korea/data/pharmacies.json:21
+
+  second-machine:
+    needs: refresh
+    if: needs.refresh.outputs.retry == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ATTEMPT: "2"
+    outputs:
+      retry: ${{ steps.weather.outputs.retry == 'true' || steps.pharmacies.outputs.retry == 'true' }}
+    steps: *steps
+
+  third-machine:
+    needs: second-machine
+    if: needs.second-machine.outputs.retry == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ATTEMPT: "3"
+    steps: *steps

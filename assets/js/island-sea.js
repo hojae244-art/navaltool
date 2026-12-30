@@ -5,26 +5,27 @@
   const root = $('isApp'), BASE = root.dataset.root;
   const T = ko ? {
     find: '섬·항구 검색: 울릉도, 우도, 백령도, 포항…', none: '찾는 섬이 없어요. 다른 이름이나 항구로 찾아 보세요.', today: '오늘', tomorrow: '내일',
-    run: (a, b) => `${b}편 중 ${a}편 운항`, noFerry: '오늘 이 섬 항로에서 출항한 배가 실시간 자료에 없어요. 통제됐거나 자료를 보내지 않는 항로일 수 있어요.', cancel: (n) => `결항·통제 ${n}편`, wave: '최대 파고 (오늘)', hist: '이 달 결항 비율 (기록)',
+    run: (a, b) => `${b}편 중 ${a}편 운항`, oldFerry: (u) => `오늘 여객선 자료를 아직 받지 못했어요 (마지막 갱신 ${u}). 결항됐다는 뜻은 아니니 운항 여부는 터미널에 확인하세요.`, src: ['여객선', '파고', '물때'], noFerry: '오늘 이 섬 항로에서 출항한 배가 실시간 자료에 없어요. 통제됐거나 자료를 보내지 않는 항로일 수 있어요.', cancel: (n) => `결항·통제 ${n}편`, wave: '최대 파고 (오늘)', hist: '이 달 결항 비율 (기록)',
     st: { ok: '운항 중', cx: '결항', done: '도착', other: '신호 없음' }, time: '시각', route: '항로', ship: '배', status: '상태', port: '기항지',
     verdict: { good: '가기 좋아요', mid: '조금 흔들려요', bad: '결항 가능성 높아요', unk: '자료 확인 중' },
     why: (w, c) => `파고 최대 ${w}m${c != null ? `, 이 달 결항 비율 ${c}%` : ''}`, best: (d, w) => `앞으로 사흘 중 가장 잔잔한 날: ${d} (최대 ${w}m)`,
     wavesT: '파고 예보 (m)', tidesT: '물때 (조위 cm)', histT: '달마다 결항 비율', last30: (p) => `최근 30일 결항 ${p}%`, bestM: (m, p) => `가장 잘 다니는 달: ${m} (${p}%)`, worstM: (m, p) => `결항이 가장 많은 달: ${m} (${p}%)`,
     high: '고조', low: '저조', range: (d, r) => `이번 주 물때 차가 가장 큰 날: ${d} (${r}cm, 갯벌·바닷길 보기 좋음)`, upd: '자료 갱신', noData: '아직 이 섬의 자료가 없어요. 몇 시간 뒤 다시 확인해 주세요.',
-    caution: '주의 2m', yday: (a, b) => `어제 이 섬 항로: 계획 ${b}편 중 ${a}편 운항`, left: (a, b) => `오늘 출항한 배 (운항 중 ${a}, 도착 ${b})`, feedNote: '출항한 배만 실시간으로 나와요. 결항된 배는 이 목록에 나오지 않으니 결항 여부는 터미널에 확인하세요.', danger: '결항 많음 3m', m: (i) => `${i + 1}월`, pct: '결항 %', noStats: '이 섬 항로의 통계가 아직 없어요.', more: (n) => `+ ${n}편 더 보기`,
+    caution: '주의 2m', yday: (a, b, d) => `${d || '어제'} 이 섬 항로: 계획 ${b}편 중 ${a}편 운항`, left: (a, b) => `오늘 출항한 배 (운항 중 ${a}, 도착 ${b})`, feedNote: '출항한 배만 실시간으로 나와요. 결항된 배는 이 목록에 나오지 않으니 결항 여부는 터미널에 확인하세요.', danger: '결항 많음 3m', m: (i) => `${i + 1}월`, pct: '결항 %', noStats: '이 섬 항로의 통계가 아직 없어요.', more: (n) => `+ ${n}편 더 보기`,
   } : {
     find: 'Search an island or port: Ulleungdo, Udo, Jeju, Pohang…', none: 'No island found. Try another name or a port.', today: 'Today', tomorrow: 'Tomorrow',
-    run: (a, b) => `${a} of ${b} sailings running`, noFerry: 'No departed sailings on these routes in the live feed today. They may be cancelled or the route may not report.', cancel: (n) => `${n} cancelled`, wave: 'Highest waves today', hist: 'Cancelled in this month (records)',
+    run: (a, b) => `${a} of ${b} sailings running`, oldFerry: (u) => `Today's sailings have not come in yet (last update ${u}). This does not mean they are cancelled: please check with the terminal.`, src: ['ferries', 'waves', 'tides'], noFerry: 'No departed sailings on these routes in the live feed today. They may be cancelled or the route may not report.', cancel: (n) => `${n} cancelled`, wave: 'Highest waves today', hist: 'Cancelled in this month (records)',
     st: { ok: 'Under way', cx: 'Cancelled', done: 'Arrived', other: 'No signal' }, time: 'Time', route: 'Route', ship: 'Ship', status: 'Status', port: 'Port',
     verdict: { good: 'Good day to go', mid: 'A bit rough', bad: 'Ferries likely cancelled', unk: 'Checking data' },
     why: (w, c) => `waves up to ${w} m${c != null ? `, ${c}% of sailings cancelled in this month in the records` : ''}`, best: (d, w) => `Calmest of the next 3 days: ${d} (up to ${w} m)`,
     wavesT: 'Wave forecast (m)', tidesT: 'Tides (height, cm)', histT: 'Sailings cancelled by month', last30: (p) => `Last 30 days: ${p}% cancelled`, bestM: (m, p) => `Most reliable month: ${m} (${p}%)`, worstM: (m, p) => `Most cancellations: ${m} (${p}%)`,
     high: 'High', low: 'Low', range: (d, r) => `Biggest tide range this week: ${d} (${r} cm, best for tidal flats and sea-parting walks)`, upd: 'Data updated', noData: 'No data for this island yet. Please check again in a few hours.',
-    caution: 'Caution 2 m', yday: (a, b) => `Yesterday on these routes: ${a} of ${b} planned sailings ran`, left: (a, b) => `Sailings departed today (${a} under way, ${b} arrived)`, feedNote: 'Only departed sailings appear in this live feed. Cancelled sailings do not show here, so confirm with the terminal.', danger: 'Often cancelled 3 m', m: (i) => new Date(2026, i, 1).toLocaleDateString('en-US', { month: 'short' }), pct: '% cancelled', noStats: 'No statistics for these routes yet.', more: (n) => `Show ${n} more`,
+    caution: 'Caution 2 m', yday: (a, b, d) => `${d || 'Yesterday'} on these routes: ${a} of ${b} planned sailings ran`, left: (a, b) => `Sailings departed today (${a} under way, ${b} arrived)`, feedNote: 'Only departed sailings appear in this live feed. Cancelled sailings do not show here, so confirm with the terminal.', danger: 'Often cancelled 3 m', m: (i) => new Date(2026, i, 1).toLocaleDateString('en-US', { month: 'short' }), pct: '% cancelled', noStats: 'No statistics for these routes yet.', more: (n) => `Show ${n} more`,
   };
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const get = (n) => fetch(BASE + n + '.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const now = new Date(), ymd = (d) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+  // Korean time, wherever the visitor is: sailing days, tide times and forecasts are all in it
+  const now = new Date(Date.now() + (new Date().getTimezoneOffset() + 540) * 6e4), ymd = (d) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
   const dLab = (s) => new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8)).toLocaleDateString(NT.loc, { weekday: 'short', month: 'short', day: 'numeric' });
   const stCls = (s) => { s = String(s || ''); return /결항|통제|취소|중지/.test(s) ? 'cx' : /완료|도착/.test(s) ? 'done' : /운항|출항|입항/.test(s) ? 'ok' : 'other'; };
 
@@ -53,7 +54,7 @@
 
   Promise.all(['islands', 'ferry', 'waves', 'tides', 'stats'].map(get)).then(([isl, fe, wv, td, stt]) => {
     ISL = (isl && isl.islands) || []; DATA = { fe, wv, td, stt };
-    $('isUpd').textContent = [fe, wv, td].filter(Boolean).map((x) => x.updated).sort().pop() || '–';
+    $('isUpd').textContent = [fe, wv, td].map((x, k) => x && x.updated && `${T.src[k]} ${x.updated}`).filter(Boolean).join(' · ') || '–';
     const p = new URLSearchParams(location.hash.slice(1));
     pick(p.get('i') || 'jeju');
     $('isChips').innerHTML = ISL.slice(0, 10).map((i) => `<button type="button" data-i="${i.id}">${esc(ko ? i.ko : i.en)}</button>`).join('');
@@ -104,12 +105,12 @@
     document.querySelectorAll('#isChips button').forEach((b) => b.classList.toggle('on', b.dataset.i === i.id));
     $('isName').textContent = ko ? i.ko : `${i.en} (${i.ko})`;
     // ferries today/tomorrow for routes touching this island
-    const day0 = ymd(now);
+    const day0 = ymd(now), day9 = ymd(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1)), hasDay = !!(fe && fe.days && fe.days[day0]);
     const r0 = ((fe && fe.days && fe.days[day0]) || []).filter((r) => match(r[2]) || match(r[3]) || match(r[4]));
     const sail0 = r0.filter((r) => stCls(r[5]) === 'ok').length, done0 = r0.filter((r) => stCls(r[5]) === 'done').length;
     // waves: today's max and the calmest of the next 3 days
     const W = (wv && wv.islands && wv.islands[i.id] && wv.islands[i.id].f) || [];
-    const byDay = {}; W.forEach(([k, w]) => { if (w >= 0) { const d = k.slice(0, 8); byDay[d] = Math.max(byDay[d] ?? 0, w); } });
+    const byDay = {}; W.forEach(([k, w]) => { if (w >= 0 && k.slice(0, 8) >= day0) { const d = k.slice(0, 8); byDay[d] = Math.max(byDay[d] ?? 0, w); } });
     const wToday = byDay[day0] ?? byDay[Object.keys(byDay)[0]];
     const days3 = Object.keys(byDay).sort().slice(0, 3), calm = days3.reduce((a, d) => (a == null || byDay[d] < byDay[a] ? d : a), null);
     // history: routes whose name matches the island
@@ -125,9 +126,9 @@
     if (wToday != null) v = wToday >= 3 ? 'bad' : wToday >= 2 || (cm != null && cm >= 25) ? 'mid' : 'good';
     $('isVerdict').className = 'is-verdict ' + v;
     $('isVerdict').innerHTML = `<b>${T.verdict[v]}</b><span>${wToday != null ? T.why(f(wToday, 1), cm) : T.noData}</span>` +
-      (yd.p ? `<small>${T.yday(yd.r, yd.p)}</small>` : '') +
+      (yd.p ? `<small>${T.yday(yd.r, yd.p, yd.d === day9 ? '' : dLab(yd.d))}</small>` : '') +
       (calm && days3.length > 1 ? `<small>${T.best(dLab(calm), f(byDay[calm], 1))}</small>` : '');
-    $('isSum').innerHTML = NT.stat(r0.length ? String(r0.length) : '0', T.left(sail0, done0), false) +
+    $('isSum').innerHTML = NT.stat(hasDay ? String(r0.length) : '–', T.left(...(hasDay ? [sail0, done0] : ['–', '–'])), false) +
       NT.stat(wToday != null ? f(wToday, 1) + ' m' : '–', T.wave) + NT.stat(cm != null ? cm + '%' : '–', T.hist);
     // ferry table
     const tbl = (rs, lab) => {
@@ -137,7 +138,7 @@
         rs.slice(0, lim).map((r) => { const c = stCls(r[5]); return `<tr class="is-${c}"><td><b>${esc(String(r[0] || '').replace(/^(\d\d)(\d\d)$/, '$1:$2'))}</b></td><td>${dual(r[2])}${r[4] ? ` <span class="hint">${esc(rr(r[4]))}</span>` : ''}</td><td>${dual(r[1])}</td><td><span class="ph-tag ${c === 'cx' ? 'ho' : c === 'ok' ? 'ok' : 'we'}">${esc(ko ? r[5] : T.st[c] || r[5])}</span></td></tr>`; }).join('') +
         '</table></div>' + (rs.length > lim ? `<button type="button" class="ghost is-more">${T.more(rs.length - lim)}</button>` : '');
     };
-    $('isFerry').innerHTML = (tbl(r0, T.today) || `<div class="msg">${T.noFerry}</div>`) + `<p class="small">${T.feedNote}</p>`;
+    $('isFerry').innerHTML = (tbl(r0, T.today) || `<div class="msg">${hasDay || !fe ? T.noFerry : T.oldFerry(esc(fe.updated))}</div>`) + `<p class="small">${T.feedNote}</p>`;
     // wave chart
     if (W.length) {
       const pts = W.filter((x) => x[1] >= 0).map(([k, w]) => [(new Date(+k.slice(0, 4), +k.slice(4, 6) - 1, +k.slice(6, 8), +k.slice(8, 10)) - now) / 36e5, w]);
@@ -147,9 +148,9 @@
     } else $('isWave').innerHTML = `<div class="msg">${T.noData}</div>`;
     // tides
     const S = td && td.stations && td.stations[i.tide];
-    if (S && Object.keys(S.days).length) {
+    if (S && Object.keys(S.days).some((d) => d >= day0 && S.days[d].length)) {
       let best = null; const pts = [];
-      const ds = Object.keys(S.days).sort();
+      const ds = Object.keys(S.days).filter((d) => d >= day0).sort();
       const list = ds.map((d) => {
         const ex = S.days[d]; if (!ex.length) return '';
         const hs = ex.map((x) => x[1]), rg = Math.max(...hs) - Math.min(...hs);

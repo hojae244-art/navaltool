@@ -12,34 +12,59 @@ on:
 permissions:
   contents: write
 
+# Its own line, so a slow run here never delays or drops the event, crowd and weather refreshes
 concurrency:
-  group: korea-map-data
+  group: korea-sea
   cancel-in-progress: false
 
+# Some GitHub machines cannot reach data.go.kr at all. Waiting there does not help, but another machine usually
+# works, so "refresh" gives up quickly and the same steps run again on a new machine (at most twice).
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+    timeout-minutes: 30
+    env:
+      ATTEMPT: "1"
+      MODE: ${{ github.event.schedule == '10 22,0,2,4,6,8,10,12 * * *' && 'auto' || 'all' }}
+    outputs:
+      retry: ${{ steps.fetch.outputs.retry }}
+    steps: &steps
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}   # the newest version, also when this run waited in line
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Fetch
+        id: fetch
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
-        run: |
-          if [ "${{ github.event.schedule }}" = "10 22,0,2,4,6,8,10,12 * * *" ]; then
-            python _korea/fetch_sea.py ferry && python _korea/fetch_sea.py waves
-          else
-            python _korea/fetch_sea.py all
-          fi
-      - name: Commit if changed
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add korea/data/sea/ _korea/data/sea-daily.json _korea/data/sea-routes.json 2>/dev/null || true
-          git diff --cached --quiet && echo "no change" && exit 0
-          git commit -m "Island sea info refresh"
-          git pull --rebase origin main
-          git push
+        run: python -u _korea/fetch_sea.py "$MODE"
+      - name: Save if changed
+        run: .github/scripts/save-data.sh "Island sea info refresh" korea/data/sea _korea/data/sea-daily.json _korea/data/sea-routes.json
+      - name: Alert only when the data on the site is getting old
+        if: steps.fetch.outputs.retry != 'true' || env.ATTEMPT == '3'
+        run: python .github/scripts/check-age.py korea/data/sea/ferry.json:1.5 korea/data/sea/waves.json:1.5 korea/data/sea/tides.json:4
+
+  second-machine:
+    needs: refresh
+    if: needs.refresh.outputs.retry == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ATTEMPT: "2"
+      MODE: auto
+    outputs:
+      retry: ${{ steps.fetch.outputs.retry }}
+    steps: *steps
+
+  third-machine:
+    needs: second-machine
+    if: needs.second-machine.outputs.retry == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ATTEMPT: "3"
+      MODE: auto
+    steps: *steps
