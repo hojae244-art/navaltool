@@ -43,12 +43,12 @@ ICONS = {
 # path, content file, category, icon, tint, new?, en=(menu name, card desc, <title>, meta description), ko=(...)
 TOOLS = [
  ("game/", "island-voyage.html", "util", "ship3d", "s", True,
-  ("The Last Voyage (Game)", "A free low-poly boat action game: sneak out in a sailboat, salvage wrecks, build a gunboat and break a rogue harbour AI's blockade.",
+  ("The Last Voyage (Game)", "Sneak out in a sailboat, strip wrecks for scrap and come back with a gunboat. A free boat game about breaking a rogue harbour AI's blockade.",
    "The Last Voyage - Free Low-Poly Boat Action Game in Your Browser", "Play The Last Voyage free in your browser: hide from patrolling unmanned ships in a sailboat, salvage wrecks, upgrade a gunboat at the shipyard, snipe heavy ships and fight through to the Core. Works on phones."),
   ("마지막 항해 (게임)", "돛단배로 몰래 빠져나가고, 잔해로 총 달린 배를 지어 폭주한 항만 AI의 봉쇄를 뚫는 무료 로우폴리 보트 액션 게임.",
    "마지막 항해 - 브라우저로 하는 무료 보트 액션 게임", "브라우저에서 바로 하는 무료 보트 액션 게임. 돛단배로 순찰 무인선을 피해 잔해를 모으고, 조선소에서 배를 키워 강한 적을 저격하며 핵까지 돌파하세요. 휴대폰에서도 됩니다.")),
  ("container-tracking/", "container-track.html", "reg", "track", "n", True,
-  ("Container Tracking", "Paste a container, B/L or booking number: find the shipping line, check for typos, open its tracker and see port holidays around your ETA.",
+  ("Container Tracking", "Paste a container, B/L or booking number and it finds the shipping line, catches typos and opens that line's tracker. Shows port holidays around your ETA too.",
    "Container Tracking by Number - MSC, Maersk, CMA CGM, COSCO & More (Free) | NavalTool", "Free container tracking finder: paste one or many container, B/L or booking numbers to find the shipping line (MSC, Maersk, CMA CGM, COSCO, HMM, ONE...), validate the ISO 6346 check digit and open the carrier's own tracking page, plus port holidays around your ETA."),
   ("컨테이너 추적", "컨테이너·B/L·부킹 번호를 넣으면 선사를 찾아 오타를 검사하고 선사 추적 페이지를 열어 줘요. 도착 앞뒤 공휴일까지.",
    "컨테이너 추적·번호 조회 - 선사 찾기·추적 바로가기 (무료) | NavalTool", "무료 컨테이너 추적 도우미: 컨테이너·B/L·부킹 번호를 하나 또는 여러 개 넣으면 선사(MSC, 머스크, CMA CGM, COSCO, HMM, ONE 등)를 찾고 ISO 6346 체크 디지트로 오타를 검사한 뒤 선사 추적 페이지를 열어 줘요. 도착 예정일 앞뒤 항구 공휴일도 확인.")),
@@ -58,7 +58,7 @@ TOOLS = [
   ("세계 일주 항해 3D", "실제 무역 항로 위로 배들이 오가는 로우폴리 3D 지구본. 내 배에 이름을 붙이고 항로를 골라 항해시켜 보세요.",
    "세계 일주 항해 3D - 내 배를 지구본에 띄워 보기 (무료)", "실제 무역 항로를 따라 배들이 오가는 아기자기한 로우폴리 3D 지구본. 배를 고르고 이름을 붙여 부산~로테르담 같은 항로로 항해시키고, 거리와 항해 일수도 확인하세요.")),
  ("ship-personality/", "ship-personality.html", "util", "quiz", "s", True,
-  ("Which Ship Are You?", "A fun 12-question personality test: are you an aircraft carrier, a tugboat, a submarine or a cruise ship? Share your result card.",
+  ("Which Ship Are You?", "Twelve questions, sixteen possible ships. You might be an aircraft carrier. You might also be a tugboat.",
    "Which Ship Are You? Ship Personality Test (16 Types, Free)", "Take the free ship personality test: 12 quick questions match you to one of 16 ships, from aircraft carrier to tugboat, with your best match and a shareable result card. Works with MBTI types."),
   ("나는 어떤 배일까?", "질문 12개로 알아보는 선박 성격 테스트. 나는 항공모함일까, 예인선일까, 잠수함일까? 결과 카드를 공유해 보세요.",
    "나는 어떤 배일까? 선박 성격 테스트 (16유형, 무료)", "무료 선박 성격 테스트: 질문 12개로 항공모함부터 예인선까지 16가지 배 중 나와 닮은 배를 찾고, 찰떡궁합 배와 결과 카드를 공유하세요. MBTI 유형으로도 바로 확인.")),
@@ -88,12 +88,12 @@ TOOLS = [
   ("항구 2주 일정", "주요 항구 150곳 중 다음 2주에 쉬는 곳: 공휴일, 주말, 계절 날씨 위험, 규제 날짜. 내 항구 저장.",
    "항구 2주 일정 - 다음 2주에 쉬는 항구는? | NavalTool", "무료 항구 일정표: 주요 항구 약 150곳의 앞으로 1~4주 공휴일과 주말, 태풍·몬순·안개·결빙 같은 계절 위험, 다가오는 IMO·EU 규제 날짜. 내 항구 저장, 링크 공유, 달력 내보내기.")),
  ("port-holidays/", "port-holidays.html", "reg", "calendar", "", True,
-  ("Port Holidays", "Public holidays and weekends in 240+ countries on one chart, the next two weeks at 150 ports and a page for each port, in one place.",
+  ("Port Holidays", "Public holidays and weekends in 240+ countries on one chart, the next two weeks at 150 ports, and a page for each port.",
    "Port Holiday Calendar 2026-2028 - Public Holidays in 240+ Countries | NavalTool", "Free port holiday calendar: national public holidays and weekend days for 240+ countries in 2026, 2027 and 2028. Compare the countries on your route on one chart, download calendars and plan laytime."),
   ("항구 공휴일", "240여 개 나라의 공휴일과 주말을 한 차트로. 주요 항구 150곳의 2주 일정과 항구별 정보까지 한곳에서.",
    "세계 항구 공휴일 달력 2026~2028 - 240여 개 나라 공휴일 | NavalTool", "무료 항구 공휴일 달력: 240여 개 나라의 2026, 2027, 2028년 법정 공휴일과 주말 요일. 항로의 나라를 한 차트로 비교하고, 달력 파일을 받고, 정박 기간을 계획하세요.")),
  ("beaufort-scale/", "beaufort.html", "util", "wave", "n", True,
-  ("Beaufort Wind Scale", "Watch the sea at every force from 0 to 12: waves, whitecaps and spray, with knots, wave height and sea state.",
+  ("Beaufort Wind Scale", "Watch the sea build from force 0 to force 12. Each force lists the wind in knots, the wave height and the sea state.",
    "Beaufort Wind Scale - Animated Sea for Force 0 to 12 (Knots, Wave Height, Sea State)", "Beaufort wind scale with an animated sea for every force from 0 to 12: wind speed in knots, m/s, km/h and mph, wave height, sea state and what people often miss."),
   ("보퍼트 풍력계급", "풍력 0부터 12까지 바다가 어떻게 보이는지 움직이는 그림으로: 풍속, 파고, 해상 상태까지.",
    "보퍼트 풍력계급표 - 계급별 바다 모습 애니메이션 (풍속 m/s·노트, 파고, 해상 상태)", "보퍼트 풍력계급 0~12를 움직이는 바다 그림으로 봅니다. 계급별 풍속(m/s, 노트, km/h), 예상 파고, 해상 상태, 풍랑특보 기준과 놓치기 쉬운 점까지.")),
@@ -103,7 +103,7 @@ TOOLS = [
   ("뱃멀미 예측기", "뱃멀미를 할까? 바다, 달, 배, 객실을 고르면 멀미 위험, 가장 편한 객실, 덜 흔들리는 달을 알려 줘요.",
    "뱃멀미 예측기 - 크루즈·여객선에서 멀미할까? (무료)", "무료 뱃멀미 계산기: 바다, 달, 배 크기, 객실 위치를 고르면 울렁거리는 사람 비율, 가장 편한 객실, 덜 흔들리는 달, 멀미 줄이는 팁을 알려 줍니다.")),
  ("warship-builder/", "warship-builder.html", "design", "ship3d", "", True,
-  ("Warship Builder 3D", "Design your own naval ship in 3D: hull, guns, missiles, radar, helicopter deck, with displacement, power and stability.",
+  ("Warship Builder 3D", "Shape a hull, fit guns, missiles, radar and a helicopter deck, then see what she weighs, how much power she needs and whether she stays upright.",
    "Warship Builder & Designer - Design Your Own Battleship in 3D (Free)", "Free 3D warship designer and battleship builder: shape a hull, fit guns, missiles, radars and a helicopter deck on a realistic ocean, and see displacement, draught, power, GM stability and range."),
   ("나만의 함정 만들기", "선체, 함포, 미사일, 레이더, 헬기 갑판을 골라 3D로 함정을 만들고 배수량·마력·복원성을 확인.",
    "나만의 함정 만들기 - 3D 군함·전함 설계 도구 (무료)", "무료 3D 함정 설계 도구: 선체를 만들고 함포, 미사일, 레이더, 헬기 갑판을 달아 실감 나는 바다 위에서 배수량, 흘수, 마력, GM, 항속 거리를 확인합니다.")),
@@ -138,7 +138,7 @@ TOOLS = [
   ("드래프트 서베이", "여섯 곳 흘수로 적재·양하 화물량 계산. 수선 보정, 쿼터 민, 트림·밀도 보정을 내 배 수선표로.",
    "무료 드래프트 서베이 계산기 - 흘수로 화물량 계산", "무료 드래프트 서베이(흘수 검정) 계산기: 여섯 곳 흘수, 수선 보정, 쿼터 민, 1·2차(네모토) 트림 보정, 부두 해수 밀도, 공제 중량을 반영해 벌크선 화물량을 계산하고 선체 측면도, 단계표, B/L 비교, 인쇄용 보고서를 제공합니다.")),
  ("boat-fuel/", "boat-fuel.html", "crew", "boat", "s", True,
-  ("Boat Calculator", "Fuel and range on a tank, propeller slip and pitch, and how many people your boat can carry, in one place.",
+  ("Boat Calculator", "How far a tank of fuel will take you, whether your propeller suits the boat, and how many people you can carry.",
    "Free Boat Fuel & Range Calculator - Fuel Burn, MPG, Speed", "Free boat fuel calculator: gallons or litres per hour, range on a tank, trip fuel and cost, hull speed, rule of thirds and the most economical rpm for planing and displacement boats."),
   ("보트 계산기", "한 탱크 항속 거리와 연료비, 프로펠러 슬립·피치, 보트 정원까지 한곳에서.",
    "무료 보트 연료·항속 거리 계산기 - 시간당 연료, 연비", "무료 보트 연료 계산기: 시간당 연료(L/h), 한 탱크 항속 거리, 항해 연료와 비용, 선체 속도, 3분의 1 규칙, 경제 rpm.")),
@@ -336,11 +336,11 @@ FEATURED = [
     ("island-ferry/", "assets/thumbs/island-ferry.svg", ("Will the island ferry sail today?", "Ferry status, waves, tides and cancellations for 26 Korean islands."), ("섬 가는 날, 배 뜰까?", "섬 26곳의 여객선 운항, 파고, 물때, 결항 비율을 한눈에.")),
     ("ship-globe/", "assets/thumbs/ship-globe-{lang}.jpg", ("Sail the world in 3D", "Ships on real trade routes. Name your ship and watch it sail."), ("3D 지구본에서 세계 일주", "실제 항로 위의 배들. 내 배 이름을 붙여 항해시켜 보세요.")),
     ("game/", "assets/img/island-voyage-{lang}.jpg", ("The Last Voyage: free boat game", "Sneak, salvage, build a gunboat and break the blockade."), ("무료 보트 게임 '마지막 항해'", "몰래 빠져나가고, 잔해를 모아 배를 키워 봉쇄를 뚫어요.")),
-    ("sea-distance/", "assets/thumbs/sea-distance-{lang}.jpg", ("How far is Shanghai to Rotterdam?", "Sea distance and sailing days via Suez, Panama or the Cape."), ("상하이에서 로테르담까지 며칠?", "수에즈, 파나마, 희망봉 경유 해상 거리와 항해 일수.")),
+    ("sea-distance/", "assets/thumbs/sea-distance-{lang}.jpg", ("Shanghai to Rotterdam by sea", "Or any other two ports: distance and sailing days via Suez, Panama or the Cape."), ("상하이에서 로테르담까지 며칠?", "수에즈, 파나마, 희망봉 경유 해상 거리와 항해 일수.")),
     ("container-load/", "assets/thumbs/container-load-{lang}.jpg", ("Will my cargo fit in a container?", "Boxes packed into a 20 ft or 40 ft container, in 3D."), ("내 짐, 컨테이너에 다 들어갈까?", "20피트, 40피트 컨테이너에 상자를 3D로 쌓아 봐요.")),
     ("warship-builder/", "assets/thumbs/warship-builder-{lang}.jpg", ("Build your own warship in 3D", "Pick a hull, add guns and radar, and see it at sea."), ("나만의 함정 3D로 만들기", "선체를 고르고 함포와 레이더를 달아 바다에 띄워요.")),
-    ("ship-size-comparison/", "assets/thumbs/ship-size-comparison-{lang}.jpg", ("How big is the biggest ship?", "Container ships, carriers and Titanic next to a football pitch."), ("가장 큰 배는 얼마나 클까?", "컨테이너선, 항공모함, 타이타닉을 축구장과 나란히.")),
-    ("seasickness/", "assets/thumbs/seasickness-{lang}.jpg", ("Which cabin gets less seasick?", "Best cabin, deck and month for a calmer cruise or ferry."), ("어느 객실이 멀미가 덜할까?", "덜 흔들리는 객실, 층, 달을 골라 드려요.")),
+    ("ship-size-comparison/", "assets/thumbs/ship-size-comparison-{lang}.jpg", ("The biggest ships, side by side", "Container ships, carriers and the Titanic next to a football pitch."), ("가장 큰 배는 얼마나 클까?", "컨테이너선, 항공모함, 타이타닉을 축구장과 나란히.")),
+    ("seasickness/", "assets/thumbs/seasickness-{lang}.jpg", ("Find the calmest cabin", "Which cabin, deck and month to pick if you get seasick."), ("어느 객실이 멀미가 덜할까?", "덜 흔들리는 객실, 층, 달을 골라 드려요.")),
 ]
 AUD = {
     "trip": (("🧳", "Travel & islands", "Ferries, seasickness, ship sizes"), ("🧳", "여행·섬", "배편, 뱃멀미, 배 크기"),
@@ -441,7 +441,7 @@ POPULAR = ["sea-distance/", "container-load/", "seasickness/", "ship-size-compar
 def hero_feature(lang):
     en = lang == "en"
     pre = "{{P}}" + ("" if en else "ko/")
-    t, d, b = (("Warship Builder 3D", "Pick a hull, fit guns and radar, and see displacement, power and stability.", "Start designing") if en else
+    t, d, b = (("Warship Builder 3D", "Pick a hull, fit the guns and radar, then see what she weighs and whether she's stable.", "Start designing") if en else
                ("나만의 함정 만들기 3D", "선체를 고르고 함포와 레이더를 달면 배수량, 마력, 복원성이 바로 나와요.", "설계 시작하기"))
     return (f'<a class="hfeat" href="{pre}warship-builder/"><span class="hfeat-img"><img src="{{{{P}}}}assets/thumbs/warship-builder-{lang}.jpg" alt="'
             + ("A grey frigate designed in Warship Builder, sailing on a 3D ocean" if en else "Warship Builder로 만든 회색 호위함이 3D 바다를 항해하는 모습")
@@ -557,7 +557,7 @@ KOFI_URL = "https://ko-fi.com/D2W12C88B2"
 CUP = ('<svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#fff"/>'
        '<path d="M17 9.5h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="#fff" stroke-width="2"/>'
        '<path d="M10.5 11.2c-.9-.9-2.4-.2-2.2 1 .2 1.1 2.2 2.4 2.2 2.4s2-1.3 2.2-2.4c.2-1.2-1.3-1.9-2.2-1z" fill="#ff5e5b"/></svg>')
-SUPPORT = {"en": ("Support NavalTool on Ko-fi", "Found this useful?", "NavalTool is free and made by one person in their spare time. A small tip on Ko&#8209;fi keeps the tools free and helps add new ones."),
+SUPPORT = {"en": ("Support NavalTool on Ko-fi", "NavalTool is free", "One person makes it in their spare time. If it saved you some work, a small tip on Ko&#8209;fi keeps the tools free and helps add new ones."),
            "ko": ("Ko-fi로 후원하기", "도움이 되셨나요?", "NavalTool은 개인이 여가 시간에 만드는 무료 사이트입니다. Ko-fi로 커피 한 잔 후원해 주시면 무료 유지와 새 도구 추가에 큰 힘이 됩니다.")}
 def kofi_btn(lang, where):
     return f'<a class="kofi-btn" href="{KOFI_URL}" target="_blank" rel="noopener" data-kofi="{where}">{CUP}<span>{SUPPORT[lang][0]}</span></a>'
@@ -585,7 +585,7 @@ XLS = {
 XLS_OF = {"laytime-calculator/": "voyage", "tce-calculator/": "voyage", "eca-fuel-planner/": "voyage", "eca-route-planner/": "voyage",
           "sea-distance/": "voyage", "cii-calculator/": "carbon", "voyage-carbon/": "carbon", "regulation-timeline/": "carbon",
           "hull-coefficients/": "design", "admiralty-coefficient/": "design", "warship-builder/": "design"}
-XLS_T = {"en": ("Excel version", "Prefer a spreadsheet you can keep?", "Get the Excel file", "or all 3 toolkits for $89",
+XLS_T = {"en": ("Excel version", "The same formulas in Excel", "Get the Excel file", "or all 3 toolkits for $89",
                 "Editable .xlsx with every formula visible and an English PDF manual. Tested, no macros, 30-day refund."),
          "ko": ("엑셀 버전", "파일로 두고 쓰고 싶다면?", "엑셀 파일 보기", "또는 3종 묶음 $89",
                 "모든 수식이 보이는 .xlsx와 영문 PDF 설명서. 검증 완료, 매크로 없음, 30일 환불. (영문 파일)")}
@@ -949,7 +949,7 @@ GUIDES = [  # slug, tool path, (en title, en desc), (ko title, ko desc)
   ("로로선 데크와 터미널을 위한 회전 궤적 기초", "트랙터-세미트레일러의 오프트래킹, 회전 반경, 궤적 폭과 로로 차로·기둥·램프 설계 지침.")),
 ]
 GL = {"en": ("Guides", "Guides - Naval Architecture & Shipping Explained | NavalTool", "Plain-language guides on ECA rules, EU ETS, fuel strategy, hull form coefficients, slow steaming and Ro-Ro swept paths, each linked to a free calculator.",
-             "Plain-language explainers on regulations, fuel and ship design. Each guide links to a calculator so you can check the numbers yourself.", "Read guide →", "Related tool"),
+             "How the regulations, fuel sums and ship design formulas work. Each guide links to a calculator, so you can run the numbers for your own ship.", "Read guide →", "Related tool"),
       "ko": ("가이드", "가이드 - 조선·해운 쉽게 이해하기 | NavalTool", "ECA 규정, EU ETS, 연료 전략, 선형 계수, 감속 운항, 로로 회전 궤적을 쉽게 설명한 가이드. 각 글은 무료 계산기와 연결됩니다.",
              "규정, 연료, 선박 설계를 쉽게 풀어 쓴 글입니다. 글마다 계산기가 연결되어 숫자를 직접 확인할 수 있습니다.", "글 읽기 →", "관련 도구")}
 # ---- Weekly posts: written ahead in _build/posts.json, published one at a time ----
@@ -1438,7 +1438,7 @@ for cc in HOLC:
 for x in PORTS_L:
     for lang in ("en", "ko"):
         page(f"ports/{x['s']}/index.html", *port_page(x, lang), lang)
-TL = {"en": ("All tools", "All Free Maritime Calculators and Ship Tools | NavalTool", "Every free NavalTool tool in one place: shipping and cargo calculators, ship design tools, a 3D warship builder, ship size comparisons and the Beaufort scale.", "Free calculators and visual tools for shipping, cargo, ship design and boating. Every tool runs in your browser, and the calculators show their formulas."),
+TL = {"en": ("All tools", "All Free Maritime Calculators and Ship Tools | NavalTool", "Every free NavalTool tool in one place: shipping and cargo calculators, ship design tools, a 3D warship builder, ship size comparisons and the Beaufort scale.", "Everything on the site in one list: shipping, cargo, ship design and boats. It all runs in your browser, and the calculators show their formulas."),
       "ko": ("전체 도구", "무료 해상·선박 도구 전체 보기 | NavalTool", "NavalTool의 무료 해상·선박 도구를 한곳에 모았어요. 해운·화물 계산기, 선박 설계 도구, 3D 함정 만들기, 배 크기 비교, 함정 종류, 보퍼트 풍력계급까지 골라 쓰세요.", "해운, 화물, 선박 설계 계산기부터 3D로 만들고 같은 축척으로 비교해 보는 도구까지 모두 무료입니다. 설치 없이 브라우저에서 바로 쓰고, 계산기는 공식을 공개합니다.")}
 for lang in ("en", "ko"):
     h, title, desc, lead = TL[lang]
