@@ -15,6 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import datago
+import portcalls_stats
 
 OUT = Path(__file__).resolve().parent.parent / "korea" / "data" / "portcalls"
 KST = dt.timezone(dt.timedelta(hours=9))
@@ -51,11 +52,11 @@ def read(item):
     c = {"id": "|".join(g(item, k) for k in ("prtAgCd", "etryptYear", "etryptCo", "clsgn")), "p": CODES[g(item, "prtAgCd")],
          "n": g(item, "vsslNm"), "cs": g(item, "clsgn"), "f": g(item, "vsslNltyCd"), "k": g(item, "vsslKndNm"), "u": g(item, "etryptPurpsNm"),
          "pc": g(item, "prvsDpmprtNatPrtCd"), "pn": g(item, "prvsDpmprtPrtNm"), "nc": g(item, "nxlnptNatPrtCd"), "nn": g(item, "nxlnptPrtNm"),
-         "a": "", "d": "", "e": "", "b": "", "g": 0, "ag": "", "oc": False, "ft": [0, 0]}
+         "a": "", "d": "", "e": "", "b": "", "ab": "", "g": 0, "ag": "", "oc": False, "ft": [0, 0]}
     for x in item.findall(".//detail"):
         arr, dep = stamp(g(x, "etryptDt")), stamp(g(x, "tkoffDt"))
         if g(x, "etryndNm") == "입항" and arr:
-            c["a"], c["e"] = arr, stamp(g(x, "tkoffPrrrnDt"))
+            c["a"], c["e"], c["ab"] = arr, stamp(g(x, "tkoffPrrrnDt")), g(x, "laidupFcltyNm")   # ab: where the ship arrives (often an anchorage)
         elif dep:
             c["d"] = dep
         c["b"] = g(x, "laidupFcltyNm") or c["b"]
@@ -102,8 +103,11 @@ def main():
     if not rows:
         return
     at = {**old.get("at", {}), **{p: NOW.strftime("%Y-%m-%dT%H:%M") for p in set(CODES.values()) - failed}}
+    portcalls_stats.update(rows, NOW.replace(tzinfo=None))
     for x in rows:
         del x["oc"], x["id"]
+        if x["ab"] == x["b"]:
+            del x["ab"]
         for k in [k for k, v in x.items() if v in ("", 0, [0, 0])]:
             del x[k]
     rows += [x for x in old.get("rows", []) if x["p"] in failed]

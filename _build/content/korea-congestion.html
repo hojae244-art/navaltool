@@ -1,0 +1,38 @@
+<h1>Korean Port Congestion Today</h1>
+<p class="lead">See at a glance which Korean ports are busier than usual, how often ships go to an anchorage before berthing, and what the extra time could cost.</p>
+<div class="cg"><div class="card" id="top"><p class="pr-load">Loading…</p></div>
+<div id="body" hidden>
+<div class="card" id="form">
+<input type="hidden" id="port"><input type="hidden" id="type">
+<div class="cg-head"><h2 id="dTitle"></h2><span class="hint" id="dIn"></span></div>
+<div class="cg-two"><div>
+<div id="typeBox"><p class="cg-lab">What kind of ship? <span class="hint">calls in the last 42 days</span></p><div class="chips" id="types"></div>
+<p class="cg-ans" id="say"></p></div>
+<div class="cg-cost"><p class="cg-lab">What would the wait cost?</p><div class="grid">
+<div><label for="xd">Extra days in port<span class="tip" tabindex="0" data-tip="Filled in from the ship type above: ships that went to an anchorage first, compared with ships that berthed directly. Change it to your own estimate.">?</span></label><input id="xd" type="number" min="0" step="0.1"></div>
+<div><label for="rate">Cost per day (USD)<span class="tip" tabindex="0" data-tip="Hire or demurrage per day. 20,000 is only an example.">?</span></label><input id="rate" type="number" min="0" step="500" value="20000"></div></div>
+<p class="cg-sum">Estimated cost <b id="costOut"></b></p>
+<button type="button" id="toTce">Use the days in the voyage calculator</button>
+<p class="hint">Goes in as waiting days at the load port.</p></div>
+</div><div>
+<p class="cg-lab">Ships that went to an anchorage first, last 42 days</p><div id="chart"></div>
+<p class="hint"><span id="windNote"></span> <span id="wxLink"></span></p>
+</div></div>
+<div id="ships"></div>
+<div class="actions"><button type="button" class="ghost" id="share">Copy link</button></div>
+</div></div></div>
+<div class="callout"><b>Worked out from filed reports.</b> The reports show where a ship arrived and where it left from, but not when it moved to a berth. So this page counts ships that went to an anchorage first, and some of them may be working cargo already. The extra time also depends on ship size and cargo. Ask the agent or the terminal before you plan around it.</div>
+<div class="ad-slot"></div>
+<h2>How to read it</h2>
+<ul>
+<li><b>Busier, usual or quieter.</b> The number now is compared with the same port over the last 42 days. The usual range holds the middle half of those days. Ports where ships rarely anchor get no level. Reports for the last few days are still being corrected, so recent numbers can change.</li>
+<li><b>Extra time.</b> The median time in port of ships that went to an anchorage first, minus the median of ships that berthed directly. It includes the shift to the berth and is not a pure waiting time.</li>
+<li><b>Which ships count.</b> Ocean-going container ships, tankers, gas carriers, bulk and general cargo ships and car carriers of 300 GT or more that came to load or discharge. Ships that came only for bunkers, repairs or supplies are left out.</li>
+<li><b>Tanker ports look busy for a reason.</b> At Yeosu, Ulsan and Daesan many tankers go to an anchorage first as a matter of routine, so compare a port with its own usual range, not with another port.</li>
+</ul>
+<h2>Where the data comes from</h2>
+<p>Vessel reports from Port-MIS, published by the Ministry of Oceans and Fisheries of Korea on the <a href="https://www.data.go.kr/data/15006353/openapi.do" rel="noopener" target="_blank">Korean open data portal</a> and refreshed several times a day. The figures are worked out by this site and are not official statistics. Wind is the hourly mean from <a href="https://power.larc.nasa.gov/" rel="noopener" target="_blank">NASA POWER</a>, which your browser asks directly.</p>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/ntchart.js"></script>
+<script src="{{P}}assets/js/korea-port-names.js"></script>
+<script src="{{P}}assets/js/korea-congestion.js"></script>
