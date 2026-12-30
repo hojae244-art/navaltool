@@ -228,6 +228,16 @@
   const qhc = new URLSearchParams(location.search).get('hc');
   if (qhc && hcSel.querySelector(`option[value="${qhc.toUpperCase().replace(/[^A-Z]/g, '')}"]`)) { hcSel.value = qhc.toUpperCase(); fillHol(); }
   else if (hcSel.value && !holIn.value) fillHol();
+  // port weather history: carry the dates and the stoppages entered here; it brings the checked rain times back
+  $('rainChk').addEventListener('click', (e) => {
+    const a = $('nor').value.slice(0, 10), b = $('done').value.slice(0, 10); if (!a || !b) return;
+    e.preventDefault(); const base = $('rainChk').getAttribute('href');
+    let port = ''; try { port = new URLSearchParams((localStorage.getItem('nt_last_port-weather-history') || '').slice(1)).get('port') || ''; } catch (x) {}
+    const q = new URLSearchParams({ from: a, to: b, lt: '1' }); if (port) q.set('port', port);
+    // rows that came from the weather record itself are not checked against it again
+    const c = rowsData().filter((r) => r.f && r.t && !/\((weather model|날씨 모델)\)/.test(r.w)).map((r) => ({ f: r.f, t: r.t })); if (c.length) q.set('c', JSON.stringify(c));
+    location.href = base + '#' + q;
+  });
   body.addEventListener('input', () => $('calc').click());
   body.addEventListener('change', () => $('calc').click());
   NT.share($('share'));

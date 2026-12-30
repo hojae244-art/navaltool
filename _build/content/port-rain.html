@@ -1,0 +1,41 @@
+<h1>Port Weather History: Hourly Rain and Wind for Laytime</h1>
+<p class="lead">Pick a port and dates to see how much it rained and how hard the wind blew, hour by hour. Check the rain times in a Statement of Facts, then send the stoppages to the laytime calculator.</p>
+<div class="tool split">
+<div class="card" id="form">
+<div class="step"><i>1</i><span>Port and dates</span></div>
+<div class="ph-find pr-find"><label for="portQ">Port</label><input id="portQ" type="search" autocomplete="off" data-nostate placeholder="Santos, Singapore, Brazil…"></div>
+<input type="hidden" id="port"><div class="chips" id="pop"></div>
+<div class="grid" style="margin-top:12px">
+<div><label for="from">First day</label><input id="from" type="date"></div>
+<div><label for="to">Last day</label><input id="to" type="date"></div>
+</div>
+<p class="hint">Up to 31 days at a time. The record starts in 2001 and runs to 2 or 3 days ago.</p>
+<div class="step"><i>2</i><span>What stops your cargo?</span></div>
+<div class="grid">
+<div><label for="rl">Rain from<span class="tip" tabindex="0" data-tip="Grain, cement and steel usually stop for any rain. Coal and ore often keep going through light rain.">?</span></label><select id="rl"><option value="0.1">0.1 mm/h: any rain</option><option value="0.5" selected>0.5 mm/h: light rain</option><option value="1">1 mm/h: steady rain</option><option value="2.5">2.5 mm/h: moderate rain</option></select></div>
+<div><label for="wl">Wind from<span class="tip" tabindex="0" data-tip="Average wind over the hour at 10 m height. Gusts are higher. Use the limit of your crane or terminal.">?</span></label><select id="wl"><option value="0">Ignore wind</option><option value="22">22 kn (force 6)</option><option value="28" selected>28 kn (force 7)</option><option value="34">34 kn (force 8)</option></select></div>
+<div><label for="gap">Join stoppages less than<span class="tip" tabindex="0" data-tip="After rain the hatches stay closed for a while. Two spells closer than this count as one.">?</span></label><select id="gap"><option value="0">Do not join</option><option value="1" selected>1 hour apart</option><option value="2">2 hours apart</option></select></div>
+</div>
+<details class="adv" id="sofBox"><summary>Check a Statement of Facts <span class="hint">optional</span></summary><div class="body">
+<p class="hint">Enter the rain stoppages written in the SOF, in port time. The result shows whether rain is on record for them.</p>
+<div id="claims"></div><button type="button" class="ghost small-btn" id="addClaim">+ Add a stoppage</button></div></details>
+<div class="actions"><button type="button" class="ghost" id="share">Copy link</button><button type="button" class="ghost" id="csv">Download CSV</button></div>
+</div>
+<div class="card out-card"><div class="out-title"><h2>Result</h2></div><div id="out"></div></div>
+</div>
+<div class="callout"><b>This is supporting information, not proof.</b> The values come from NASA weather models and satellites and are averaged over an area about 50 km across. A short local shower can be missing, and light rain can look longer than it was on the berth. For a claim, use the signed Statement of Facts, the terminal log or the local weather station.</div>
+<div class="ad-slot"></div>
+<h2>How to check rain time in a laytime statement</h2>
+<ul>
+<li><b>Read the clause first.</b> Under &quot;weather working days&quot;, time lost to weather during working periods does not count as laytime. Other wording can put the burden on a different side, so check what your charter party says.</li>
+<li><b>Compare the times, not only the days.</b> Enter each rain stoppage from the SOF. &quot;Matches&quot; means rain at or above your limit was on record for at least 60% of those hours.</li>
+<li><b>Allow an hour or two either way.</b> The record is hourly, and rain bands reach a model cell and a berth at slightly different times. Hatches also stay closed after the rain ends.</li>
+<li><b>Then count the money.</b> Send the stoppages to the <a href="{{P}}laytime-calculator/">laytime calculator</a> to see how they change demurrage or despatch.</li>
+</ul>
+<h2>Where the data comes from</h2>
+<p>Rain is &quot;precipitation corrected&quot; and wind is the hourly mean at 10 m from <a href="https://power.larc.nasa.gov/" rel="noopener" target="_blank">NASA POWER</a>. Older dates use the MERRA-2 reanalysis and recent weeks use the GEOS-IT stream, so recent values can change slightly later. Your browser asks NASA directly, and the dates and port you choose are sent only to NASA.</p>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/eca-route-data.js"></script>
+<script src="{{P}}assets/js/port-meta.js"></script>
+<script src="{{P}}assets/js/port-pick.js"></script>
+<script src="{{P}}assets/js/port-rain.js"></script>

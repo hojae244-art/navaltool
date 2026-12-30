@@ -1,0 +1,67 @@
+name: Korean port arrivals and departures
+
+on:
+  schedule:
+    - cron: "40 21,0,3,6,9,12 * * *"   # 06:40, 09:40, 12:40, 15:40, 18:40 and 21:40 KST
+  push:
+    branches: [main]
+    paths: ["_korea/fetch_portcalls.py"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: korea-portcalls
+  cancel-in-progress: false
+
+# Some GitHub machines cannot reach data.go.kr at all, so the same steps run again on a new machine (as in korea-sea.yml)
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      retry: ${{ steps.fetch.outputs.retry }}
+    steps: &steps
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Fetch
+        id: fetch
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
+        run: python -u _korea/fetch_portcalls.py
+      - name: Save if changed
+        run: .github/scripts/save-data.sh "Korean port calls refresh" korea/data/portcalls
+      - name: Alert only when the data on the site is getting old
+        if: steps.fetch.outputs.retry != 'true'
+        run: python .github/scripts/check-age.py korea/data/portcalls/calls.json:2.5
+
+  second-machine:
+    needs: refresh
+    if: needs.refresh.outputs.retry == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      retry: ${{ steps.fetch.outputs.retry }}
+    steps: *steps
+
+  third-machine:
+    needs: second-machine
+    if: needs.second-machine.outputs.retry == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      retry: ${{ steps.fetch.outputs.retry }}
+    steps: *steps
+
+  fourth-machine:
+    needs: third-machine
+    if: needs.third-machine.outputs.retry == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps: *steps

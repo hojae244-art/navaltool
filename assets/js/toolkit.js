@@ -8,7 +8,7 @@ window.NT = (function () {
   const stat = (v, l, hl) => `<div class="stat${hl ? ' hl' : ''}"><b>${v}</b><span>${l}</span></div>`;
   // Save every input/select with an id inside `root` to the URL hash, and restore it on load.
   function state(root) {
-    const els = () => [...root.querySelectorAll('input[id],select[id],textarea[id]')].filter((e) => e.type !== 'file' && !e.dataset.nostate);
+    const els = () => [...root.querySelectorAll('input[id],select[id],textarea[id]')].filter((e) => e.type !== 'file' && !('nostate' in e.dataset));
     function load() {
       if (!location.hash || location.hash.length < 3) return false;
       const p = new URLSearchParams(location.hash.slice(1));

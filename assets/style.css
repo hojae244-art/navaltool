@@ -1612,3 +1612,55 @@ details.cs-stage>summary{flex-wrap:wrap}
 .wb-fixes button:hover{border-color:var(--sea)}
 .wb-game{font-size:13px;color:var(--warn,#9a5b00);background:color-mix(in srgb,currentColor 8%,transparent);border-radius:6px;padding:6px 10px;margin:6px 0 10px}
 .wb-layers li{margin:6px 0}.wb-layers em{font-style:normal;font-variant-numeric:tabular-nums;margin-left:6px}.wb-layers .wb-off{opacity:.6}
+
+/* live-data tools: port weather history, US port tides, Korean port calls */
+.pr-load{padding:28px 14px;text-align:center;color:var(--muted);background:#f6f8fb;border-radius:12px}
+.pr-title{margin:0 0 8px;font-size:1.08rem;color:var(--navy)}
+.pr-title .hint{margin-left:4px}
+.pr-find{max-width:none}
+.pr-upto{margin:10px 0 0}
+.pr-grid{display:grid;gap:2px;font-size:.72rem;color:var(--muted)}
+.pr-r{display:grid;grid-template-columns:44px repeat(24,minmax(0,1fr));gap:2px;align-items:center}
+.pr-r>span{white-space:nowrap;font-variant-numeric:tabular-nums}.pr-r>span.we{color:#b4541a}
+.pr-r button{margin:0;padding:0;height:18px;min-width:0;border:0;border-radius:3px;background:#eef3f8;position:relative}
+.pr-r button.na,.pr-leg i.na{background:repeating-linear-gradient(45deg,#fff 0 3px,#d5dde7 3px 5px)}
+.pr-r button.w::after,.pr-leg i.w::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:#f47230;border-radius:0 0 3px 3px}
+.pr-r button.sel,.pr-r button:hover{outline:2px solid var(--navy);z-index:2}
+.pr-hd i{font-style:normal;white-space:nowrap;overflow:visible}
+.pr-leg{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 0 0;font-size:.8rem;color:var(--muted)}
+.pr-leg span{display:inline-flex;align-items:center;gap:5px}
+.pr-leg i{width:16px;height:14px;border-radius:3px;display:inline-block;position:relative;border:1px solid #d5dde7}
+.pr-det{margin:8px 0 0;padding:8px 12px;background:#f3f6fa;border-radius:10px;font-size:.9rem}
+.pr-tab td{white-space:nowrap}.pr-tab td.num{font-variant-numeric:tabular-nums}.pr-tab tr.past td{opacity:.5}
+.pr-k{display:inline-block;border-radius:999px;padding:1px 8px;font-size:.78rem;font-weight:600;background:#e1edfc;color:#174a86}.pr-k.wind{background:#fdebdf;color:#8f3d0c}
+.pr-claim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin:0 0 8px}
+.pr-claim button{margin:0;padding:10px 12px}
+.pr-cmp{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pr-cmp li{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.pr-v{flex:none;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700;background:#eef3f8;color:var(--navy)}
+.pr-cmp .ok .pr-v{background:#dff3e6;color:#17663a}.pr-cmp .part .pr-v{background:#fff0d1;color:#7a4b00}.pr-cmp .no .pr-v{background:#fde2e2;color:#8f1f1f}
+@media (max-width:640px){.pr-r{grid-template-columns:40px repeat(24,minmax(0,1fr));gap:1px}.pr-grid{gap:1px}.pr-r button{height:22px}.pr-tab th,.pr-tab td{padding:7px 6px;font-size:.86rem}.pr-claim{grid-template-columns:minmax(0,1fr) auto}.pr-claim label:first-child{grid-column:1/-1}}
+.pr-title+.kpis>:last-child:nth-child(odd){grid-column:1/-1}
+@media (max-width:640px){.pr-r{grid-template-columns:46px repeat(24,minmax(0,1fr))}.pr-tab td{white-space:normal}.pr-tab th{white-space:nowrap}}
+.nw{white-space:nowrap}
+@media (max-width:640px){.pr-tab .mh{display:none}}
+/* Korean port board */
+.pc-days{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:14px 0 0}
+.pc-days button{margin:0;padding:6px 2px;background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:10px;display:grid;justify-items:center;font-weight:600;line-height:1.3;min-width:0}
+.pc-days button.past{background:#f6f8fb}.pc-days button.on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:#eaf3fd}
+.pc-days i{height:36px;display:flex;align-items:flex-end}.pc-days u{display:block;width:22px;background:#3f87dd;border-radius:4px 4px 0 0}.pc-days .past u{background:#a9c6e6}
+.pc-days b{font-size:.95rem}.pc-days span,.pc-days small{font-size:.75rem;font-weight:500;color:var(--muted)}
+.pc-bar{display:flex;flex-wrap:wrap;gap:4px 18px}.pc-bar .chips button,#ports button{padding:7px 12px}.chips small{opacity:.75;font-weight:500}
+.pc-list{list-style:none;margin:8px 0 12px;padding:0}.pc-i{position:relative;margin:0;border-top:1px solid var(--line)}
+.pc-i:last-child{border-bottom:1px solid var(--line)}
+.pc-row{display:grid;width:100%;grid-template-columns:92px minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.3fr);gap:4px 14px;align-items:center;text-align:left;background:none;color:var(--ink,#1b2b3d);border:0;border-radius:0;margin:0;padding:10px 48px 10px 4px;font-weight:400;font-size:.95rem}
+button.pc-row:hover,.pc-i.open>button.pc-row{background:#f3f7fb;color:var(--ink,#1b2b3d);transform:none;box-shadow:none}
+.pc-row span{min-width:0;overflow-wrap:anywhere;line-height:1.35}.pc-row small{display:block;color:var(--muted);font-size:.78rem}
+.pc-t b{font-size:1.1rem;font-variant-numeric:tabular-nums}.pc-i:not(.past) .pc-t b{color:#1660b3}
+.pc-star{position:absolute;top:8px;right:2px;margin:0;padding:4px 9px;min-width:40px;height:40px;background:none;border:0;color:#8796a8;font-size:1.3rem;line-height:1}
+.pc-star:hover{background:#eef3f8;color:#a86400}.pc-star.on{color:#d18a00}
+.pc-more{padding:4px 10px 12px;background:#f3f7fb}.pc-more dl{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px 16px}.pc-more dt{font-size:.78rem;color:var(--muted)}.pc-more dd{margin:0;overflow-wrap:anywhere}
+.pc-sum{margin:0}.pc-bar .chips{min-width:0;max-width:100%}
+@media (max-width:640px){.pc-days{gap:3px}.pc-days u{width:16px}.pc-row{grid-template-columns:62px minmax(0,1fr) minmax(0,1fr);gap:4px 10px;padding-right:44px}.pc-t{grid-row:1/3;align-self:start}.pc-n{grid-column:2/4}.pc-more dl{grid-template-columns:repeat(2,minmax(0,1fr))}#ports,#types{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}#ports button,#types button{flex:none}}
+.tool.pc-tool{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}.pc-tool .card{min-width:0;margin:0}.pc-tool .out-card{position:static;max-height:none;overflow:visible}
+@media (max-width:640px){.pc-row{align-items:start}}

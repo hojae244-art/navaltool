@@ -241,6 +241,7 @@
     h += `<h3>${T.nextT}</h3><div class="ukc-next">${nx.join('')}</div>`;
     h += `<div class="actions"><button class="ghost" type="button" id="copySum">${T.copyS}</button></div>`;
     out.innerHTML = h;
+    if ($('usTide') && tideReq != null) $('usTide').href = P + 'us-port-tides/#' + new URLSearchParams({ mode: 'need', need: Math.max(tideReq, -9).toFixed(2), unit: 'm' });
     $('copySum').addEventListener('click', (e) => copy(e.target, summary(o, r, vTxt, tideReq)));
     const useB = $('twUse'); if (useB) useB.addEventListener('click', () => { $('tide').value = useB.dataset.h; run(); });
     redraw = () => { speedChart(o, r, vSafe); if (tw) tw.draw(); };
@@ -340,6 +341,7 @@
   if (!hp.has('lpp') && /^\d+(\.\d+)?$/.test(hp.get('lbp') || '')) $('lpp').value = hp.get('lbp');
   // a draft survey's density is the water where the drafts were read; assume the ship stays in that water
   if (src === 'draft-survey-calculator' && hp.has('rho') && !hp.has('rho0')) $('rho0').value = $('rho').value;
+  if (hp.has('tw')) $('twBox').open = true;   // came from the US port tide page with high and low water filled in
   wtypeUi();
   if (src) {
     const name = T.from[src];

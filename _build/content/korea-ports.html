@@ -1,0 +1,26 @@
+<h1>Korean Port Arrivals and Departures</h1>
+<p class="lead">See which ocean-going ships are due in and out of Busan, Incheon, Ulsan, Gwangyang and other Korean ports, with the berth, the last and next port and the agent. Search a ship name or star it to follow it.</p>
+<div class="tool pc-tool"><div class="card" id="form">
+<div class="ph-find pr-find"><label for="q">Ship, call sign, agent, berth or port of call</label><input id="q" type="search" autocomplete="off" placeholder="Search all ports, e.g. EVER, Shanghai, POSCO"></div>
+<input type="hidden" id="port" value="busan"><input type="hidden" id="dir" value="a"><input type="hidden" id="day"><input type="hidden" id="type">
+<div class="chips" id="ports"></div>
+<div class="pc-days" id="days"></div>
+<div class="pc-bar"><div class="chips" id="dirs"></div><div class="chips" id="types"></div></div>
+</div>
+<div class="card out-card"><div id="out"><p class="pr-load">Loading…</p></div>
+<div class="actions"><button type="button" class="ghost" id="share">Copy link</button><button type="button" class="ghost" id="csv">Download CSV</button></div></div>
+</div>
+<div class="callout"><b>Filed times, not live positions.</b> Ships and agents file these times with the port office before a call and correct them later. A time in the future is a plan and often moves. Check with the agent or the terminal before you act on it.</div>
+<div class="ad-slot"></div>
+<h2>What the board shows</h2>
+<ul>
+<li><b>Ports.</b> Busan (including Busan New Port), Incheon, Pyeongtaek-Dangjin, Daesan, Gunsan, Mokpo, Yeosu-Gwangyang, Masan, Ulsan, Donghae and Jeju.</li>
+<li><b>Ships.</b> Ocean-going calls of 300 GT or more. Coastal ships, small craft and anything not reported to the port office are left out.</li>
+<li><b>Berth.</b> The facility named in the latest report. An anchorage means the ship waits or works outside the terminal. Tap a ship to see the original Korean name to show to an agent or a driver.</li>
+<li><b>Updates.</b> Several times a day. The time of the last update is under the list. All times are Korean time (UTC+9).</li>
+</ul>
+<p>Need holidays or restrictions for the same week? See the <a href="{{P}}port-week/">port calendar for the next two weeks</a>. For sailing time to the next port, use the <a href="{{P}}sea-distance/">sea distance calculator</a>.</p>
+<h2>Where the data comes from</h2>
+<p>Vessel entry and departure reports from Port-MIS, published by the Ministry of Oceans and Fisheries of Korea on the <a href="https://www.data.go.kr/data/15006353/openapi.do" rel="noopener" target="_blank">Korean open data portal</a>. Ship types, purposes, Korean ports and common berth names are translated by this site, and ship names filed in Korean letters get a Latin reading, so a name can differ from the official English one. This is not an official service of the ministry.</p>
+<script src="{{P}}assets/js/toolkit.js"></script>
+<script src="{{P}}assets/js/korea-ports.js"></script>
