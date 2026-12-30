@@ -7,6 +7,7 @@ GA_ID = "G-J9FYN22C56"  # Google Analytics 4 measurement ID
 ADSENSE_ID = "ca-pub-5115778350829365"  # Google AdSense publisher ID (also in /ads.txt)
 AD_TAG = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_ID}" crossorigin="anonymous"></script>'
 ICONS = {
+ 'board': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h4M7 16.5h4M15 12v5M13 15l2 2 2-2"/></svg>',
  'rain': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 8.5a3.3 3.3 0 0 1 .5 6.5"/><path d="M8.5 17.5l-1 3M12.5 16l-1.5 4.5M16.5 17.5l-1 3"/></svg>',
  'tide': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9M8.5 6.5L12 3l3.5 3.5"/><path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5S16 16 18 16s2-1.5 4-1.5M2 20.5c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/></svg>',
  'tariff': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/><path d="M11 16l5-5M11.5 11.5h.01M15.5 15.5h.01"/></svg>',
@@ -164,15 +165,20 @@ TOOLS = [
    "Laytime & Demurrage Calculator - How to Calculate Laytime (SHINC, SHEX, Free)", "Free laytime and demurrage calculator with a step-by-step guide to how laytime is calculated: laytime allowed and used, demurrage or despatch, SHINC, SHEX, SATPM and Friday exclusions, turn time, holidays, deductions and a daily statement."),
   ("정박 기간·체선료", "SHINC·SHEX 조건, 턴 타임, 작업 중단을 반영한 정박 기간과 체선료·조출료.",
    "무료 레이타임·체선료 계산기 - SHINC, SHEX, 조출료", "무료 레이타임 계산기: 허용·사용 정박 기간, 체선료와 조출료, SHINC·SHEX·SATPM·금요일 제외, 턴 타임, 공휴일, 공제 시간, 일별 계산서.")),
+ ("korea-port-schedule/", "korea-ports.html", "reg", "board", "n", True,
+  ("Korean Port Schedule", "Ships due in and out of Busan, Ulsan, Incheon, Gwangyang and more: berth, last port, next port and agent.",
+   "Busan & Korean Port Arrivals and Departures - Vessel Schedule Today (Free)", "Vessel arrivals and departures at Busan, Incheon, Ulsan, Yeosu-Gwangyang, Pyeongtaek and other Korean ports, in English: time, berth, last and next port, ship type, gross tonnage and agent. Search any ship and follow it."),
+  ("한국 항구 입출항 현황", "부산·울산·인천·광양 등에 드나드는 외항선의 시간, 선석, 직전·다음 항구, 대리점.",
+   "부산항 등 한국 항구 입출항 현황 - 오늘 선박 입항·출항 시간 (무료)", "부산, 인천, 울산, 여수·광양, 평택 등 한국 항구에 드나드는 외항선을 한눈에: 입출항 시간, 선석, 직전 항구와 다음 항구, 선종, 총톤수, 대리점. 배 이름으로 찾고 별표로 계속 지켜보세요.")),
  ("port-weather-history/", "port-rain.html", "reg", "rain", "n", True,
   ("Port Weather History", "Hourly rain and wind at 148 ports. Check Statement of Facts stoppages and send them to laytime.",
    "Port Weather History - Hourly Rain & Wind Records for Laytime (Free)", "Free historical port weather: hourly rain and wind at 148 ports worldwide from NASA data. Check rain stoppages in a Statement of Facts, list likely weather delays and send them to a laytime and demurrage calculator."),
   ("항구 날씨 기록", "전 세계 항구 148곳의 시간별 비와 바람. SOF의 비 중단 시간을 확인하고 레이타임 계산기로 보내요.",
    "항구 날씨 기록 - 레이타임용 시간별 비·바람 조회 (무료)", "무료 항구 과거 날씨 조회: NASA 자료로 전 세계 항구 148곳의 시간별 비와 바람을 보여 줍니다. 작업 기록(SOF)의 비 중단 시간을 확인하고, 멈춘 시간을 레이타임·체선료 계산기로 보내세요.")),
  ("us-port-tides/", "us-tides.html", "reg", "tide", "n", True,
-  ("US Port Tide Window", "When the tide is high enough for your draft at 50 US port stations, from NOAA predictions and live water levels.",
+  ("US Port Tide Window", "When the tide is high enough for your draft at 49 US port stations, from NOAA predictions and live water levels.",
    "US Port Tide Window Calculator - NOAA Tides, Draft & Under Keel Clearance (Free)", "Free tide window calculator for US ports: enter draft, channel depth and under keel clearance to see every time your ship can pass, with NOAA tide predictions, the live water level, daylight limits and latest start time."),
-  ("미국 항구 물때", "내 흘수로 들어갈 수 있는 시간. 미국 항구 관측소 50곳의 NOAA 물때 예보와 실시간 물높이.",
+  ("미국 항구 물때", "내 흘수로 들어갈 수 있는 시간. 미국 항구 관측소 49곳의 NOAA 물때 예보와 실시간 물높이.",
    "미국 항구 입항 가능 시간 계산기 - NOAA 물때·흘수·UKC (무료)", "무료 미국 항구 물때 계산기: 흘수, 수로 수심, 여유수심을 넣으면 통과할 수 있는 시간을 모두 보여 줍니다. NOAA 물때 예보, 실시간 물높이, 주간 통항 제한, 늦어도 출발해야 하는 시각까지.")),
  ("tce-calculator/", "tce.html", "reg", "money", "s", True,
   ("TCE Voyage Calculator", "Voyage earnings per day: break-even freight, where the freight goes, freight × bunker what-if table and best speed.",
@@ -271,6 +277,7 @@ KEYS = {
  "container-tracking/": "container tracking track trace bl bill of lading booking number msc maersk cma cosco hmm one evergreen check digit iso 6346 컨테이너 추적 조회 번호 선사 비엘 선하증권 부킹",
  "warship-builder/": "navy frigate destroyer corvette 3d game design military 군함 함정 구축함 호위함 게임 설계",
  "ukc-squat-calculator/": "ukc under keel clearance squat barrass pianc tide draft depth channel shallow water pilot port entry 여유수심 스쿼트 조고 흘수 수심 수로 천수 도선 입항 물때",
+ "korea-port-schedule/": "korea korean busan pusan incheon ulsan gwangyang yeosu pyeongtaek pohang port vessel ship schedule arrival arrivals departure departures berth agent eta etd port-mis line up lineup 한국 부산항 부산신항 인천항 울산항 광양항 여수 평택 입항 출항 입출항 선박 스케줄 선석 대리점",
  "port-weather-history/": "port weather history historical weather past rain rainfall hourly record statement of facts sof weather working day wwd laytime delay demurrage wind log nasa 항구 날씨 과거 날씨 비 강수량 바람 기록 하역 중단 레이타임 체선료 우천",
  "us-port-tides/": "tide tides tide table noaa us usa port tidal window high water low water draft depth ukc mllw channel transit pilot new york savannah houston los angeles seattle 물때 조석 조고 고조 저조 미국 항구 흘수 입항 통과 시간",
  "sea-distance/": "port route voyage nm nautical miles eta days suez panama cape 항구 거리 항로 항해 도착 수에즈 파나마",
@@ -368,7 +375,7 @@ AUD = {
             ["game/", "ship-globe/", "ship-personality/", "warship-builder/", "naval-ship-types/", "ship-on-map/", "ship-size-comparison/", "largest-cruise-ships/"]),
 }
 
-AUD["work"][2][7:7] = ["port-weather-history/", "us-port-tides/"]  # live data tools
+AUD["work"][2][7:7] = ["korea-port-schedule/", "port-weather-history/", "us-port-tides/"]  # live data tools
 AUD["work"][2].insert(2, "ukc-squat-calculator/")  # UKC & squat sits next to sea distance in "Shipping work"
 
 # Three lanes (used by the header menus, the home lane cards and the footer). Every listed tool sits in exactly one lane.
@@ -379,7 +386,7 @@ LANES = [
      [("sea-distance/", "ports, days, ETA", "항구·일수·도착"), ("cii-calculator/", "A to E, 2023-2030", "A~E 등급"),
       ("laytime-calculator/", "SHINC, SHEX", "체선료·조출료"), ("port-holidays/", "240+ countries", "240여 개국"),
       ("container-tracking/", "any shipping line", "선사 찾기")],
-     ["port-weather-history/", "us-port-tides/", "container-load/", "container-dimensions/", "hts-code-lookup/", "tce-calculator/", "regulation-timeline/", "eca-route-planner/", "rest-hours/", "glossary/"]),
+     ["korea-port-schedule/", "port-weather-history/", "us-port-tides/", "container-load/", "container-dimensions/", "hts-code-lookup/", "tce-calculator/", "regulation-timeline/", "eca-route-planner/", "rest-hours/", "glossary/"]),
     ("design", ("Ship design", "For designers and students", "All design tools"), ("선박 설계", "설계자·학생용", "설계 도구 전체"),
      "assets/thumbs/ship-size-comparison-{lang}.jpg",
      [("warship-builder/", "hull to stability, 3D", "선체부터 복원성까지"), ("hull-coefficients/", "Cb, Cp, TPC", "방형계수·TPC"),
@@ -405,7 +412,7 @@ THUMB.update({"game/": "assets/img/island-voyage-{lang}.jpg", "ship-globe/": "as
               "ship-size-comparison/": "assets/thumbs/ship-size-comparison-{lang}.jpg"})
 assert all((ROOT / THUMB[p].format(lang=l)).exists() for p in THUMB for l in ("en", "ko")), [p for p in THUMB if not (ROOT / THUMB[p].format(lang="en")).exists()]
 # The "New" badge: only the latest additions. Edit this list when a tool is added (keep it to a few).
-NEW_TOOLS = {"port-weather-history/", "us-port-tides/", "voyage-carbon/", "glossary/"}
+NEW_TOOLS = {"korea-port-schedule/", "port-weather-history/", "us-port-tides/", "voyage-carbon/", "glossary/"}
 def lane_name(path, lang):
     ln = next(l for l in LANES if l[0] == LANE_OF[path])
     return (ln[1] if lang == "en" else ln[2])[0]
@@ -1250,6 +1257,9 @@ RISK_BY = {x["id"]: x for x in _json.loads(__import__("subprocess").check_output
     str(ROOT / "assets/js/port-meta.js")]))}
 # ---------- Port pages (/ports/<slug>/): facts from _build/ports.json (node _build/make-ports.js) ----------
 PORTJ = _json.loads((ROOT / "_build" / "ports.json").read_text())
+KR_BOARD = {"PUS": "busan", "INC": "incheon", "KWY": "yeosu"}   # port pages that link to the live-data tools
+US_TIDE = {"SAV": "8670870", "HOU": "8770613", "LAX": "9410660", "LGB": "9410680", "OAK": "9414750", "SEA": "9447130", "TAC": "9446484", "NYNJ": "8519483", "CHS": "8665530",
+           "NFK": "8638610", "MIA": "8723178", "JAX": "8720218", "PEV": "8545240", "BAL": "8574680", "BOS": "8443970", "NOL": "8760922", "MOB": "8737048"}
 PORTS_L = PORTJ["ports"]; PORT_BY = {x["k"]: x for x in PORTS_L}
 SEAS_BY = {x["id"]: x for x in PORTJ["seasons"]}
 # National fuel rules worth knowing before a call (checked December 2026; confirm with the agent).
@@ -1304,6 +1314,8 @@ def port_page(x, lang):
           f'<div class="ph-act"><a class="btn" id="ppStar" href="{pre}port-week/#p={x["k"]}&r=my">{"★ Add to my ports (Port Week Ahead)" if en else "★ 내 항구에 추가 (항구 2주 일정)"}</a>'
           + (f'<a class="btn ghost" href="{pre}port-holidays/{hs}/">{"All holidays 2026-2028" if en else "2026~2028 전체 공휴일"}</a><a class="btn ghost" href="{pre}laytime-calculator/?hc={x["cc"]}">{"Laytime with these holidays" if en else "이 공휴일로 정박 기간 계산"}</a>' if hs else "")
           + f'<a class="btn ghost" href="{pre}port-weather-history/#port={x["k"]}">{"Rain and wind record" if en else "비·바람 기록"}</a>'
+          + (f'<a class="btn ghost" href="{pre}korea-port-schedule/#port={KR_BOARD[x["k"]]}">{"Ships arriving and leaving" if en else "입출항 현황"}</a>' if x["k"] in KR_BOARD else "")
+          + (f'<a class="btn ghost" href="{pre}us-port-tides/#port={US_TIDE[x["k"]]}">{"Tide window" if en else "물때"}</a>' if x["k"] in US_TIDE else "")
           + f'</div><p class="nt-saved" id="ppSaved" hidden>💾 {"Saved on this device. Port Week Ahead uses the same list." if en else "이 기기에 저장됐어요. 항구 2주 일정과 같이 써요."}</p></div>\n')
     # rules
     rules = []

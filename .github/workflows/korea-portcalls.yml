@@ -1,7 +1,10 @@
 name: Korean port arrivals and departures
 
 on:
+  schedule:
+    - cron: "40 21,0,3,6,9,12 * * *"   # 06:40, 09:40, 12:40, 15:40, 18:40 and 21:40 KST
   push:
+    branches: [main]
     paths: ["_korea/fetch_portcalls.py"]
   workflow_dispatch: {}
 
@@ -34,6 +37,9 @@ jobs:
         run: python -u _korea/fetch_portcalls.py
       - name: Save if changed
         run: .github/scripts/save-data.sh "Korean port calls refresh" korea/data/portcalls
+      - name: Alert only when the data on the site is getting old
+        if: steps.fetch.outputs.retry != 'true'
+        run: python .github/scripts/check-age.py korea/data/portcalls/calls.json:2.5
 
   second-machine:
     needs: refresh
