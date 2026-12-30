@@ -1,0 +1,21 @@
+name: Port calls backfill check (one-off)
+on:
+  push:
+    branches: [claude/project-thread-y7nkui]
+    paths: [".github/workflows/backfill-show.yml"]
+permissions: { actions: read, contents: read }
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { run-id: "52845768283", github-token: "${{ github.token }}", path: d }
+      - run: |
+          python3 - <<'P'
+          import json,glob,lzma,base64
+          r={}
+          for f in sorted(glob.glob('d/*/out.json')):
+              for x in json.load(open(f)): r[x['id']]=x
+          s=base64.b85encode(lzma.compress(json.dumps(list(r.values()),ensure_ascii=False,separators=(',',':')).encode())).decode()
+          for i in range(0,len(s),4000): print('@@'+s[i:i+4000])
+          P
