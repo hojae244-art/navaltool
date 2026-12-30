@@ -8,6 +8,8 @@ United States. Run by .github/workflows/hts-data.yml; uses only the Python stand
 
 If anything looks wrong (download fails, too few lines, a well-known heading missing) the script stops
 with an error and leaves the existing data file untouched, so the page keeps the last good edition.
+When the USITC server itself is down (it answers 503 at times) that is only a warning: the workflow runs daily
+with --if-older-days 3, so the next day tries again. .github/scripts/check-age.py raises the alarm if that goes on.
 """
 import datetime, json, os, re, sys, time, urllib.request
 
@@ -16,16 +18,25 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "
 UA = {"User-Agent": "Mozilla/5.0 (compatible; tariff-schedule-refresh; GitHub Actions)", "Accept": "application/json"}
 
 
+START, MAX_SECONDS = time.monotonic(), 20 * 60  # a normal run takes under a minute
+
+
+class NotAnswering(RuntimeError):
+    pass
+
+
 def get(path, tries=4, timeout=180):
-    last = None
+    last = "out of time for this run"
     for i in range(tries):
+        if time.monotonic() - START > MAX_SECONDS:
+            break
         try:
             with urllib.request.urlopen(urllib.request.Request(BASE + path, headers=UA), timeout=timeout) as r:
                 return json.loads(r.read().decode("utf-8-sig"))
         except Exception as e:  # network hiccup or a slow export: wait and try again
             last = e
             time.sleep(5 * (i + 1))
-    raise RuntimeError(f"could not fetch {path}: {last}")
+    raise NotAnswering(f"could not fetch {path}: {last}")
 
 
 def rows_of(data):
@@ -101,16 +112,36 @@ def fetch_all():
     return rows
 
 
+def checked_days_ago():
+    try:
+        with open(os.path.join(os.path.dirname(OUT), "hts-check.json"), encoding="utf-8") as f:
+            return (datetime.date.today() - datetime.date.fromisoformat(json.load(f)["checked"])).days
+    except Exception:
+        return 999
+
+
 def main():
+    if "--if-older-days" in sys.argv:
+        n = checked_days_ago()
+        if n < int(sys.argv[sys.argv.index("--if-older-days") + 1]):
+            print("last compared with the official site", n, "days ago; nothing to do today")
+            return
     rel = {}
     try:
         cur = [x for x in get("releaseList") if x.get("status") == "current"]
         if cur:
             m = re.match(r"(\d\d)/(\d\d)/(\d{4})", cur[0].get("releaseStartDate") or "")
             rel = {"name": cur[0].get("name", ""), "title": clean(cur[0].get("description")), "start": f"{m.group(3)}-{m.group(1)}-{m.group(2)}" if m else ""}
+    except NotAnswering as e:
+        print("::warning::the USITC server did not answer; keeping the last good copy.", e)
+        return
     except Exception as e:
         print("release list not available:", e, file=sys.stderr)
-    raw = fetch_all()
+    try:
+        raw = fetch_all()
+    except NotAnswering as e:
+        print("::warning::the USITC server did not answer; keeping the last good copy.", e)
+        return
     rows = [compact(r) for r in raw]
     rows = [r for r in rows if r[0] or r[2]]
     main_rows = [r for r in rows if not r[0].startswith(("98", "99"))]

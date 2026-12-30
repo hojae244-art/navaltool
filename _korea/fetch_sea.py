@@ -4,16 +4,18 @@ restriction), wave height forecast (KMA short-term forecast, KOGL Type 1).
 Reads korea/data/sea/islands.json. Writes korea/data/sea/{tides,ferry,stats,waves,debug}.json and keeps the
 raw daily statistics in _korea/data/sea-daily.json (not served).
 Key: DATA_GO_KR_KEY (falls back to TOUR_API_KEY). Each API needs its own 활용신청 on data.go.kr.
-Usage: python fetch_sea.py [--days-back N]   (first run backfills 400 days of statistics)"""
+Usage: python fetch_sea.py [all|auto|tides|waves|ferry|stats] [--days-back N]   (first run backfills 400 days of
+statistics). "auto" refreshes ferries and waves, plus tides and statistics when their last refresh was missed.
+When data.go.kr does not answer, the files on the site stay as they are."""
 import datetime as dt
 import json
 import math
 import os
 import sys
 import time
-import urllib.parse
-import urllib.request
 from pathlib import Path
+
+import datago
 
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT.parent / "korea" / "data" / "sea"
@@ -25,20 +27,12 @@ KEY = os.environ.get("DATA_GO_KR_KEY") or os.environ.get("TOUR_API_KEY") or ""
 DEBUG = {"updated": NOW.strftime("%Y-%m-%d %H:%M KST"), "errors": [], "samples": {}}
 
 
-def get(url, params, tries=3):
-    q = urllib.parse.urlencode({"serviceKey": KEY, **params})
-    for i in range(tries):
-        try:
-            req = urllib.request.Request(f"{url}?{q}", headers={"User-Agent": "navaltool-sea/1.0"})
-            with urllib.request.urlopen(req, timeout=40) as r:
-                txt = r.read().decode("utf-8", "replace")
-            return json.loads(txt)
-        except json.JSONDecodeError:
-            raise RuntimeError("not JSON: " + txt[:300])
-        except Exception as e:  # network hiccup
-            if i == tries - 1:
-                raise
-            time.sleep(2 + i * 3)
+def get(url, params):
+    txt = datago.fetch(url, {"serviceKey": KEY, **params}, "navaltool-sea/1.0").decode("utf-8", "replace")
+    try:
+        return json.loads(txt)
+    except json.JSONDecodeError:
+        raise RuntimeError("not JSON: " + txt[:300])
 
 
 def items_of(d):
@@ -69,6 +63,8 @@ def paged(url, params, size=1000, cap=20):
 
 
 def note(name, e):
+    if isinstance(e, datago.Unreachable) and any(x.endswith(str(e)[:300]) for x in DEBUG["errors"]):
+        return  # once is enough
     DEBUG["errors"].append(f"{name}: {e}"[:400])
     print("ERROR", name, e, file=sys.stderr)
 
@@ -89,27 +85,37 @@ ISL = load(SITE / "islands.json", {"islands": []})["islands"]
 
 
 def tides():
-    out = {}
+    # Tide tables are predictions: days fetched earlier stay correct. They are not asked for again (175 calls took
+    # over 15 minutes, now it is one new day per station), and a failed call never removes them
+    old = load(SITE / "tides.json", {}).get("stations", {})
+    today = NOW.strftime("%Y%m%d")
+    out, fresh, full = {}, 0, True
     codes = sorted({i["tide"] for i in ISL})
     for c in codes:
         days = {}
         for k in range(7):
             day = (NOW + dt.timedelta(days=k)).strftime("%Y%m%d")
+            if old.get(c, {}).get("days", {}).get(day):
+                continue
             try:
                 it, _ = items_of(get("https://apis.data.go.kr/1192136/tideFcstHghLw/GetTideFcstHghLwApiService",
                                      {"type": "json", "numOfRows": 10, "pageNo": 1, "obsCode": c, "reqDate": day}))
             except Exception as e:
                 note(f"tide {c} {day}", e)
+                full = False
                 break
-            if k == 0 and c == codes[0]:
+            fresh += 1
+            if "tide" not in DEBUG["samples"]:
                 DEBUG["samples"]["tide"] = it[:3]
             days[day] = [[x.get("predcDt", "")[-5:], float(x.get("predcTdlvVl") or 0), int(x.get("extrSe") or 0)] for x in it]
             if it and c not in out:
                 out[c] = {"name": it[0].get("obsvtrNm"), "lat": it[0].get("lat"), "lon": it[0].get("lot"), "days": {}}
+        if c not in out and c in old:
+            out[c] = {**old[c]}
         if c in out:
-            out[c]["days"] = days
-    if out:
-        save(SITE / "tides.json", {"updated": DEBUG["updated"], "stations": out})
+            out[c]["days"] = {d: v for d, v in sorted({**old.get(c, {}).get("days", {}), **{d: v for d, v in days.items() if v}}.items()) if d >= today}
+    if fresh or full:
+        save(SITE / "tides.json", {"updated": DEBUG["updated"], "complete": full, "stations": out})
 
 
 def ferry():
@@ -152,6 +158,7 @@ def stats(routes, back):
     daily = load(DAILY, {})
     have = {d for r in daily.values() for d in r}
     budget = 60 if back <= 4 else back  # new past days fetched per run (API rate limit)
+    fresh = 0
     for k in range(1, 401):
         day = (NOW - dt.timedelta(days=k)).strftime("%Y%m%d")
         if day in have and k > 3:
@@ -164,9 +171,10 @@ def stats(routes, back):
             it = paged("https://apis.data.go.kr/B554035/daily/route-pt-oprt-stts/get-daily/route-pt-oprt-stts", {"dataType": "JSON", "nvgYmd": day})
         except Exception as e:
             note(f"stats {day}", e)
-            if "429" in str(e):
+            if "429" in str(e) or isinstance(e, datago.Unreachable):
                 break
             continue
+        fresh += 1
         time.sleep(0.4)
         if "stats" not in DEBUG["samples"] and it:
             DEBUG["samples"]["stats"] = it[:3]
@@ -174,6 +182,8 @@ def stats(routes, back):
             c = str(x.get("seawy_cd"))
             daily.setdefault(c, {})[day] = [int(float(x.get("plan_nvg_nocs") or 0)), int(float(x.get("nvg_nocs") or 0)),
                                             int(float(x.get("nvg_rtrcn_swthrt_nocs") or 0)), int(float(x.get("trnspt_nope") or 0))]
+    if not fresh:
+        return
     save(DAILY, daily)
     # aggregate per route: month-of-year rates over all data, last 30 days, worst recent days
     cut = (NOW - dt.timedelta(days=30)).strftime("%Y%m%d")
@@ -216,7 +226,11 @@ def waves():
         base = t.replace(hour=hours[-1], minute=0)
     else:
         base = (t - dt.timedelta(days=1)).replace(hour=23, minute=0)
-    out = {}
+    # an island whose call failed keeps its earlier forecast, as long as that is less than a day old
+    old = load(SITE / "waves.json", {})
+    old_base = old.get("base", "")
+    limit = (NOW - dt.timedelta(days=1)).strftime("%Y-%m-%d %H:00")
+    out, fresh = {}, 0
     for i in ISL:
         nx, ny = grid(*i["sea"])
         try:
@@ -225,7 +239,11 @@ def waves():
                                   "base_time": base.strftime("%H00"), "nx": nx, "ny": ny}))
         except Exception as e:
             note(f"wave {i['id']}", e)
+            prev = old.get("islands", {}).get(i["id"])
+            if prev and prev.get("base", old_base) >= limit:
+                out[i["id"]] = {**prev, "base": prev.get("base", old_base)}
             continue
+        fresh += 1
         w = {}
         for x in it:
             cat = x.get("category")
@@ -235,8 +253,24 @@ def waves():
         out[i["id"]] = {"nx": nx, "ny": ny, "f": [[k, float(v.get("WAV") or -1), float(v.get("WSD") or -1)] for k, v in sorted(w.items())]}
         if "wave" not in DEBUG["samples"]:
             DEBUG["samples"]["wave"] = [x for x in it if x.get("category") == "WAV"][:2]
-    if out:
+    if fresh:
         save(SITE / "waves.json", {"updated": DEBUG["updated"], "base": base.strftime("%Y-%m-%d %H:00"), "islands": out})
+
+
+def missed():
+    """Tides are refreshed once a day and statistics cover the day before: which of them did the last full run miss?"""
+    t = load(SITE / "tides.json", {})
+    try:
+        age = NOW - dt.datetime.strptime(t["updated"][:16], "%Y-%m-%d %H:%M").replace(tzinfo=KST)
+    except Exception:
+        age = dt.timedelta(days=99)
+    have = max((d for r in load(DAILY, {}).values() for d in r), default="")
+    out = set()
+    if age > dt.timedelta(hours=26) or not t.get("complete", True) or {i["tide"] for i in ISL} - set(t.get("stations", {})):
+        out.add("tides")
+    if have < (NOW - dt.timedelta(days=1)).strftime("%Y%m%d"):
+        out.add("stats")
+    return out
 
 
 if __name__ == "__main__":
@@ -244,22 +278,27 @@ if __name__ == "__main__":
         sys.exit("DATA_GO_KR_KEY is not set")
     back = int(sys.argv[sys.argv.index("--days-back") + 1]) if "--days-back" in sys.argv else 4
     which = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else "all"
-    for name, fn in (("tides", tides), ("waves", waves)):
-        if which in ("all", name):
-            try:
-                fn()
-            except Exception as e:
-                note(name, e)
-    if which in ("all", "ferry", "stats"):
-        r = {}
+    if which == "all":
+        todo = {"tides", "waves", "ferry", "stats"}
+    elif which == "auto":
+        todo = {"waves", "ferry"} | missed()
+    else:
+        todo = {which}
+    print("refreshing:", ", ".join(sorted(todo)))
+    r = {}
+    for name in ("ferry", "waves", "tides", "stats"):  # what goes out of date first, first
+        if name not in todo:
+            continue
         try:
-            r = ferry()
-        except Exception as e:
-            note("ferry", e)
-        if which in ("all", "stats"):
-            try:
+            if name == "ferry":
+                r = ferry()
+            elif name == "stats":
                 stats(r or load(ROUTES, {}), back)
-            except Exception as e:
-                note("stats", e)
-    save(SITE / "debug.json", DEBUG, indent=1)
+            else:
+                {"waves": waves, "tides": tides}[name]()
+        except Exception as e:
+            note(name, e)
+    if not datago.DOWN:
+        save(SITE / "debug.json", DEBUG, indent=1)
+    datago.report()
     print("done;", len(DEBUG["errors"]), "errors")

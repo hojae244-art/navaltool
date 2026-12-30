@@ -258,8 +258,9 @@ $('list').addEventListener('click',e=>{if(e.target.id==='clr'){flt.clear();$('sv
 for(const c of $('when').children)c.setAttribute('aria-pressed',c.dataset.f===when);for(const c of $('where').children)c.setAttribute('aria-pressed',c.dataset.r===reg);if(reg!=='seoul')map.fitBounds(REG[reg]);
 const kst=()=>new Date(Date.now()+(new Date().getTimezoneOffset()+540)*6e4);
 const isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-fetch('data/today.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(t=>{if(!t||!t.weather)return $('tw').remove();const w=t.weather,a=t.air||{};
- $('tw').innerHTML=`🌡 Seoul <b>${w.low!=null?Math.round(w.low)+'° / ':''}${w.high!=null?Math.round(w.high)+'°C':''}</b>${a.pm25_grade?` · 😷 Fine dust <b>${esc(a.pm25_grade)}</b>`:''}${(t.tips||[])[0]?' · '+esc(t.tips[0]):''}`}).catch(()=>$('tw').remove());
+fetch('data/today.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(t=>{/* show only what is really today's: weather of today's date, a fine dust reading under 12 hours old */const n=kst(),w=t&&t.day===isoD(n).replace(/-/g,'')&&t.weather||{},a=t&&t.air||{},m=/^(\d+)-(\d+)-(\d+) (\d+)/.exec(a.time||''),fd=m&&a.pm25_grade&&n-new Date(+m[1],m[2]-1,+m[3],+m[4])<432e5;
+ const p=[w.high!=null&&`🌡 Seoul <b>${w.low!=null?Math.round(w.low)+'° / ':''}${Math.round(w.high)}°C</b>`,fd&&`😷 Fine dust <b>${esc(a.pm25_grade)}</b>`,w.high!=null&&(t.tips||[])[0]&&esc(t.tips[0])].filter(Boolean);
+ if(p.length)$('tw').innerHTML=p.join(' · ');else $('tw').remove()}).catch(()=>$('tw').remove());
 Promise.all([fetch('data/closures.json').then(r=>r.json()),fetch('data/pharmacies.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([c,ph])=>{const H=new Set(ph.holidays||[]),n=kst(),y=new Date(n.getTime()-864e5);
  const closed=c.places.filter(p=>{if(H.has(isoD(n)))return false;if(p.closed.includes(n.getDay()))return true;return H.has(isoD(y))&&p.closed.includes(y.getDay())});
  $('tc').innerHTML=closed.length?`🏛 Closed today: <b>${closed.map(p=>esc(p.name)).join(', ')}</b>`:'🏛 Palaces and museums: <b>all open today</b>'}).catch(()=>$('tc').remove());

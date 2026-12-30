@@ -2,15 +2,15 @@
 """Today in Seoul: weather (KMA short-term forecast, KOGL Type 1) and fine dust
 (AirKorea real-time, KOGL Type 3: shown as published, with attribution).
 Writes site/data/today.json. Key: DATA_GO_KR_KEY (falls back to TOUR_API_KEY; same data.go.kr account,
-each API needs its own 활용신청). Usage: python fetch_today.py [--sample]"""
+each API needs its own 활용신청). Usage: python fetch_today.py [--sample]
+When data.go.kr does not answer, today's earlier weather and a fine dust reading under 12 hours old are kept."""
 import datetime as dt
 import json
-import time
 import os
 import sys
-import urllib.parse
-import urllib.request
 from pathlib import Path
+
+import datago
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT.parent / "korea" / "data" / "today.json"
@@ -20,10 +20,7 @@ STATION = "중구"          # AirKorea station in central Seoul
 
 
 def get(url, params):
-    q = urllib.parse.urlencode(params)
-    req = urllib.request.Request(f"{url}?{q}", headers={"User-Agent": "korea-this-week/1.0"})
-    with urllib.request.urlopen(req, timeout=40) as r:
-        return json.loads(r.read().decode("utf-8"))
+    return json.loads(datago.fetch(url, params, "korea-this-week/1.0").decode("utf-8"))
 
 
 def weather(key, now):
@@ -75,6 +72,15 @@ def advice(w, a):
     return tips
 
 
+def recent(a, now, hours=12):
+    try:
+        day, hm = a["time"].split()  # AirKorea writes midnight as 24:00
+        t = dt.datetime.fromisoformat(day) + dt.timedelta(hours=int(hm[:2]), minutes=int(hm[3:5]))
+        return now.replace(tzinfo=None) - t <= dt.timedelta(hours=hours)
+    except Exception:  # no earlier reading
+        return False
+
+
 def main():
     now = dt.datetime.now(KST)
     if "--sample" in sys.argv:
@@ -91,24 +97,28 @@ def main():
         except Exception as err:
             print("weather failed:", err); items = []
         a = {}
-        for attempt in range(3):  # AirKorea often times out (504); retry, then keep the last good reading
-            try:
-                a = air(key); break
-            except Exception as err:
-                print("air failed:", attempt, err); time.sleep(8)
+        try:
+            a = air(key)
+        except Exception as err:
+            print("air failed:", err)
+        datago.report()
+        if not items and not a:
+            print("nothing fetched; keeping the previous file")
+            return
+    try:
+        old = json.loads(OUT.read_text("utf-8"))
+    except Exception:
+        old = {}
     w = summarize_weather(items, day) if items else {}
+    if not w and old.get("day") == day:
+        w = old.get("weather") or {}
     GR = {"1": "Good", "2": "Moderate", "3": "Bad", "4": "Very bad"}
     airout = {"station": "Jung-gu (central Seoul)", "time": a.get("dataTime", ""),
               "pm25": a.get("pm25Value", ""), "pm10": a.get("pm10Value", ""),
               "pm25_grade": GR.get(str(a.get("pm25Grade1h") or a.get("pm25Grade") or ""), ""),
               "pm10_grade": GR.get(str(a.get("pm10Grade1h") or a.get("pm10Grade") or ""), "")} if a else {}
-    if not airout:
-        try:
-            airout = json.loads(OUT.read_text("utf-8")).get("air") or {}
-            if airout:
-                airout["stale"] = True
-        except Exception:
-            pass
+    if not airout and recent(old.get("air") or {}, now):
+        airout = {**old["air"], "stale": True}
     OUT.write_text(json.dumps({"updated": now.strftime("%Y-%m-%d %H:%M KST"), "day": day, "weather": w,
                                "air": airout, "tips": advice(w, a)}, ensure_ascii=False, indent=1), "utf-8")
     print("wrote today.json", w, airout.get("pm25_grade"))
