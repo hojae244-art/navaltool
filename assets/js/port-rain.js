@@ -47,7 +47,7 @@
   $('addClaim').onclick = () => { const a = $('from').value; addClaim(a ? { f: a + 'T08:00', t: a + 'T12:00' } : {}); draw(); };
 
   const pk = NTPick($('portQ'), { items, none: T.none, onPick: (x) => { port = x; $('port').value = x.k; run(); if (window.ntTrack) window.ntTrack('port_rain', { port: x.k }); } });
-  const keep = (x) => x.replace(/^(.+?) (\d\d:\d\d)$/, '<span class="nw">$1</span> <span class="nw">$2</span>');
+  const keep = (x) => x.replace(/^(.+?) (\d\d:\d\d)$/, (m, d, t) => `<span class="nw">${innerWidth < 700 ? d.replace(ko ? /^\d+월 / : / \w+,?$/, '') : d}</span> <span class="nw">${t}</span>`);
   const day = (ms) => new Date(ms).toISOString().slice(0, 10), today = () => NTTz.wall(Date.now(), port ? tz() : 'UTC').slice(0, 10);
   const add = (d, n) => day(Date.parse(d) + n * 864e5);
   const save = () => { const c = claims(); st.save(Object.assign({}, c.length ? { c: JSON.stringify(c) } : {}, lt ? { lt: '1' } : {})); };
@@ -96,7 +96,7 @@
     L.forEach((s) => { const x = H.filter((h) => h.t >= s.a && h.t < s.end); s.mm = x.reduce((n, h) => n + h.r, 0); s.mr = Math.max(...x.map((h) => h.r)); s.mw = Math.max(...x.map((h) => h.w || 0)); s.h = (s.end - s.a) / HR; s.f = NTTz.wall(s.a, tz()); s.to = NTTz.wall(s.end, tz()); s.on = true; });
     return L;
   }
-  const amt = (s) => (s.kind === 'rain' ? `${f(s.mm, 1)} mm <span class="hint">(${T.max} ${f(s.mr, 1)} mm/h)</span>` : `${T.max} ${f(s.mw)} kn`);
+  const amt = (s) => (s.kind === 'rain' ? `<span class="nw">${f(s.mm, 1)} mm</span> <span class="hint mh">(${T.max} ${f(s.mr, 1)} mm/h)</span>` : `${T.max} ${f(s.mw)} kn`);
 
   function draw() {
     if (!H) return; save();
