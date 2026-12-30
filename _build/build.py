@@ -194,7 +194,7 @@ TOOLS = [
    "세계에서 가장 큰 크루즈선 순위 2026 - 같은 축척 크기 비교 (타이타닉 대비)", "세계에서 가장 큰 크루즈선 26척을 같은 축척으로 비교합니다. 아이콘 오브 더 시즈부터 디즈니 어드벤처까지 총톤수, 길이, 승객 수, 1명당 공간 순위와 타이타닉 비교.")),
  ("ship-size-comparison/", "ship-size.html", "util", "size", "n", True,
   ("Ship Size Comparison", "Container ships, tankers, carriers and the Titanic side by side, to scale, with canal fit.",
-   "Free Ship Size Comparison - Container Ship vs Titanic", "Compare ship sizes to scale: ultra large container ships, VLCC, Valemax, LNG carriers, cruise ships, aircraft carriers, the Titanic, a football pitch and the Eiffel Tower."),
+   "Ship Size Comparison: Cargo Ship, Aircraft Carrier, Titanic", "How big is a cargo ship next to an aircraft carrier or the Titanic? See container ships, tankers, LNG carriers and cruise ships drawn to the same scale."),
   ("선박 크기 비교", "컨테이너선, 탱커, 항공모함, 타이타닉을 같은 축척으로 나란히, 운하 통과 여부까지.",
    "무료 선박 크기 비교 - 컨테이너선 vs 타이타닉 vs 항공모함", "같은 축척으로 선박 크기 비교: 초대형 컨테이너선, VLCC, 광석선, LNG선, 크루즈선, 항공모함, 타이타닉, 축구장, 에펠탑.")),
  ("eca-route-planner/", "eca-route.html", "reg", "route", "", False,
