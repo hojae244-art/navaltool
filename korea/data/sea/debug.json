@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 09:59 KST",
+ "updated": "2026-12-31 11:28 KST",
  "errors": [],
  "samples": {
   "ferry": [
@@ -84,24 +84,24 @@
     "vsl_no": "9867475"
    },
    {
-    "psnshp_cd": "G26",
-    "psnshp_nm": "실버클라우드",
+    "psnshp_cd": "D51",
+    "psnshp_nm": "세종9호",
     "rlvt_ymd": "20261231",
-    "sail_tm": "230",
-    "lcns_seawy_cd": "G01",
-    "lcns_seawy_nm": "제주-완도",
-    "nvg_seawy_cd": "01",
-    "nvg_seawy_nm": "제주완도",
+    "sail_tm": "1000",
+    "lcns_seawy_cd": "D22",
+    "lcns_seawy_nm": "장봉-삼목",
+    "nvg_seawy_cd": "04",
+    "nvg_seawy_nm": "장봉삼목(직항)",
     "nvg_drc_cd": "2",
     "nvg_drc_nm": "역방향",
     "nvg_stts_cd": "4",
     "nvg_stts_nm": "출항중",
-    "nvg_stts_chg_dt": "2026-12-31T02:27:43",
-    "portcl_cd": "E000",
-    "portcl_nm": "완도",
-    "emkt_nope": 301,
+    "nvg_stts_chg_dt": "2026-12-31T10:00:26",
+    "portcl_cd": "D052",
+    "portcl_nm": "삼목",
+    "emkt_nope": 0,
     "lvsp_nope": null,
-    "vsl_no": "9819480"
+    "vsl_no": "ICR171804"
    }
   ],
   "ferry_status_names": [
@@ -115,81 +115,23 @@
   "wave": [
    {
     "baseDate": "20261231",
-    "baseTime": "0800",
+    "baseTime": "1100",
     "category": "WAV",
     "fcstDate": "20261231",
-    "fcstTime": "0900",
+    "fcstTime": "1200",
     "fcstValue": "0.5",
     "nx": 114,
     "ny": 114
    },
    {
     "baseDate": "20261231",
-    "baseTime": "0800",
+    "baseTime": "1100",
     "category": "WAV",
     "fcstDate": "20261231",
-    "fcstTime": "1000",
+    "fcstTime": "1300",
     "fcstValue": "0.5",
     "nx": 114,
     "ny": 114
-   }
-  ],
-  "tide": [
-   {
-    "obsvtrNm": "제주",
-    "lot": 126.54305,
-    "lat": 33.5275,
-    "predcDt": "2027-01-06 03:46",
-    "predcTdlvVl": 53.0,
-    "extrSe": "2"
-   },
-   {
-    "obsvtrNm": "제주",
-    "lot": 126.54305,
-    "lat": 33.5275,
-    "predcDt": "2027-01-06 10:34",
-    "predcTdlvVl": 234.0,
-    "extrSe": "1"
-   },
-   {
-    "obsvtrNm": "제주",
-    "lot": 126.54305,
-    "lat": 33.5275,
-    "predcDt": "2027-01-06 16:57",
-    "predcTdlvVl": 102.0,
-    "extrSe": "4"
-   }
-  ],
-  "stats": [
-   {
-    "seawy_cd": "D02-01",
-    "nvg_ymd": "20261230",
-    "plan_nvg_vsl_cnt": 2,
-    "nvg_vsl_cnt": 1,
-    "plan_nvg_nocs": 4,
-    "nvg_nocs": 2,
-    "trnspt_nope": 0,
-    "nvg_rtrcn_swthrt_nocs": 0
-   },
-   {
-    "seawy_cd": "D04-05",
-    "nvg_ymd": "20261230",
-    "plan_nvg_vsl_cnt": 2,
-    "nvg_vsl_cnt": 2,
-    "plan_nvg_nocs": 6,
-    "nvg_nocs": 6,
-    "trnspt_nope": 0,
-    "nvg_rtrcn_swthrt_nocs": 0
-   },
-   {
-    "seawy_cd": "D05-07",
-    "nvg_ymd": "20261230",
-    "plan_nvg_vsl_cnt": 3,
-    "nvg_vsl_cnt": 2,
-    "plan_nvg_nocs": 6,
-    "nvg_nocs": 4,
-    "trnspt_nope": 0,
-    "nvg_rtrcn_swthrt_nocs": 0
    }
   ]
  }
