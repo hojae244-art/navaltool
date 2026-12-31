@@ -1,22 +1,23 @@
 {
- "updated": "2026-12-30 19:13 KST",
- "day": "20261230",
+ "updated": "2026-12-31 10:28 KST",
+ "day": "20261231",
  "weather": {
-  "low": -6.0,
-  "high": 5.0,
-  "rain_chance": 30,
-  "precip": "",
-  "precip_from": ""
+  "low": -3.0,
+  "high": 2.0,
+  "rain_chance": 60,
+  "precip": "rain or snow",
+  "precip_from": "14:00"
  },
  "air": {
   "station": "Jung-gu (central Seoul)",
-  "time": "2026-12-30 19:00",
-  "pm25": "25",
-  "pm10": "38",
+  "time": "2026-12-31 10:00",
+  "pm25": "31",
+  "pm10": "42",
   "pm25_grade": "Moderate",
   "pm10_grade": "Moderate"
  },
  "tips": [
-  "Cold: warm coat and layers."
+  "Cold: warm coat and layers.",
+  "Expect rain or snow from about 14:00. Bring an umbrella."
  ]
 }
