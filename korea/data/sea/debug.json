@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 04:24 KST",
+ "updated": "2026-12-31 09:59 KST",
  "errors": [],
  "samples": {
   "ferry": [
@@ -44,6 +44,46 @@
     "vsl_no": "9867475"
    },
    {
+    "psnshp_cd": "F135",
+    "psnshp_nm": "퀸제누비아",
+    "rlvt_ymd": "20261231",
+    "sail_tm": "100",
+    "lcns_seawy_cd": "F01",
+    "lcns_seawy_nm": "목포-제주",
+    "nvg_seawy_cd": "01",
+    "nvg_seawy_nm": "목포제주",
+    "nvg_drc_cd": "1",
+    "nvg_drc_nm": "정방향",
+    "nvg_stts_cd": "5",
+    "nvg_stts_nm": "입항중",
+    "nvg_stts_chg_dt": "2026-12-31T05:35:58",
+    "portcl_cd": "G000",
+    "portcl_nm": "제주",
+    "emkt_nope": null,
+    "lvsp_nope": null,
+    "vsl_no": "9867475"
+   },
+   {
+    "psnshp_cd": "F135",
+    "psnshp_nm": "퀸제누비아",
+    "rlvt_ymd": "20261231",
+    "sail_tm": "100",
+    "lcns_seawy_cd": "F01",
+    "lcns_seawy_nm": "목포-제주",
+    "nvg_seawy_cd": "01",
+    "nvg_seawy_nm": "목포제주",
+    "nvg_drc_cd": "1",
+    "nvg_drc_nm": "정방향",
+    "nvg_stts_cd": "3",
+    "nvg_stts_nm": "완료",
+    "nvg_stts_chg_dt": "2026-12-31T05:41:54",
+    "portcl_cd": "G000",
+    "portcl_nm": "제주",
+    "emkt_nope": null,
+    "lvsp_nope": 849,
+    "vsl_no": "9867475"
+   },
+   {
     "psnshp_cd": "G26",
     "psnshp_nm": "실버클라우드",
     "rlvt_ymd": "20261231",
@@ -62,52 +102,62 @@
     "emkt_nope": 301,
     "lvsp_nope": null,
     "vsl_no": "9819480"
-   },
-   {
-    "psnshp_cd": "G26",
-    "psnshp_nm": "실버클라우드",
-    "rlvt_ymd": "20261231",
-    "sail_tm": "230",
-    "lcns_seawy_cd": "G01",
-    "lcns_seawy_nm": "제주-완도",
-    "nvg_seawy_cd": "01",
-    "nvg_seawy_nm": "제주완도",
-    "nvg_drc_cd": "2",
-    "nvg_drc_nm": "역방향",
-    "nvg_stts_cd": "2",
-    "nvg_stts_nm": "운항중",
-    "nvg_stts_chg_dt": "2026-12-31T02:29:33",
-    "portcl_cd": "",
-    "portcl_nm": null,
-    "emkt_nope": null,
-    "lvsp_nope": null,
-    "vsl_no": "9819480"
    }
   ],
   "ferry_status_names": [
+   "기항지도착|6",
+   "데이터미수신|7",
+   "완료|3",
    "운항중|2",
+   "입항중|5",
    "출항중|4"
   ],
   "wave": [
    {
     "baseDate": "20261231",
-    "baseTime": "0200",
+    "baseTime": "0800",
     "category": "WAV",
     "fcstDate": "20261231",
-    "fcstTime": "0300",
+    "fcstTime": "0900",
     "fcstValue": "0.5",
     "nx": 114,
     "ny": 114
    },
    {
     "baseDate": "20261231",
-    "baseTime": "0200",
+    "baseTime": "0800",
     "category": "WAV",
     "fcstDate": "20261231",
-    "fcstTime": "0400",
+    "fcstTime": "1000",
     "fcstValue": "0.5",
     "nx": 114,
     "ny": 114
+   }
+  ],
+  "tide": [
+   {
+    "obsvtrNm": "제주",
+    "lot": 126.54305,
+    "lat": 33.5275,
+    "predcDt": "2027-01-06 03:46",
+    "predcTdlvVl": 53.0,
+    "extrSe": "2"
+   },
+   {
+    "obsvtrNm": "제주",
+    "lot": 126.54305,
+    "lat": 33.5275,
+    "predcDt": "2027-01-06 10:34",
+    "predcTdlvVl": 234.0,
+    "extrSe": "1"
+   },
+   {
+    "obsvtrNm": "제주",
+    "lot": 126.54305,
+    "lat": 33.5275,
+    "predcDt": "2027-01-06 16:57",
+    "predcTdlvVl": 102.0,
+    "extrSe": "4"
    }
   ],
   "stats": [
