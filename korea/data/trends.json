@@ -1,120 +1,115 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-31",
  "items": [
   {
-   "term": "배당",
-   "traffic": "5000+",
+   "term": "굿파트너",
+   "traffic": "2000+",
    "news": [
     {
-     "title": "대주주 12만원 받을 때 일반주주는 91만원… 소액주주 우대하는 차등배당 기업들",
-     "url": "https://www.hankyung.com/article/202612101920i",
+     "title": "'굿파트너2' 시청률 17.5%·화제성 1위 석권…시즌1 최고 기록까지 0.2%p, 13회 새해 첫날 방송",
+     "url": "http://www.jemin.com/news/articleView.html?idxno=856283",
+     "source": "제민일보"
+    },
+    {
+     "title": "장나라에 김혜윤 붙였더니…17.5% 찍고 20% 넘보는 韓 드라마",
+     "url": "https://www.mk.co.kr/news/culture/12246653",
+     "source": "매일경제"
+    },
+    {
+     "title": "장나라, 박해진에 “그러다 골로 간다” 경고 (굿파트너2)",
+     "url": "https://sports.donga.com/ent/article/all/20261230/135289368/1",
+     "source": "스포츠동아"
+    }
+   ],
+   "why": ""
+  },
+  {
+   "term": "한경",
+   "traffic": "2000+",
+   "news": [
+    {
+     "title": "'6월에 안 팔길 잘했다' 환호…1년새 408% 폭등한 회사",
+     "url": "https://www.hankyung.com/article/2026123018451",
      "source": "한국경제"
     },
     {
-     "title": "“매년 배당금 2배 올려준다…코스피 폭락 질렸다면 이게 딱”",
-     "url": "https://www.joongang.co.kr/article/25485485",
-     "source": "중앙일보"
+     "title": "538% 수익 vs 98.5% 손실…올해 가장 많이 오른 주식은 대한광통신·안랩",
+     "url": "https://www.newspim.com/news/view/20261230001166",
+     "source": "뉴스핌"
     },
     {
-     "title": "상장사 배당 방식 다변화…감액배당·차등배당·현물배당 확대",
-     "url": "https://isplus.com/article/view/isp202612110117",
-     "source": "일간스포츠"
+     "title": "2026년 상승률 상위 10종목 : 광통신·전력·보안 강세",
+     "url": "https://contents.premium.naver.com/pokara/pokara61/contents/261231094810392cj",
+     "source": "네이버 프리미엄콘텐츠"
     }
    ],
-   "why": "Listed companies in Korea are diversifying and expanding dividends, including special payouts favoring minority retail investors.",
-   "title_en": "Stock Dividends"
+   "why": ""
   },
   {
-   "term": "황희찬",
-   "traffic": "1000+",
+   "term": "북구",
+   "traffic": "100+",
    "news": [
     {
-     "title": "[분데스·리뷰] ‘쾅!’ 황희찬 ‘무려 281일’ 걸렸다···득점포 가동→쐐기골 작렬 샬케 04, 함부르크에 3...",
-     "url": "https://sports.khan.co.kr/article/202612120648003",
-     "source": "스포츠경향"
+     "title": "대구북구, 교통사고 잦은 교차로 4곳 개선…3.7억 투입",
+     "url": "https://www.newsis.com/view/NISX20261230_0003929495",
+     "source": "뉴시스"
     },
     {
-     "title": "‘데뷔골’ 터트리고도 세리머니 자제하는 품격 보였다… 韓 국가대표 황희찬, 친정팀 함부르크 상대 분데스리가 첫 골 작렬→ 팀은 3-1 승리",
-     "url": "https://www.besteleven.com/news/articleView.html?idxno=314832",
-     "source": "www.besteleven.com"
+     "title": "대구 북구, 교통사고 잦은 교차로 손보고 도로 안전도 높였다",
+     "url": "https://www.pressian.com/pages/articles/2026123012134536704",
+     "source": "프레시안"
     },
     {
-     "title": "샬케 04·프로시노네, 원정서 나란히 승리…경기 결과 종합",
-     "url": "https://news.jkn.co.kr/post/1159796",
-     "source": "재경일보"
+     "title": "대구광역시 북구, 북구청네거리 외 3개소 교통환경 대폭 개선… 구민 생활 속 안심 통행 기반 구축",
+     "url": "https://www.mhns.co.kr/news/articleView.html?idxno=774070",
+     "source": "더쎈뉴스"
     }
    ],
-   "why": "South Korean footballer Hwang Hee-chan scored his first Bundesliga goal for Schalke 04 against his former team Hamburg.",
-   "title_en": "Hwang Hee-chan"
+   "why": ""
   },
   {
-   "term": "휘발유",
-   "traffic": "200+",
+   "term": "리그 오브 레전드 챔피언스 코리아",
+   "traffic": "2000+",
    "news": [
     {
-     "title": "석유 최고가격 리터당 60원 인하…휘발유 1724원·경유 1713원",
-     "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977826",
-     "source": "대한민국 정책브리핑"
+     "title": "[단독] 디플러스 기아, 자체 매각 실패…LCK 매각 작업 돌입",
+     "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008917140",
+     "source": "SBS 뉴스"
     },
     {
-     "title": "주유소 기름값 30주째 하락…서울 4주 연속 평균 1천800원대",
-     "url": "https://www.yna.co.kr/view/AKR20261211105800003",
+     "title": "2026 이스포츠 선수 간담회",
+     "url": "https://www.yna.co.kr/view/PYH20261230083400013",
      "source": "연합뉴스"
     },
     {
-     "title": "국제유가 하락에 최고가격제 출구전략 고심…\"단계적 완화 검토\"",
-     "url": "https://www.mt.co.kr/economy/2026/12/11/2026121116350459506",
-     "source": "머니투데이"
+     "title": "강유정, e스포츠 체불 논란에 \"전수조사 추진\"",
+     "url": "https://www.yonhapnewstv.co.kr/news/MYH20261230234202xHQ",
+     "source": "연합뉴스TV"
     }
    ],
-   "why": "Gasoline prices in Korea are trending downward as authorities cut price caps amid falling global crude oil costs.",
-   "title_en": "Gasoline Prices"
+   "why": ""
   },
   {
-   "term": "겨울",
-   "traffic": "500+",
-   "news": [
-    {
-     "title": "쑥떡에 흑임자까지…이색 붕어빵 인기",
-     "url": "https://ichannela.com/news/detail/000000564158.do",
-     "source": "채널A"
-    },
-    {
-     "title": "[쇼츠뉴스] 붕어빵 한 마리가 4200원이라고요?",
-     "url": "https://www.bigtanews.co.kr/article/view/big202612100020",
-     "source": "빅터뉴스"
-    },
-    {
-     "title": "팥붕·슈붕 다음은 ‘피자붕’?…따라가기 힘든 요즘 붕어빵의 세계 [유희태 기자의 ‘있었다’]",
-     "url": "https://www.segye.com/newsView/20261209514149",
-     "source": "세계일보"
-    }
-   ],
-   "why": "Koreans are buzzing about creative winter bungeoppang fillings ranging from mugwort and black sesame to pizza.",
-   "title_en": "Winter Street Food"
-  },
-  {
-   "term": "lpba 당구",
+   "term": "타일러 오스틴",
    "traffic": "200+",
    "news": [
     {
-     "title": "“이게 얼마만인가?” 김진아, 이미래 물리치고 LPBA 데뷔 4년6개월 만에 첫 결승行…박정현과 우승 격돌[하림LPBA]",
-     "url": "https://mkbn.mk.co.kr/news/sports/12232157",
-     "source": "mkbn.mk.co.kr"
+     "title": "'깜짝, 미국 복귀' 홈런타자 오스틴, 아시아 떠나 친정팀 양키스와 마이너 계약…우타자 1루 백업 기대",
+     "url": "https://www.chosun.com/sports/world-baseball/2026/12/31/G44DKOJSMEYDCOJUMY2WENDCGE/",
+     "source": "조선일보"
     },
     {
-     "title": "‘캄보디아 특급’ 스롱, ‘여제’ 김가영 꺾고 LPBA 7차투어 4강행",
-     "url": "https://www.donga.com/news/Sports/article/all/20261211/135183718/1",
-     "source": "동아일보"
+     "title": "데뷔전에서 저지와 백투백 홈런 때렸던 유망주, 친정 양키스 컴백",
+     "url": "https://www.mk.co.kr/news/sports/12245929",
+     "source": "매일경제"
     },
     {
-     "title": "프로당구 스롱, 김가영에 설욕…‘신흥 강호’ 박정현과 결승행 대결",
-     "url": "https://www.hani.co.kr/arti/sports/sports_general/1291558.html",
-     "source": "한겨레"
+     "title": "\"아시아 안 가요\" 깜짝뉴스, KBO행 그저 루머였다, 고환암 이겨낸 거포 친정 뉴욕 양키스 '전격 복귀'",
+     "url": "https://www.sportschosun.com/baseball/2026-12-30/202612300100173970012963",
+     "source": "스포츠조선"
     }
    ],
-   "why": "Interest is high in the women's professional billiards tournament as players Kim Jin-a and Sroung Pheavy advance.",
-   "title_en": "LPBA Tour Billiards"
+   "why": ""
   }
  ]
 }
