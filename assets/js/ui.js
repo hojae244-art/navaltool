@@ -372,8 +372,6 @@ document.querySelectorAll('.pagehead .lead').forEach(function (l) {
     var ic = document.querySelector('a[href="' + slug + '/"] .ticon svg, a[href$="/' + slug + '/"] .ticon svg');
     add(slug + '/', ic ? ic.outerHTML : '🧮', names[slug], sub);
   });
-  var lp = null; try { lp = JSON.parse(get('nt_last_port') || 'null'); } catch (e) {}
-  if (lp && /^[a-z0-9-]+$/.test(lp.s || '')) add('ports/' + lp.s + '/', '⚓', ko ? lp.ko + '항' : 'Port of ' + lp.en, ko ? '마지막으로 본 항구' : 'last port viewed');
   var draw = function () { var h = items.filter(Boolean).slice(0, 5).join(''); if (!h) return; box.querySelector('.resume-row').innerHTML = h; box.hidden = false; };
   draw();
 })();

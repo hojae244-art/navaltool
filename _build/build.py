@@ -783,23 +783,16 @@ def ld_json(out, path, sect, title, desc, lang):
 HOL_NOINDEX = set("AF AD AM AT AZ BY BT BO BW BF BI CF TD CZ ET HU KZ XK KG LA LS LI LU MW ML MD MN NE MK NP PY RW SM RS SK SS CH TJ UG UZ VA ZM ZW "
                   "SZ TM AX CC CX NF NU PN SJ TK EH".split())
 # 2026-12-21 (AdSense "low value content" review): the English auto-made pages share one template, so only the
-# major ports, the main trade lanes and the big shipping countries stay in the index. The rest stay open, linked and
-# useful to visitors, but carry noindex and no ad code, so reviewers and Google judge the site by its written pages.
-INDEX_PORTS = set("busan incheon shanghai ningbo-zhoushan shenzhen guangzhou qingdao tianjin hong-kong kaohsiung tokyo yokohama "
-                  "singapore port-klang tanjung-pelepas laem-chabang ho-chi-minh jebel-ali jeddah colombo mumbai piraeus algeciras "
-                  "valencia rotterdam antwerp hamburg felixstowe los-angeles long-beach new-york-nj savannah houston santos durban sydney".split())
-INDEX_ROUTE_FROM = ("shanghai-to-", "busan-to-", "singapore-to-")
-INDEX_ROUTES = set("jebel-ali-to-rotterdam rotterdam-to-new-york-nj rotterdam-to-santos rotterdam-to-houston hamburg-to-new-york-nj "
-                   "los-angeles-to-sydney cape-town-to-singapore".split())
-HOL_INDEX = set("CN US SG KR JP NL DE AE IN SA BR GB VN TR EG AU TW HK MY TH ID PH GR NO DK BE FR ES IT PA MX CA CL PL ZA NG MA".split())
+# major ports, the main trade lanes and the big shipping countries stayed in the index.
+# 2027-01-02 (after the second review): Search Console showed no search click in three months on any of those kept
+# route, holiday and port pages (every click went to the tools themselves or to pages already dropped), and their
+# text repeats between pages. So none of them is built any more; links open the tool with that route, country or
+# port filled in instead.
 NOINDEX = set()
 def is_noindex(path, lang):
     parts = path.split("/")
     if len(parts) == 3 and parts[0] in ("port-holidays", "ports", "sea-distance") and parts[2] == "index.html":
-        if lang == "ko": return True
-        if parts[0] == "port-holidays": return parts[1] not in HOL_INDEX_SLUGS
-        if parts[0] == "ports": return parts[1] not in INDEX_PORTS
-        if parts[0] == "sea-distance": return not (parts[1].startswith(INDEX_ROUTE_FROM) or parts[1] in INDEX_ROUTES)
+        return True
     return False
 def route_built(r, lang): return not is_noindex(f"sea-distance/{r['s']}/index.html", lang)
 def hol_built(slug, lang): return not is_noindex(f"port-holidays/{slug}/index.html", lang)
@@ -1031,7 +1024,6 @@ WDF = {"en": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", 
 MON = {"en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "ko": [f"{i}월" for i in range(1, 13)]}
 HOL_POP = ["CN", "US", "SG", "KR", "JP", "NL", "DE", "AE", "IN", "SA", "BR", "GB", "VN", "TR", "EG", "AU"]
 HOL_NOINDEX_SLUGS = {HOLC[c]["slug"] for c in HOL_NOINDEX if c in HOLC}
-HOL_INDEX_SLUGS = {HOLC[c]["slug"] for c in HOL_INDEX - HOL_NOINDEX if c in HOLC}
 def hname(cc, lang): return HOLC[cc]["en" if lang == "en" else "ko"]
 def hol_sorted(lang): return sorted(HOLC, key=lambda c: hname(c, lang).lower())
 def wk_text(wk, lang):
