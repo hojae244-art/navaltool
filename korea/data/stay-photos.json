@@ -1,6 +1,20 @@
 {
  "source": "Korea Tourism Organization, TourAPI (KOGL Type 1)",
  "photos": {
+  "aewol": {
+   "f": "img/stay/aewol.jpg",
+   "title": "Handam Coastal Trail (한담해안산책로)",
+   "cid": "2949511",
+   "w": 720,
+   "h": 479
+  },
+  "apgujeong": {
+   "f": "img/stay/apgujeong.jpg",
+   "title": "Dosan Park (도산공원)",
+   "cid": "264444",
+   "w": 720,
+   "h": 479
+  },
   "banpo": {
    "f": "img/stay/banpo.jpg",
    "title": "Banpo Bridge Rainbow Fountain (반포대교 달빛무지개분수)",
@@ -22,12 +36,26 @@
    "w": 720,
    "h": 479
   },
+  "coex": {
+   "f": "img/stay/coex.jpg",
+   "title": "Starfield Library (별마당도서관)",
+   "cid": "2642344",
+   "w": 720,
+   "h": 479
+  },
   "daehangno": {
    "f": "img/stay/daehangno.jpg",
    "title": "Ihwa Mural Village (이화벽화마을)",
    "cid": "4194445",
    "w": 720,
    "h": 479
+  },
+  "ddp": {
+   "f": "img/stay/ddp.jpg",
+   "title": "Dongdaemun Design Plaza (동대문디자인플라자(DDP))",
+   "cid": "2475097",
+   "w": 720,
+   "h": 480
   },
   "euljiro": {
    "f": "img/stay/euljiro.jpg",
@@ -157,8 +185,8 @@
   },
   "nampo": {
    "f": "img/stay/nampo.jpg",
-   "title": "Jagalchi Market (부산 자갈치시장)",
-   "cid": "2382544",
+   "title": "Gukje Market Food Street (국제시장 먹자골목)",
+   "cid": "1024670",
    "w": 720,
    "h": 480
   },
@@ -208,6 +236,13 @@
    "f": "img/stay/seongsu.jpg",
    "title": "Seoul Forest (서울숲)",
    "cid": "789696",
+   "w": 720,
+   "h": 479
+  },
+  "seoulstation": {
+   "f": "img/stay/seoulstation.jpg",
+   "title": "Namdaemun Market Bondong Clothing Shopping Center (남대문 본동의류상가)",
+   "cid": "1000082",
    "w": 720,
    "h": 479
   },
