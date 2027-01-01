@@ -1,6 +1,6 @@
 name: Korea where to stay - neighborhood photos
 
-# One photo per neighborhood from the Korea Tourism Organization (KOGL Type 1), for the where-to-stay page of Korea this week (hojae244-art.github.io/korea/, moved 2027-01-02). The page reads korea/img/stay and korea/data/stay-photos.json from here.
+# One photo per neighborhood from the Korea Tourism Organization (KOGL Type 1), for the where-to-stay page of Korea this week (hojae244-art.github.io/Korea/, moved 2027-01-02). The page reads korea/img/stay and korea/data/stay-photos.json from here.
 # Photos rarely change: runs when the search words change, on the 1st of each month to fill gaps, or by hand.
 on:
   schedule:

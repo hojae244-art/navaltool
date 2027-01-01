@@ -1540,7 +1540,7 @@ def _fallback(target):
 # (korea/data/, korea/img/stay/, feed) stays here because the refresh jobs run in this repo and the island
 # ferry and Korean port tools read it. Menu and footer links to it and to the Korean build log are taken out;
 # any other link to a Korea page goes to the new address.
-KOREA_NEW = "https://hojae244-art.github.io/korea/"
+KOREA_NEW = "https://hojae244-art.github.io/Korea/"
 _KOREA_NAV_RE = re.compile(r'<a href="/(?:korea|ko/log)/">(?:Korea this week(?: \(영어\))?|Build log \(in Korean\)|제작 기록)</a>')
 _KOREA_LINK_RE = re.compile(r'href="(?:https://navaltool\.com)?(?:/|(?:\.\./)*)korea/((?!data/|img/|feed\.xml|weekly-reminder)[^"]*)"')
 def fix_korea_links(html):
