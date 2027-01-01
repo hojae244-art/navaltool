@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 11:38 KST",
+ "updated": "2027-01-01 21:37 KST",
  "errors": [],
  "samples": {
   "ferry": [
@@ -115,23 +115,49 @@
   "wave": [
    {
     "baseDate": "20270101",
-    "baseTime": "1100",
+    "baseTime": "2000",
     "category": "WAV",
     "fcstDate": "20270101",
-    "fcstTime": "1200",
-    "fcstValue": "4.5",
+    "fcstTime": "2100",
+    "fcstValue": "3.5",
     "nx": 114,
     "ny": 114
    },
    {
     "baseDate": "20270101",
-    "baseTime": "1100",
+    "baseTime": "2000",
     "category": "WAV",
     "fcstDate": "20270101",
-    "fcstTime": "1300",
-    "fcstValue": "4.5",
+    "fcstTime": "2200",
+    "fcstValue": "3.5",
     "nx": 114,
     "ny": 114
+   }
+  ],
+  "tide": [
+   {
+    "obsvtrNm": "제주",
+    "lot": 126.54305,
+    "lat": 33.5275,
+    "predcDt": "2027-01-07 04:23",
+    "predcTdlvVl": 44.0,
+    "extrSe": "2"
+   },
+   {
+    "obsvtrNm": "제주",
+    "lot": 126.54305,
+    "lat": 33.5275,
+    "predcDt": "2027-01-07 11:03",
+    "predcTdlvVl": 242.0,
+    "extrSe": "1"
+   },
+   {
+    "obsvtrNm": "제주",
+    "lot": 126.54305,
+    "lat": 33.5275,
+    "predcDt": "2027-01-07 17:27",
+    "predcTdlvVl": 94.0,
+    "extrSe": "4"
    }
   ]
  }
