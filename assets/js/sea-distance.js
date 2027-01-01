@@ -252,4 +252,6 @@
   $('calc').onclick = calc;
   $('share').onclick = () => navigator.clipboard.writeText(location.href).then(() => { $('share').textContent = T.copied; });
   calc();
+  // links to a route, country or port on this same page only change the hash, so read it again (2027-01-02)
+  window.addEventListener('hashchange', () => { if (/(^|&)from=/.test(location.hash.slice(1))) location.reload(); });
 })();

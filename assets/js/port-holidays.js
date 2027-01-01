@@ -136,7 +136,7 @@
   const cp = $('phCountry');
   if (cp) {
     const jump = $('phJump');
-    if (jump) combo(jump, (c) => { location.href = '../' + N[c][1] + '/'; });
+    if (jump) combo(jump, (c) => { location.href = N[c][1] ? '../' + N[c][1] + '/' : '../#c=' + c; });
     getJ(cp.dataset.cc.toLowerCase() + '.json').then(country).catch(() => { $('phNext').textContent = '–'; });
   }
   function country(d) {
@@ -277,7 +277,7 @@
     }).join('') + '</table></div>';
     list.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
     $('phList2').innerHTML = list.length ? `<div class="tablewrap"><table><tr><th>${T.date}</th><th>${T.country}</th><th>${T.hol}</th></tr>` +
-      list.map((r) => `<tr><td>${fD(pd(r[0]))}</td><td><span class="dot" style="background:${color(r[1])}"></span><a href="${N[r[1]][1]}/">${esc(N[r[1]][0])}</a></td><td>${esc(r[2])}</td></tr>`).join('') + '</table></div>' : `<div class="msg">${T.free}</div>`;
+      list.map((r) => `<tr><td>${fD(pd(r[0]))}</td><td><span class="dot" style="background:${color(r[1])}"></span><a href="${N[r[1]][1] ? N[r[1]][1] + '/' : '#c=' + r[1]}">${esc(N[r[1]][0])}</a></td><td>${esc(r[2])}</td></tr>`).join('') + '</table></div>' : `<div class="msg">${T.free}</div>`;
   }
   // month grids covering the window; each day shows one coloured bar per country on holiday
   function calView(days, inWin) {
@@ -316,8 +316,10 @@
         const o = offC(c, d); if (!o) work++;
         cells += `<i style="width:${cw}%${o && o.h ? `;background:${color(c)}` : ''}" class="${o ? (o.h ? 'ho' : 'we') : ''}" data-k="${ymd(d)}"></i>`;
       });
-      h += `<div class="ph-row"><a class="ph-cn" href="${N[c][1]}/"><span class="dot" style="background:${color(c)}"></span>${esc(N[c][0])}</a><span class="ph-cells">${cells}</span><span class="ph-wd">${T.of(work, nd)}</span></div>`;
+      h += `<div class="ph-row"><a class="ph-cn" href="${N[c][1] ? N[c][1] + '/' : '#c=' + c}"><span class="dot" style="background:${color(c)}"></span>${esc(N[c][0])}</a><span class="ph-cells">${cells}</span><span class="ph-wd">${T.of(work, nd)}</span></div>`;
     });
     return h + '</div>';
   }
+  // links to a route, country or port on this same page only change the hash, so read it again (2027-01-02)
+  window.addEventListener('hashchange', () => { if (/(^|&)c=/.test(location.hash.slice(1))) location.reload(); });
 })();
