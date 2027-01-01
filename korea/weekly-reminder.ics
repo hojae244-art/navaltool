@@ -5,15 +5,15 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:korea-this-week-friday-20270108@navaltool.com
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART:20270108T090000
 DTEND:20270108T091500
 RRULE:FREQ=WEEKLY;BYDAY=FR;COUNT=8
 SUMMARY:Korea this week: what's on this weekend
-URL:https://navaltool.com/korea/?src=ics
+URL:https://hojae244-art.github.io/Korea/?src=ics
 DESCRIPTION:Festivals\, lights\, markets and shows for the weekend ahe
- ad: https://navaltool.com/korea/?src=ics\n\nEight Fridays\, then it st
- ops. Delete the event any time to stop sooner.
+ ad: https://hojae244-art.github.io/Korea/?src=ics\n\nEight Fridays\, t
+ hen it stops. Delete the event any time to stop sooner.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
