@@ -798,13 +798,24 @@ def is_noindex(path, lang):
         if parts[0] == "ports": return parts[1] not in INDEX_PORTS
         if parts[0] == "sea-distance": return not (parts[1].startswith(INDEX_ROUTE_FROM) or parts[1] in INDEX_ROUTES)
     return False
+def route_built(r, lang): return not is_noindex(f"sea-distance/{r['s']}/index.html", lang)
+def hol_built(slug, lang): return not is_noindex(f"port-holidays/{slug}/index.html", lang)
+# 2027-01-02 (second AdSense "low value content" review): hiding those pages from search was not enough, because a reviewer
+# still met them through the directory lists. They are no longer built at all; links that pointed to them now open the
+# tool itself with that country, port or route filled in (see fix_dropped_links below).
+DROPPED = set()
 def page(path, title, desc, body, lang="en"):
     """path is the English path; Korean pages live under ko/."""
     out = path if lang == "en" else "ko/" + path
+    if is_noindex(path, lang):
+        DROPPED.add(out)
+        return
     depth = out.count("/")
     p = "../" * depth
     home = p if lang == "en" else p + "ko/"
     other = ("ko/" + path) if lang == "en" else path
+    if is_noindex(path, "ko" if lang == "en" else "en"):  # no page in the other language: the switch opens that section's main page
+        other = ("ko/" if lang == "en" else "") + path.split("/")[0] + "/index.html"
     t = T[lang]
     sect = path.replace("index.html", "")
     nav = nav_html(lang, home, sect)
@@ -829,7 +840,10 @@ def page(path, title, desc, body, lang="en"):
     if '{{GLOSSARY}}' in body:
         body = body.replace('{{GLOSSARY}}', glossary_block(lang))
     if '{{ROUTESJSON}}' in body:
-        body = body.replace('{{ROUTESJSON}}', _json.dumps({f'{r["a"]}-{r["b"]}': r["s"] for r in ROUTES}, separators=(',', ':')))
+        body = body.replace('{{ROUTESJSON}}', _json.dumps({f'{r["a"]}-{r["b"]}': r["s"] for r in ROUTES if route_built(r, lang)}, separators=(',', ':')))
+    if 'assets/js/port-week.js"' in body:
+        pp = [x["s"] for x in PORTS_L if not is_noindex(f"ports/{x['s']}/index.html", "en")]
+        body = body.replace('<script src="{{P}}assets/js/port-week.js"', '<script>window.NT_PORTPAGES=' + _json.dumps(pp) + '</script><script src="{{P}}assets/js/port-week.js"', 1)
     if '{{HOLOPTS}}' in body:
         body = body.replace('{{HOLOPTS}}', hol_opts(lang))
     body = body.replace('{{HOLLIB}}', HOL_CHECKED)
@@ -1022,7 +1036,7 @@ def wk_text(wk, lang):
     names = [WDF[lang][d] for d in order]
     return (" and ".join(names) if lang == "en" else "·".join(names)) if names else ("none" if lang == "en" else "없음")
 def hol_names_js(lang):
-    return "<script>window.PHN=" + _json.dumps({c: [hname(c, lang), HOLC[c]["slug"], HOLC[c]["weekend"]] for c in HOLC}, ensure_ascii=False) + "</script>"
+    return "<script>window.PHN=" + _json.dumps({c: [hname(c, lang), HOLC[c]["slug"] if hol_built(HOLC[c]["slug"], lang) else "", HOLC[c]["weekend"]] for c in HOLC}, ensure_ascii=False) + "</script>"
 def hol_dir(lang):
     pre = "{{P}}" + ("" if lang == "en" else "ko/")
     ph = "Filter countries…" if lang == "en" else "나라 찾기…"
@@ -1033,7 +1047,7 @@ def hol_dir(lang):
     return out + '</div>'
 for _l in ("en", "ko"):  # names for the smart search (fetched by port-holidays.js)
     (ROOT / "assets" / "holidays" / f"names-{_l}.json").write_text(_json.dumps(
-        {c: [hname(c, _l), HOLC[c]["slug"], HOLC[c]["weekend"], hname(c, "ko" if _l == "en" else "en")] for c in HOLC}, ensure_ascii=False, separators=(",", ":")))
+        {c: [hname(c, _l), HOLC[c]["slug"] if hol_built(HOLC[c]["slug"], _l) else "", HOLC[c]["weekend"], hname(c, "ko" if _l == "en" else "en")] for c in HOLC}, ensure_ascii=False, separators=(",", ":")))
 def hol_opts(lang):
     return "".join(f'<option value="{c}">{hname(c, lang)}</option>' for c in hol_sorted(lang))
 def hol_page(cc, lang):
@@ -1118,8 +1132,8 @@ def resume_block(lang):
             f'<p class="hint">{"Saved on this device only. No sign-up." if en else "이 기기에만 저장돼요. 가입 필요 없어요."}</p></section>')
 def quick_dist(lang):
     en = lang == "en"
-    sl = {f'{r["a"]}-{r["b"]}': r["s"] for r in ROUTES}
-    sl.update({f'{r["b"]}-{r["a"]}': r["s"] for r in ROUTES if f'{r["b"]}-{r["a"]}' not in sl})
+    sl = {f'{r["a"]}-{r["b"]}': r["s"] for r in ROUTES if route_built(r, lang)}
+    sl.update({f'{r["b"]}-{r["a"]}': r["s"] for r in ROUTES if route_built(r, lang) and f'{r["b"]}-{r["a"]}' not in sl})
     pop = [("SHA", "RTM"), ("PUS", "LAX"), ("SIN", "RTM"), ("PUS", "SHA")]
     PN = {"SHA": ("Shanghai", "상하이"), "RTM": ("Rotterdam", "로테르담"), "PUS": ("Busan", "부산"), "LAX": ("Los Angeles", "로스앤젤레스"), "SIN": ("Singapore", "싱가포르")}
     L = 0 if en else 1
@@ -1513,10 +1527,53 @@ KO = [
 for path, t, d, src in KO:
     page(path, t, d, load(src), "ko")
 
+# Links that still point to a dropped page (directory lists, related routes, port and holiday cross-links, hand-written
+# pages) go to the tool instead, with the country, port or route filled in.
+_ROUTE_S = {r["s"]: r for r in ROUTES}; _HOL_S = {HOLC[c]["slug"]: c for c in HOLC}; _PORT_S = {x["s"]: x["k"] for x in PORTS_L}
+_HREF = re.compile(r'href="(?:https://navaltool\.com/)?([^"#?]*)"')
+_DROP_RE = re.compile(r'^(ko/)?(ports|port-holidays|sea-distance)/([a-z0-9-]+)/(?:index\.html)?$')
+def _fallback(target):
+    m = _DROP_RE.match(target)
+    if not m or (m.group(1) or "") + f"{m.group(2)}/{m.group(3)}/index.html" not in DROPPED: return None
+    ko, sec, slug = m.group(1) or "", m.group(2), m.group(3)
+    if sec == "sea-distance" and slug in _ROUTE_S: return f'{ko}sea-distance/#from={_ROUTE_S[slug]["a"]}&amp;to={_ROUTE_S[slug]["b"]}'
+    if sec == "port-holidays" and slug in _HOL_S: return f"{ko}port-holidays/#c={_HOL_S[slug]}"
+    if sec == "ports" and slug in _PORT_S: return f"{ko}port-week/#p={_PORT_S[slug]}"
+    return f"{ko}{sec}/"
+def fix_dropped_links(out, html):
+    base = _posix.dirname(out)
+    def sub(m):
+        h = m.group(1)
+        if m.group(0).startswith('href="https://navaltool.com/'): t = h
+        elif h.startswith(("http:", "https:", "mailto:", "tel:", "javascript:", "data:")) or h == "": return m.group(0)
+        elif h.startswith("/"): t = h[1:]
+        else: t = _posix.normpath(_posix.join(base, h)) + ("/" if h.endswith("/") else "")
+        fb = _fallback(t if t.endswith("/") or t.endswith(".html") else t + "/")
+        if fb is None: return m.group(0)
+        return 'href="' + "../" * out.count("/") + fb + '"'
+    return _HREF.sub(sub, html)
+import posixpath as _posix
+for path in list(PAGES):
+    PAGES[path] = fix_dropped_links(path, PAGES[path])
+
 for path, html in PAGES.items():
     f = ROOT / path
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(html)
+
+# Remove the files of dropped pages (the build used to leave them in place), then fix links in hand-written pages.
+for out in sorted(DROPPED):
+    f = ROOT / out
+    if f.exists():
+        f.unlink()
+        try: f.parent.rmdir()
+        except OSError: pass
+for f in sorted(ROOT.rglob("*.html")):
+    rel = f.relative_to(ROOT).as_posix()
+    if rel in PAGES or rel.split("/")[0].startswith(("_", ".")) or "node_modules" in rel: continue
+    txt = f.read_text(errors="ignore")
+    new = fix_dropped_links(rel, txt)
+    if new != txt: f.write_text(new)
 
 # Old addresses that moved: tiny redirect pages so search engines and old links land on the new page (not in the sitemap)
 MOVED = {"seoul/index.html": "korea/", "seoul/booking-guide.html": "korea/booking-guide.html", "seoul/pharmacies.html": "korea/pharmacies.html",

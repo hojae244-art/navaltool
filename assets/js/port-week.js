@@ -39,7 +39,9 @@
   const flag = (cc) => String.fromCodePoint(...[...cc].map((c) => 127397 + c.charCodeAt(0)));
   const pname = (k) => (ko ? PORTS[k].ko : PORTS[k].en);
   // same slug rule as _build/make-ports.js -> /ports/<slug>/
-  const plink = (k) => `<a href="${P}${ko ? 'ko/' : ''}ports/${PORTS[k].en.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}/">${esc(pname(k))}</a>`;
+  // only some ports have their own page (window.NT_PORTPAGES, English only since 2027-01-02); the rest show as plain names
+  const pslug = (k) => PORTS[k].en.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const plink = (k) => (!ko && (window.NT_PORTPAGES || []).includes(pslug(k)) ? `<a href="${P}ports/${pslug(k)}/">${esc(pname(k))}</a>` : esc(pname(k)));
   const today = new Date(); today.setHours(0, 0, 0, 0);
 
   /* ---------- state ---------- */
@@ -174,7 +176,7 @@
     box.innerHTML = `<h3>${flag(cc)} ${esc(N[cc][0])} · ${fD(d, { weekday: 'long', month: 'long', day: 'numeric' })}</h3>` +
       `<p><span class="ph-tag ${ho ? 'ho' : we ? 'we' : 'ok'}">${ho ? T.hol : we ? T.we : T.wk}</span> ${ho ? esc(ho) : ''}</p>` +
       `<p class="small">${T.affects}: ${ports.map(plink).join(', ')}</p>` +
-      `<div class="ph-act"><a class="btn ghost" href="${P}${ko ? 'ko/' : ''}port-holidays/${N[cc][1]}/">${T.cal}</a><a class="btn ghost" href="${P}${ko ? 'ko/' : ''}laytime-calculator/?hc=${cc}">${T.lay}</a></div>` +
+      `<div class="ph-act"><a class="btn ghost" href="${P}${ko ? 'ko/' : ''}port-holidays/${N[cc][1] ? N[cc][1] + '/' : '#c=' + cc}">${T.cal}</a><a class="btn ghost" href="${P}${ko ? 'ko/' : ''}laytime-calculator/?hc=${cc}">${T.lay}</a></div>` +
       (off.length ? `<p class="small"><b>${T.closedOn}:</b> ${off.map((c) => `${flag(c)} ${esc(N[c][0])} (${esc(H[c][k])})`).join(', ')}</p>` : '') +
       (wk.length ? `<p class="small"><b>${T.weOnly}:</b> ${wk.map((c) => `${flag(c)} ${esc(N[c][0])}`).join(', ')}</p>` : '');
   }
@@ -328,4 +330,6 @@
     if (navigator.clipboard) navigator.clipboard.writeText(u.toString()).then(done, done); else done();
   });
   render();
+  // links to a route, country or port on this same page only change the hash, so read it again (2027-01-02)
+  window.addEventListener('hashchange', () => { if (/(^|&)p=/.test(location.hash.slice(1))) location.reload(); });
 })();
