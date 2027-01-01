@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 10:21 KST",
+ "updated": "2027-01-01 11:38 KST",
  "errors": [],
  "samples": {
   "ferry": [
@@ -44,6 +44,46 @@
     "vsl_no": "CMR184403"
    },
    {
+    "psnshp_cd": "L05",
+    "psnshp_nm": "그랜드페리",
+    "rlvt_ymd": "20270101",
+    "sail_tm": "1000",
+    "lcns_seawy_cd": "L10",
+    "lcns_seawy_nm": "가오치-사량",
+    "nvg_seawy_cd": "01",
+    "nvg_seawy_nm": "도산사량",
+    "nvg_drc_cd": "2",
+    "nvg_drc_nm": "역방향",
+    "nvg_stts_cd": "5",
+    "nvg_stts_nm": "입항중",
+    "nvg_stts_chg_dt": "2027-01-01T10:38:42",
+    "portcl_cd": "L002",
+    "portcl_nm": "가오치",
+    "emkt_nope": null,
+    "lvsp_nope": null,
+    "vsl_no": "CMR184403"
+   },
+   {
+    "psnshp_cd": "L05",
+    "psnshp_nm": "그랜드페리",
+    "rlvt_ymd": "20270101",
+    "sail_tm": "1000",
+    "lcns_seawy_cd": "L10",
+    "lcns_seawy_nm": "가오치-사량",
+    "nvg_seawy_cd": "01",
+    "nvg_seawy_nm": "도산사량",
+    "nvg_drc_cd": "2",
+    "nvg_drc_nm": "역방향",
+    "nvg_stts_cd": "3",
+    "nvg_stts_nm": "완료",
+    "nvg_stts_chg_dt": "2027-01-01T10:41:05",
+    "portcl_cd": "L002",
+    "portcl_nm": "가오치",
+    "emkt_nope": null,
+    "lvsp_nope": 97,
+    "vsl_no": "CMR184403"
+   },
+   {
     "psnshp_cd": "L73",
     "psnshp_nm": "한산농협카페리3호",
     "rlvt_ymd": "20270101",
@@ -62,46 +102,6 @@
     "emkt_nope": 26,
     "lvsp_nope": null,
     "vsl_no": "CMR174401"
-   },
-   {
-    "psnshp_cd": "L73",
-    "psnshp_nm": "한산농협카페리3호",
-    "rlvt_ymd": "20270101",
-    "sail_tm": "1000",
-    "lcns_seawy_cd": "L06",
-    "lcns_seawy_nm": "통영-한산",
-    "nvg_seawy_cd": "03",
-    "nvg_seawy_nm": "통제-통(순)",
-    "nvg_drc_cd": "1",
-    "nvg_drc_nm": "정방향",
-    "nvg_stts_cd": "2",
-    "nvg_stts_nm": "운항중",
-    "nvg_stts_chg_dt": "2027-01-01T10:05:31",
-    "portcl_cd": "",
-    "portcl_nm": null,
-    "emkt_nope": null,
-    "lvsp_nope": null,
-    "vsl_no": "CMR174401"
-   },
-   {
-    "psnshp_cd": "L83",
-    "psnshp_nm": "욕지영동크리스탈호",
-    "rlvt_ymd": "20270101",
-    "sail_tm": "1000",
-    "lcns_seawy_cd": "L15",
-    "lcns_seawy_nm": "당포-욕지",
-    "nvg_seawy_cd": "01",
-    "nvg_seawy_nm": "당욕(편)",
-    "nvg_drc_cd": "1",
-    "nvg_drc_nm": "정방향",
-    "nvg_stts_cd": "4",
-    "nvg_stts_nm": "출항중",
-    "nvg_stts_chg_dt": "2027-01-01T10:04:37",
-    "portcl_cd": "L078",
-    "portcl_nm": "당포",
-    "emkt_nope": 167,
-    "lvsp_nope": null,
-    "vsl_no": "CMR254402"
    }
   ],
   "ferry_status_names": [
@@ -115,21 +115,21 @@
   "wave": [
    {
     "baseDate": "20270101",
-    "baseTime": "0800",
+    "baseTime": "1100",
     "category": "WAV",
     "fcstDate": "20270101",
-    "fcstTime": "0900",
-    "fcstValue": "4",
+    "fcstTime": "1200",
+    "fcstValue": "4.5",
     "nx": 114,
     "ny": 114
    },
    {
     "baseDate": "20270101",
-    "baseTime": "0800",
+    "baseTime": "1100",
     "category": "WAV",
     "fcstDate": "20270101",
-    "fcstTime": "1000",
-    "fcstValue": "4",
+    "fcstTime": "1300",
+    "fcstValue": "4.5",
     "nx": 114,
     "ny": 114
    }
