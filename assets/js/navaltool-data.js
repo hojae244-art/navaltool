@@ -1,11 +1,11 @@
 /* NavalTool shared data. Update this file when regulations or reference prices change,
    then bump asOf. Pages read defaults from here. */
 const NAVALTOOL_DATA = {
-  asOf: '2026-12',
+  asOf: '2027-01',
   // Reference bunker prices, USD/t (rough global port average; users can overwrite on the page)
-  prices: { vlsfo: 580, mgo: 780, hsfo: 470, urea: 350 },
+  prices: { vlsfo: 790, mgo: 1180, hsfo: 620, urea: 350 },
   // EU ETS: allowance price (EUR/t CO2e), EUR->USD, share of emissions surrendered for the year
-  ets: { euaEur: 75, eurUsd: 1.08, phaseIn: { 2024: 0.4, 2025: 0.7, 2026: 1.0 } },
+  ets: { euaEur: 87, eurUsd: 1.06, phaseIn: { 2024: 0.4, 2025: 0.7, 2026: 1.0 } },
   // EU/EEA ports in the port list (for EU ETS). Non-EU transshipment hubs (Tanger Med, East Port Said)
   // do not count as a port of call under the ETS rules, so they are not listed.
   euPorts: ['RTM', 'ANR', 'HAM', 'BRV', 'LEH', 'DUB', 'GDN', 'GOT', 'OSL', 'ZEE', 'AMS', 'KLA', 'RIG', 'HEL', 'BIL', 'LIS',
@@ -23,7 +23,8 @@ const NAVALTOOL_DATA = {
   },
   sources: {
     regulations: 'MARPOL Annex VI Reg. 13 & 14; MEPC.392(82); MEPC.407(84)',
-    prices: 'Indicative averages of published Singapore, Rotterdam and Fujairah bunker prices',
+    prices: 'Ship & Bunker Global 20 Ports average, 30 Dec 2026, rounded to 10 USD/t (urea: indicative, not re-checked)',
+    ets: 'EUA Dec-2027 futures, 23 Dec 2026 (published closes 86.6 to 89.5 EUR/t); ECB reference rate, 31 Dec 2026',
   },
   // Regulation dates. sox = date the 0.10% S limit applies; noxEff = Tier III area effective date;
   // noxKeel = ships with keel laid (or three-date criteria) on/after this date must meet Tier III.
