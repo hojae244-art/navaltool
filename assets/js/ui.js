@@ -359,15 +359,6 @@ document.querySelectorAll('.pagehead .lead').forEach(function (l) {
   var card = function (href, icon, name, sub, hot) { return '<a href="' + href + '"' + (hot ? ' class="hot"' : '') + '><span class="ri">' + icon + '</span><span class="rt"><b>' + esc(name) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</span><span class="rg">→</span></a>'; };
   var add = function () { items.push(card.apply(null, arguments)); };
   var ago = function (t) { var d = Math.round((Date.now() - t) / 864e5); return d < 1 ? (ko ? '오늘' : 'today') : d === 1 ? (ko ? '어제' : 'yesterday') : (ko ? d + '일 전' : d + ' days ago'); };
-  // Korea this week first: "N new events since your last visit" is the best reason to come back
-  var kwLast = null; try { kwLast = JSON.parse(get('nt_kw_last') || 'null'); } catch (e) {}
-  var sv = []; try { sv = JSON.parse(get('nt_kw_saved') || '[]'); } catch (e) {}
-  var kwSlot = kwLast || sv.length ? items.push('') - 1 : -1;
-  var trip = null; try { trip = JSON.parse(get('nt_kw_trip') || 'null'); } catch (e) {}
-  if (trip && /^\d{4}-\d\d-\d\d$/.test(trip.b || '') && new Date(trip.b + 'T23:59') >= new Date()) {
-    var fd = function (x) { var d = new Date(x + 'T12:00'); return d.toLocaleDateString(ko ? 'ko-KR' : 'en-GB', { day: 'numeric', month: 'short' }); };
-    add('/korea/trip-planner.html', '🗓', ko ? '내 한국 여행' : 'My Korea trip', fd(trip.a) + ' – ' + fd(trip.b));
-  }
   var route = get('nt_last_route');
   list.forEach(function (slug) {
     if (!names[slug]) return;
@@ -383,19 +374,8 @@ document.querySelectorAll('.pagehead .lead').forEach(function (l) {
   });
   var lp = null; try { lp = JSON.parse(get('nt_last_port') || 'null'); } catch (e) {}
   if (lp && /^[a-z0-9-]+$/.test(lp.s || '')) add('ports/' + lp.s + '/', '⚓', ko ? lp.ko + '항' : 'Port of ' + lp.en, ko ? '마지막으로 본 항구' : 'last port viewed');
-  var kwItem = function (n) {
-    var hot = n > 0, sub = hot ? (ko ? '지난 방문 뒤 새 행사 ' + n + '개' : n + ' new since your last visit') : sv.length ? (ko ? sv.length + '개 찜함' : sv.length + ' saved') : (ko ? '이번 주 행사 지도' : "this week's events map");
-    items[kwSlot] = card('/korea/' + (hot ? '?src=resume_new' : ''), hot ? '🆕' : '🇰🇷', 'Korea this week', sub, hot);
-  };
   var draw = function () { var h = items.filter(Boolean).slice(0, 5).join(''); if (!h) return; box.querySelector('.resume-row').innerHTML = h; box.hidden = false; };
-  if (kwSlot >= 0) {
-    kwItem(0); draw();
-    // tiny daily file: how many events were first seen on each date
-    if (kwLast) fetch('/korea/data/digest.json').then(function (r) { return r.json(); }).then(function (d) {
-      var n = 0; for (var k in d.fs || {}) if (k > kwLast) n += d.fs[k];
-      if (n) { kwItem(n); draw(); }
-    }).catch(function () {});
-  } else draw();
+  draw();
 })();
 
 /* Was this useful? vote: one tap, stored on this device, sent to GA as an event (no text, no personal data). */

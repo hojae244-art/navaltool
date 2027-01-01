@@ -434,8 +434,6 @@ def nav_html(lang, home, sect):
         name, _, allt = e if en else k
         on = LANE_OF.get(sect) == key
         links = "".join(f'<a href="{home}{p}"{" aria-current=\"page\"" if p == sect else ""}>{tname(p, lang)}</a>' for p in [x[0] for x in top] + rest)
-        if key == "fun":
-            links += f'<a href="/korea/">{"Korea this week" if en else "Korea this week (영어)"}</a>'
         out += (f'<div class="dd{" on" if on else ""}"><button type="button" class="ddb" aria-expanded="false">{name}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
                 f'<div class="ddm">{links}<a class="ddall" href="{home}tools/#lane-{key}">{allt} →</a></div></div>')
     extra = [("guides/", "Guides" if en else "가이드"), ("excel/", "Excel" if en else "엑셀")]  # the Korean build log left the top menu on 2026-12-21 (footer link only)
@@ -456,11 +454,9 @@ def lane_cards(lang):
                     + (f'<span class="ln">{note}</span>' if note else "") + '</a>')
         rows = "".join(row(p, ne if en else nk) for p, ne, nk in top)
         more = "".join(row(p) for p in rest)
-        if key == "fun":
-            more += f'<a href="/korea/"><span class="ticon">{ICONS["globe"]}</span><b>Korea this week{"" if en else " (영어)"}</b></a>'
         out += (f'<section class="lane" id="lane-{key}"><img src="{{{{P}}}}{img.format(lang=lang)}" alt="" loading="lazy" width="640" height="300">'
                 f'<div class="lane-b"><span class="lane-k">{kick}</span><h3>{name}</h3><div class="lane-l">{rows}</div>'
-                f'<details class="lane-more"><summary>{"More" if en else "더 보기"} ({len(rest) + (1 if key == "fun" else 0)})</summary><div class="lane-l">{more}</div></details>'
+                f'<details class="lane-more"><summary>{"More" if en else "더 보기"} ({len(rest)})</summary><div class="lane-l">{more}</div></details>'
                 f'</div></section>')
     return out + '</div>'
 
@@ -933,7 +929,7 @@ gtag('js',new Date());gtag('config','{GA_ID}');
 <div class="fgrid">
 <div><a class="logo" href="{home or "./"}" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.05rem">{LOGO.replace('<svg ', '<svg width="26" height="26" ')}<span>NavalTool</span></a><p>{t["blurb"]}</p><p class="small">{note}</p>{kofi_btn(lang, "footer")}</div>
 {footlanes}
-<div><h4>{t["site"]}</h4><a href="{home}about.html">{a}</a><a href="{home}privacy.html">{pr}</a><a href="{home}contact.html">{c}</a><a href="#" class="cookie-link">{t["cookies"]}</a><a href="/korea/">Korea this week</a><a href="/ko/log/">{"Build log (in Korean)" if lang == "en" else "제작 기록"}</a></div>
+<div><h4>{t["site"]}</h4><a href="{home}about.html">{a}</a><a href="{home}privacy.html">{pr}</a><a href="{home}contact.html">{c}</a><a href="#" class="cookie-link">{t["cookies"]}</a></div>
 </div>
 <div class="copy"><span>&copy; 2026 NavalTool. All rights reserved.</span><span>{t["data"]} {AS_OF}</span></div>
 </div></footer>
@@ -1540,6 +1536,17 @@ def _fallback(target):
     if sec == "port-holidays" and slug in _HOL_S: return f"{ko}port-holidays/#c={_HOL_S[slug]}"
     if sec == "ports" and slug in _PORT_S: return f"{ko}port-week/#p={_PORT_S[slug]}"
     return f"{ko}{sec}/"
+# 2027-01-02: Korea this week (travel pages) moved off this marine tool site to its own address. Its data
+# (korea/data/, korea/img/stay/, feed) stays here because the refresh jobs run in this repo and the island
+# ferry and Korean port tools read it. Menu and footer links to it and to the Korean build log are taken out;
+# any other link to a Korea page goes to the new address.
+KOREA_NEW = "https://hojae244-art.github.io/korea/"
+_KOREA_NAV_RE = re.compile(r'<a href="/(?:korea|ko/log)/">(?:Korea this week(?: \(영어\))?|Build log \(in Korean\)|제작 기록)</a>')
+_KOREA_LINK_RE = re.compile(r'href="(?:https://navaltool\.com)?(?:/|(?:\.\./)*)korea/((?!data/|img/|feed\.xml|weekly-reminder)[^"]*)"')
+def fix_korea_links(html):
+    html = _KOREA_NAV_RE.sub("", html)
+    return _KOREA_LINK_RE.sub(lambda m: f'href="{KOREA_NEW}{m.group(1)}"', html)
+
 def fix_dropped_links(out, html):
     base = _posix.dirname(out)
     def sub(m):
@@ -1554,7 +1561,7 @@ def fix_dropped_links(out, html):
     return _HREF.sub(sub, html)
 import posixpath as _posix
 for path in list(PAGES):
-    PAGES[path] = fix_dropped_links(path, PAGES[path])
+    PAGES[path] = fix_korea_links(fix_dropped_links(path, PAGES[path]))
 
 for path, html in PAGES.items():
     f = ROOT / path
@@ -1572,23 +1579,11 @@ for f in sorted(ROOT.rglob("*.html")):
     rel = f.relative_to(ROOT).as_posix()
     if rel in PAGES or rel.split("/")[0].startswith(("_", ".")) or "node_modules" in rel: continue
     txt = f.read_text(errors="ignore")
-    new = fix_dropped_links(rel, txt)
+    new = fix_korea_links(fix_dropped_links(rel, txt))
     if new != txt: f.write_text(new)
 
-# Old addresses that moved: tiny redirect pages so search engines and old links land on the new page (not in the sitemap)
-MOVED = {"seoul/index.html": "korea/", "seoul/booking-guide.html": "korea/booking-guide.html", "seoul/pharmacies.html": "korea/pharmacies.html",
-         "seoul/phrases.html": "korea/phrases.html", "seoul/scams-guide.html": "korea/scams-guide.html", "seoul/transport-guide.html": "korea/transport-guide.html"}
-for old, new in MOVED.items():
-    u = f"https://{SITE}/{new}"
-    f = ROOT / old; f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex, follow"><link rel="canonical" href="{u}">'
-                 f'<meta http-equiv="refresh" content="0; url={u}"><script>location.replace("{u}"+location.hash)</script></head>'
-                 f'<body><p>This page moved to <a href="{u}">{u}</a>.</p></body></html>\n')
-
 urls = ["https://%s/%s" % (SITE, p[:-10] if p.endswith("index.html") else p) for p in PAGES if p not in NOINDEX]
-# Korea this week (/korea/) is hand-written static HTML, not generated here
-urls += ["https://%s/korea/%s" % (SITE, f.name.replace("index.html", "")) for f in sorted((ROOT / "korea").glob("*.html"))
-         if 'name="robots" content="noindex' not in f.read_text()]
+# Korea this week moved to its own site on 2027-01-02 (KOREA_NEW); only its data files stay under /korea/data/
 # One Stroke River (/game/ink-river/) is a hand-written single-file game
 urls += ["https://%s/game/ink-river/" % SITE]
 # The Korean build log (/ko/log/) is hand-written static HTML; it is off-topic for a marine tool site, so since

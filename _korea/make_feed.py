@@ -19,7 +19,7 @@ EVENTS = ROOT / "korea/data/events.json"
 FEED = ROOT / "korea/feed.xml"
 DIGEST = ROOT / "korea/data/digest.json"
 ICS = ROOT / "korea/weekly-reminder.ics"
-SITE = "https://navaltool.com/korea/"
+SITE = "https://hojae244-art.github.io/korea/"  # pages moved there 2027-01-02; the feed stays here with the data
 KST = dt.timezone(dt.timedelta(hours=9))
 KEEP = 8
 
