@@ -1,120 +1,120 @@
 {
- "date": "2026-12-12",
+ "date": "2027-01-02",
  "items": [
   {
-   "term": "배당",
-   "traffic": "5000+",
-   "news": [
-    {
-     "title": "대주주 12만원 받을 때 일반주주는 91만원… 소액주주 우대하는 차등배당 기업들",
-     "url": "https://www.hankyung.com/article/202612101920i",
-     "source": "한국경제"
-    },
-    {
-     "title": "“매년 배당금 2배 올려준다…코스피 폭락 질렸다면 이게 딱”",
-     "url": "https://www.joongang.co.kr/article/25485485",
-     "source": "중앙일보"
-    },
-    {
-     "title": "상장사 배당 방식 다변화…감액배당·차등배당·현물배당 확대",
-     "url": "https://isplus.com/article/view/isp202612110117",
-     "source": "일간스포츠"
-    }
-   ],
-   "why": "Listed companies in Korea are diversifying and expanding dividends, including special payouts favoring minority retail investors.",
-   "title_en": "Stock Dividends"
-  },
-  {
-   "term": "황희찬",
-   "traffic": "1000+",
-   "news": [
-    {
-     "title": "[분데스·리뷰] ‘쾅!’ 황희찬 ‘무려 281일’ 걸렸다···득점포 가동→쐐기골 작렬 샬케 04, 함부르크에 3...",
-     "url": "https://sports.khan.co.kr/article/202612120648003",
-     "source": "스포츠경향"
-    },
-    {
-     "title": "‘데뷔골’ 터트리고도 세리머니 자제하는 품격 보였다… 韓 국가대표 황희찬, 친정팀 함부르크 상대 분데스리가 첫 골 작렬→ 팀은 3-1 승리",
-     "url": "https://www.besteleven.com/news/articleView.html?idxno=314832",
-     "source": "www.besteleven.com"
-    },
-    {
-     "title": "샬케 04·프로시노네, 원정서 나란히 승리…경기 결과 종합",
-     "url": "https://news.jkn.co.kr/post/1159796",
-     "source": "재경일보"
-    }
-   ],
-   "why": "South Korean footballer Hwang Hee-chan scored his first Bundesliga goal for Schalke 04 against his former team Hamburg.",
-   "title_en": "Hwang Hee-chan"
-  },
-  {
-   "term": "휘발유",
+   "term": "의료",
    "traffic": "200+",
    "news": [
     {
-     "title": "석유 최고가격 리터당 60원 인하…휘발유 1724원·경유 1713원",
-     "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977826",
-     "source": "대한민국 정책브리핑"
+     "title": "새해 꼭 알아야 할 보건의료 제도…달라지는 혜택과 규제",
+     "url": "https://www.dailypharm.com/user/news/346295",
+     "source": "데일리팜"
     },
     {
-     "title": "주유소 기름값 30주째 하락…서울 4주 연속 평균 1천800원대",
-     "url": "https://www.yna.co.kr/view/AKR20261211105800003",
-     "source": "연합뉴스"
+     "title": "2027년 달라지는 보건의료 정책…‘필수의료 강화와 의료비 부담 완화’",
+     "url": "http://www.kmedinfo.co.kr/news/articleView.html?idxno=99850",
+     "source": "e-의료정보"
     },
     {
-     "title": "국제유가 하락에 최고가격제 출구전략 고심…\"단계적 완화 검토\"",
-     "url": "https://www.mt.co.kr/economy/2026/12/11/2026121116350459506",
-     "source": "머니투데이"
+     "title": "“9000원→2만7000원”…매일 물리치료 받다간 진료비 폭탄",
+     "url": "https://www.edaily.co.kr/News/Read?newsId=02210726645684096&mediaCodeNo=257",
+     "source": "이데일리"
     }
    ],
-   "why": "Gasoline prices in Korea are trending downward as authorities cut price caps amid falling global crude oil costs.",
-   "title_en": "Gasoline Prices"
+   "why": "People are checking new healthcare regulations and medical benefit changes taking effect in the new year.",
+   "title_en": "Healthcare Policies"
   },
   {
-   "term": "겨울",
-   "traffic": "500+",
+   "term": "한국대학신문",
+   "traffic": "100+",
    "news": [
     {
-     "title": "쑥떡에 흑임자까지…이색 붕어빵 인기",
-     "url": "https://ichannela.com/news/detail/000000564158.do",
-     "source": "채널A"
+     "title": "김용현 아주대 교수, 한국불어불문학회 회장 취임",
+     "url": "https://news.unn.net/news/articleView.html?idxno=603762",
+     "source": "한국대학신문"
     },
     {
-     "title": "[쇼츠뉴스] 붕어빵 한 마리가 4200원이라고요?",
-     "url": "https://www.bigtanews.co.kr/article/view/big202612100020",
-     "source": "빅터뉴스"
+     "title": "아주대 김용현 교수, 한국불어불문학회 제62대 회장 취임…임기 1년",
+     "url": "https://www.etnews.com/20270102000015",
+     "source": "전자신문"
     },
     {
-     "title": "팥붕·슈붕 다음은 ‘피자붕’?…따라가기 힘든 요즘 붕어빵의 세계 [유희태 기자의 ‘있었다’]",
-     "url": "https://www.segye.com/newsView/20261209514149",
-     "source": "세계일보"
+     "title": "해안연구소, 2028학년도 수능 선택과목 폐지… 개편 체제 반영한 진단용 모의고사 출시",
+     "url": "https://edu.donga.com/news/articleView.html?idxno=114684",
+     "source": "E동아"
     }
    ],
-   "why": "Koreans are buzzing about creative winter bungeoppang fillings ranging from mugwort and black sesame to pizza.",
-   "title_en": "Winter Street Food"
+   "why": "",
+   "title_en": "Korea University Newspaper"
   },
   {
-   "term": "lpba 당구",
-   "traffic": "200+",
+   "term": "오천읍",
+   "traffic": "100+",
    "news": [
     {
-     "title": "“이게 얼마만인가?” 김진아, 이미래 물리치고 LPBA 데뷔 4년6개월 만에 첫 결승行…박정현과 우승 격돌[하림LPBA]",
-     "url": "https://mkbn.mk.co.kr/news/sports/12232157",
-     "source": "mkbn.mk.co.kr"
+     "title": "불법 현수막 철거에 한 달?…포항 오천읍 특정 인사 특혜 의혹",
+     "url": "https://www.dkilbo.com/news/articleView.html?idxno=566590",
+     "source": "대경일보"
     },
     {
-     "title": "‘캄보디아 특급’ 스롱, ‘여제’ 김가영 꺾고 LPBA 7차투어 4강행",
-     "url": "https://www.donga.com/news/Sports/article/all/20261211/135183718/1",
+     "title": "예천 양계장서 불, 닭 4만마리 폐사…재산피해 15.5억",
+     "url": "https://www.donga.com/news/Society/article/all/20261231/135296623/1",
      "source": "동아일보"
     },
     {
-     "title": "프로당구 스롱, 김가영에 설욕…‘신흥 강호’ 박정현과 결승행 대결",
-     "url": "https://www.hani.co.kr/arti/sports/sports_general/1291558.html",
-     "source": "한겨레"
+     "title": "경북서 화재 잇따라…1명 부상, 15억 5500만 원 재산피해",
+     "url": "https://www.inews24.com/view/9993931",
+     "source": "아이뉴스24"
     }
    ],
-   "why": "Interest is high in the women's professional billiards tournament as players Kim Jin-a and Sroung Pheavy advance.",
-   "title_en": "LPBA Tour Billiards"
+   "why": "Allegations of preferential treatment have emerged in Ocheon-eup, Pohang, regarding the slow removal of illegal banners.",
+   "title_en": "Ocheon-eup"
+  },
+  {
+   "term": "한국항공우주산업",
+   "traffic": "1000+",
+   "news": [
+    {
+     "title": "姜국방, KF-21 타고 새해 첫날 지휘비행",
+     "url": "https://www.donga.com/news/People/article/all/20270101/135304287/2",
+     "source": "동아일보"
+    },
+    {
+     "title": "국방장관, KF-21 타고 새해 대비태세 점검…\"도발 단호히 응징\"",
+     "url": "https://www.yonhapnewstv.co.kr/news/MYH20270102093744Hch",
+     "source": "연합뉴스TV"
+    },
+    {
+     "title": "KF-21에서 바라본 새해 첫 해‥'영하 20도' 속 첫 훈련도",
+     "url": "https://imnews.imbc.com/replay/2027/nwdesk/article/10004718_37004.html",
+     "source": "MBC 뉴스"
+    }
+   ],
+   "why": "South Korea's Defense Minister inspected military readiness on New Year's Day aboard the KAI-developed KF-21 fighter jet.",
+   "title_en": "Korea Aerospace Industries"
+  },
+  {
+   "term": "동아일보",
+   "traffic": "2000+",
+   "news": [
+    {
+     "title": "매달 100만 원 나오자 노동이 멈췄다… 시골서 본 ‘기본소득’의 그늘",
+     "url": "https://www.donga.com/news/Society/article/all/20270102/135304950/1",
+     "source": "동아일보"
+    },
+    {
+     "title": "옥천 소상공인들 “업종별 매출 효과 엇갈려… 일부 점포에 소비 집중 우려”",
+     "url": "https://www.okinews.com/news/articleView.html?idxno=303991",
+     "source": "옥천신문"
+    },
+    {
+     "title": "기본소득 지급하는 보은군, 지역경제 바꿀 행정조직 필요",
+     "url": "https://www.boeunpeople.com/news/articleView.html?idxno=83048",
+     "source": "보은사람들"
+    }
+   ],
+   "why": "",
+   "title_en": "Dong-A Ilbo"
   }
  ]
 }
