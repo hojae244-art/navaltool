@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 11:38 KST",
+ "updated": "2027-01-02 20:19 KST",
  "errors": [],
  "samples": {
   "ferry": [
@@ -114,20 +114,20 @@
   "wave": [
    {
     "baseDate": "20270102",
-    "baseTime": "1100",
+    "baseTime": "2000",
     "category": "WAV",
     "fcstDate": "20270102",
-    "fcstTime": "1200",
+    "fcstTime": "2100",
     "fcstValue": "2.5",
     "nx": 114,
     "ny": 114
    },
    {
     "baseDate": "20270102",
-    "baseTime": "1100",
+    "baseTime": "2000",
     "category": "WAV",
     "fcstDate": "20270102",
-    "fcstTime": "1300",
+    "fcstTime": "2200",
     "fcstValue": "2.5",
     "nx": 114,
     "ny": 114
