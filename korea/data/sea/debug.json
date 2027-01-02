@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 10:10 KST",
+ "updated": "2027-01-02 11:38 KST",
  "errors": [],
  "samples": {
   "ferry": [
@@ -114,81 +114,23 @@
   "wave": [
    {
     "baseDate": "20270102",
-    "baseTime": "0800",
+    "baseTime": "1100",
     "category": "WAV",
     "fcstDate": "20270102",
-    "fcstTime": "0900",
+    "fcstTime": "1200",
     "fcstValue": "2.5",
     "nx": 114,
     "ny": 114
    },
    {
     "baseDate": "20270102",
-    "baseTime": "0800",
+    "baseTime": "1100",
     "category": "WAV",
     "fcstDate": "20270102",
-    "fcstTime": "1000",
+    "fcstTime": "1300",
     "fcstValue": "2.5",
     "nx": 114,
     "ny": 114
-   }
-  ],
-  "tide": [
-   {
-    "obsvtrNm": "제주",
-    "lot": 126.54305,
-    "lat": 33.5275,
-    "predcDt": "2027-01-08 04:59",
-    "predcTdlvVl": 35.0,
-    "extrSe": "2"
-   },
-   {
-    "obsvtrNm": "제주",
-    "lot": 126.54305,
-    "lat": 33.5275,
-    "predcDt": "2027-01-08 11:32",
-    "predcTdlvVl": 249.0,
-    "extrSe": "1"
-   },
-   {
-    "obsvtrNm": "제주",
-    "lot": 126.54305,
-    "lat": 33.5275,
-    "predcDt": "2027-01-08 17:57",
-    "predcTdlvVl": 88.0,
-    "extrSe": "4"
-   }
-  ],
-  "stats": [
-   {
-    "seawy_cd": "D02-01",
-    "nvg_ymd": "20270101",
-    "plan_nvg_vsl_cnt": 2,
-    "nvg_vsl_cnt": 0,
-    "plan_nvg_nocs": 4,
-    "nvg_nocs": 0,
-    "trnspt_nope": 0,
-    "nvg_rtrcn_swthrt_nocs": 2
-   },
-   {
-    "seawy_cd": "D04-05",
-    "nvg_ymd": "20270101",
-    "plan_nvg_vsl_cnt": 2,
-    "nvg_vsl_cnt": 0,
-    "plan_nvg_nocs": 6,
-    "nvg_nocs": 0,
-    "trnspt_nope": 0,
-    "nvg_rtrcn_swthrt_nocs": 6
-   },
-   {
-    "seawy_cd": "D05-07",
-    "nvg_ymd": "20270101",
-    "plan_nvg_vsl_cnt": 3,
-    "nvg_vsl_cnt": 0,
-    "plan_nvg_nocs": 6,
-    "nvg_nocs": 0,
-    "trnspt_nope": 0,
-    "nvg_rtrcn_swthrt_nocs": 4
    }
   ]
  }
